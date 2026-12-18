@@ -262,6 +262,48 @@ DPS.solidMatrix = [
     lsp: ['tension', 'Every subclass must override Clone correctly, or copies lose data.'],
     isp: ['', ''],
     dip: ['strong', 'Clients copy through IPrototype<T> instead of concrete constructors.']
+  }],
+  ['adapter', {
+    srp: ['strong', 'Each adapter has one reason to change: its adaptee\u2019s API.'],
+    ocp: ['strong', 'New providers are new adapters; clients stay closed.'],
+    lsp: ['partial', 'Every adapter must honor the target contract, whatever the adaptee does.'],
+    isp: ['partial', 'Shape the target interface from the client\u2019s needs, not the vendor\u2019s.'],
+    dip: ['strong', 'Clients depend on an interface they own, not on foreign code.']
+  }],
+  ['bridge', {
+    srp: ['strong', 'Policy (abstraction) and platform (implementor) change for different reasons.'],
+    ocp: ['strong', 'Both hierarchies are extended independently.'],
+    lsp: ['partial', 'Every implementor must be substitutable under every abstraction.'],
+    isp: ['tension', 'The implementor interface can grow to serve every abstraction.'],
+    dip: ['strong', 'The abstraction depends on the implementor interface.']
+  }],
+  ['composite', {
+    srp: ['partial', 'Traversal lives in the composite; leaves do their own work.'],
+    ocp: ['strong', 'New node types plug into existing trees.'],
+    lsp: ['strong', 'Leaves and composites are substitutable through one interface.'],
+    isp: ['tension', 'Child-management methods on the common interface burden leaves.'],
+    dip: ['partial', 'Clients depend on the component abstraction.']
+  }],
+  ['facade', {
+    srp: ['partial', 'One use case is orchestrated in one place, but facades can grow.'],
+    ocp: ['', ''],
+    lsp: ['', ''],
+    isp: ['strong', 'Clients get a small, task-shaped interface.'],
+    dip: ['partial', 'Clients depend on one coarse service instead of many details.']
+  }],
+  ['flyweight', {
+    srp: ['partial', 'Shared appearance and per-object position are separated.'],
+    ocp: ['', ''],
+    lsp: ['', ''],
+    isp: ['', ''],
+    dip: ['', '']
+  }],
+  ['proxy', {
+    srp: ['strong', 'Access control or caching moves out of the real subject.'],
+    ocp: ['strong', 'Controls are added without changing the subject or its clients.'],
+    lsp: ['strong', 'The proxy must be indistinguishable from the real subject.'],
+    isp: ['', ''],
+    dip: ['strong', 'Clients depend on the subject interface; DI decides what they get.']
   }]
 ];
 
