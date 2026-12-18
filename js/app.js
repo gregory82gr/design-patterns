@@ -479,14 +479,18 @@
   /* ---------- service worker ---------- */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').then(reg => {
-        reg.addEventListener('updatefound', () => {
-          const w = reg.installing;
-          w && w.addEventListener('statechange', () => {
-            if (w.state === 'installed' && navigator.serviceWorker.controller)
-              DPS.toast('A new version is available.', { label: 'Reload', fn: () => location.reload() });
-          });
-        });
+      // The page is reloaded once when a new service worker takes over, so a deploy is picked up
+      // without the user having to clear anything.
+      let reloading = false;
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || reloading) return;
+        reloading = true;
+        location.reload();
+      });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+        reg.update();
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
       }).catch(() => {});
     });
   }

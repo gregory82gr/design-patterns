@@ -1,6 +1,8 @@
-/* Offline support: precache the whole app, serve cache-first, refresh in the background.
-   Bump VERSION whenever you change any file so clients pick up the update. */
-const VERSION = 'v2.0.0';
+/* Offline support: precache the whole app.
+   App files (HTML/JS/CSS/manifest) are network-first, so an online visit always gets the
+   latest deploy; the cache is the offline fallback. Icons and other static files are cache-first.
+   Bump VERSION whenever you change any file so the precache is refreshed too. */
+const VERSION = 'v2.0.1';
 const CACHE = `dps-${VERSION}`;
 const ASSETS = [
   './',
@@ -33,7 +35,7 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -44,21 +46,29 @@ self.addEventListener('activate', event => {
   );
 });
 
+const fresh = req => fetch(req, { cache: 'no-cache' }).then(res => {
+  if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+  return res;
+});
+
 self.addEventListener('fetch', event => {
   const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  // Navigations always get the app shell (hash routing means one page).
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Navigations: latest index.html from the network, cached shell when offline.
   if (req.mode === 'navigate') {
-    event.respondWith(caches.match('./index.html').then(r => r || fetch(req)));
+    event.respondWith(
+      fetch('./index.html', { cache: 'no-cache' })
+        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); } return res; })
+        .catch(() => caches.match('./index.html'))
+    );
     return;
   }
-  event.respondWith(
-    caches.match(req).then(cached => {
-      const network = fetch(req).then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-        return res;
-      }).catch(() => cached);
-      return cached || network;
-    })
-  );
+  // App code: network-first so new deploys show up immediately.
+  if (/\.(js|css|html|webmanifest)$/.test(url.pathname)) {
+    event.respondWith(fresh(req).catch(() => caches.match(req)));
+    return;
+  }
+  // Everything else (icons): cache-first with background refresh.
+  event.respondWith(caches.match(req).then(cached => cached || fresh(req)));
 });
