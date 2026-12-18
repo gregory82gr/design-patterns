@@ -45,6 +45,25 @@
       cons: ['Notification order is not something to rely on.', 'Memory leaks if observers never unsubscribe.', 'Cascades of updates can be hard to trace.'],
       related: ['mediator', 'saga-choreography', 'mvvm']
     },
+    principle: {
+      uml: {
+        width: 740, height: 330,
+        nodes: [
+          { id: 'subject', x: 20, y: 20, w: 250, title: 'Subject', abstract: true, methods: ['+ Attach(o: Observer)', '+ Detach(o: Observer)', '+ Notify()'] },
+          { id: 'observer', x: 470, y: 20, w: 240, kind: 'interface', stereo: 'interface', title: 'Observer', methods: ['+ Update()'] },
+          { id: 'csubject', x: 20, y: 220, w: 250, title: 'ConcreteSubject', fields: ['- subjectState'], methods: ['+ GetState()', '+ SetState(value)'] },
+          { id: 'cobserver', x: 470, y: 220, w: 240, title: 'ConcreteObserver', fields: ['- observerState'], methods: ['+ Update()'] }
+        ],
+        edges: [
+          { id: 'e1', from: 'subject', to: 'observer', type: 'aggregate', label: 'observers 0..*' },
+          { id: 'e2', from: 'csubject', to: 'subject', type: 'inherit' },
+          { id: 'e3', from: 'cobserver', to: 'observer', type: 'realize' },
+          { id: 'e4', from: 'cobserver', to: 'csubject', type: 'assoc', label: 'subject' }
+        ],
+        notes: [{ x: 290, y: 120, w: 170, text: 'Notify():\n  foreach o in observers\n    o.Update()' }]
+      },
+      map: [['subject', 'Subject', 'StockTicker (Subscribe / Unsubscribe / Notify)'], ['csubject', 'ConcreteSubject', 'StockTicker (holds the price)'], ['observer', 'Observer', 'IStockObserver'], ['cobserver', 'ConcreteObserver', 'PriceDisplay, AlertService, AuditLog']]
+    },
     labIntro: 'Toggle which observers are <b>subscribed</b>, then change the price. Watch the subject loop over its list. Unsubscribed objects get nothing, and the subject never changes.',
     uml: {
       width: 910, height: 410,

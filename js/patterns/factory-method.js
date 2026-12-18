@@ -57,6 +57,28 @@
       cons: ['Requires a parallel hierarchy of creators.', 'Inheritance-based: can be heavier than injecting a factory delegate.'],
       related: ['abstract-factory', 'template-method', 'prototype']
     },
+    principle: {
+      uml: {
+        width: 720, height: 330,
+        nodes: [
+          { id: 'product', x: 20, y: 20, w: 200, kind: 'interface', stereo: 'interface', title: 'Product', methods: ['+ Operation()'] },
+          { id: 'creator', x: 420, y: 20, w: 280, title: 'Creator', abstract: true, methods: ['~+ FactoryMethod(): Product', '+ AnOperation()'] },
+          { id: 'cproduct', x: 20, y: 220, w: 200, title: 'ConcreteProduct', methods: ['+ Operation()'] },
+          { id: 'ccreator', x: 420, y: 220, w: 280, title: 'ConcreteCreator', methods: ['+ FactoryMethod(): Product'] }
+        ],
+        edges: [
+          { id: 'e1', from: 'creator', to: 'product', type: 'dep', label: 'uses' },
+          { id: 'e2', from: 'cproduct', to: 'product', type: 'realize' },
+          { id: 'e3', from: 'ccreator', to: 'creator', type: 'inherit' },
+          { id: 'e4', from: 'ccreator', to: 'cproduct', type: 'dep', label: '\u00ABcreates\u00BB' }
+        ],
+        notes: [
+          { x: 230, y: 110, w: 180, text: 'AnOperation():\n  p = FactoryMethod()\n  p.Operation()' },
+          { x: 400, y: 285, w: 310, text: 'FactoryMethod(): return new ConcreteProduct()' }
+        ]
+      },
+      map: [['product', 'Product', 'INotification'], ['cproduct', 'ConcreteProduct', 'EmailNotification, SmsNotification, PushNotification'], ['creator', 'Creator', 'NotificationService (Notify = AnOperation)'], ['ccreator', 'ConcreteCreator', 'EmailService, SmsService, PushService']]
+    },
     labIntro: 'Pick a <b>concrete creator</b> and press <b>Notify</b>. The same base-class <code>Notify</code> method runs every time; only the object returned by <code>CreateNotification()</code> changes.',
     uml: { width: 900, height: 380, nodes, edges,
       notes: [{ x: 345, y: 96, w: 200, text: 'Notify() is written once;\nsubclasses pick the product.' }] },
