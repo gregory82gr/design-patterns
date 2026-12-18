@@ -196,6 +196,13 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .prose p { margin: 0 0 10px; }
 .prose ul { padding-left: 20px; margin: 0; }
 .prose li { margin: 6px 0; }
+.intro h3 { font-size: 1rem; margin: 16px 0 6px; }
+.key-idea { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: 12px 14px; margin: 12px 0; font-size: 1.02rem; }
+.how { padding-left: 22px; margin: 0 0 14px; }
+.how li { margin: 6px 0; }
+.principles { align-items: center; }
+.small-label { font-size: .82rem; margin-right: 2px; }
+.example-title { margin: 18px 0 0; font-size: 1.4rem; }
 .analogy { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; margin: 12px 0 16px; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }

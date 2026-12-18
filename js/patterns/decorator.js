@@ -16,6 +16,13 @@
     category: 'Structural',
     tagline: 'Wrap an object to add behavior, without changing its class.',
     learn: {
+      intro: {
+        text: `<p>Decorator is a structural pattern for <em>adding responsibilities to an object dynamically</em>, without changing its class and without subclassing. A decorator is a wrapper: it implements the same interface as the object it wraps, so from the outside it looks identical.</p><p>When it is called, a decorator does some extra work before and/or after forwarding the call to the wrapped object. Because decorators and the real object share one interface, they can be stacked like layers, in any combination and order, and the client never notices.</p>`,
+        idea: 'Wrap, don\u2019t modify: add behavior by surrounding an object with objects that look exactly like it.',
+        how: ['Start from a component interface.', 'Write a decorator that implements the interface and holds a reference to another component.', 'In each method, add behavior and forward the call to the wrapped component.', 'Compose the layers at startup: new A(new B(new RealComponent())).'],
+        principles: ['Single Responsibility Principle', 'Open/Closed Principle', 'Composition over inheritance']
+      },
+      exampleTitle: 'A weather API client',
       problem: `<p>A <code>WeatherApiClient</code> calls a slow, sometimes flaky HTTP API. You need logging, caching and retries. Putting all of it inside the client mixes four concerns in one class. Subclassing (<code>CachedLoggedRetryingWeatherClient</code>\u2026) explodes into a class for every combination, and you can\u2019t switch a feature on or off per environment.</p>`,
       solution: `<p>Create small classes that <strong>implement the same interface</strong> (<code>IWeatherService</code>) and <strong>wrap another instance</strong> of it. Each decorator does its extra work and forwards the call to the object it wraps. Because a decorator looks exactly like the real thing, you can stack them in any order: <code>Logging(Caching(Retry(Api)))</code>. The caller can\u2019t tell the difference.</p>`,
       analogy: 'Clothes: you put on a shirt, then a sweater, then a raincoat. Each layer adds a feature (warmth, waterproofing) and you\u2019re still you underneath. The order matters: the raincoat goes on the outside.',

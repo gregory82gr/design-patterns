@@ -28,6 +28,13 @@
     category: 'Creational',
     tagline: 'Let subclasses decide which class to instantiate.',
     learn: {
+      intro: {
+        text: `<p>Factory Method is a creational pattern about <em>who decides which class to instantiate</em>. Code that writes <code>new SomeClass()</code> is tied to that exact class, so when the class has to vary, every such <code>new</code> becomes a problem.</p><p>The pattern moves object creation into a separate, overridable method: the <strong>factory method</strong>. A base class, the <strong>creator</strong>, contains the logic that uses the created object but leaves the choice of concrete class to its subclasses. The creator only works with an abstract <strong>product</strong> type, so new products can be added without touching it.</p>`,
+        idea: 'Replace a direct constructor call with a call to a method that subclasses override to pick the concrete class.',
+        how: ['Define a product interface for the objects being created.', 'In the creator, declare an abstract (or virtual) factory method that returns the product interface.', 'Write the creator\u2019s logic against the product interface, calling the factory method when it needs an object.', 'Each concrete creator overrides the factory method to return its own concrete product.'],
+        principles: ['Dependency Inversion Principle', 'Open/Closed Principle', 'Framework hooks (inversion of control)']
+      },
+      exampleTitle: 'Sending notifications',
       problem: `<p>A notification service validates the message, logs it, delivers it and records metrics. Delivery used to be e-mail only, so the code says <code>new EmailNotification()</code> right in the middle of that workflow. Now the business wants SMS and push too. Copy-pasting the workflow three times duplicates the shared logic; sprinkling <code>if (channel == ...)</code> around every <code>new</code> couples the workflow to every channel.</p>`,
       solution: `<p>Keep the shared workflow in a base class (the <strong>creator</strong>) and replace the direct <code>new</code> with a call to an abstract method, <code>CreateNotification()</code>: the <strong>factory method</strong>. Each subclass overrides it to return its own <strong>product</strong>. The workflow is written once, against the <code>INotification</code> interface, and never mentions a concrete class.</p>`,
       analogy: 'A logistics company plans deliveries the same way everywhere, but the road branch uses trucks and the sea branch uses ships. Head office writes the plan; each branch decides which vehicle to "create".',
