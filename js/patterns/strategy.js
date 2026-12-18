@@ -137,7 +137,7 @@ Console.WriteLine($"${s.label}: {price:C}"); // @print`;
     runtime: st => {
       const objs = [
         { id: 'client', x: 15, y: 105, w: 120, label: ': Program' },
-        { id: 'calc', x: 180, y: 97, w: 210, label: 'calculator : ShippingCalculator', sub: `_strategy = ${S[st.strategy].label}` }
+        { id: 'calc', x: 175, y: 97, w: 240, label: 'calculator : ShippingCalculator', sub: `_strategy = ${S[st.strategy].label}` }
       ];
       const ys = { standard: 25, express: 105, eco: 185 };
       for (const k in S) objs.push({ id: k, x: 450, y: ys[k], w: 190, label: `: ${S[k].cls}`, sub: `${eur(S[k].base)} + ${eur(S[k].perKg)}/kg`, cls: k === st.strategy ? 'active' : 'ghost' });

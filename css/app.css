@@ -264,6 +264,9 @@ span.chip { cursor: default; }
 .ctl { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ctl > span { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .ctl-actions { flex-direction: row; gap: 8px; flex-wrap: wrap; }
+.ctl-check { flex-direction: row; align-items: center; gap: 8px; padding-bottom: 8px; cursor: pointer; }
+.ctl-check > span { text-transform: none; letter-spacing: 0; font-size: .88rem; font-weight: 600; color: var(--text); }
+.ctl-check input { width: 18px; height: 18px; accent-color: var(--accent); }
 .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; padding: 3px; background: var(--bg-soft); gap: 2px; }
 .seg-btn { font: inherit; font-size: .86rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
 .seg-btn.on { background: var(--bg-card); color: var(--accent); box-shadow: var(--shadow); }
@@ -328,6 +331,7 @@ input.input { width: 260px; max-width: 100%; }
 .uml-node.hl .title { fill: var(--accent); }
 .edge { fill: none; stroke: var(--line-strong); stroke-width: 1.4; transition: stroke .2s; }
 .edge.dashed { stroke-dasharray: 6 4; }
+.edge.alt:not(.hl) { stroke: var(--warn); }
 .edge.hl { stroke: var(--accent); stroke-width: 2.4; }
 .edge-label { font-size: 12px; fill: var(--muted); paint-order: stroke; stroke: var(--bg-card); stroke-width: 4px; }
 .edge-label.hl { fill: var(--accent); font-weight: 700; }
