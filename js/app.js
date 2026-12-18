@@ -344,7 +344,7 @@
       h('td', null, h('b', null, role)), h('td', null, h('code', null, ex))));
     return h('section', { class: 'panel principle-panel' },
       h('header', { class: 'panel-head' }, h('h2', null, 'Structure (principle UML)'), DPS.umlLegend()),
-      h('p', { class: 'muted small' }, 'The canonical participants from the GoF book. Hover or tap a row to see where each role sits in the diagram.'),
+      h('p', { class: 'muted small' }, p.section === 'gof' ? 'The canonical participants from the GoF book. Hover or tap a row to see where each role sits in the diagram.' : 'The canonical parts of this architecture and the rules between them. Hover or tap a row to see where each part sits in the diagram.'),
       h('div', { class: 'principle-grid' },
         h('div', { class: 'diagram-scroll' }, svg),
         h('table', { class: 'role-map' }, h('thead', null, h('tr', null, h('th', null, 'Role'), h('th', null, 'In our example'))), h('tbody', null, ...rows))));
