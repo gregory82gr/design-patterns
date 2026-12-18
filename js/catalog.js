@@ -1,0 +1,128 @@
+/* Catalog of every pattern the school covers or plans to cover.
+   A pattern becomes "available" when a module in js/patterns/ registers it. */
+window.DPS = window.DPS || {};
+
+DPS.sections = [
+  {
+    id: 'gof',
+    title: 'Gang of Four',
+    subtitle: 'The 23 classic object-oriented design patterns',
+    blurb: 'Creational, structural and behavioral patterns from "Design Patterns: Elements of Reusable Object-Oriented Software" (1994), written in modern C#.',
+    color: 'indigo',
+    groups: [
+      {
+        name: 'Creational',
+        patterns: [
+          ['abstract-factory', 'Abstract Factory', 'Create families of related objects without naming their concrete classes.'],
+          ['builder', 'Builder', 'Construct a complex object step by step and separate construction from representation.'],
+          ['factory-method', 'Factory Method', 'Let subclasses decide which concrete class to instantiate.'],
+          ['prototype', 'Prototype', 'Create new objects by cloning an existing instance.'],
+          ['singleton', 'Singleton', 'Ensure a class has exactly one instance with a global access point.']
+        ]
+      },
+      {
+        name: 'Structural',
+        patterns: [
+          ['adapter', 'Adapter', 'Convert one interface into another that clients expect.'],
+          ['bridge', 'Bridge', 'Decouple an abstraction from its implementation so both can vary.'],
+          ['composite', 'Composite', 'Treat individual objects and trees of objects uniformly.'],
+          ['decorator', 'Decorator', 'Attach extra behavior to an object dynamically by wrapping it.'],
+          ['facade', 'Facade', 'Offer one simple interface to a complex subsystem.'],
+          ['flyweight', 'Flyweight', 'Share fine-grained objects to support large numbers efficiently.'],
+          ['proxy', 'Proxy', 'Provide a stand-in that controls access to another object.']
+        ]
+      },
+      {
+        name: 'Behavioral',
+        patterns: [
+          ['chain-of-responsibility', 'Chain of Responsibility', 'Pass a request along a chain of handlers until one handles it.'],
+          ['command', 'Command', 'Turn a request into an object so it can be queued, logged or undone.'],
+          ['interpreter', 'Interpreter', 'Represent a grammar and interpret sentences in it.'],
+          ['iterator', 'Iterator', 'Traverse a collection without exposing its representation.'],
+          ['mediator', 'Mediator', 'Centralize complex communication between objects.'],
+          ['memento', 'Memento', 'Capture and restore an object\u2019s state without breaking encapsulation.'],
+          ['observer', 'Observer', 'Notify many dependents automatically when one object changes.'],
+          ['state', 'State', 'Let an object change its behavior when its internal state changes.'],
+          ['strategy', 'Strategy', 'Define a family of interchangeable algorithms and pick one at runtime.'],
+          ['template-method', 'Template Method', 'Define an algorithm skeleton and let subclasses fill in steps.'],
+          ['visitor', 'Visitor', 'Add operations to an object structure without changing its classes.']
+        ]
+      }
+    ]
+  },
+  {
+    id: 'architectural',
+    title: 'Architectural',
+    subtitle: 'How to shape a whole application',
+    blurb: 'Patterns that organise the layers and responsibilities of an application: UI patterns, layering and data flow.',
+    color: 'teal',
+    groups: [
+      {
+        name: 'Presentation',
+        patterns: [
+          ['mvc', 'MVC', 'Model-View-Controller, as used by ASP.NET Core MVC.'],
+          ['mvp', 'MVP', 'Model-View-Presenter for testable, passive views.'],
+          ['mvvm', 'MVVM', 'Model-View-ViewModel with data binding (WPF, MAUI, Avalonia).']
+        ]
+      },
+      {
+        name: 'Application structure',
+        patterns: [
+          ['layered', 'Layered (N-tier)', 'Separate presentation, business and data access layers.'],
+          ['clean', 'Clean / Onion Architecture', 'Point dependencies inward toward the domain.'],
+          ['hexagonal', 'Hexagonal (Ports & Adapters)', 'Isolate the core from infrastructure through ports.'],
+          ['vertical-slice', 'Vertical Slice', 'Organise code by feature instead of by layer.'],
+          ['cqrs', 'CQRS', 'Separate the write model (commands) from the read model (queries).'],
+          ['event-sourcing', 'Event Sourcing', 'Store state as a sequence of events.'],
+          ['repository', 'Repository & Unit of Work', 'Abstract persistence behind collection-like interfaces.']
+        ]
+      }
+    ]
+  },
+  {
+    id: 'microservices',
+    title: 'Microservices',
+    subtitle: 'Patterns for distributed systems that keep working',
+    blurb: 'Coordinating services, keeping data consistent and surviving failures: sagas, outbox, inbox, retries and more.',
+    color: 'amber',
+    groups: [
+      {
+        name: 'Coordination',
+        patterns: [
+          ['saga-orchestration', 'Saga (Orchestration)', 'A central orchestrator drives each step and its compensation.'],
+          ['saga-choreography', 'Saga (Choreography)', 'Services react to each other\u2019s events with no central brain.'],
+          ['api-gateway', 'API Gateway / BFF', 'One entry point that routes and aggregates requests.']
+        ]
+      },
+      {
+        name: 'Reliable messaging',
+        patterns: [
+          ['outbox', 'Transactional Outbox', 'Save data and outgoing messages in one transaction.'],
+          ['inbox', 'Inbox / Idempotent Consumer', 'Process each incoming message exactly once.'],
+          ['dead-letter', 'Dead Letter Queue', 'Park messages that keep failing for later inspection.']
+        ]
+      },
+      {
+        name: 'Resilience',
+        patterns: [
+          ['retry', 'Retry with Backoff', 'Retry transient failures with growing delays and jitter.'],
+          ['circuit-breaker', 'Circuit Breaker', 'Stop calling a failing dependency until it recovers.'],
+          ['bulkhead', 'Bulkhead', 'Isolate resources so one failure can\u2019t sink everything.'],
+          ['timeout', 'Timeout & Fallback', 'Bound waiting time and degrade gracefully.']
+        ]
+      }
+    ]
+  }
+];
+
+/* Registry filled by js/patterns/*.js */
+DPS.patterns = {};
+DPS.registerPattern = function (def) { DPS.patterns[def.id] = def; };
+
+DPS.findCatalogEntry = function (id) {
+  for (const s of DPS.sections)
+    for (const g of s.groups)
+      for (const p of g.patterns)
+        if (p[0] === id) return { section: s, group: g, id: p[0], name: p[1], intent: p[2] };
+  return null;
+};
