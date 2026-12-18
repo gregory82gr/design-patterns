@@ -4,6 +4,25 @@ window.DPS = window.DPS || {};
 
 DPS.sections = [
   {
+    id: 'solid',
+    title: 'SOLID Principles',
+    subtitle: 'The foundations every pattern builds on',
+    blurb: 'Five principles of object-oriented design that explain why patterns look the way they do: what makes code rigid, fragile and hard to reuse, and how to avoid it.',
+    color: 'rose',
+    groups: [
+      {
+        name: 'Principles',
+        patterns: [
+          ['srp', 'Single Responsibility (SRP)', 'A module should be responsible to one, and only one, actor: it should have one reason to change.'],
+          ['ocp', 'Open/Closed (OCP)', 'Software entities should be open for extension but closed for modification.'],
+          ['lsp', 'Liskov Substitution (LSP)', 'Subtypes must be usable through their base type without the caller noticing.'],
+          ['isp', 'Interface Segregation (ISP)', 'Clients should not be forced to depend on methods they do not use.'],
+          ['dip', 'Dependency Inversion (DIP)', 'High-level policy should not depend on low-level details; both should depend on abstractions.']
+        ]
+      }
+    ]
+  },
+  {
     id: 'gof',
     title: 'Gang of Four',
     subtitle: 'The 23 classic object-oriented design patterns',

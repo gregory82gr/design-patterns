@@ -56,11 +56,12 @@
     sidebar.append(h('a', { class: 'side-link home' + (route.view === 'home' ? ' active' : ''), href: '#/' }, 'Home'));
     for (const sec of DPS.sections) {
       const st = sectionStats(sec);
-      const open = route.section === sec.id || (route.view === 'home' && sec.id === 'gof');
+      const open = route.section === sec.id || (route.view === 'home' && (sec.id === 'gof' || sec.id === 'solid'));
       const d = h('details', { class: 'side-sec c-' + sec.color, open });
       d.append(h('summary', null, h('span', null, sec.title), h('span', { class: 'side-count' }, st.available ? `${st.done}/${st.available}` : 'soon')));
       d.append(h('a', { class: 'side-link overview' + (route.view === 'section' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}` }, 'Overview'));
-      if (sec.id === 'gof') d.append(h('a', { class: 'side-link overview' + (route.view === 'challenge' ? ' active' : ''), href: '#/gof/challenge' }, 'Which pattern fits?'));
+      const ch = challengeFor(sec.id);
+      if (ch) d.append(h('a', { class: 'side-link overview' + (route.view === 'challenge' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}/challenge` }, ch.title));
       for (const g of sec.groups) {
         d.append(h('div', { class: 'side-group' }, g.name));
         for (const [id, name] of g.patterns) {
@@ -81,7 +82,7 @@
     if (parts[1] === 'challenge') return { view: 'challenge', section: sec.id };
     if (!parts[1]) return { view: 'section', section: sec.id };
     if (!available(parts[1])) return { view: 'section', section: sec.id };
-    return { view: 'pattern', section: sec.id, pattern: parts[1], tab: ['learn', 'lab', 'quiz'].includes(parts[2]) ? parts[2] : 'learn' };
+    return { view: 'pattern', section: sec.id, pattern: parts[1], tab: tabsFor(DPS.patterns[parts[1]]).some(t => t[0] === parts[2]) ? parts[2] : 'learn' };
   }
 
   let lastKey = '';
@@ -98,7 +99,7 @@
     document.body.classList.remove('lab-mode');
     if (r.view === 'home') viewHome();
     else if (r.view === 'section') viewSection(DPS.sections.find(s => s.id === r.section));
-    else if (r.view === 'challenge') viewChallenge();
+    else if (r.view === 'challenge') viewChallenge(r.section);
     else viewPattern(DPS.patterns[r.pattern], r.tab);
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -115,7 +116,7 @@
         h('h1', null, 'Learn design patterns by ', h('span', { class: 'grad' }, 'watching them run')),
         h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in.'),
         h('div', { class: 'hero-actions' },
-          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/gof/strategy' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with Strategy'),
+          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/solid' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with the SOLID foundations'),
           h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
@@ -157,11 +158,12 @@
       const jump = id => e => { e.preventDefault(); const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth' }); };
       main.append(h('nav', { class: 'toc', 'aria-label': 'On this page' }, h('span', { class: 'muted small-label' }, 'On this page:'),
         ...blocks.map(b => h('a', { class: 'chip', href: '#', onclick: jump(slug(b.title)) }, b.title)),
-        h('a', { class: 'chip on', href: '#', onclick: jump('patterns-list') }, 'The patterns \u2193')));
+        h('a', { class: 'chip on', href: '#', onclick: jump('patterns-list') }, (sec.id === 'solid' ? 'The principles' : 'The patterns') + ' \u2193')));
       main.append(h('div', { class: 'theory' }, ...blocks.map(b => theoryBlock(b, slug(b.title), sec))));
     }
-    main.append(h('h2', { class: 'example-title', id: 'patterns-list' }, h('span', { class: 'eyebrow' }, sec.title), h('br'), 'The patterns'));
-    if (sec.id === 'gof') main.append(h('a', { class: 'card callout-card', href: '#/gof/challenge' }, h('strong', null, 'Which pattern fits?'), h('span', null, ' Read a real-world scenario and pick the right pattern. \u2192')));
+    main.append(h('h2', { class: 'example-title', id: 'patterns-list' }, h('span', { class: 'eyebrow' }, sec.title), h('br'), sec.id === 'solid' ? 'The principles' : 'The patterns'));
+    const ch = challengeFor(sec.id);
+    if (ch) main.append(h('a', { class: 'card callout-card', href: `#/${sec.id}/challenge` }, h('strong', null, ch.title), h('span', null, ' ' + ch.lead + ' \u2192')));
     for (const g of sec.groups) {
       main.append(h('h2', { class: 'group-title' }, g.name));
       main.append(h('div', { class: 'cards grid' }, ...g.patterns.map(([id, name, intent]) => {
@@ -177,6 +179,7 @@
     if (b.timeline) body.append(h('ol', { class: 'timeline' }, ...b.timeline.map(([y, t]) => h('li', null, h('span', { class: 'tl-year' }, y), h('span', { class: 'tl-text', html: t })))));
     if (b.reading) body.append(h('ul', { class: 'reading' }, ...b.reading.map(([r, n]) => h('li', null, h('span', { html: r }), h('span', { class: 'muted' }, ' ' + n)))));
     if (b.classification) body.append(classificationTable(sec));
+    if (b.matrix) body.append(solidMatrix());
     return h('section', { class: 'panel prose theory-block', id }, h('h2', null, b.title), body);
   }
 
@@ -196,13 +199,45 @@
       h('p', { class: 'muted small' }, 'Highlighted patterns are ready to study. Adapter appears twice: the book describes a class version (multiple inheritance) and an object version (composition).'));
   }
 
+  function tabsFor(p) {
+    if (!p) return [['learn', 'Learn']];
+    const t = [['learn', 'Learn']];
+    if (p.without) t.push(['without', p.kind === 'principle' ? 'Violation vs fix' : 'Without the pattern']);
+    if (p.uml) t.push(['lab', 'Interactive lab']);
+    if (p.quiz) t.push(['quiz', 'Quiz']);
+    return t;
+  }
+
+  function challengeFor(sectionId) {
+    if (sectionId === 'gof') return { title: 'Which pattern fits?', lead: 'Read a real-world scenario and pick the right pattern.' };
+    if (sectionId === 'solid' && DPS.challenges && DPS.challenges.solid) return DPS.challenges.solid;
+    return null;
+  }
+
+  function solidMatrix() {
+    const cols = ['srp', 'ocp', 'lsp', 'isp', 'dip'];
+    const SYM = { strong: '\u25CF', partial: '\u25D0', tension: '\u26A0', '': '' };
+    const LABEL = { strong: 'direct application', partial: 'partly related', tension: 'tension: can work against it', '': 'not really related' };
+    return h('div', null,
+      h('div', { class: 'table-scroll' }, h('table', { class: 'solid-matrix' },
+        h('thead', null, h('tr', null, h('th', null, 'Pattern'), ...cols.map(c => h('th', null, h('a', { href: `#/solid/${c}` }, c.toUpperCase()))))),
+        h('tbody', null, ...DPS.solidMatrix.map(([id, row]) => {
+          const c = DPS.findCatalogEntry(id);
+          return h('tr', null,
+            h('th', null, available(id) ? h('a', { href: `#/gof/${id}/without` }, c.name) : h('span', { class: 'muted' }, c.name + ' (soon)')),
+            ...cols.map(k => { const [lvl, txt] = row[k]; return h('td', { class: 'm-' + (lvl || 'none'), title: txt ? `${LABEL[lvl]}: ${txt}` : LABEL[''] }, h('span', { class: 'm-sym' }, SYM[lvl]), txt ? h('span', { class: 'm-txt' }, txt) : null); }));
+        })))),
+      h('p', { class: 'legend-line muted small' }, '\u25CF direct application \u00A0 \u25D0 partly related \u00A0 \u26A0 tension (the pattern can work against the principle). Click a pattern to see its "Without the pattern" comparison.'));
+  }
+
   function viewPattern(p, tab) {
     progress.visited[p.id] = true; progress.last = p.id; save();
     const cat = DPS.findCatalogEntry(p.id);
     const list = Object.values(DPS.patterns).filter(x => x.section === p.section);
     const i = list.indexOf(p);
+    const tabList = tabsFor(p);
     const tabs = h('div', { class: 'tabs', role: 'tablist' },
-      ...[['learn', 'Learn'], ['lab', 'Interactive lab'], ['quiz', 'Quiz']].map(([id, label]) =>
+      ...tabList.map(([id, label]) =>
         h('a', { class: 'tab', role: 'tab', 'data-tab': id, href: `#/${p.section}/${p.id}/${id}` }, label)));
     main.append(
       h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('a', { href: `#/${p.section}` }, cat.section.title), ' / ', h('span', null, p.name)),
@@ -210,14 +245,12 @@
         h('span', { class: 'badge-cat cat-' + p.category.toLowerCase() }, p.category),
         h('h1', null, p.name),
         h('p', { class: 'lead' }, p.tagline),
-        h('p', { class: 'intent' }, h('b', null, 'Intent: '), cat.intent)),
+        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : 'Intent: '), cat.intent)),
       tabs,
-      h('div', { class: 'tab-panel', 'data-panel': 'learn' }),
-      h('div', { class: 'tab-panel', 'data-panel': 'lab' }),
-      h('div', { class: 'tab-panel', 'data-panel': 'quiz' }),
+      ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },
         i > 0 ? h('a', { class: 'btn', href: `#/${p.section}/${list[i - 1].id}` }, '\u2190 ' + list[i - 1].name) : h('span'),
-        i < list.length - 1 ? h('a', { class: 'btn', href: `#/${p.section}/${list[i + 1].id}` }, list[i + 1].name + ' \u2192') : h('a', { class: 'btn', href: '#/gof/challenge' }, 'Which pattern fits? \u2192')));
+        i < list.length - 1 ? h('a', { class: 'btn', href: `#/${p.section}/${list[i + 1].id}` }, list[i + 1].name + ' \u2192') : (challengeFor(p.section) ? h('a', { class: 'btn', href: `#/${p.section}/challenge` }, challengeFor(p.section).title + ' \u2192') : h('span'))));
     main._pattern = p;
     showTab(tab);
   }
@@ -235,6 +268,9 @@
         if (tab === 'learn') renderLearn(panel, p);
         if (tab === 'lab') currentLab = DPS.mountLab(panel, p);
         if (tab === 'quiz') renderQuiz(panel, p);
+        if (tab === 'without') DPS.mountCompare(panel, p.without, p.kind === 'principle'
+          ? { badBadge: `Violates ${p.short}`, goodBadge: `Follows ${p.short}`, solidTitle: 'Related principles' }
+          : { badBadge: 'Without the pattern', goodBadge: `With ${p.name}` });
       }
     });
   }
@@ -250,28 +286,50 @@
     root.append(
       h('div', { class: 'learn' },
         I ? h('section', { class: 'panel prose intro' },
-          h('h2', null, 'Introduction'),
+          h('h2', null, p.kind === 'principle' ? 'What it means' : 'Introduction'),
           h('div', { html: I.text }),
           h('div', { class: 'key-idea' }, h('b', null, 'Key idea: '), I.idea),
-          h('h3', null, 'How it works'),
+          h('h3', null, p.kind === 'principle' ? 'How to apply it' : 'How it works'),
           h('ol', { class: 'how' }, ...I.how.map(x => h('li', null, x))),
           h('div', { class: 'chips principles' }, h('span', { class: 'muted small-label' }, 'Builds on:'), ...I.principles.map(x => h('span', { class: 'chip' }, x)))) : null,
         p.principle ? principlePanel(p) : null,
-        h('h2', { class: 'example-title' }, h('span', { class: 'eyebrow' }, 'Real-world example'), h('br'), L.exampleTitle || 'In practice'),
-        h('section', { class: 'panel prose' }, h('h2', null, 'The problem'), h('div', { html: L.problem })),
-        h('section', { class: 'panel prose' }, h('h2', null, 'The solution'), h('div', { html: L.solution }),
+        p.kind === 'principle' ? principleLearn(p) : null,
+        p.kind === 'principle' ? null : h('h2', { class: 'example-title' }, h('span', { class: 'eyebrow' }, 'Real-world example'), h('br'), L.exampleTitle || 'In practice'),
+        L.problem ? h('section', { class: 'panel prose' }, h('h2', null, 'The problem'), h('div', { html: L.problem })) : null,
+        L.solution ? h('section', { class: 'panel prose' }, h('h2', null, 'The solution'), h('div', { html: L.solution }),
           h('div', { class: 'analogy' }, h('b', null, 'Real-world analogy: '), L.analogy),
-          h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/lab` }, 'See it run in the interactive lab \u2192')),
-        h('section', { class: 'panel' }, h('h2', null, 'Participants'),
-          h('dl', { class: 'participants' }, ...L.participants.flatMap(([n, d]) => [h('dt', null, n), h('dd', null, d)]))),
-        h('div', { class: 'two-col' },
+          h('div', { class: 'btn-row' },
+            h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/lab` }, 'See it run in the interactive lab \u2192'),
+            p.without ? h('a', { class: 'btn', href: `#/${p.section}/${p.id}/without` }, 'Compare with the code without it') : null)) : null,
+        L.participants ? h('section', { class: 'panel' }, h('h2', null, 'Participants'),
+          h('dl', { class: 'participants' }, ...L.participants.flatMap(([n, d]) => [h('dt', null, n), h('dd', null, d)]))) : null,
+        L.whenUse ? h('div', { class: 'two-col' },
           h('section', { class: 'panel use' }, h('h2', null, 'Use it when'), h('ul', { class: 'checks' }, ...L.whenUse.map(x => h('li', { html: x })))),
-          h('section', { class: 'panel avoid' }, h('h2', null, 'Don\u2019t use it when'), h('ul', { class: 'crosses' }, ...L.whenNot.map(x => h('li', { html: x }))))),
+          h('section', { class: 'panel avoid' }, h('h2', null, 'Don\u2019t use it when'), h('ul', { class: 'crosses' }, ...L.whenNot.map(x => h('li', { html: x }))))) : null,
         h('section', { class: 'panel prose' }, h('h2', null, 'In .NET and C#'), h('ul', null, ...L.dotnet.map(x => h('li', { html: x })))),
-        h('div', { class: 'two-col' },
+        L.pros ? h('div', { class: 'two-col' },
           h('section', { class: 'panel' }, h('h2', null, 'Pros'), h('ul', { class: 'checks' }, ...L.pros.map(x => h('li', null, x)))),
-          h('section', { class: 'panel' }, h('h2', null, 'Cons'), h('ul', { class: 'crosses' }, ...L.cons.map(x => h('li', null, x))))),
+          h('section', { class: 'panel' }, h('h2', null, 'Cons'), h('ul', { class: 'crosses' }, ...L.cons.map(x => h('li', null, x))))) : null,
+        p.kind !== 'principle' && p.without && p.without.solid ? DPS.solidPanel(p.without.solid, 'How it relates to SOLID') : null,
+        L.relatedPatterns ? h('section', { class: 'panel' }, h('h2', null, 'Patterns that apply this principle'),
+          h('dl', { class: 'smells' }, ...L.relatedPatterns.flatMap(([id, t]) => { const c = DPS.findCatalogEntry(id); return [h('dt', null, available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : h('span', null, c.name, h('span', { class: 'muted' }, ' (coming soon)'))), h('dd', { html: t })]; }))) : null,
         relatedLinks.length ? h('section', { class: 'panel' }, h('h2', null, 'Related patterns'), h('div', { class: 'chips' }, ...relatedLinks)) : null));
+  }
+
+  /* Extra Learn sections for SOLID principles: before/after diagrams, history, smells, misconceptions. */
+  function principleLearn(p) {
+    const L = p.learn;
+    const diag = (u, cls) => { const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'diagram uml mini ' + cls); DPS.renderUml(svg, u, {}); return h('div', { class: 'diagram-scroll' }, svg); };
+    const W = p.without;
+    return h('div', { class: 'learn' },
+      W && W.naive.uml ? h('section', { class: 'panel' }, h('h2', null, 'Picture it: before and after'),
+        h('div', { class: 'cmp-grid' },
+          h('div', { class: 'cmp-side bad' }, h('header', { class: 'cmp-head' }, h('span', { class: 'cmp-badge bad' }, `Violates ${p.short}`), h('h3', null, W.naive.label)), diag(W.naive.uml, 'tone-bad')),
+          h('div', { class: 'cmp-side good' }, h('header', { class: 'cmp-head' }, h('span', { class: 'cmp-badge good' }, `Follows ${p.short}`), h('h3', null, W.pattern.label)), diag(W.pattern.uml, 'tone-good'))),
+        h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/without` }, 'Try the change requests \u2192')) : null,
+      L.history ? h('section', { class: 'panel prose' }, h('h2', null, 'Origins'), h('div', { html: L.history })) : null,
+      L.smells ? h('section', { class: 'panel prose' }, h('h2', null, 'How to spot a violation'), h('dl', { class: 'smells' }, ...L.smells.flatMap(([n, t]) => [h('dt', { html: n }), h('dd', { html: t })]))) : null,
+      L.misconceptions ? h('section', { class: 'panel prose avoid' }, h('h2', null, 'Common misconceptions'), h('ul', { class: 'crosses' }, ...L.misconceptions.map(x => h('li', { html: x })))) : null);
   }
 
   /* Canonical GoF structure, with a hoverable mapping to the example's classes. */
@@ -372,8 +430,9 @@
     ['A GZip compression layer should be added on top of any Stream, and encryption on top of that.', 'decorator']
   ];
 
-  function viewChallenge() {
-    const ids = Object.keys(DPS.patterns);
+  function viewChallenge(sectionId) {
+    if (sectionId === 'solid') return viewSolidChallenge();
+    const ids = Object.keys(DPS.patterns).filter(id => DPS.patterns[id].section === 'gof');
     const names = ids.map(id => DPS.patterns[id].name);
     const qs = shuffle(SCENARIOS.filter(s => available(s[1]))).slice(0, 8).map(([text, id]) => ({ q: text, options: names, answer: ids.indexOf(id), explain: `${DPS.patterns[id].name}: ${DPS.patterns[id].tagline}` }));
     main.append(h('header', { class: 'page-head c-indigo' },
@@ -384,6 +443,20 @@
     main.append(box);
     const best = () => progress.challenge || 0;
     quizRunner(box, qs, { best, passText: 'You can tell these patterns apart!', onDone: pct => { progress.challenge = Math.max(best(), pct); save(); } });
+  }
+
+  function viewSolidChallenge() {
+    const C = DPS.challenges.solid;
+    const names = C.options.map(id => DPS.patterns[id].name);
+    const qs = shuffle(C.items).slice(0, 8).map(([text, id, why]) => ({ q: text, options: names, answer: C.options.indexOf(id), explain: why }));
+    main.append(h('header', { class: 'page-head c-rose' },
+      h('p', { class: 'eyebrow' }, 'Challenge'),
+      h('h1', null, C.title),
+      h('p', { class: 'lead' }, C.lead)));
+    const box = h('div');
+    main.append(box);
+    const best = () => progress.solidChallenge || 0;
+    quizRunner(box, qs, { best, passText: 'You can spot SOLID violations!', onDone: pct => { progress.solidChallenge = Math.max(best(), pct); save(); } });
   }
 
   /* ---------- online / offline ---------- */

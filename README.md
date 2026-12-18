@@ -2,6 +2,7 @@
 
 An installable, offline-ready web app that teaches design patterns with **interactive, animated diagrams** and **modern C# (.NET 8+)**.
 
+- **SOLID Principles** (foundations, before GoF): SRP, OCP, LSP, ISP, DIP, each with an in-depth Learn tab, a "Violation vs fix" comparison and a quiz, plus a "Spot the violation" challenge and a SOLID × patterns matrix.
 - **Gang of Four**: Strategy, Observer, Factory Method and Decorator are ready; the other 19 are listed as coming soon.
 - **Architectural** (MVC, MVVM, Clean, CQRS…) and **Microservices** (Saga, Outbox, Inbox, Retry, Circuit Breaker…) sections are scaffolded.
 
@@ -10,6 +11,7 @@ Each pattern has three tabs:
 | Tab | What you get |
 | --- | --- |
 | **Learn** | Problem, solution, analogy, participants, when to use / when *not* to use, real .NET examples, pros & cons |
+| **Without the pattern** | The naive code next to the pattern: pick a change request and see which classes and lines must be edited (red) versus what is simply added (green), with diagrams, code smells and a SOLID check |
 | **Interactive lab** | Controls that change the scenario, a step player (play / pause / step back / speed), an animated UML class diagram, a runtime object diagram, C# code whose running lines light up at each step, and a console |
 | **Quiz** | 5 questions with explanations; 80%+ marks the pattern complete |
 
@@ -41,6 +43,10 @@ js/catalog.js           Sections and the full list of patterns (available + plan
 js/engine.js            Diagram renderer, animated messages, C# highlighter, step player ("lab")
 js/app.js               Routing, views, quizzes, progress, theme, install
 js/patterns/*.js        One file per pattern
+js/principles/*.js      One file per SOLID principle
+js/without/*.js         "Without the pattern" comparisons (+ diagrams.js for their class diagrams)
+js/compare.js           Side-by-side change-request component
+js/theory.js            Overview texts, timelines, SOLID matrix, SOLID challenge
 icons/                  App icons
 ```
 

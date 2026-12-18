@@ -125,16 +125,22 @@
     const uid = svg.dataset.uid || (svg.dataset.uid = 'u' + (++svgCounter) + '-');
     svg.setAttribute('viewBox', `0 0 ${uml.width} ${uml.height}`);
     defs(svg, uid);
+    const show = new Set(hl.show || []);
+    const nodes = uml.nodes.filter(n => !n.opt || show.has(n.id));
     const geom = {};
-    for (const n of uml.nodes) geom[n.id] = { x: n.x, y: n.y, w: n.w, h: n.h || umlNodeHeight(n) };
+    for (const n of nodes) geom[n.id] = { x: n.x, y: n.y, w: n.w, h: n.h || umlNodeHeight(n) };
     svg._geom = geom;
+    if (uml.frames) for (const f of uml.frames) {
+      el('rect', { x: f.x, y: f.y, width: f.w, height: f.h, rx: 10, class: 'uml-frame' + (f.cls ? ' ' + f.cls : '') }, svg);
+      if (f.label) { const t = el('text', { x: f.x + 10, y: f.y + 16, class: 'uml-frame-label' }, svg); t.textContent = f.label; }
+    }
     const ge = el('g', { class: 'edges' }, svg);
     for (const e of uml.edges) drawEdge(ge, uid, geom, e, he.has(e.id));
     const gn = el('g', { class: 'nodes' }, svg);
-    for (const n of uml.nodes) {
+    for (const n of nodes) {
       const b = geom[n.id];
       const kind = n.kind || 'class';
-      const g = el('g', { class: `uml-node k-${kind}` + (hn.has(n.id) ? ' hl' : '') + (dim.has(n.id) ? ' dim' : ''), 'data-id': n.id }, gn);
+      const g = el('g', { class: `uml-node k-${kind}` + (hn.has(n.id) ? ' hl' : '') + (dim.has(n.id) ? ' dim' : '') + (n.opt ? ' is-new' : ''), 'data-id': n.id }, gn);
       el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 6, class: 'box' }, g);
       let y = b.y + 18;
       if (n.stereo) {

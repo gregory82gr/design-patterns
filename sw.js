@@ -1,6 +1,6 @@
 /* Offline support: precache the whole app, serve cache-first, refresh in the background.
    Bump VERSION whenever you change any file so clients pick up the update. */
-const VERSION = 'v1.3.0';
+const VERSION = 'v2.0.0';
 const CACHE = `dps-${VERSION}`;
 const ASSETS = [
   './',
@@ -15,6 +15,17 @@ const ASSETS = [
   './js/patterns/observer.js',
   './js/patterns/factory-method.js',
   './js/patterns/decorator.js',
+  './js/compare.js',
+  './js/principles/srp.js',
+  './js/principles/ocp.js',
+  './js/principles/lsp.js',
+  './js/principles/isp.js',
+  './js/principles/dip.js',
+  './js/without/strategy.js',
+  './js/without/observer.js',
+  './js/without/factory-method.js',
+  './js/without/decorator.js',
+  './js/without/diagrams.js',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

@@ -130,3 +130,136 @@ DPS.theory = {
 
 /* Scope classification from the GoF book (all others are object-scoped). */
 DPS.classScope = new Set(['factory-method', 'adapter', 'interpreter', 'template-method']);
+
+DPS.theory.solid = [
+  {
+    title: 'Why principles come before patterns',
+    html: `<p>A <strong>principle</strong> is a goal or a heuristic: a statement about what good design looks like, with reasons. A <strong>pattern</strong> is a concrete, named arrangement of classes that achieves some of those goals in a recurring situation. Patterns are how principles turn into code. That is why this school starts here: once you understand <em>why</em> rigid, fragile code hurts, the shape of every GoF pattern stops looking arbitrary.</p>
+<p>The five SOLID principles all address the same underlying problem: <strong>managing dependencies</strong> so that change stays cheap. Robert C. Martin described four symptoms of a rotting design:</p>
+<ul>
+<li><strong>Rigidity</strong>: a simple change forces a cascade of changes in dependent modules.</li>
+<li><strong>Fragility</strong>: a change breaks things in places that have no conceptual relationship with the change.</li>
+<li><strong>Immobility</strong>: useful parts cannot be reused elsewhere because they drag too many dependencies with them.</li>
+<li><strong>Viscosity</strong>: doing the right thing is harder than doing a hack, so the hacks win.</li>
+</ul>`
+  },
+  {
+    title: 'The two forces: coupling and cohesion',
+    html: `<p>Underneath SOLID are two older ideas from structured design (Larry Constantine and Edward Yourdon, <em>Structured Design</em>, 1979):</p>
+<ul>
+<li><strong>Cohesion</strong>: how strongly the elements inside a module belong together. High cohesion means a module has one clear purpose. <em>SRP and ISP are about cohesion.</em></li>
+<li><strong>Coupling</strong>: how strongly a module depends on others. Low coupling means a change in one module rarely forces changes in others. <em>OCP, LSP and DIP are about coupling: depending on abstractions that stay stable, and making sure those abstractions are trustworthy.</em></li>
+</ul>
+<figure class="cc-fig"><svg class="cc-svg" viewBox="0 0 1140 230" role="img" aria-label="Low cohesion and high coupling versus high cohesion and low coupling"><text x="290" y="22" text-anchor="middle" class="cc-title">Low cohesion, high coupling</text><text x="850" y="22" text-anchor="middle" class="cc-title">High cohesion, low coupling</text><rect x="30" y="50" width="160" height="120" rx="14" class="cc-mod"/><text x="110" y="192" text-anchor="middle" class="cc-label">A</text><rect x="210" y="50" width="160" height="120" rx="14" class="cc-mod"/><text x="290" y="192" text-anchor="middle" class="cc-label">B</text><rect x="390" y="50" width="160" height="120" rx="14" class="cc-mod"/><text x="470" y="192" text-anchor="middle" class="cc-label">C</text><rect x="590" y="50" width="160" height="120" rx="14" class="cc-mod"/><text x="670" y="192" text-anchor="middle" class="cc-label">A</text><rect x="770" y="50" width="160" height="120" rx="14" class="cc-mod"/><text x="850" y="192" text-anchor="middle" class="cc-label">B</text><rect x="950" y="50" width="160" height="120" rx="14" class="cc-mod"/><text x="1030" y="192" text-anchor="middle" class="cc-label">C</text><line x1="150" y1="80" x2="330" y2="80" class="cc-bad"/><line x1="80" y1="140" x2="335" y2="135" class="cc-bad"/><line x1="65" y1="85" x2="425" y2="85" class="cc-bad"/><line x1="155" y1="135" x2="440" y2="140" class="cc-bad"/><line x1="330" y1="80" x2="150" y2="80" class="cc-bad"/><line x1="335" y1="135" x2="155" y2="135" class="cc-bad"/><line x1="335" y1="135" x2="510" y2="80" class="cc-bad"/><line x1="330" y1="80" x2="510" y2="80" class="cc-bad"/><line x1="515" y1="135" x2="65" y2="85" class="cc-bad"/><line x1="425" y1="85" x2="150" y2="80" class="cc-bad"/><line x1="425" y1="85" x2="260" y2="140" class="cc-bad"/><line x1="425" y1="85" x2="260" y2="140" class="cc-bad"/><line x1="65" y1="85" x2="155" y2="135" class="cc-in"/><line x1="625" y1="85" x2="710" y2="80" class="cc-in"/><line x1="625" y1="85" x2="640" y2="140" class="cc-in"/><line x1="625" y1="85" x2="715" y2="135" class="cc-in"/><line x1="710" y1="80" x2="640" y2="140" class="cc-in"/><line x1="710" y1="80" x2="715" y2="135" class="cc-in"/><line x1="640" y1="140" x2="715" y2="135" class="cc-in"/><line x1="805" y1="85" x2="890" y2="80" class="cc-in"/><line x1="805" y1="85" x2="820" y2="140" class="cc-in"/><line x1="805" y1="85" x2="895" y2="135" class="cc-in"/><line x1="890" y1="80" x2="820" y2="140" class="cc-in"/><line x1="890" y1="80" x2="895" y2="135" class="cc-in"/><line x1="820" y1="140" x2="895" y2="135" class="cc-in"/><line x1="985" y1="85" x2="1070" y2="80" class="cc-in"/><line x1="985" y1="85" x2="1000" y2="140" class="cc-in"/><line x1="985" y1="85" x2="1075" y2="135" class="cc-in"/><line x1="1070" y1="80" x2="1000" y2="140" class="cc-in"/><line x1="1070" y1="80" x2="1075" y2="135" class="cc-in"/><line x1="1000" y1="140" x2="1075" y2="135" class="cc-in"/><line x1="710" y1="80" x2="805" y2="85" class="cc-good"/><line x1="895" y1="135" x2="1000" y2="140" class="cc-good"/><circle cx="65" cy="85" r="9" class="cc-dot"/><circle cx="150" cy="80" r="9" class="cc-dot"/><circle cx="80" cy="140" r="9" class="cc-dot"/><circle cx="155" cy="135" r="9" class="cc-dot"/><circle cx="245" cy="85" r="9" class="cc-dot"/><circle cx="330" cy="80" r="9" class="cc-dot"/><circle cx="260" cy="140" r="9" class="cc-dot"/><circle cx="335" cy="135" r="9" class="cc-dot"/><circle cx="425" cy="85" r="9" class="cc-dot"/><circle cx="510" cy="80" r="9" class="cc-dot"/><circle cx="440" cy="140" r="9" class="cc-dot"/><circle cx="515" cy="135" r="9" class="cc-dot"/><circle cx="625" cy="85" r="9" class="cc-dot"/><circle cx="710" cy="80" r="9" class="cc-dot"/><circle cx="640" cy="140" r="9" class="cc-dot"/><circle cx="715" cy="135" r="9" class="cc-dot"/><circle cx="805" cy="85" r="9" class="cc-dot"/><circle cx="890" cy="80" r="9" class="cc-dot"/><circle cx="820" cy="140" r="9" class="cc-dot"/><circle cx="895" cy="135" r="9" class="cc-dot"/><circle cx="985" cy="85" r="9" class="cc-dot"/><circle cx="1070" cy="80" r="9" class="cc-dot"/><circle cx="1000" cy="140" r="9" class="cc-dot"/><circle cx="1075" cy="135" r="9" class="cc-dot"/><line x1="570" y1="40" x2="570" y2="210" class="cc-sep"/></svg><figcaption>Each dot is a class, each line a dependency. Left: every change in A ripples into B and C. Right: classes that change together live together, and modules talk through a few narrow connections.</figcaption></figure>
+<p>David Parnas added the decisive insight in 1972: decompose a system by <strong>hiding design decisions that are likely to change</strong>. Every SOLID principle is a specific way of applying that idea to classes and interfaces.</p>`
+  },
+  {
+    title: 'A short history',
+    timeline: [
+      ['1972', 'David Parnas, <em>On the Criteria To Be Used in Decomposing Systems into Modules</em>: information hiding.'],
+      ['1979', 'Constantine and Yourdon, <em>Structured Design</em>: coupling and cohesion as the measures of modularity.'],
+      ['1987', 'Barbara Liskov\u2019s OOPSLA keynote <em>Data Abstraction and Hierarchy</em> introduces the substitution idea (formalised with Jeannette Wing in 1994).'],
+      ['1988', 'Bertrand Meyer, <em>Object-Oriented Software Construction</em>: the Open/Closed Principle and Design by Contract.'],
+      ['1995\u201396', 'Robert C. Martin publishes a series of articles in <em>C++ Report</em> on OCP, LSP, DIP and ISP, and collects them on Usenet (comp.object).'],
+      ['2000', 'Martin\u2019s paper <em>Design Principles and Design Patterns</em> presents the principles together.'],
+      ['~2004', 'Michael Feathers notices the initials and suggests the acronym <strong>SOLID</strong>.'],
+      ['2006', 'Robert C. Martin and Micah Martin, <em>Agile Principles, Patterns, and Practices in C#</em>: the principles with C# examples.'],
+      ['2017', 'Martin, <em>Clean Architecture</em>: SRP redefined around actors; the principles applied at component and architecture level.']
+    ]
+  },
+  {
+    title: 'The five principles in one sentence each',
+    html: `<dl class="smells">
+<dt><a href="#/solid/srp">S \u2013 Single Responsibility</a></dt><dd>A module should be responsible to one actor: separate what changes for different reasons.</dd>
+<dt><a href="#/solid/ocp">O \u2013 Open/Closed</a></dt><dd>Make the common kinds of change possible by adding code, not by editing working code.</dd>
+<dt><a href="#/solid/lsp">L \u2013 Liskov Substitution</a></dt><dd>Every implementation must keep the promises of its abstraction, so callers can trust it.</dd>
+<dt><a href="#/solid/isp">I \u2013 Interface Segregation</a></dt><dd>Give each client the smallest interface it needs.</dd>
+<dt><a href="#/solid/dip">D \u2013 Dependency Inversion</a></dt><dd>Policies own the abstractions; details implement them. Dependencies point toward stability.</dd>
+</dl>
+<p>They reinforce each other. DIP needs abstractions; OCP is only safe if implementations respect LSP; ISP keeps abstractions small enough that LSP is achievable; SRP decides where the seams go in the first place.</p>`
+  },
+  {
+    title: 'SOLID and the patterns in this school',
+    matrix: true
+  },
+  {
+    title: 'A critical view',
+    html: `<ul>
+<li><strong>Principles, not laws.</strong> Each principle has a cost: more types, more indirection. Apply them where change actually happens. A script that will be thrown away next week does not need DIP.</li>
+<li><strong>Vagueness.</strong> "One reason to change" and "open for extension" leave room for interpretation, which is why Martin kept refining SRP. Dan North\u2019s talk <em>Why Every Element of SOLID is Wrong</em> (2016) and his later <strong>CUPID</strong> properties (composable, Unix philosophy, predictable, idiomatic, domain-based) argue for simpler, property-based guidance.</li>
+<li><strong>Over-abstraction.</strong> Interfaces with a single implementation "for testability", factories for objects that never vary, and layers that only forward calls are a common misuse of OCP and DIP.</li>
+<li><strong>Still the shared vocabulary.</strong> Despite the criticism, SOLID remains the common language for discussing object-oriented design in code reviews and interviews, and the reasoning behind it (cohesion, coupling, information hiding) is timeless.</li>
+</ul>`
+  },
+  {
+    title: 'Further reading',
+    reading: [
+      ['Martin. <em>Design Principles and Design Patterns</em>. 2000.', 'The paper that brought the principles together.'],
+      ['Martin & Martin. <em>Agile Principles, Patterns, and Practices in C#</em>. Prentice Hall, 2006.', 'SOLID with C# examples.'],
+      ['Martin. <em>Clean Architecture</em>. Prentice Hall, 2017.', 'The refined SRP and the principles at architecture scale.'],
+      ['Meyer. <em>Object-Oriented Software Construction</em>, 2nd ed. Prentice Hall, 1997.', 'OCP and Design by Contract at the source.'],
+      ['Liskov & Wing. <em>A Behavioral Notion of Subtyping</em>. ACM TOPLAS, 1994.', 'The formal LSP.'],
+      ['van Deursen & Seemann. <em>Dependency Injection Principles, Practices, and Patterns</em>. Manning, 2019.', 'DIP and DI in .NET, in depth.']
+    ]
+  }
+];
+
+/* How each pattern relates to each principle.
+   level: 'strong' (the pattern is a direct application), 'partial', 'tension' (the pattern can break it), '' (not relevant) */
+DPS.solidMatrix = [
+  ['strategy', {
+    srp: ['strong', 'Each algorithm lives in its own class.'],
+    ocp: ['strong', 'New algorithms are new classes; the context is closed.'],
+    lsp: ['partial', 'Requires every strategy to honor the same contract.'],
+    isp: ['partial', 'Works best with a small, focused strategy interface.'],
+    dip: ['strong', 'The context depends on the strategy abstraction.']
+  }],
+  ['observer', {
+    srp: ['partial', 'The subject stops being responsible for what listeners do.'],
+    ocp: ['strong', 'New observers subscribe without changing the subject.'],
+    lsp: ['partial', 'Every observer must behave well inside Update.'],
+    isp: ['strong', 'The observer interface is a one-method role interface.'],
+    dip: ['strong', 'The subject depends on the observer abstraction.']
+  }],
+  ['factory-method', {
+    srp: ['partial', 'Separates choosing the product from using it.'],
+    ocp: ['strong', 'New products come with new creators; the workflow is closed.'],
+    lsp: ['partial', 'Products must be substitutable through the product interface.'],
+    isp: ['', ''],
+    dip: ['strong', 'The creator depends on the product abstraction, not on concrete classes.']
+  }],
+  ['decorator', {
+    srp: ['strong', 'One concern per decorator.'],
+    ocp: ['strong', 'New behavior by wrapping, not editing.'],
+    lsp: ['strong', 'The whole pattern relies on decorators being substitutable for the component.'],
+    isp: ['tension', 'Large interfaces make decorators painful: every member must be forwarded.'],
+    dip: ['partial', 'Clients depend on the component interface.']
+  }],
+  ['singleton', {
+    srp: ['tension', 'The class manages its own lifetime as well as its real job.'],
+    ocp: ['tension', 'Callers are hard-wired to the concrete class through Instance.'],
+    lsp: ['', ''],
+    isp: ['', ''],
+    dip: ['tension', 'Global access hides dependencies; prefer a DI singleton lifetime.']
+  }]
+];
+
+/* "Spot the violation" scenarios: [text, principleId, explanation] */
+DPS.challenges = DPS.challenges || {};
+DPS.challenges.solid = {
+  title: 'Spot the violation',
+  lead: 'Each scenario describes real code. Which SOLID principle does it violate most directly?',
+  options: ['srp', 'ocp', 'lsp', 'isp', 'dip'],
+  items: [
+    ['A ReportManager class formats PDFs, sends e-mails and writes to the database. Accounting and IT both request changes to it every month.', 'srp', 'Two actors (accounting, IT) and several reasons to change in one class.'],
+    ['Every new payment provider means editing the same switch statement in PaymentProcessor, which is already in production.', 'ocp', 'The class is not closed: each extension requires modifying tested code.'],
+    ['ReadOnlyRepository<T> inherits Repository<T> and throws InvalidOperationException from Save().', 'lsp', 'Code written against Repository<T> breaks when it receives the subtype.'],
+    ['A test fake for IUserService must implement 23 methods, but the class under test calls only GetById.', 'isp', 'The client depends on a far wider interface than it uses.'],
+    ['The domain project references Microsoft.EntityFrameworkCore.SqlServer and creates DbContext instances inside its services.', 'dip', 'High-level policy depends directly on a low-level detail.'],
+    ['PricingService calls DateTime.Now directly, so its tests fail around midnight.', 'dip', 'A hidden dependency on a global detail (the clock); inject TimeProvider instead.'],
+    ['Penguin : Bird overrides Fly() with an empty method so that it does nothing.', 'lsp', 'Callers of Bird.Fly() expect flight; the subtype silently breaks the contract.'],
+    ['IVehicle declares Drive(), Fly() and Sail(). Car implements Fly() and Sail() by throwing NotImplementedException.', 'isp', 'A fat interface forces implementers to fake members (which also breaks LSP).'],
+    ['Two teams keep getting merge conflicts in Invoice.cs: one changes tax rules, the other changes the PDF layout.', 'srp', 'Two actors change the same class for different reasons.'],
+    ['Adding an export format requires edits in ReportExporter, ContentTypeResolver and FileNameBuilder.', 'ocp', 'Shotgun surgery: the set of formats is not behind an abstraction.']
+  ]
+};
