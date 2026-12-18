@@ -339,6 +339,34 @@ DPS.solidMatrix = [
     lsp: ['', ''],
     isp: ['strong', 'IEnumerable<T> is a minimal read-only interface.'],
     dip: ['strong', 'Clients depend on IEnumerable<T>, not on the data structure.']
+  }],
+  ['mediator', {
+    srp: ['partial', 'Coordination moves to one class, which can grow into a god object.'],
+    ocp: ['partial', 'New widgets plug into the mediator, but the mediator itself changes.'],
+    lsp: ['', ''],
+    isp: ['', ''],
+    dip: ['strong', 'Colleagues depend on a mediator interface, not on each other.']
+  }],
+  ['memento', {
+    srp: ['strong', 'The caretaker manages history; the originator manages its own state.'],
+    ocp: ['', ''],
+    lsp: ['', ''],
+    isp: ['', ''],
+    dip: ['partial', 'Undo works with opaque snapshots, never with the originator\u2019s internals.']
+  }],
+  ['visitor', {
+    srp: ['strong', 'Each operation lives in one visitor; elements keep only their data.'],
+    ocp: ['tension', 'Open for new operations, closed only if element types are stable.'],
+    lsp: ['', ''],
+    isp: ['tension', 'Every visitor must implement Visit for every element type.'],
+    dip: ['partial', 'Elements depend on the visitor interface, not on concrete operations.']
+  }],
+  ['interpreter', {
+    srp: ['strong', 'One class per grammar rule.'],
+    ocp: ['strong', 'New rules are data; new operators are new classes.'],
+    lsp: ['partial', 'Every expression must be usable wherever an IRule is expected.'],
+    isp: ['', ''],
+    dip: ['strong', 'Services depend on IRule, not on hard-coded conditions.']
   }]
 ];
 
