@@ -217,6 +217,7 @@
         h('section', { class: 'panel prose' }, h('h2', null, 'The solution'), h('div', { html: L.solution }),
           h('div', { class: 'analogy' }, h('b', null, 'Real-world analogy: '), L.analogy),
           h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/lab` }, 'See it run in the interactive lab \u2192')),
+        p.principle ? principlePanel(p) : null,
         h('section', { class: 'panel' }, h('h2', null, 'Participants'),
           h('dl', { class: 'participants' }, ...L.participants.flatMap(([n, d]) => [h('dt', null, n), h('dd', null, d)]))),
         h('div', { class: 'two-col' },
@@ -227,6 +228,24 @@
           h('section', { class: 'panel' }, h('h2', null, 'Pros'), h('ul', { class: 'checks' }, ...L.pros.map(x => h('li', null, x)))),
           h('section', { class: 'panel' }, h('h2', null, 'Cons'), h('ul', { class: 'crosses' }, ...L.cons.map(x => h('li', null, x))))),
         relatedLinks.length ? h('section', { class: 'panel' }, h('h2', null, 'Related patterns'), h('div', { class: 'chips' }, ...relatedLinks)) : null));
+  }
+
+  /* Canonical GoF structure, with a hoverable mapping to the example's classes. */
+  function principlePanel(p) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'diagram uml principle');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `${p.name} structure: canonical UML class diagram`);
+    const draw = id => DPS.renderUml(svg, p.principle.uml, id ? { nodes: [id], edges: p.principle.uml.edges.filter(e => e.from === id || e.to === id).map(e => e.id) } : {});
+    draw(null);
+    const rows = p.principle.map.map(([id, role, ex]) => h('tr', { tabindex: 0, onmouseenter: () => draw(id), onfocus: () => draw(id), onmouseleave: () => draw(null), onblur: () => draw(null) },
+      h('td', null, h('b', null, role)), h('td', null, h('code', null, ex))));
+    return h('section', { class: 'panel principle-panel' },
+      h('header', { class: 'panel-head' }, h('h2', null, 'Structure (principle UML)'), DPS.umlLegend()),
+      h('p', { class: 'muted small' }, 'The canonical participants from the GoF book. Hover or tap a row to see where each role sits in the diagram.'),
+      h('div', { class: 'principle-grid' },
+        h('div', { class: 'diagram-scroll' }, svg),
+        h('table', { class: 'role-map' }, h('thead', null, h('tr', null, h('th', null, 'Role'), h('th', null, 'In our example'))), h('tbody', null, ...rows))));
   }
 
   /* ---------- quiz ---------- */

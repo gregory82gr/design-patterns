@@ -46,6 +46,27 @@
       cons: ['Order of wrapping matters and is easy to get wrong.', 'Lots of small objects; harder to debug.', 'Forwarding every member of a big interface is boilerplate.'],
       related: ['proxy', 'composite', 'chain-of-responsibility', 'strategy']
     },
+    principle: {
+      uml: {
+        width: 780, height: 420,
+        nodes: [
+          { id: 'component', x: 260, y: 20, w: 240, kind: 'interface', stereo: 'interface', title: 'Component', methods: ['+ Operation()'] },
+          { id: 'ccomponent', x: 20, y: 190, w: 200, title: 'ConcreteComponent', methods: ['+ Operation()'] },
+          { id: 'decorator', x: 420, y: 180, w: 260, title: 'Decorator', abstract: true, fields: ['- component: Component'], methods: ['+ Operation()'] },
+          { id: 'da', x: 330, y: 330, w: 200, title: 'ConcreteDecoratorA', methods: ['+ Operation()', '+ AddedBehavior()'] },
+          { id: 'db', x: 560, y: 330, w: 200, title: 'ConcreteDecoratorB', fields: ['- addedState'], methods: ['+ Operation()'] }
+        ],
+        edges: [
+          { id: 'e1', from: 'ccomponent', to: 'component', type: 'realize', via: [[120, 150], [330, 150]] },
+          { id: 'e2', from: 'decorator', to: 'component', type: 'realize', via: [[460, 150]] },
+          { id: 'e3', from: 'decorator', to: 'component', type: 'aggregate', via: [[730, 218], [730, 52]], label: 'component', labelDx: -40 },
+          { id: 'e4', from: 'da', to: 'decorator', type: 'inherit', via: [[430, 300], [550, 300]] },
+          { id: 'e5', from: 'db', to: 'decorator', type: 'inherit', via: [[660, 300], [550, 300]] }
+        ],
+        notes: [{ x: 20, y: 300, w: 230, text: 'Decorator.Operation():\n  component.Operation()\nConcreteDecoratorA.Operation():\n  base.Operation(); AddedBehavior()' }]
+      },
+      map: [['component', 'Component', 'IWeatherService'], ['ccomponent', 'ConcreteComponent', 'WeatherApiClient'], ['decorator', 'Decorator', 'WeatherDecorator (Inner = component)'], ['da', 'ConcreteDecorator', 'LoggingDecorator, CachingDecorator, RetryDecorator']]
+    },
     labIntro: 'Turn decorators on or off and <b>reorder</b> them, then call <code>GetForecastAsync</code>. Call twice to see the cache. Try putting <b>Logging inside Caching</b> and notice that cache hits are no longer logged.',
     uml: {
       width: 900, height: 430,

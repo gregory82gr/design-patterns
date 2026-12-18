@@ -256,6 +256,7 @@ input.input { width: 260px; max-width: 100%; }
 .diagram.runtime { min-width: 520px; }
 @media (max-width: 700px) {
   .diagram.uml { min-width: 760px; }
+  .diagram.uml.principle { min-width: 600px; }
   .diagram.runtime { min-width: 600px; }
   .diagram-scroll::after { content: "\2194  swipe to see the whole diagram"; display: block; position: sticky; left: 0; font-size: .75rem; color: var(--muted); padding-top: 6px; }
   .panel { padding: 14px; }
@@ -266,7 +267,18 @@ input.input { width: 260px; max-width: 100%; }
 .legend-body span { display: flex; align-items: center; gap: 8px; }
 .lg { stroke: var(--line-strong); stroke-width: 1.5; fill: var(--bg-card); }
 .abstract-sample { font-style: italic; }
-.panel-uml { position: relative; }
+.panel-uml, .principle-panel { position: relative; }
+.principle-panel .panel-head h2 { margin: 0; }
+.small { font-size: .88rem; margin: 0 0 10px; }
+.principle-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); gap: 18px; align-items: center; }
+@media (max-width: 1000px) { .principle-grid { grid-template-columns: minmax(0, 1fr); } }
+.diagram.principle { max-width: 760px; }
+.role-map { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.role-map th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.role-map td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.role-map tr { cursor: pointer; }
+.role-map tbody tr:hover, .role-map tbody tr:focus { background: var(--accent-soft); outline: none; }
+.role-map code { white-space: normal; }
 
 /* svg: UML */
 .uml-node .box { fill: var(--bg-card); stroke: var(--line-strong); stroke-width: 1.4; transition: fill .2s, stroke .2s; }
@@ -291,7 +303,7 @@ input.input { width: 260px; max-width: 100%; }
 .mk-hl.open { fill: none; }
 .mk-hl.filled { fill: var(--accent); }
 .note-box { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1; opacity: .9; }
-.note-text { font-size: 12.5px; fill: var(--text); }
+.note-text { white-space: pre; font-size: 12.5px; fill: var(--text); }
 
 /* svg: runtime objects */
 .rt-obj .box { fill: var(--bg-card); stroke: var(--line-strong); stroke-width: 1.4; transition: all .2s; }

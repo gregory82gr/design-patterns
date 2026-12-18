@@ -44,6 +44,27 @@
       cons: ['More classes to navigate.', 'The client must know the strategies exist to choose one.'],
       related: ['state', 'template-method', 'decorator']
     },
+    principle: {
+      uml: {
+        width: 700, height: 290,
+        nodes: [
+          { id: 'context', x: 20, y: 20, w: 230, title: 'Context', fields: ['- strategy: Strategy'], methods: ['+ ContextInterface()'] },
+          { id: 'strategy', x: 420, y: 20, w: 240, kind: 'interface', stereo: 'interface', title: 'Strategy', methods: ['+ AlgorithmInterface()'] },
+          { id: 'a', x: 300, y: 210, w: 180, title: 'ConcreteStrategyA', methods: ['+ AlgorithmInterface()'] },
+          { id: 'b', x: 500, y: 210, w: 180, title: 'ConcreteStrategyB', methods: ['+ AlgorithmInterface()'] },
+          { id: 'client', x: 20, y: 210, w: 130, title: 'Client' }
+        ],
+        edges: [
+          { id: 'e1', from: 'context', to: 'strategy', type: 'aggregate', label: 'strategy' },
+          { id: 'e2', from: 'a', to: 'strategy', type: 'realize', via: [[390, 160], [540, 160]] },
+          { id: 'e3', from: 'b', to: 'strategy', type: 'realize', via: [[590, 160], [540, 160]] },
+          { id: 'e4', from: 'client', to: 'context', type: 'assoc', via: [[85, 150]] },
+          { id: 'e5', from: 'client', to: 'a', type: 'dep', label: '\u00ABcreates\u00BB' }
+        ],
+        notes: [{ x: 160, y: 112, w: 220, text: 'ContextInterface() calls\nstrategy.AlgorithmInterface()' }]
+      },
+      map: [['context', 'Context', 'ShippingCalculator'], ['strategy', 'Strategy', 'IShippingStrategy'], ['a', 'ConcreteStrategy', 'StandardShipping, ExpressShipping, EcoShipping'], ['client', 'Client', 'Program (composition root / DI)']]
+    },
     labIntro: 'Pick a shipping strategy, set the parcel weight and press <b>Get quote</b>. Then switch strategy and quote again: the <code>ShippingCalculator</code> code never changes.',
     uml: {
       width: 880, height: 400,

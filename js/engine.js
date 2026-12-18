@@ -333,6 +333,19 @@
     }
   }
 
+  function umlLegend() {
+    const d = h('details', { class: 'legend' }, h('summary', null, 'Legend'));
+    d.append(h('div', { class: 'legend-body', html:
+      '<span><svg width="38" height="12"><line x1="0" y1="6" x2="26" y2="6" class="lg"/><path d="M26,1 L37,6 L26,11 z" class="lg"/></svg> inherits</span>' +
+      '<span><svg width="38" height="12"><line x1="0" y1="6" x2="26" y2="6" class="lg" stroke-dasharray="4 3"/><path d="M26,1 L37,6 L26,11 z" class="lg"/></svg> implements</span>' +
+      '<span><svg width="38" height="12"><line x1="0" y1="6" x2="34" y2="6" class="lg"/><path d="M27,1 L36,6 L27,11" class="lg" fill="none"/></svg> has / uses</span>' +
+      '<span><svg width="38" height="12"><line x1="0" y1="6" x2="34" y2="6" class="lg" stroke-dasharray="4 3"/><path d="M27,1 L36,6 L27,11" class="lg" fill="none"/></svg> creates / depends</span>' +
+      '<span><svg width="38" height="12"><path d="M1,6 L8,1 L15,6 L8,11 z" class="lg"/><line x1="15" y1="6" x2="37" y2="6" class="lg"/></svg> wraps (aggregation)</span>' +
+      '<span><i class="abstract-sample">Italic</i> abstract</span>' }));
+    return d;
+  }
+
+
   /* ---------- the lab: controls + player + diagrams + code + console ---------- */
   function mountLab(root, pattern) {
     let state = pattern.initState ? pattern.initState() : {};
@@ -378,7 +391,7 @@
         panel('Try it', h('div', null, controlsHost, player), null, 'panel-controls'),
         h('div', { class: 'lab-grid' },
           h('div', { class: 'lab-col' },
-            panel('Class diagram (UML)', h('div', { class: 'diagram-scroll' }, umlSvg), legend(), 'panel-uml'),
+            panel('Class diagram (UML)', h('div', { class: 'diagram-scroll' }, umlSvg), umlLegend(), 'panel-uml'),
             panel('Objects at runtime', h('div', { class: 'diagram-scroll' }, rtSvg), null, 'panel-rt')),
           panel('C# (.NET 8+)', codeBox, copyBtn, 'panel-code')),
         panel('Console', consoleBox, clearBtn, 'panel-console')));
@@ -391,18 +404,6 @@
     };
     controlsHost._api = api;
     if (pattern.controls) controlsHost.append(pattern.controls(api));
-
-    function legend() {
-      const d = h('details', { class: 'legend' }, h('summary', null, 'Legend'));
-      d.append(h('div', { class: 'legend-body', html:
-        '<span><svg width="38" height="12"><line x1="0" y1="6" x2="26" y2="6" class="lg"/><path d="M26,1 L37,6 L26,11 z" class="lg"/></svg> inherits</span>' +
-        '<span><svg width="38" height="12"><line x1="0" y1="6" x2="26" y2="6" class="lg" stroke-dasharray="4 3"/><path d="M26,1 L37,6 L26,11 z" class="lg"/></svg> implements</span>' +
-        '<span><svg width="38" height="12"><line x1="0" y1="6" x2="34" y2="6" class="lg"/><path d="M27,1 L36,6 L27,11" class="lg" fill="none"/></svg> has / uses</span>' +
-        '<span><svg width="38" height="12"><line x1="0" y1="6" x2="34" y2="6" class="lg" stroke-dasharray="4 3"/><path d="M27,1 L36,6 L27,11" class="lg" fill="none"/></svg> creates / depends</span>' +
-        '<span><svg width="38" height="12"><path d="M1,6 L8,1 L15,6 L8,11 z" class="lg"/><line x1="15" y1="6" x2="37" y2="6" class="lg"/></svg> wraps (aggregation)</span>' +
-        '<span><i class="abstract-sample">Italic</i> abstract</span>' }));
-      return d;
-    }
 
     function commit() {
       // Finish the current run: apply every remaining step and keep its output.
@@ -502,5 +503,5 @@
     return { destroy: () => pause() };
   }
 
-  Object.assign(DPS, { h, esc, clone, renderUml, renderRuntime, animateToken, renderCode, highlightCodeTags, highlightLine, mountLab });
+  Object.assign(DPS, { umlLegend, h, esc, clone, renderUml, renderRuntime, animateToken, renderCode, highlightCodeTags, highlightLine, mountLab });
 })();
