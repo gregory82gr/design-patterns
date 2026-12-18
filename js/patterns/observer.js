@@ -15,6 +15,13 @@
     category: 'Behavioral',
     tagline: 'When one object changes, everyone who cares is told automatically.',
     learn: {
+      intro: {
+        text: `<p>Observer is a behavioral pattern that defines a <strong>one-to-many dependency</strong> between objects. One object, the <strong>subject</strong>, holds some state. Any number of other objects, the <strong>observers</strong>, need to know when that state changes.</p><p>Instead of the subject calling each interested party by name, observers register themselves with the subject. When the state changes, the subject walks through its list and notifies every registered observer through a common interface. The subject never knows who is listening or why. This idea is the basis of events, data binding and publish/subscribe.</p>`,
+        idea: 'Don\u2019t call us, we\u2019ll call you: dependents subscribe, and the subject pushes changes to whoever is listening.',
+        how: ['Define an observer interface with an update method.', 'The subject keeps a list of observers and offers subscribe / unsubscribe.', 'When its state changes, the subject notifies every observer in the list.', 'Each observer reacts in its own way and can unsubscribe at any time.'],
+        principles: ['Loose coupling', 'Open/Closed Principle', 'Publish / subscribe']
+      },
+      exampleTitle: 'A stock ticker',
       problem: `<p>A stock ticker receives new prices. A dashboard must refresh, an alerting service must check thresholds and an audit log must record every change. If the ticker calls <code>dashboard.Refresh()</code>, <code>alerts.Check()</code> and <code>audit.Write()</code> directly, it is coupled to all of them. Adding a mobile push notifier means editing the ticker again, and you can\u2019t turn listeners on or off at runtime.</p>`,
       solution: `<p>The ticker (the <strong>subject</strong>) keeps a list of objects that implement a tiny interface, <code>IStockObserver.Update(...)</code>. Anyone interested <em>subscribes</em> itself. When the price changes, the subject loops over the list and calls <code>Update</code> on each one. It knows nothing about what they do. Observers can join and leave at any time.</p>`,
       analogy: 'A newsletter: you subscribe, and every new issue lands in your inbox. The publisher doesn\u2019t know or care what you do with it, and you can unsubscribe whenever you like.',

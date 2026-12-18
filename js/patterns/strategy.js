@@ -15,6 +15,13 @@
     category: 'Behavioral',
     tagline: 'Swap algorithms at runtime without touching the code that uses them.',
     learn: {
+      intro: {
+        text: `<p>Strategy is a behavioral pattern about <em>algorithms</em>. Many tasks can be done in several ways: sorting, pricing, compressing, validating, routing. The naive approach puts every variant in one class and picks one with <code>if</code>/<code>switch</code>. Strategy instead turns each variant into a separate object that follows a common interface.</p><p>The object that needs the work, the <strong>context</strong>, keeps a reference to one strategy and <strong>delegates</strong> to it. It doesn\u2019t know which concrete algorithm it is using, so algorithms can be added, replaced and tested independently, and even switched while the program runs.</p>`,
+        idea: 'Encapsulate what varies: separate how something is done from the code that needs it done, and make the "how" swappable.',
+        how: ['Define an interface that every variant of the algorithm implements.', 'Put each variant in its own class.', 'Give the context a field of the interface type and delegate the work to it.', 'Let the client (or the DI container) choose the strategy, and replace it when needed.'],
+        principles: ['Open/Closed Principle', 'Composition over inheritance', 'Program to an interface']
+      },
+      exampleTitle: 'Shipping costs in an online shop',
       problem: `<p>An online shop calculates shipping costs. It starts with one rule, then marketing asks for <em>express</em>, then <em>eco</em>, then a holiday special. Every new rule adds another branch to a growing <code>switch</code> inside <code>OrderService</code>. The class changes every time pricing changes, the branches are hard to test in isolation, and two developers editing the same method keep colliding.</p>`,
       solution: `<p>Pull each algorithm out into its own class behind a common interface (<code>IShippingStrategy</code>). The class that needs the calculation (the <strong>context</strong>) only holds a reference to that interface and <em>delegates</em> to it. Choosing a different behavior means passing in a different object, at construction time or at runtime. Adding a rule means adding a class, not editing existing ones (Open/Closed Principle).</p>`,
       analogy: 'Getting to the airport: you can take a bus, a taxi or ride a bike. The goal is the same and you choose the strategy based on budget and time. The airport doesn\u2019t care how you arrived.',

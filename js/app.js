@@ -211,13 +211,22 @@
       if (!c) return null;
       return available(id) ? h('a', { class: 'chip on', href: `#/${c.section.id}/${id}` }, c.name) : h('span', { class: 'chip', title: 'Coming soon' }, c.name);
     });
+    const I = L.intro;
     root.append(
       h('div', { class: 'learn' },
+        I ? h('section', { class: 'panel prose intro' },
+          h('h2', null, 'Introduction'),
+          h('div', { html: I.text }),
+          h('div', { class: 'key-idea' }, h('b', null, 'Key idea: '), I.idea),
+          h('h3', null, 'How it works'),
+          h('ol', { class: 'how' }, ...I.how.map(x => h('li', null, x))),
+          h('div', { class: 'chips principles' }, h('span', { class: 'muted small-label' }, 'Builds on:'), ...I.principles.map(x => h('span', { class: 'chip' }, x)))) : null,
+        p.principle ? principlePanel(p) : null,
+        h('h2', { class: 'example-title' }, h('span', { class: 'eyebrow' }, 'Real-world example'), h('br'), L.exampleTitle || 'In practice'),
         h('section', { class: 'panel prose' }, h('h2', null, 'The problem'), h('div', { html: L.problem })),
         h('section', { class: 'panel prose' }, h('h2', null, 'The solution'), h('div', { html: L.solution }),
           h('div', { class: 'analogy' }, h('b', null, 'Real-world analogy: '), L.analogy),
           h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/lab` }, 'See it run in the interactive lab \u2192')),
-        p.principle ? principlePanel(p) : null,
         h('section', { class: 'panel' }, h('h2', null, 'Participants'),
           h('dl', { class: 'participants' }, ...L.participants.flatMap(([n, d]) => [h('dt', null, n), h('dd', null, d)]))),
         h('div', { class: 'two-col' },
