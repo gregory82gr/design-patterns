@@ -241,6 +241,27 @@ DPS.solidMatrix = [
     lsp: ['', ''],
     isp: ['', ''],
     dip: ['tension', 'Global access hides dependencies; prefer a DI singleton lifetime.']
+  }],
+  ['abstract-factory', {
+    srp: ['partial', 'Choosing and configuring a family moves out of the business code.'],
+    ocp: ['partial', 'New families are closed for modification; new product kinds are not.'],
+    lsp: ['partial', 'Every family must honor the same product contracts.'],
+    isp: ['tension', 'A factory that keeps growing forces clients to depend on creators they never use.'],
+    dip: ['strong', 'Clients depend only on the factory and product interfaces.']
+  }],
+  ['builder', {
+    srp: ['strong', 'The director owns the process; each builder owns one representation.'],
+    ocp: ['strong', 'New representations are new builders.'],
+    lsp: ['partial', 'Every builder must accept every step the director may call.'],
+    isp: ['tension', 'Steps that make no sense for some builders widen the interface.'],
+    dip: ['strong', 'The director works against the builder abstraction.']
+  }],
+  ['prototype', {
+    srp: ['partial', 'Each class owns the knowledge of how to copy itself.'],
+    ocp: ['strong', 'New prototypes plug in without changing the code that clones them.'],
+    lsp: ['tension', 'Every subclass must override Clone correctly, or copies lose data.'],
+    isp: ['', ''],
+    dip: ['strong', 'Clients copy through IPrototype<T> instead of concrete constructors.']
   }]
 ];
 
