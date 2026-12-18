@@ -1,6 +1,6 @@
 /* Offline support: precache the whole app, serve cache-first, refresh in the background.
    Bump VERSION whenever you change any file so clients pick up the update. */
-const VERSION = 'v1.2.0';
+const VERSION = 'v1.3.0';
 const CACHE = `dps-${VERSION}`;
 const ASSETS = [
   './',
@@ -8,6 +8,7 @@ const ASSETS = [
   './manifest.webmanifest',
   './css/app.css',
   './js/catalog.js',
+  './js/theory.js',
   './js/engine.js',
   './js/app.js',
   './js/patterns/strategy.js',
