@@ -304,6 +304,41 @@ DPS.solidMatrix = [
     lsp: ['strong', 'The proxy must be indistinguishable from the real subject.'],
     isp: ['', ''],
     dip: ['strong', 'Clients depend on the subject interface; DI decides what they get.']
+  }],
+  ['command', {
+    srp: ['strong', 'Each command owns one operation and its undo; the invoker owns history.'],
+    ocp: ['strong', 'New operations are new commands; invokers never change.'],
+    lsp: ['partial', 'Every command must keep the Execute/Undo contract.'],
+    isp: ['partial', 'Keep the command interface small (Execute, Undo).'],
+    dip: ['strong', 'Invokers depend on the command abstraction, not on receivers.']
+  }],
+  ['chain-of-responsibility', {
+    srp: ['strong', 'One rule per handler.'],
+    ocp: ['strong', 'Handlers are inserted or reordered without changing others.'],
+    lsp: ['partial', 'Every handler must either handle or forward.'],
+    isp: ['', ''],
+    dip: ['strong', 'Senders depend on the handler abstraction, not on concrete handlers.']
+  }],
+  ['state', {
+    srp: ['strong', 'Each state class holds the rules of one state.'],
+    ocp: ['strong', 'New states are new classes instead of new switch cases.'],
+    lsp: ['partial', 'All states share one contract; reject-by-default makes it explicit.'],
+    isp: ['tension', 'Every state must answer every event, even irrelevant ones.'],
+    dip: ['partial', 'The context depends on the state abstraction.']
+  }],
+  ['template-method', {
+    srp: ['partial', 'The base owns the process; subclasses own their steps.'],
+    ocp: ['strong', 'New variants extend designated steps; the skeleton is closed.'],
+    lsp: ['tension', 'Subclasses can break step contracts that the template relies on.'],
+    isp: ['', ''],
+    dip: ['tension', 'Inheritance couples subclasses to base-class details.']
+  }],
+  ['iterator', {
+    srp: ['strong', 'Traversal lives in the iterator, not in the collection or the client.'],
+    ocp: ['strong', 'New traversals don\u2019t change clients.'],
+    lsp: ['', ''],
+    isp: ['strong', 'IEnumerable<T> is a minimal read-only interface.'],
+    dip: ['strong', 'Clients depend on IEnumerable<T>, not on the data structure.']
   }]
 ];
 
