@@ -151,6 +151,16 @@
       h('h1', null, sec.title),
       h('p', { class: 'lead' }, sec.blurb),
       st.available ? null : h('p', { class: 'note' }, 'This section is planned. The list below shows what is coming; let me know which ones you want first.')));
+    const blocks = (DPS.theory && DPS.theory[sec.id]) || [];
+    if (blocks.length) {
+      const slug = t => 'th-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const jump = id => e => { e.preventDefault(); const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth' }); };
+      main.append(h('nav', { class: 'toc', 'aria-label': 'On this page' }, h('span', { class: 'muted small-label' }, 'On this page:'),
+        ...blocks.map(b => h('a', { class: 'chip', href: '#', onclick: jump(slug(b.title)) }, b.title)),
+        h('a', { class: 'chip on', href: '#', onclick: jump('patterns-list') }, 'The patterns \u2193')));
+      main.append(h('div', { class: 'theory' }, ...blocks.map(b => theoryBlock(b, slug(b.title), sec))));
+    }
+    main.append(h('h2', { class: 'example-title', id: 'patterns-list' }, h('span', { class: 'eyebrow' }, sec.title), h('br'), 'The patterns'));
     if (sec.id === 'gof') main.append(h('a', { class: 'card callout-card', href: '#/gof/challenge' }, h('strong', null, 'Which pattern fits?'), h('span', null, ' Read a real-world scenario and pick the right pattern. \u2192')));
     for (const g of sec.groups) {
       main.append(h('h2', { class: 'group-title' }, g.name));
@@ -159,6 +169,31 @@
         return h('div', { class: 'card pat-card soon', 'aria-disabled': 'true' }, h('span', { class: 'pill soon-pill' }, 'Coming soon'), h('h3', null, name), h('p', null, intent));
       })));
     }
+  }
+
+  function theoryBlock(b, id, sec) {
+    const body = h('div');
+    if (b.html) body.innerHTML = b.html;
+    if (b.timeline) body.append(h('ol', { class: 'timeline' }, ...b.timeline.map(([y, t]) => h('li', null, h('span', { class: 'tl-year' }, y), h('span', { class: 'tl-text', html: t })))));
+    if (b.reading) body.append(h('ul', { class: 'reading' }, ...b.reading.map(([r, n]) => h('li', null, h('span', { html: r }), h('span', { class: 'muted' }, ' ' + n)))));
+    if (b.classification) body.append(classificationTable(sec));
+    return h('section', { class: 'panel prose theory-block', id }, h('h2', null, b.title), body);
+  }
+
+  function classificationTable(sec) {
+    const cell = (group, scope) => {
+      const g = sec.groups.find(x => x.name === group);
+      const items = g.patterns.filter(([id]) => (scope === 'Class' ? DPS.classScope.has(id) : (!DPS.classScope.has(id) || id === 'adapter')));
+      return h('td', null, ...items.map(([id, name]) => {
+        const label = id === 'adapter' ? `${name} (${scope.toLowerCase()})` : name;
+        return available(id) ? h('a', { class: 'cls-item on', href: `#/gof/${id}` }, label) : h('span', { class: 'cls-item' }, label);
+      }));
+    };
+    const groups = ['Creational', 'Structural', 'Behavioral'];
+    return h('div', { class: 'table-scroll' }, h('table', { class: 'cls-table' },
+      h('thead', null, h('tr', null, h('th', null, 'Scope \\ Purpose'), ...groups.map(g => h('th', { class: 'cat-' + g.toLowerCase() }, g)))),
+      h('tbody', null, ...['Class', 'Object'].map(scope => h('tr', null, h('th', null, scope, h('small', null, scope === 'Class' ? 'inheritance, fixed at compile time' : 'composition, can change at runtime')), ...groups.map(g => cell(g, scope)))))),
+      h('p', { class: 'muted small' }, 'Highlighted patterns are ready to study. Adapter appears twice: the book describes a class version (multiple inheritance) and an object version (composition).'));
   }
 
   function viewPattern(p, tab) {
