@@ -398,7 +398,7 @@
         h('span', { class: 'badge-cat cat-' + p.category.toLowerCase() }, p.category),
         h('h1', null, p.name),
         h('p', { class: 'lead' }, p.tagline),
-        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : p.kind === 'diagram' ? 'Shows: ' : 'Intent: '), cat.intent)),
+        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : p.kind === 'diagram' ? 'Shows: ' : p.kind === 'combo' ? 'Combines: ' : 'Intent: '), cat.intent)),
       tabs,
       ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },
@@ -438,6 +438,7 @@
     });
     const I = L.intro;
     if (p.kind === 'diagram') return renderDiagramLearn(root, p, relatedLinks);
+    if (p.kind === 'combo') return renderComboLearn(root, p, relatedLinks);
     root.append(
       h('div', { class: 'learn' },
         I ? h('section', { class: 'panel prose intro' },
@@ -508,6 +509,41 @@
         h('dl', { class: 'smells' }, ...L.seenIn.flatMap(([id, t]) => { const c = DPS.findCatalogEntry(id); return c ? [h('dt', null, available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : c.name), h('dd', { html: t })] : []; }))) : null,
       keyTermsPanel(p.id),
       relatedLinks.length ? h('section', { class: 'panel' }, h('h2', null, 'Related diagrams'), h('div', { class: 'chips' }, ...relatedLinks)) : null));
+  }
+
+  /* "Patterns in combination": several patterns working together in one design. */
+  function renderComboLearn(root, p, relatedLinks) {
+    const L = p.learn, I = L.intro;
+    const pname = id => { const c = DPS.findCatalogEntry(id); return c ? c.name : id; };
+    const badge = (id, c, role) => h('a', { class: 'pbadge pc-' + c, href: '#/gof/' + id }, pname(id) + (role ? ': ' + role : ''));
+    const colorOf = id => (p.combo.find(x => x.id === id) || { c: 'blue' }).c;
+    root.append(h('div', { class: 'learn' },
+      h('section', { class: 'panel prose intro' },
+        h('h2', null, 'Introduction'),
+        h('div', { html: I.text }),
+        h('div', { class: 'key-idea' }, h('b', null, 'Key idea: '), I.idea),
+        h('h3', null, 'Why one pattern is not enough'),
+        h('ol', { class: 'how' }, ...I.why.map(x => h('li', { html: x })))),
+      h('section', { class: 'panel' }, h('h2', null, 'The patterns in this combination'),
+        h('p', { class: 'muted small' }, 'Each pattern keeps its color in the diagram below. Click a name to revisit the pattern on its own.'),
+        h('div', { class: 'combo-cards' }, ...p.combo.map(x => h('div', { class: 'combo-card pc-' + x.c },
+          h('h3', null, h('a', { href: '#/gof/' + x.id }, pname(x.id))), h('p', { html: x.job }))))),
+      DPS.renderFigures(p.id, { title: 'Who plays which role', sub: 'A class is colored by the pattern it mainly belongs to; the tags above its name list every role it plays. Classes with two tags are where the patterns meet. Click any part to read what it does.' }),
+      h('section', { class: 'panel prose' }, h('h2', null, 'Role map'),
+        h('div', { class: 'table-scroll' }, h('table', { class: 'notation roles' },
+          h('thead', null, h('tr', null, h('th', null, 'Class'), h('th', null, 'Roles'), h('th', null, 'What it does here'))),
+          h('tbody', null, ...L.roles.map(([n, rs, t]) => h('tr', null, h('td', null, n), h('td', null, ...rs.map(([id, role]) => badge(id, colorOf(id), role))), h('td', { html: t }))))))),
+      p.build ? h('div', { class: 'btn-row' }, h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/build` }, 'Assemble it step by step, with the C# \u2192')) : null,
+      h('section', { class: 'panel prose' }, h('h2', null, 'How the patterns interlock'), h('div', { html: L.interplay })),
+      L.flow ? h('section', { class: 'panel prose' }, h('h2', null, L.flowTitle || 'One request, from start to end'), h('ol', { class: 'how' }, ...L.flow.map(x => h('li', { html: x })))) : null,
+      h('div', { class: 'two-col' },
+        h('section', { class: 'panel use' }, h('h2', null, 'Use the combination when'), h('ul', { class: 'checks' }, ...L.whenUse.map(x => h('li', { html: x })))),
+        h('section', { class: 'panel avoid' }, h('h2', null, 'It is overkill when'), h('ul', { class: 'crosses' }, ...L.whenNot.map(x => h('li', { html: x }))))),
+      h('section', { class: 'panel prose avoid' }, h('h2', null, 'Traps'), h('ul', { class: 'crosses' }, ...L.mistakes.map(x => h('li', { html: x })))),
+      h('section', { class: 'panel prose' }, h('h2', null, 'In .NET'), h('ul', null, ...L.dotnet.map(x => h('li', { html: x })))),
+      L.senior ? h('section', { class: 'panel prose' }, h('h2', null, 'How a senior developer thinks about it'), h('div', { html: L.senior })) : null,
+      keyTermsPanel(p.id),
+      relatedLinks.length ? h('section', { class: 'panel' }, h('h2', null, 'Related'), h('div', { class: 'chips' }, ...relatedLinks)) : null));
   }
 
   function keyTermsPanel(id) {
@@ -584,7 +620,7 @@
       root.append(h('div', { class: 'panel quiz' },
         h('div', { class: 'quiz-top' }, h('span', null, `Question ${i + 1} of ${qs.length}`), h('div', { class: 'meter thin' }, h('span', { style: `width:${(i / qs.length) * 100}%` }))),
         q.pattern ? null : null,
-        h('h3', { class: 'q' }, q.q), opts2, fb, h('div', { class: 'quiz-actions' }, nextBtn)));
+        h('h3', { class: 'q' }, q.q), q.code ? h('pre', { class: 'code q-code', html: q.code.split('\n').map(DPS.highlightLine).join('\n') }) : null, opts2, fb, h('div', { class: 'quiz-actions' }, nextBtn)));
     }
     function finish() {
       const pct = score / qs.length;
@@ -635,7 +671,7 @@
 
   function viewChallenge(sectionId) {
     if (sectionId === 'solid') return viewSolidChallenge();
-    const ids = Object.keys(DPS.patterns).filter(id => DPS.patterns[id].section === 'gof');
+    const ids = Object.keys(DPS.patterns).filter(id => DPS.patterns[id].section === 'gof' && !DPS.patterns[id].kind);
     const names = ids.map(id => DPS.patterns[id].name);
     const qs = shuffle(SCENARIOS.filter(s => available(s[1]))).slice(0, 8).map(([text, id]) => ({ q: text, options: names, answer: ids.indexOf(id), explain: `${DPS.patterns[id].name}: ${DPS.patterns[id].tagline}` }));
     main.append(h('header', { class: 'page-head c-indigo' },

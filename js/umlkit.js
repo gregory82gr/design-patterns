@@ -219,5 +219,38 @@ window.DPS = window.DPS || {};
     return s + '</g>';
   }
 
-  DPS.uk = { S, G, cls, clsH, obj, line, poly, small, actor, usecase, frame, boundary, lifeline, activation, msg, fragment, state, initial, final, flowFinal, diamond, bar, action, pkg, comp, lollipop, socket, port, node3d, artifact, note, T, LH };
+
+  /* Class box with pattern-role tags above the name, for "Patterns in combination".
+     roles: [[color, 'Pattern: Role'], ...]; the box takes the first role's color unless o.c is set. */
+  const RT = 14;
+  const rclsH = (roles, attrs, ops) => clsH(attrs, ops) + roles.length * RT + (roles.length ? 4 : 0);
+  function rcls(k, x, y, w, name, roles, attrs, ops, o = {}) {
+    const top = roles.length * RT + (roles.length ? 4 : 0);
+    const hh = clsH(attrs, ops) + top;
+    const color = o.c || 'c-' + roles[0][0];
+    let s = `<g${K(k)} class="uc"><rect class="fs ${color}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="3"/>`;
+    roles.forEach(([c, t], i) => { s += `<text x="${x + w / 2}" y="${y + 13 + i * RT}" class="ft ftag ftag-${c}" text-anchor="middle">${esc(t)}</text>`; });
+    const yy = y + top;
+    s += `<text x="${x + w / 2}" y="${yy + 19}" class="ft fbold${o.abstract ? ' fital' : ''}" text-anchor="middle">${esc(name)}</text>`;
+    let cy = yy + 28;
+    for (const list of [attrs, ops]) {
+      if (!list) continue;
+      s += `<line class="fsep" x1="${x}" y1="${cy}" x2="${x + w}" y2="${cy}"/>`;
+      cy += 4;
+      for (const m of list) { cy += LH; s += member(x + 8, cy - 4, m); }
+      cy += 4;
+    }
+    return s + '</g>';
+  }
+  /* Legend: colored squares with pattern names, laid out in a row. */
+  function legend(x, y, items) {
+    let s = '<g class="flegend">', cx = x;
+    for (const [c, t] of items) {
+      s += `<rect class="fs c-${c}" x="${cx}" y="${y - 10}" width="12" height="12" rx="2"/>` + T(cx + 18, y, t, { cls: 'fsm fbold', a: 'start' });
+      cx += 30 + t.length * 7.2;
+    }
+    return s + '</g>';
+  }
+
+  DPS.uk = { rcls, rclsH, legend, S, G, cls, clsH, obj, line, poly, small, actor, usecase, frame, boundary, lifeline, activation, msg, fragment, state, initial, final, flowFinal, diamond, bar, action, pkg, comp, lollipop, socket, port, node3d, artifact, note, T, LH };
 })();

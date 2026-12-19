@@ -63,7 +63,7 @@ DPS.sections = [
   {
     id: 'gof',
     title: 'Gang of Four',
-    subtitle: 'The 23 classic object-oriented design patterns',
+    subtitle: 'The 23 classic patterns, and how they combine',
     blurb: 'Creational, structural and behavioral patterns from "Design Patterns: Elements of Reusable Object-Oriented Software" (1994), written in modern C#.',
     color: 'indigo',
     groups: [
@@ -103,6 +103,21 @@ DPS.sections = [
           ['strategy', 'Strategy', 'Define a family of interchangeable algorithms and pick one at runtime.'],
           ['template-method', 'Template Method', 'Define an algorithm skeleton and let subclasses fill in steps.'],
           ['visitor', 'Visitor', 'Add operations to an object structure without changing its classes.']
+        ]
+      },
+      {
+        name: 'Patterns in combination (advanced)',
+        patterns: [
+          ['combo-mvc', 'MVC: Observer + Composite + Strategy', 'Observer keeps views in sync, Composite nests them, Strategy lets a controller handle input.'],
+          ['combo-tree-ops', 'Composite + Iterator + Visitor', 'Composite builds a tree, Iterator walks it, Visitor adds operations to it.'],
+          ['combo-undo', 'Command + Memento: undo and redo', 'Command records what was done; Memento restores state when the inverse is hard to compute.'],
+          ['combo-factories', 'Abstract Factory + Factory Method + Prototype + Singleton', 'A family of factories built from factory methods or prototypes, each living once.'],
+          ['combo-pipeline', 'Decorator + Chain of Responsibility: middleware', 'Each step wraps the next (Decorator) and may stop the request (Chain); a Builder assembles them.'],
+          ['combo-expressions', 'Interpreter + Composite + Visitor: expression trees', 'A grammar as a Composite tree, evaluated by Interpreter and transformed by Visitors.'],
+          ['combo-state-flyweight', 'State + Flyweight', 'State objects with no per-object data, shared by thousands of contexts.'],
+          ['combo-event-bus', 'Mediator + Observer: event bus', 'A central bus (Mediator) built on subscriber lists (Observer).'],
+          ['combo-builder-composite', 'Builder + Composite', 'A fluent Builder that hides how a Composite tree is assembled.'],
+          ['combo-proxy-decorator', 'Proxy + Decorator: same shape, different intent', 'Two wrappers that look identical in UML, and how they stack.']
         ]
       }
     ]
