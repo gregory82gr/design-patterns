@@ -71,12 +71,17 @@
       }
       sidebar.append(d);
     }
+    sidebar.append(h('div', { class: 'side-guide' },
+      h('a', { class: 'side-link' + (route.view === 'help' ? ' active' : ''), href: '#/help' }, 'Help & About'),
+      h('a', { class: 'side-link' + (route.view === 'glossary' ? ' active' : ''), href: '#/glossary' }, 'Glossary')));
   }
 
   /* ---------- routing ---------- */
   function parse() {
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (!parts.length) return { view: 'home' };
+    if (parts[0] === 'help') return { view: 'help', anchor: parts[1] || null };
+    if (parts[0] === 'glossary') return { view: 'glossary', anchor: parts[1] ? decodeURIComponent(parts[1]) : null };
     const sec = DPS.sections.find(s => s.id === parts[0]);
     if (!sec) return { view: 'home' };
     if (parts[1] === 'challenge') return { view: 'challenge', section: sec.id };
@@ -85,12 +90,14 @@
     return { view: 'pattern', section: sec.id, pattern: parts[1], tab: tabsFor(DPS.patterns[parts[1]]).some(t => t[0] === parts[2]) ? parts[2] : 'learn' };
   }
 
-  let lastKey = '';
+  let lastKey = '', lastRoute = { view: 'home' };
   function route() {
     const r = parse();
     const key = [r.view, r.section, r.pattern].join('/');
     renderSidebar(r);
     setNav(false);
+    lastRoute = r;
+    if (key === lastKey && (r.view === 'help' || r.view === 'glossary')) { jumpTo(r.anchor); return; }
     if (key === lastKey && r.view === 'pattern') { showTab(r.tab); return; }
     lastKey = key;
     if (currentLab) { currentLab.destroy(); currentLab = null; }
@@ -100,9 +107,12 @@
     if (r.view === 'home') viewHome();
     else if (r.view === 'section') viewSection(DPS.sections.find(s => s.id === r.section));
     else if (r.view === 'challenge') viewChallenge(r.section);
+    else if (r.view === 'help') viewHelp();
+    else if (r.view === 'glossary') viewGlossary();
     else viewPattern(DPS.patterns[r.pattern], r.tab);
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
+    if (r.anchor) jumpTo(r.anchor);
   }
   window.addEventListener('hashchange', route);
 
@@ -117,7 +127,8 @@
         h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in.'),
         h('div', { class: 'hero-actions' },
           h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/solid' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with the SOLID foundations'),
-          h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?'))),
+          h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?')),
+        h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ' or browse the ', h('a', { href: '#/glossary' }, 'glossary'), '.')),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -230,6 +241,114 @@
       h('p', { class: 'legend-line muted small' }, '\u25CF direct application \u00A0 \u25D0 partly related \u00A0 \u26A0 tension (the pattern can work against the principle). Click a pattern to see its "Without the pattern" comparison.'));
   }
 
+  /* ---------- help & glossary ---------- */
+  function jumpTo(anchor) {
+    if (!anchor) { window.scrollTo(0, 0); return; }
+    const el = document.getElementById('h-' + anchor) || document.getElementById('g-' + anchor);
+    if (!el) return;
+    if (el.tagName === 'DETAILS') el.open = true;
+    requestAnimationFrame(() => {
+      const top = el.getBoundingClientRect().top + window.scrollY - 76;
+      const far = Math.abs(top - window.scrollY) > 1500;
+      window.scrollTo({ top: Math.max(0, top), behavior: far || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    });
+  }
+
+  function helpAnchorFor(r) {
+    if (r.view === 'pattern') return r.tab === 'lab' ? 'lab' : r.tab === 'without' ? 'without' : r.tab === 'quiz' ? 'quiz' : 'learn';
+    if (r.view === 'section' || r.view === 'challenge') return 'organise';
+    if (r.view === 'glossary') return 'glossary';
+    return 'start';
+  }
+  $('#helpBtn').addEventListener('click', () => {
+    if (lastRoute.view === 'help') { window.scrollTo(0, 0); return; }
+    location.hash = '#/help/' + helpAnchorFor(lastRoute);
+  });
+
+  function viewHelp() {
+    const totals = DPS.sections.map(sec => [sec, sectionStats(sec).available]);
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'Help & About')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'Help & About'),
+        h('p', { class: 'lead' }, 'How to get the most out of the app, what every part of a pattern page does, and what is behind it.')),
+      h('nav', { class: 'panel help-toc', 'aria-label': 'Help contents' },
+        h('ol', null, ...DPS.help.map(s => h('li', null, h('a', { href: '#/help/' + s.id }, h('span', { class: 'toc-ico', 'aria-hidden': 'true' }, s.icon), s.title))))),
+      ...DPS.help.map(s => {
+        const sec = h('section', { class: 'panel prose help-sec', id: 'h-' + s.id },
+          h('h2', null, h('span', { class: 'toc-ico', 'aria-hidden': 'true' }, s.icon), s.title), h('div', { html: s.html }),
+          h('p', { class: 'back-top' }, h('a', { href: '#/help' }, 'Back to contents \u2191')));
+        const lg = sec.querySelector('[data-legend]');
+        if (lg && DPS.umlLegend) { const d = DPS.umlLegend(); d.open = true; lg.replaceWith(d); }
+        const rs = sec.querySelector('[data-reset]');
+        if (rs) {
+          let armed = false;
+          const b = h('button', { class: 'btn', onclick: () => {
+            if (!armed) { armed = true; b.textContent = 'Click again to erase all progress'; b.classList.add('btn-danger'); setTimeout(() => { armed = false; b.textContent = 'Reset my progress'; b.classList.remove('btn-danger'); }, 4000); return; }
+            progress.visited = {}; progress.quiz = {}; delete progress.last; save(); renderSidebar(lastRoute);
+            b.textContent = 'Progress erased'; b.disabled = true; DPS.toast('Your progress has been reset.');
+          } }, 'Reset my progress');
+          rs.replaceWith(h('div', { class: 'btn-row' }, b));
+        }
+        const st = sec.querySelector('[data-stats]');
+        if (st) {
+          const n = totals.reduce((a, [, c]) => a + c, 0);
+          st.append(...totals.map(([sec, c]) => h('li', null, h('a', { href: '#/' + sec.id }, h('b', null, String(c)), ' ' + sec.title))),
+            h('li', null, h('b', null, String(n)), ' pages, each with Learn, an interactive lab and a quiz'),
+            h('li', null, h('a', { href: '#/glossary' }, h('b', null, String(DPS.glossary.length)), ' glossary terms')));
+        }
+        const rp = sec.querySelector('[data-repo]');
+        if (rp) rp.href = DPS.appInfo.repo;
+        const v = sec.querySelector('[data-version]');
+        if (v) v.textContent = `Version ${DPS.appInfo.version} \u00B7 ${DPS.appInfo.updated}`;
+        return sec;
+      }));
+  }
+
+  const glossName = id => { const t = DPS.glossary.find(x => x.id === id); return t ? t.term : id; };
+  function glossHtml(def) {
+    return def
+      .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, text) => `<a class="gloss-link" href="#/glossary/${id}">${text || glossName(id)}</a>`)
+      .replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g, (_, id, text) => { const c = DPS.findCatalogEntry(id); return c ? `<a class="pat-link" href="#/${c.section.id}/${id}">${text || c.name}</a>` : (text || id); });
+  }
+
+  function viewGlossary() {
+    const G = DPS.glossary.slice().sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
+    const letterOf = t => t.term[0].toUpperCase();
+    const letters = [...new Set(G.map(letterOf))];
+    let cat = 'all';
+    const input = h('input', { type: 'search', class: 'gloss-search', placeholder: 'Search terms and definitions\u2026', 'aria-label': 'Search the glossary' });
+    const count = h('span', { class: 'muted small', 'aria-live': 'polite' });
+    const catBtns = [['all', 'All topics']].concat(DPS.glossaryCategories).map(([id, label]) =>
+      h('button', { class: 'chip' + (id === 'all' ? ' on' : ''), 'data-cat': id, 'aria-pressed': id === 'all', onclick: () => { cat = id; catBtns.forEach(b => { const on = b.dataset.cat === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); filter(); } }, label));
+    const catName = id => (DPS.glossaryCategories.find(c => c[0] === id) || [0, ''])[1];
+    const entries = G.map(t => h('article', { class: 'gloss-entry', id: 'g-' + t.id, 'data-cat': t.cat, 'data-text': (t.term + ' ' + t.def.replace(/<[^>]+>|\[\[|\]\]|\{\{|\}\}/g, ' ')).toLowerCase() },
+      h('div', { class: 'gloss-head' }, h('h3', null, h('a', { href: '#/glossary/' + t.id, class: 'gloss-anchor' }, t.term)), h('span', { class: 'gloss-cat' }, catName(t.cat))),
+      h('p', { html: glossHtml(t.def) }),
+      t.see.length ? h('div', { class: 'chips gloss-see' }, h('span', { class: 'muted small-label' }, 'See also:'), ...t.see.map(id => h('a', { class: 'chip', href: '#/glossary/' + id }, glossName(id)))) : null,
+      t.patterns.length ? h('div', { class: 'chips gloss-pats' }, h('span', { class: 'muted small-label' }, 'Patterns:'), ...t.patterns.map(id => { const c = DPS.findCatalogEntry(id); return c && available(id) ? h('a', { class: 'chip on', href: `#/${c.section.id}/${id}` }, c.name) : null; })) : null));
+    const groups = letters.map(L => h('section', { class: 'gloss-letter', 'data-letter': L }, h('h2', { class: 'gloss-L', id: 'gl-' + L }, L), ...entries.filter(e => letterOf(G[entries.indexOf(e)]) === L)));
+    const az = h('nav', { class: 'gloss-az', 'aria-label': 'Jump to letter' }, ...letters.map(L => h('a', { href: '#gl-' + L, onclick: e => { e.preventDefault(); window.scrollTo({ top: document.getElementById('gl-' + L).getBoundingClientRect().top + window.scrollY - 76 }); } }, L)));
+    const empty = h('p', { class: 'panel muted', hidden: true }, 'No terms match your search.');
+    function filter() {
+      const q = input.value.trim().toLowerCase();
+      let n = 0;
+      entries.forEach(e => { const show = (cat === 'all' || e.dataset.cat === cat) && (!q || e.dataset.text.includes(q)); e.hidden = !show; if (show) n++; });
+      groups.forEach(g => { g.hidden = ![...g.querySelectorAll('.gloss-entry')].some(e => !e.hidden); });
+      [...az.children].forEach(a => a.classList.toggle('off', document.getElementById('gl-' + a.textContent).parentElement.hidden));
+      count.textContent = `${n} of ${G.length} terms`;
+      empty.hidden = n > 0;
+    }
+    input.addEventListener('input', filter);
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'Glossary')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'Glossary'),
+        h('p', { class: 'lead' }, 'The vocabulary of design patterns, architecture and distributed systems. Every term links to related terms and to the patterns where it matters.')),
+      h('div', { class: 'panel gloss-tools' }, h('div', { class: 'gloss-search-row' }, input, count), h('div', { class: 'chips gloss-cats' }, ...catBtns), az),
+      empty, ...groups);
+    filter();
+  }
+
   function viewPattern(p, tab) {
     progress.visited[p.id] = true; progress.last = p.id; save();
     const cat = DPS.findCatalogEntry(p.id);
@@ -313,7 +432,16 @@
         p.kind !== 'principle' && p.without && p.without.solid ? DPS.solidPanel(p.without.solid, 'How it relates to SOLID') : null,
         L.relatedPatterns ? h('section', { class: 'panel' }, h('h2', null, 'Patterns that apply this principle'),
           h('dl', { class: 'smells' }, ...L.relatedPatterns.flatMap(([id, t]) => { const c = DPS.findCatalogEntry(id); return [h('dt', null, available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : h('span', null, c.name, h('span', { class: 'muted' }, ' (coming soon)'))), h('dd', { html: t })]; }))) : null,
+        keyTermsPanel(p.id),
         relatedLinks.length ? h('section', { class: 'panel' }, h('h2', null, 'Related patterns'), h('div', { class: 'chips' }, ...relatedLinks)) : null));
+  }
+
+  function keyTermsPanel(id) {
+    const terms = (DPS.glossary || []).filter(t => t.patterns.includes(id));
+    if (!terms.length) return null;
+    return h('section', { class: 'panel' }, h('h2', null, 'Key terms'),
+      h('p', { class: 'muted small' }, 'Short definitions in the glossary, linked to the other patterns where they matter.'),
+      h('div', { class: 'chips' }, ...terms.map(t => h('a', { class: 'chip on gloss-chip', href: '#/glossary/' + t.id }, t.term))));
   }
 
   /* Extra Learn sections for SOLID principles: before/after diagrams, history, smells, misconceptions. */

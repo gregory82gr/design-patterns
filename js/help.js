@@ -1,0 +1,143 @@
+/* Help & About content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
+window.DPS = window.DPS || {};
+
+DPS.appInfo = { version: '3.0', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+
+DPS.help = [
+  { id: 'start', icon: '\u2726', title: 'Getting started', html: `
+<p><b>Design Patterns School</b> teaches software design patterns in depth, with modern C# (.NET 8+) and diagrams you can watch run. It is free, works offline and keeps your progress only on this device.</p>
+<h3>A suggested path</h3>
+<ol class="path">
+  <li><a href="#/solid"><b>SOLID principles</b></a>: the five ideas that explain <em>why</em> patterns look the way they do. Start here if patterns feel like magic.</li>
+  <li><a href="#/gof"><b>Gang of Four</b></a>: the 23 classic object-oriented patterns, grouped into creational, structural and behavioural.</li>
+  <li><a href="#/architectural"><b>Architectural patterns</b></a>: how whole applications are structured (MVC, MVVM, Clean, Hexagonal, CQRS ...).</li>
+  <li><a href="#/microservices"><b>Microservices</b></a>: keeping distributed systems consistent and resilient (sagas, outbox, retries, circuit breakers ...).</li>
+</ol>
+<p>You don\u2019t have to follow the order. Every page links to the related principles, patterns and <a href="#/glossary">glossary</a> terms, so you can jump to whatever you need.</p>
+<h3>Studying one pattern (about 20 minutes)</h3>
+<ol>
+  <li>Read the <b>Learn</b> tab: the general introduction first, then the principle diagram, then the real-world example.</li>
+  <li>Open <b>Without the pattern</b> and go through the change requests. Seeing the problem hurt is what makes the solution stick.</li>
+  <li>Run the <b>Interactive lab</b>. Change the scenario and run it again until you can predict each step.</li>
+  <li>Take the <b>Quiz</b>. With 80% or more the pattern is marked complete with a \u2713.</li>
+</ol>` },
+
+  { id: 'organise', icon: '\u2630', title: 'How the app is organised', html: `
+<ul>
+  <li><b>Sidebar</b> (the \u2630 button on phones): the four sections, each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
+  <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and a classification table. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
+  <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
+  <li><b>Pattern pages</b>: a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. At the bottom, buttons lead to the previous and next pattern of the section.</li>
+  <li><b>Home</b>: your progress per section and a \u201CContinue\u201D button that takes you back to the last pattern you opened.</li>
+  <li><b>Top bar</b>: <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>
+</ul>` },
+
+  { id: 'learn', icon: '\u{1F4D6}', title: 'The Learn tab', html: `
+<p>The Learn tab goes from general to concrete:</p>
+<ol>
+  <li><b>Introduction</b>: the problem the pattern solves in general, its history and how it works, with the key idea in one sentence and the principles it builds on. No specific example yet.</li>
+  <li><b>The pattern in principle</b>: the canonical UML class diagram (the generic roles, as in the original catalogue) and a table that maps each role to the class that plays it in the example.</li>
+  <li><b>Real-world example</b>: a concrete problem, the solution, an everyday analogy and the participants.</li>
+  <li><b>Use it when / Don\u2019t use it when</b>, <b>In .NET and C#</b> (where the framework already uses or provides the pattern), <b>Pros and cons</b>, how it relates to SOLID, <b>Key terms</b> from the glossary and <b>Related patterns</b>.</li>
+</ol>` },
+
+  { id: 'without', icon: '\u21C4', title: 'Without the pattern', html: `
+<p>Patterns only make sense when you see the problem they solve. This tab puts a naive version and the pattern version side by side, each with its own code and diagram.</p>
+<ul>
+  <li><b>Change requests</b>: realistic scenarios (\u201Cadd a new payment method\u201D, \u201Cthe broker is down\u201D). Pick one and both sides react: the affected lines and classes light up, a verdict tells you what happened, and metrics such as \u201Cfiles touched\u201D or \u201Clost events\u201D make the difference concrete.</li>
+  <li>Each comparison includes at least one honest case where the <b>simpler code wins</b>. Patterns have a cost; knowing when <em>not</em> to use one is part of learning it (see <a href="#/glossary/yagni">YAGNI</a>).</li>
+  <li><b>Code smells</b>: the warning signs in the naive version that should make you think of this pattern.</li>
+  <li><b>SOLID check</b>: which principles the naive code violates and the pattern restores, supports or is in tension with.</li>
+</ul>` },
+
+  { id: 'lab', icon: '\u25B6', title: 'The interactive lab', html: `
+<p>The lab runs the real-world example step by step, so you can watch objects call each other while the C# code follows along.</p>
+<h3>Controls</h3>
+<ul>
+  <li><b>Scenario controls</b> at the top: options (for example which service fails, which strategy is used) and action buttons (\u201CPlace order\u201D, \u201CSend 3 calls\u201D). Changing an option updates the code and the diagrams.</li>
+  <li><b>\u23EE \u25C0 Play \u25B6\u25B6</b>: go to the start, step back, play or pause, step forward. You can also step with the <kbd>\u2190</kbd> and <kbd>\u2192</kbd> keys once the lab has focus.</li>
+  <li><b>Speed</b>: 0.5\u00D7 to 2\u00D7. The app remembers your choice.</li>
+  <li>The <b>explanation</b> under the controls tells you what happens at the current step and why.</li>
+</ul>
+<h3>Panels</h3>
+<ul>
+  <li><b>Class diagram (UML)</b>: the classes involved in the current step are highlighted; the others fade.</li>
+  <li><b>Objects at runtime</b>: the actual objects. Tokens travel along the links for each call; state changes (counters, statuses, queues) update live. See <a href="#/help/diagrams">Reading the diagrams</a>.</li>
+  <li><b>C# (.NET 8+)</b>: the lines that run in the current step are highlighted and scrolled into view. <b>Copy</b> copies the code.</li>
+  <li><b>Console</b>: a log of outcomes, coloured green for success, amber for warnings and red for errors. Compare runs by changing a scenario and running again.</li>
+</ul>
+<p>On a phone the panels are stacked; scroll down to see the runtime view and the code.</p>` },
+
+  { id: 'diagrams', icon: '\u25A6', title: 'Reading the diagrams', html: `
+<h3>Class diagrams</h3>
+<p>Boxes are classes: the name at the top (italic for abstract), then fields, then methods (<code>+</code> public, <code>-</code> private). A word in \u00ABguillemets\u00BB above the name is a <a href="#/glossary/stereotype">stereotype</a> such as \u00ABinterface\u00BB. Notes have a folded corner; dashed frames group related elements.</p>
+<div data-legend></div>
+<p>More in the glossary: <a href="#/glossary/uml-inheritance">inheritance</a>, <a href="#/glossary/realization">realization</a>, <a href="#/glossary/association">association</a>, <a href="#/glossary/uml-dependency">dependency</a>, <a href="#/glossary/uml-aggregation">aggregation</a>, <a href="#/glossary/uml-composition">composition</a>.</p>
+<h3>Objects at runtime</h3>
+<ul>
+  <li>An object is written <code>: TypeName</code> (underlined, as in UML object diagrams), with its current state below.</li>
+  <li><b>Highlighted</b> objects take part in the current step. <b>Red</b> objects are failing or in an error state. <b>Dashed, faded</b> objects are not used in the current scenario. Rounded boxes are states of a state machine.</li>
+  <li><b>Tokens</b> moving along links are <a href="#/glossary/message">messages</a>: a call goes towards the receiver, a return comes back, a create makes an object appear, and an error is red. The label says what is sent.</li>
+</ul>` },
+
+  { id: 'quiz', icon: '\u2713', title: 'Quizzes and progress', html: `
+<ul>
+  <li>Each pattern has a short quiz. Every answer comes with an explanation, right or wrong.</li>
+  <li>Score <b>80% or more</b> to mark the pattern complete. Your best score is kept; you can retake a quiz at any time.</li>
+  <li>Progress (completed patterns, best scores, last pattern opened) is stored only in this browser on this device. It doesn\u2019t sync between devices.</li>
+</ul>
+<div data-reset></div>` },
+
+  { id: 'install', icon: '\u21E9', title: 'Install and use offline', html: `
+<p>The app is a Progressive Web App: once installed, it opens in its own window and works without a connection.</p>
+<ul>
+  <li><b>Chrome or Edge on a computer or Android</b>: use the <b>Install app</b> button in the top bar, or the install icon in the address bar / the browser menu.</li>
+  <li><b>Safari on iPhone or iPad</b>: tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
+  <li><b>Safari on Mac</b>: <b>File \u2192 Add to Dock</b>.</li>
+  <li>Everything is cached on first visit, so it also works offline in the browser. An <b>Offline</b> badge appears in the top bar when you have no connection.</li>
+  <li><b>Updates</b> are automatic: when a new version is published, the app reloads with it the next time it is online. You never need to clear the cache.</li>
+</ul>` },
+
+  { id: 'keyboard', icon: '\u2328', title: 'Keyboard, dark mode and accessibility', html: `
+<ul>
+  <li><kbd>Tab</kbd> moves through links and controls; the first <kbd>Tab</kbd> offers \u201CSkip to content\u201D.</li>
+  <li>In the lab, <kbd>\u2190</kbd> and <kbd>\u2192</kbd> step backwards and forwards.</li>
+  <li><kbd>Esc</kbd> closes the navigation menu on small screens.</li>
+  <li>The moon/sun button switches between light and dark mode; the first time, the app follows your system setting.</li>
+  <li>If your system asks for <b>reduced motion</b>, animations are shortened and scrolling is instant.</li>
+  <li>Diagrams have text descriptions for screen readers, and everything they show is also explained in the step text.</li>
+</ul>` },
+
+  { id: 'glossary', icon: '\u{1F4D5}', title: 'The glossary', html: `
+<p>The <a href="#/glossary">glossary</a> explains about 100 terms used across the app, from <a href="#/glossary/polymorphism">polymorphism</a> to <a href="#/glossary/idempotency">idempotency</a>. Each entry links to related terms and to the patterns where the term matters. You can search it or filter by topic.</p>
+<p>Every pattern\u2019s Learn tab ends with its <b>Key terms</b>, which open the glossary at the right entry.</p>` },
+
+  { id: 'privacy', icon: '\u{1F512}', title: 'Privacy', html: `
+<ul>
+  <li>No accounts, no cookies, no analytics, no ads, no tracking.</li>
+  <li>The app stores three things in your browser\u2019s local storage, and they never leave your device: your progress (<code>dps.progress.v1</code>), your theme (<code>dps.theme</code>) and the lab speed (<code>dps.speed</code>).</li>
+  <li>You can erase your progress with the button under <a href="#/help/quiz">Quizzes and progress</a>, or remove everything by clearing this site\u2019s data in your browser settings.</li>
+  <li>The site is hosted on GitHub Pages, which, like any web server, sees the technical details of each request (such as the IP address) to deliver the pages.</li>
+</ul>` },
+
+  { id: 'about', icon: '\u2139', title: 'About the app', html: `
+<p><b>Design Patterns School</b> is a free, open-source learning app. Its goal is to teach patterns in depth: not only what the code looks like, but the problem behind it, the principles it applies, when it is the wrong choice, and how it behaves when you run it.</p>
+<h3>What\u2019s inside</h3>
+<ul class="about-stats" data-stats></ul>
+<h3>Sources and further reading</h3>
+<ul>
+  <li>E. Gamma, R. Helm, R. Johnson, J. Vlissides, <em>Design Patterns: Elements of Reusable Object-Oriented Software</em> (1994).</li>
+  <li>R. C. Martin, <em>Agile Software Development: Principles, Patterns, and Practices</em> (2002) and <em>Clean Architecture</em> (2017).</li>
+  <li>M. Fowler, <em>Patterns of Enterprise Application Architecture</em> (2002); E. Evans, <em>Domain-Driven Design</em> (2003).</li>
+  <li>M. T. Nygard, <em>Release It!</em> (2007, 2nd ed. 2018); C. Richardson, <em>Microservices Patterns</em> (2018).</li>
+  <li>Microsoft Learn: .NET architecture guides and the documentation of ASP.NET Core, EF Core, Polly and YARP.</li>
+</ul>
+<h3>Technical details</h3>
+<ul>
+  <li>A static web app in plain JavaScript, HTML and CSS, with no frameworks, no build step and no external services. Diagrams are drawn as SVG in the browser.</li>
+  <li>The C# examples target .NET 8 or later and use current APIs (records, primary constructors, minimal APIs, Polly v8).</li>
+  <li>Installable and offline-capable (service worker), hosted on GitHub Pages.</li>
+  <li>Released under the MIT licence. <a data-repo target="_blank" rel="noopener">Source code on GitHub \u2192</a></li>
+</ul>
+<p class="muted small" data-version></p>` }
+];
