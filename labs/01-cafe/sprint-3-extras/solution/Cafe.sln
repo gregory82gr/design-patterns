@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe.Spec", "Cafe.Spec\Cafe.Spec.csproj", "{ABC5E78B-456D-4DD3-A00B-FA2B192B2758}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe.Tests", "Cafe.Tests\Cafe.Tests.csproj", "{739B87C1-0DA7-46B2-A094-51288714676D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe", "Cafe\Cafe.csproj", "{DA9243F8-D00A-403B-B576-BAD791967AAC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ABC5E78B-456D-4DD3-A00B-FA2B192B2758}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ABC5E78B-456D-4DD3-A00B-FA2B192B2758}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ABC5E78B-456D-4DD3-A00B-FA2B192B2758}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ABC5E78B-456D-4DD3-A00B-FA2B192B2758}.Release|Any CPU.Build.0 = Release|Any CPU
+		{739B87C1-0DA7-46B2-A094-51288714676D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{739B87C1-0DA7-46B2-A094-51288714676D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{739B87C1-0DA7-46B2-A094-51288714676D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{739B87C1-0DA7-46B2-A094-51288714676D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA9243F8-D00A-403B-B576-BAD791967AAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA9243F8-D00A-403B-B576-BAD791967AAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA9243F8-D00A-403B-B576-BAD791967AAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA9243F8-D00A-403B-B576-BAD791967AAC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

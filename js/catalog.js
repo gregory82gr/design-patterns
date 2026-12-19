@@ -184,6 +184,49 @@ DPS.sections = [
         ]
       }
     ]
+  },
+  {
+    id: 'labs',
+    title: 'Labs',
+    subtitle: 'Real projects that combine every section',
+    blurb: 'Three projects of growing difficulty, each in sprints: a ticket, smelly code you inherit, a design to reach, real .NET solutions with failing tests, and a senior\u2019s review. You write the code.',
+    color: 'lime',
+    groups: [
+      {
+        name: 'Project 1 \u00B7 Brew & Byte caf\u00E9 (junior)',
+        patterns: [
+          ['lab-cafe', 'Brew & Byte: the project', 'Grow an untestable till into a design that welcomes change.'],
+          ['cafe-1', 'Sprint 1: Make it testable', 'Pull the hidden clock and file system out of a god class.'],
+          ['cafe-2', 'Sprint 2: Discounts keep changing', 'Each promotion becomes a strategy; the calculator stops changing.'],
+          ['cafe-3', 'Sprint 3: The summer menu', 'Extras that change price, description and allergens, as decorators.'],
+          ['cafe-4', 'Sprint 4: Everybody wants to know', 'Publish orders to independent listeners; one failure breaks nothing.'],
+          ['cafe-5', 'Sprint 5: A second shop', 'Factory methods decide what each branch is made of.']
+        ]
+      },
+      {
+        name: 'Project 2 \u00B7 Quill document editor (intermediate)',
+        patterns: [
+          ['lab-quill', 'Quill: the project', 'Turn a list of marked-up lines into a document model with undo.'],
+          ['quill-1', 'Sprint 1: From lines to a tree', 'Model sections, paragraphs and images as a composite.'],
+          ['quill-2', 'Sprint 2: Export everywhere', 'HTML, Markdown and statistics without touching the nodes.'],
+          ['quill-3', 'Sprint 3: Walk the tree', 'Lazy traversals, a table of contents and early exit.'],
+          ['quill-4', 'Sprint 4: Undo everything', 'Commands, macros and snapshots that undo and redo correctly.'],
+          ['quill-5', 'Sprint 5: Templates', 'Deep copies with fresh identities.']
+        ]
+      },
+      {
+        name: 'Project 3 \u00B7 Northwind e-shop to microservices (advanced)',
+        patterns: [
+          ['lab-shop', 'Northwind: the project', 'Take a monolith to services that survive failures.'],
+          ['shop-1', 'Sprint 1: Draw the boundaries', 'Clean Architecture, with the dependency rule enforced by tests.'],
+          ['shop-2', 'Sprint 2: Protect the invariants', 'An order aggregate, repositories and a unit of work.'],
+          ['shop-3', 'Sprint 3: Split reads from writes', 'CQRS with a read model updated from domain events.'],
+          ['shop-4', 'Sprint 4: Two services, no lost messages', 'Transactional outbox and idempotent consumers.'],
+          ['shop-5', 'Sprint 5: A distributed checkout', 'An orchestrated saga with compensation.'],
+          ['shop-6', 'Sprint 6: When payment is down', 'Retries, backoff and a circuit breaker, tested with a fake clock.']
+        ]
+      }
+    ]
   }
 ];
 
