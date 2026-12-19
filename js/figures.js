@@ -319,38 +319,58 @@ window.DPS = window.DPS || {};
     ]
   };
 
+  /* Shared SVG markers: #@ah (small filled arrow), #@ahs (reverse), #@tri (hollow triangle: generalisation),
+     #@open (open arrowhead), #@fill (filled arrowhead: synchronous message), #@dia / #@fdia (hollow / filled diamond). */
   let figN = 0;
-  DPS.renderFigures = function (id) {
-    const list = DPS.figures[id];
-    if (!list) return null;
+  function figSvg(f, extra) {
+    const n = ++figN;
+    const mk = (id, d, refX, w, hgt, cls) => `<marker id="f${n}${id}" viewBox="0 0 ${w} ${hgt}" refX="${refX}" refY="${hgt / 2}" markerWidth="${w}" markerHeight="${hgt}" markerUnits="userSpaceOnUse" orient="auto"><path d="${d}" class="${cls}"/></marker>`;
+    const defs = `<defs>` +
+      `<marker id="f${n}ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa-head"/></marker>` +
+      `<marker id="f${n}ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,0 L0,5 L10,10 z" class="fa-head"/></marker>` +
+      mk('tri', 'M1,1 L15,8 L1,15 z', 15, 16, 16, 'fm-hollow') + mk('ftri', 'M1,1 L15,8 L1,15 z', 15, 16, 16, 'fm-fill') + mk('open', 'M1,1 L12,6 L1,11', 12, 13, 12, 'fm-open') +
+      mk('fill', 'M1,1 L12,6 L1,11 z', 12, 13, 12, 'fm-fill') + mk('dia', 'M1,6 L9,1 L17,6 L9,11 z', 1, 18, 12, 'fm-hollow') +
+      mk('fdia', 'M1,6 L9,1 L17,6 L9,11 z', 1, 18, 12, 'fm-fill') + `</defs>`;
+    return `<svg class="fig-svg${f.small ? ' fig-small' : ''}${f.w <= 500 ? ' fig-narrow' : ''}${extra ? ' ' + extra : ''}" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(f.title || '')}">${defs}${f.svg.replace(/#@(\w+)/g, `#f${n}$1`)}</svg>`;
+  }
+  DPS.figSvg = figSvg;
+
+  function figureEl(f) {
     const h = DPS.h;
-    const sec = h('section', { class: 'panel fig-panel' }, h('h2', null, 'The big picture'),
-      h('p', { class: 'muted small' }, 'Click or tap any part of a figure to read what it is.'));
-    list.forEach(f => {
-      const n = ++figN;
-      const svg = `<svg class="fig-svg${f.small ? ' fig-small' : ''}${f.w <= 500 ? ' fig-narrow' : ''}" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(f.title)}"><defs>` +
-        `<marker id="f${n}ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa-head"/></marker>` +
-        `<marker id="f${n}ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,0 L0,5 L10,10 z" class="fa-head"/></marker>` +
-        `</defs>${f.svg.replace(/#@ah/g, `#f${n}ah`)}</svg>`;
-      const info = h('div', { class: 'fig-info', 'aria-live': 'polite' }, h('span', { class: 'muted' }, 'Select a part of the figure.'));
-      const wrap = h('div', { class: 'fig-wrap', html: svg });
-      const keys = Object.keys(f.parts || {});
-      const select = k => {
-        wrap.querySelectorAll('[data-k]').forEach(e => e.classList.toggle('on', e.getAttribute('data-k') === k));
-        info.innerHTML = '';
-        if (k && f.parts[k]) info.append(h('span', null, textOf(k)));
-        btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-      };
-      wrap.querySelectorAll('[data-k]').forEach(e => { if (f.parts && f.parts[e.getAttribute('data-k')]) e.classList.add('fk'); });
-      wrap.addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t && f.parts[t.getAttribute('data-k')]) select(t.getAttribute('data-k')); });
-      const textOf = k => (Array.isArray(f.parts[k]) ? f.parts[k][1] : f.parts[k]);
-      const labelOf = k => { if (Array.isArray(f.parts[k])) return f.parts[k][0]; const g = wrap.querySelector(`[data-k="${k}"] .fbold`) || wrap.querySelector(`g[data-k="${k}"] text`); return g ? g.textContent : k; };
-      const btns = (f.chips || keys).filter(k => wrap.querySelector(`[data-k="${k}"]`)).map(k => h('button', { class: 'chip fig-chip', 'data-k': k, 'aria-pressed': 'false', onclick: () => select(k) }, labelOf(k)));
-      sec.append(h('figure', { class: 'fig' }, h('h3', null, f.title), wrap, info,
-        h('div', { class: 'chips fig-chips', role: 'group', 'aria-label': 'Parts of the figure' }, ...btns),
-        h('figcaption', { class: 'muted small' }, f.caption)));
-      if (f.sel) select(f.sel);
-    });
+    const info = h('div', { class: 'fig-info', 'aria-live': 'polite' }, h('span', { class: 'muted' }, 'Select a part of the figure.'));
+    const wrap = h('div', { class: 'fig-wrap', html: figSvg(f) });
+    const parts = f.parts || {};
+    const keys = Object.keys(parts);
+    const textOf = k => (Array.isArray(parts[k]) ? parts[k][1] : parts[k]);
+    const labelOf = k => { if (Array.isArray(parts[k])) return parts[k][0]; const g = wrap.querySelector(`[data-k="${k}"] .fbold`) || wrap.querySelector(`g[data-k="${k}"] text`); return g ? g.textContent : k; };
+    let btns = [];
+    const select = k => {
+      wrap.querySelectorAll('[data-k]').forEach(e => e.classList.toggle('on', e.getAttribute('data-k') === k));
+      info.innerHTML = '';
+      if (k && parts[k]) info.append(h('span', { html: textOf(k) }));
+      btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    };
+    wrap.querySelectorAll('[data-k]').forEach(e => { if (parts[e.getAttribute('data-k')]) e.classList.add('fk'); });
+    wrap.addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t && parts[t.getAttribute('data-k')]) select(t.getAttribute('data-k')); });
+    btns = (f.chips || keys).filter(k => wrap.querySelector(`[data-k="${k}"]`)).map(k => h('button', { class: 'chip fig-chip', 'data-k': k, 'aria-pressed': 'false', onclick: () => select(k) }, labelOf(k)));
+    const fig = h('figure', { class: 'fig' }, f.title ? h('h3', null, f.title) : null, wrap, keys.length ? info : null,
+      btns.length ? h('div', { class: 'chips fig-chips', role: 'group', 'aria-label': 'Parts of the figure' }, ...btns) : null,
+      f.caption ? h('figcaption', { class: 'muted small', html: f.caption }) : null);
+    if (f.sel) select(f.sel);
+    return fig;
+  }
+  DPS.figureEl = figureEl;
+
+  DPS.renderFigures = function (id, opts) {
+    opts = opts || {};
+    const list = opts.list || DPS.figures[id];
+    if (!list || !list.length) return null;
+    const h = DPS.h;
+    const sec = h('section', { class: 'panel fig-panel' }, h('h2', null, opts.title || 'The big picture'),
+      h('p', { class: 'muted small' }, opts.sub || 'Click or tap any part of a figure to read what it is.'));
+    list.forEach(f => sec.append(figureEl(f)));
     return sec;
   };
+
+  DPS.fig = { T, box, arrow, path, ring, hex, esc };
 })();

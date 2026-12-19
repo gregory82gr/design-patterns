@@ -2,6 +2,7 @@
 
 An installable, offline-ready web app that teaches design patterns with **interactive, animated diagrams** and **modern C# (.NET 8+)**.
 
+- **UML Diagrams** (first section): all 14 UML 2.x diagrams (class, object, package, component, composite structure, deployment, profile, use case, activity, state machine, sequence, communication, timing, interaction overview). Each has theory, the notation piece by piece in clickable figures, a real-world example, the mapping to C#, common mistakes, a "Step by step" tab that builds the diagram element by element next to the C# code, and a quiz.
 - **SOLID Principles** (foundations, before GoF): SRP, OCP, LSP, ISP, DIP, each with an in-depth Learn tab, a "Violation vs fix" comparison and a quiz, plus a "Spot the violation" challenge and a SOLID × patterns matrix.
 - **Gang of Four**: all 23 classic patterns.
 - **Architectural**: MVC, MVP, MVVM, Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository.
@@ -50,7 +51,10 @@ js/without/*.js         "Without the pattern" comparisons (+ diagrams.js for the
 js/compare.js           Side-by-side change-request component
 js/theory.js            Overview texts, timelines, SOLID matrix, SOLID challenge
 js/help.js              Help sections (#/help/<id>), About page and app version
-js/figures.js           "The big picture" SVG figures for the architectural patterns
+js/figures.js           Clickable SVG figures ("The big picture" for architecture, notation and examples for UML)
+js/umlkit.js            DPS.uk: UML shape helpers (classes, lifelines, states, nodes...) used by the figures
+js/build.js             The "Step by step" diagram builder tab
+js/uml/*.js             One file per UML diagram page (kind: 'diagram')
 js/glossary.js          Glossary terms: [[term]] and {{pattern}} links inside definitions
 icons/                  App icons
 ```
