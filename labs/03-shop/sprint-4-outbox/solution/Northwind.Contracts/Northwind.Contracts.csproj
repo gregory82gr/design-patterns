@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Integration messages shared between services. Records only: no behavior, no dependencies. -->
+</Project>

@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Generic resilience policies. No Northwind dependencies: could be a NuGet package (like Polly). -->
+</Project>

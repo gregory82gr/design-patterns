@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A separate service, like Inventory: contracts and transport only. -->
+  <ItemGroup>
+    <ProjectReference Include="../Northwind.Contracts/Northwind.Contracts.csproj" />
+    <ProjectReference Include="../Northwind.Messaging/Northwind.Messaging.csproj" />
+  </ItemGroup>
+</Project>
