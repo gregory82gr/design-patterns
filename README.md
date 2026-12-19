@@ -6,7 +6,7 @@ An installable, offline-ready web app that teaches design patterns with **intera
 - **Gang of Four**: all 23 classic patterns.
 - **Architectural**: MVC, MVP, MVVM, Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository.
 - **Microservices**: Saga (orchestration and choreography), API Gateway / BFF, Transactional Outbox, Inbox, Dead Letter Queue, Retry, Circuit Breaker, Timeout & Fallback, Bulkhead.
-- **Help & About** (`#/help`, with a context-sensitive **?** button in the top bar) and a cross-linked **Glossary** of about 100 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
+- **Help** (`#/help`, with a context-sensitive **?** button in the top bar), a separate **About** page with the creator (`#/about`), and a cross-linked **Glossary** of about 100 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
 
 Each pattern has three tabs:
 
@@ -49,7 +49,8 @@ js/principles/*.js      One file per SOLID principle
 js/without/*.js         "Without the pattern" comparisons (+ diagrams.js for their class diagrams)
 js/compare.js           Side-by-side change-request component
 js/theory.js            Overview texts, timelines, SOLID matrix, SOLID challenge
-js/help.js              Help & About sections (#/help/<id>) and app version
+js/help.js              Help sections (#/help/<id>), About page and app version
+js/figures.js           "The big picture" SVG figures for the architectural patterns
 js/glossary.js          Glossary terms: [[term]] and {{pattern}} links inside definitions
 icons/                  App icons
 ```

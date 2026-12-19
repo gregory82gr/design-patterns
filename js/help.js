@@ -1,7 +1,7 @@
-/* Help & About content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
+/* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.0', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.1', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -118,13 +118,51 @@ DPS.help = [
   <li>The app stores three things in your browser\u2019s local storage, and they never leave your device: your progress (<code>dps.progress.v1</code>), your theme (<code>dps.theme</code>) and the lab speed (<code>dps.speed</code>).</li>
   <li>You can erase your progress with the button under <a href="#/help/quiz">Quizzes and progress</a>, or remove everything by clearing this site\u2019s data in your browser settings.</li>
   <li>The site is hosted on GitHub Pages, which, like any web server, sees the technical details of each request (such as the IP address) to deliver the pages.</li>
-</ul>` },
+</ul>` }
+];
 
-  { id: 'about', icon: '\u2139', title: 'About the app', html: `
+/* About page (#/about): the app, its creator and its sources. The creator card and the
+   books list are filled in by app.js from DPS.appInfo and DPS.authorBooks. */
+DPS.authorBooks = [
+  { title: 'From Grid to Core', sub: 'How a Nuclear Power Plant Works, for the Engineer Who Has Never Seen One', slug: 'nexus-1' },
+  { title: 'From Flood to Cause', slug: 'fromfloodtocause' },
+  { title: 'From Trial to Policy', slug: 'Q-Learning' },
+  { title: 'From Entity to Context', slug: 'fromentitytocontext' },
+  { title: 'From Schema to System', slug: 'schematosystem' },
+  { title: 'From Queue to Core', sub: 'Birth-Death Processes and the Stochastic Foundations of Reactor Kinetics', slug: 'fromqueuetocore' },
+  { title: 'From Context to Flow', slug: 'fromcontexttoflow' },
+  { title: 'From Domain to Twin', slug: 'fromdomaintotwin' },
+  { title: 'From Table to Twin', slug: 'fromtabletotwin' },
+  { title: 'From Flow to Services', slug: 'fromflowtoservices' },
+  { title: 'From Flow to Proof', slug: 'fromflowtoproof' },
+  { title: 'From Core to Contract', slug: 'fromcoretocontract' },
+  { title: 'From Blueprint to Core', slug: 'fromblueprinttocore' },
+  { title: 'From Certainty to Calibration', slug: 'fromcertaintytocalibration' },
+  { title: 'From Services to Runtime', slug: 'fromservicestoruntime' },
+  { title: 'From Runtime to Distribution, Volume I', slug: 'fromruntimetodistribution-volumei' },
+  { title: 'From Runtime to Distribution, Volume II', slug: 'fromruntimetodistribution-volumeii' },
+  { title: 'From Runtime to Distribution, Volume III', slug: 'fromruntimetodistribution-volumeiii' },
+  { title: 'From Contract to Container', slug: 'fromcontracttocontainer1' },
+  { title: 'From File to Framework', slug: 'fromfiletoframework' },
+  { title: 'From Core to Quantum', slug: 'fromcoretoquantum' },
+  { title: 'From Stochastic Chaos to Deterministic Certainty', slug: 'fromstochasticchaostodeterministiccertainty' }
+];
+
+DPS.about = `
 <p><b>Design Patterns School</b> is a free, open-source learning app. Its goal is to teach patterns in depth: not only what the code looks like, but the problem behind it, the principles it applies, when it is the wrong choice, and how it behaves when you run it.</p>
-<h3>What\u2019s inside</h3>
+<h2>Who it is for</h2>
+<p>For developers who know C# (or another object-oriented language) and want to understand design properly: why a pattern exists, which principle it applies and when it is the wrong choice. You need only a browser; nothing to install.</p>
+<h2>What\u2019s inside</h2>
 <ul class="about-stats" data-stats></ul>
-<h3>Sources and further reading</h3>
+<h2>How it teaches</h2>
+<ul>
+  <li><b>Principles first.</b> The SOLID section comes before the patterns, and every pattern page shows which principles it applies.</li>
+  <li><b>Problem before solution.</b> Each pattern has a \u201CWithout the pattern\u201D tab: the naive code, the change requests that break it, and an honest case where the simpler code wins.</li>
+  <li><b>Many diagrams.</b> The canonical UML, a real-world UML, big-picture figures for the architectures, and an animated lab where the diagram, the objects and the C# code move together step by step.</li>
+  <li><b>Modern C#.</b> Every example targets .NET 8 or later and uses the libraries you meet at work (ASP.NET Core, EF Core, Polly, MediatR, YARP).</li>
+  <li><b>Check yourself.</b> A quiz on every page and a \u201CWhich pattern fits?\u201D challenge in each section.</li>
+</ul>
+<h2>Sources and further reading</h2>
 <ul>
   <li>E. Gamma, R. Helm, R. Johnson, J. Vlissides, <em>Design Patterns: Elements of Reusable Object-Oriented Software</em> (1994).</li>
   <li>R. C. Martin, <em>Agile Software Development: Principles, Patterns, and Practices</em> (2002) and <em>Clean Architecture</em> (2017).</li>
@@ -132,12 +170,13 @@ DPS.help = [
   <li>M. T. Nygard, <em>Release It!</em> (2007, 2nd ed. 2018); C. Richardson, <em>Microservices Patterns</em> (2018).</li>
   <li>Microsoft Learn: .NET architecture guides and the documentation of ASP.NET Core, EF Core, Polly and YARP.</li>
 </ul>
-<h3>Technical details</h3>
+<h2>Technical details</h2>
 <ul>
   <li>A static web app in plain JavaScript, HTML and CSS, with no frameworks, no build step and no external services. Diagrams are drawn as SVG in the browser.</li>
   <li>The C# examples target .NET 8 or later and use current APIs (records, primary constructors, minimal APIs, Polly v8).</li>
   <li>Installable and offline-capable (service worker), hosted on GitHub Pages.</li>
   <li>Released under the MIT licence. <a data-repo target="_blank" rel="noopener">Source code on GitHub \u2192</a></li>
 </ul>
-<p class="muted small" data-version></p>` }
-];
+<h2>Licence</h2>
+<p>The code is published under the MIT licence. You may use and share it; please keep the copyright line.</p>
+<p class="muted small" data-version></p>`;

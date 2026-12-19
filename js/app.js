@@ -72,7 +72,8 @@
       sidebar.append(d);
     }
     sidebar.append(h('div', { class: 'side-guide' },
-      h('a', { class: 'side-link' + (route.view === 'help' ? ' active' : ''), href: '#/help' }, 'Help & About'),
+      h('a', { class: 'side-link' + (route.view === 'help' ? ' active' : ''), href: '#/help' }, 'Help'),
+      h('a', { class: 'side-link' + (route.view === 'about' ? ' active' : ''), href: '#/about' }, 'About'),
       h('a', { class: 'side-link' + (route.view === 'glossary' ? ' active' : ''), href: '#/glossary' }, 'Glossary')));
   }
 
@@ -81,6 +82,7 @@
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (!parts.length) return { view: 'home' };
     if (parts[0] === 'help') return { view: 'help', anchor: parts[1] || null };
+    if (parts[0] === 'about') return { view: 'about' };
     if (parts[0] === 'glossary') return { view: 'glossary', anchor: parts[1] ? decodeURIComponent(parts[1]) : null };
     const sec = DPS.sections.find(s => s.id === parts[0]);
     if (!sec) return { view: 'home' };
@@ -108,6 +110,7 @@
     else if (r.view === 'section') viewSection(DPS.sections.find(s => s.id === r.section));
     else if (r.view === 'challenge') viewChallenge(r.section);
     else if (r.view === 'help') viewHelp();
+    else if (r.view === 'about') viewAbout();
     else if (r.view === 'glossary') viewGlossary();
     else viewPattern(DPS.patterns[r.pattern], r.tab);
     main.focus({ preventScroll: true });
@@ -128,7 +131,7 @@
         h('div', { class: 'hero-actions' },
           h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/solid' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with the SOLID foundations'),
           h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?')),
-        h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ' or browse the ', h('a', { href: '#/glossary' }, 'glossary'), '.')),
+        h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -259,6 +262,7 @@
     if (r.view === 'pattern') return r.tab === 'lab' ? 'lab' : r.tab === 'without' ? 'without' : r.tab === 'quiz' ? 'quiz' : 'learn';
     if (r.view === 'section' || r.view === 'challenge') return 'organise';
     if (r.view === 'glossary') return 'glossary';
+    if (r.view === 'about') return 'privacy';
     return 'start';
   }
   $('#helpBtn').addEventListener('click', () => {
@@ -267,11 +271,10 @@
   });
 
   function viewHelp() {
-    const totals = DPS.sections.map(sec => [sec, sectionStats(sec).available]);
     main.append(
-      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'Help & About')),
-      h('header', { class: 'pattern-head' }, h('h1', null, 'Help & About'),
-        h('p', { class: 'lead' }, 'How to get the most out of the app, what every part of a pattern page does, and what is behind it.')),
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'Help')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'Help'),
+        h('p', { class: 'lead' }, 'How to get the most out of the app and what every part of a pattern page does. Who made it and why is on the ', h('a', { href: '#/about' }, 'About'), ' page.')),
       h('nav', { class: 'panel help-toc', 'aria-label': 'Help contents' },
         h('ol', null, ...DPS.help.map(s => h('li', null, h('a', { href: '#/help/' + s.id }, h('span', { class: 'toc-ico', 'aria-hidden': 'true' }, s.icon), s.title))))),
       ...DPS.help.map(s => {
@@ -290,19 +293,42 @@
           } }, 'Reset my progress');
           rs.replaceWith(h('div', { class: 'btn-row' }, b));
         }
-        const st = sec.querySelector('[data-stats]');
-        if (st) {
-          const n = totals.reduce((a, [, c]) => a + c, 0);
-          st.append(...totals.map(([sec, c]) => h('li', null, h('a', { href: '#/' + sec.id }, h('b', null, String(c)), ' ' + sec.title))),
-            h('li', null, h('b', null, String(n)), ' pages, each with Learn, an interactive lab and a quiz'),
-            h('li', null, h('a', { href: '#/glossary' }, h('b', null, String(DPS.glossary.length)), ' glossary terms')));
-        }
-        const rp = sec.querySelector('[data-repo]');
-        if (rp) rp.href = DPS.appInfo.repo;
-        const v = sec.querySelector('[data-version]');
-        if (v) v.textContent = `Version ${DPS.appInfo.version} \u00B7 ${DPS.appInfo.updated}`;
         return sec;
       }));
+  }
+
+  function viewAbout() {
+    const I = DPS.appInfo;
+    const totals = DPS.sections.map(sec => [sec, sectionStats(sec).available]);
+    const initials = I.author.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    const body = h('section', { class: 'panel prose about-body', html: DPS.about });
+    const st = body.querySelector('[data-stats]');
+    if (st) {
+      const n = totals.reduce((a, [, c]) => a + c, 0);
+      st.append(...totals.map(([sec, c]) => h('li', null, h('a', { href: '#/' + sec.id }, h('b', null, String(c)), ' ' + sec.title))),
+        h('li', null, h('b', null, String(n)), ' pages, each with Learn, an interactive lab and a quiz'),
+        h('li', null, h('a', { href: '#/glossary' }, h('b', null, String(DPS.glossary.length)), ' glossary terms')));
+    }
+    body.querySelectorAll('[data-repo]').forEach(a => { a.href = I.repo; });
+    const v = body.querySelector('[data-version]');
+    if (v) v.textContent = `Version ${I.version} \u00B7 ${I.updated}`;
+    const books = DPS.authorBooks || [];
+    main.append(
+      h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'About')),
+      h('header', { class: 'pattern-head' }, h('h1', null, 'About Design Patterns School'),
+        h('p', { class: 'lead' }, 'A free course in design patterns, from SOLID to microservices, with modern C# and diagrams you can run step by step.')),
+      h('section', { class: 'panel creator' },
+        h('span', { class: 'creator-mark', 'aria-hidden': 'true' }, initials),
+        h('div', null, h('p', { class: 'eyebrow' }, 'Created by'), h('p', { class: 'creator-name' }, I.author),
+          h('p', { class: 'creator-note muted' }, 'Author and creator of Design Patterns School: the lessons, the C# examples, the diagrams and the app.'))),
+      books.length ? h('section', { class: 'panel prose', id: 'books' },
+        h('h2', null, 'Books by the author'),
+        h('p', null, `${I.author} also writes books for engineers, on subjects from software systems to nuclear power. They are published on Leanpub, where you can read a free sample of each.`),
+        h('ul', { class: 'books' }, ...books.map(b => h('li', null, h('a', { href: 'https://leanpub.com/' + b.slug, target: '_blank', rel: 'noopener' },
+          h('span', { class: 'book-title' }, b.title), b.sub ? h('span', { class: 'book-sub' }, b.sub) : null)))),
+        h('p', null, h('a', { class: 'btn', href: I.authorPage, target: '_blank', rel: 'noopener' }, `All ${books.length} books on Leanpub`))) : null,
+      body,
+      h('footer', { class: 'about-foot muted small' }, `Design Patterns School \u00B7 Created by ${I.author} \u00B7 \u00A9 2026`));
   }
 
   const glossName = id => { const t = DPS.glossary.find(x => x.id === id); return t ? t.term : id; };
@@ -411,6 +437,7 @@
           h('h3', null, p.kind === 'principle' ? 'How to apply it' : 'How it works'),
           h('ol', { class: 'how' }, ...I.how.map(x => h('li', null, x))),
           h('div', { class: 'chips principles' }, h('span', { class: 'muted small-label' }, 'Builds on:'), ...I.principles.map(x => h('span', { class: 'chip' }, x)))) : null,
+        DPS.renderFigures ? DPS.renderFigures(p.id) : null,
         p.principle ? principlePanel(p) : null,
         p.kind === 'principle' ? principleLearn(p) : null,
         p.kind === 'principle' ? null : h('h2', { class: 'example-title' }, h('span', { class: 'eyebrow' }, 'Real-world example'), h('br'), L.exampleTitle || 'In practice'),
