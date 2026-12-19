@@ -27,6 +27,6 @@ dotnet test Cafe.Spec    # red until you finish the sprint
 | --- | --- | --- | --- |
 | [01-cafe](01-cafe) Brew & Byte | Junior | 5 | SRP, DIP, Strategy, Decorator, Observer, Factory Method |
 | [02-quill](02-quill) Quill editor | Intermediate | 5 | Composite, Visitor, Iterator, Command, Memento, Prototype |
-| 03-shop Northwind e-shop | Advanced | 6 (coming) | Clean Architecture, aggregates, CQRS, Outbox, Saga, Circuit Breaker |
+| [03-shop](03-shop) Northwind e-shop | Advanced | 6 | Clean Architecture, aggregates, CQRS, Outbox, Saga, Circuit Breaker |
 
 Requirements: .NET 8 SDK or later. `Directory.Build.props` in this folder sets the target framework and nullable reference types for every lab.

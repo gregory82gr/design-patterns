@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Northwind.Application/Northwind.Application.csproj" />
+  </ItemGroup>
+</Project>

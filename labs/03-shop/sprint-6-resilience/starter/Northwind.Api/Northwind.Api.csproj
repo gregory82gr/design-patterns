@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The composition root: the only project that knows every other one. -->
+  <ItemGroup>
+    <ProjectReference Include="../Northwind.Infrastructure/Northwind.Infrastructure.csproj" />
+    <ProjectReference Include="../Northwind.Inventory/Northwind.Inventory.csproj" />
+    <ProjectReference Include="../Northwind.Payments/Northwind.Payments.csproj" />
+  </ItemGroup>
+</Project>

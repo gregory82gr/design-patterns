@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Transport only. Knows envelopes, not business messages. -->
+</Project>
