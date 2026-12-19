@@ -135,9 +135,9 @@ public sealed class Order(IPayments payments)
       ]
     },
     quiz: [
-      { q: 'How is a transition label structured?', options: ['state / event', 'event [guard] / effect', '[effect] event', 'guard : event'], answer: 1, explain: 'Trigger, optional guard in brackets, optional effect after a slash.' },
-      { q: 'What does "entry / StartTimer()" inside a state mean?', options: ['StartTimer runs every time the state is entered', 'StartTimer is a state', 'StartTimer runs on exit', 'It is a comment'], answer: 0, explain: 'entry behavior runs on every entry.' },
-      { q: 'Which is a good state name?', options: ['SendEmail', 'Waiting for payment', 'Calculate total', 'Click'], answer: 1, explain: 'States are situations that last; actions are activities.' },
+      { q: 'How is a transition label structured?', options: ['state / event [effect]', 'event [guard] / effect', '[effect] event / guard', 'guard : event / state'], answer: 1, explain: 'Trigger, optional guard in brackets, optional effect after a slash.' },
+      { q: 'What does "entry / StartTimer()" inside a state mean?', options: ['StartTimer runs every time the state is entered', 'StartTimer runs once, when the object is created', 'StartTimer runs when the state is left', 'StartTimer runs while the state is active, in a loop'], answer: 0, explain: 'entry behavior runs on every entry.' },
+      { q: 'Which is a good state name?', options: ['SendEmail', 'Waiting for payment', 'Calculate the order total', 'Click'], answer: 1, explain: 'States are situations that last; actions are activities.' },
       { q: 'Which design pattern implements a state machine with one class per state?', options: ['Strategy', 'State', 'Builder', 'Proxy'], answer: 1, explain: 'The State pattern.' },
       { q: 'Who invented statecharts, the basis of UML state machines?', options: ['David Harel', 'Grady Booch', 'Martin Fowler', 'Kent Beck'], answer: 0, explain: 'Harel, 1987.' }
     ]

@@ -116,8 +116,8 @@ builder.Services.AddScoped<IStock, StockService>(); // @a3`;
     },
     quiz: [
       { q: 'What does the "lollipop" (ball) on a component mean?', options: ['A required interface', 'A provided interface', 'A port', 'A database'], answer: 1, explain: 'The ball is offered; the socket is needed.' },
-      { q: 'An assembly connector shows\u2026', options: ['Inheritance', 'A provided interface plugged into a matching required interface', 'A network cable', 'A loop'], answer: 1, explain: 'Ball in socket.' },
-      { q: 'In .NET, what typically performs the assembly at runtime?', options: ['The garbage collector', 'The dependency injection container', 'LINQ', 'The JIT'], answer: 1, explain: 'DI registrations connect interfaces to implementations.' },
+      { q: 'An assembly connector shows\u2026', options: ['A component that inherits behavior from another', 'A provided interface plugged into a required one', 'A port that exposes an internal part', 'A deployment link between two components'], answer: 1, explain: 'Ball in socket.' },
+      { q: 'In .NET, what typically performs the assembly at runtime?', options: ['The compiler, while linking assemblies', 'The dependency injection container', 'The garbage collector, on first use', 'The JIT compiler, per method'], answer: 1, explain: 'DI registrations connect interfaces to implementations.' },
       { q: 'What should a component expose?', options: ['All its classes', 'Only its interfaces', 'Its database schema', 'Nothing'], answer: 1, explain: 'A component is a black box behind its interfaces.' },
       { q: 'Which principle does the component diagram make most visible?', options: ['Dependency Inversion', 'Liskov Substitution', 'YAGNI', 'DRY'], answer: 0, explain: 'Components depend on interfaces, never directly on each other.' }
     ]

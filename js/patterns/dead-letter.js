@@ -240,10 +240,10 @@ consumer.ReceivedAsync += async (_, ea) => // @recv
       }
     },
     quiz: [
-      { q: 'What is a poison message?', options: ['A message with malware', 'A message that fails every time it is processed', 'A duplicate message', 'A very large message'], answer: 1, explain: 'Retrying it can never succeed.' },
-      { q: 'What happens with \u201Crequeue on any error\u201D and a poison message?', options: ['It is dropped', 'It loops forever and can block messages behind it', 'It goes to the DLQ', 'It is fixed automatically'], answer: 1, explain: 'Head-of-line blocking plus wasted CPU and log noise.' },
-      { q: 'Which error should be dead-lettered immediately?', options: ['SQL deadlock', 'HTTP 503 from a dependency', 'Deserialization / validation error', 'Timeout'], answer: 2, explain: 'Permanent errors won\u2019t change on retry.' },
-      { q: 'What makes a DLQ useful rather than a data graveyard?', options: ['Bigger disks', 'Monitoring, alerting, failure reasons and a replay process', 'Deleting old messages', 'Encrypting it'], answer: 1, explain: 'Someone must notice, fix and replay.' },
+      { q: 'What is a poison message?', options: ['A message containing malware', 'A message that fails every time it is processed', 'A duplicate of an earlier message', 'A message that expired before it was read'], answer: 1, explain: 'Retrying it can never succeed.' },
+      { q: 'What happens with \u201Crequeue on any error\u201D and a poison message?', options: ['It is dropped after the first error', 'It loops forever and can block messages behind it', 'It goes to the DLQ at once', 'It is retried with backoff and finally succeeds'], answer: 1, explain: 'Head-of-line blocking plus wasted CPU and log noise.' },
+      { q: 'Which error should be dead-lettered immediately?', options: ['SQL deadlock', 'HTTP 503 from a downstream service', 'Deserialization / validation error', 'A timeout'], answer: 2, explain: 'Permanent errors won\u2019t change on retry.' },
+      { q: 'What makes a DLQ useful rather than a data graveyard?', options: ['Keeping messages forever', 'Monitoring, alerts, failure reasons and replay', 'Deleting the messages automatically after a week', 'Encrypting the messages'], answer: 1, explain: 'Someone must notice, fix and replay.' },
       { q: 'In RabbitMQ, how does a consumer send a message to the dead-letter exchange?', options: ['BasicAck', 'BasicNack with requeue: false', 'Closing the channel', 'Publishing to the same queue'], answer: 1, explain: 'Rejected messages without requeue go to the queue\u2019s DLX.' }
     ]
   });

@@ -117,11 +117,11 @@ builder.Services.AddScoped<IOrderRepository, EfOrderRepository>(); // @d4
       ]
     },
     quiz: [
-      { q: 'In .NET, a UML package most often corresponds to\u2026', options: ['A method', 'A project or a namespace', 'A NuGet license', 'A database table'], answer: 1, explain: 'Packages group elements: assemblies or namespaces.' },
-      { q: 'Which way does a dependency arrow between packages point?', options: ['From the used package to the user', 'From the package that needs to the package that is needed', 'Both ways', 'Upwards always'], answer: 1, explain: 'Tail = the user, head = what it needs.' },
-      { q: 'What does \u00ABimport\u00BB resemble in C#?', options: ['A using directive', 'Inheritance', 'A property', 'A lambda'], answer: 0, explain: 'It makes the target\u2019s public names available without qualification.' },
-      { q: 'Why are cycles between packages a problem?', options: ['They look bad', 'The packages can no longer be built, tested or released independently', 'UML cannot draw them', 'They slow down LINQ'], answer: 1, explain: 'A cycle fuses the packages into one unit. .NET refuses circular project references.' },
-      { q: 'Which tool can turn package rules into unit tests?', options: ['NetArchTest / ArchUnitNET', 'Swagger', 'Polly', 'Serilog'], answer: 0, explain: 'Architecture test libraries check dependencies between namespaces and assemblies.' }
+      { q: 'In .NET, a UML package most often corresponds to\u2026', options: ['A class with only static members', 'A project or a namespace', 'A folder of images and resources', 'A single source file'], answer: 1, explain: 'Packages group elements: assemblies or namespaces.' },
+      { q: 'Which way does a dependency arrow between packages point?', options: ['From the needed package to the one using it', 'From the package that needs to the one it needs', 'From the lower layer up to the higher layer', 'In both directions when the packages share types'], answer: 1, explain: 'Tail = the user, head = what it needs.' },
+      { q: 'What does \u00ABimport\u00BB resemble in C#?', options: ['A using directive', 'A project reference in the .csproj', 'Inheritance from a base class', 'An extension method'], answer: 0, explain: 'It makes the target\u2019s public names available without qualification.' },
+      { q: 'Why are cycles between packages a problem?', options: ['UML has no notation for circular dependencies', 'They can no longer be built, tested or released separately', 'They make the diagram too large to print', 'The compiler refuses namespaces that reference each other'], answer: 1, explain: 'A cycle fuses the packages into one unit. .NET refuses circular project references.' },
+      { q: 'Which tool can turn package rules into unit tests?', options: ['NetArchTest / ArchUnitNET', 'Roslyn analyzers with EditorConfig', 'Swagger / OpenAPI', 'Coverlet'], answer: 0, explain: 'Architecture test libraries check dependencies between namespaces and assemblies.' }
     ]
   });
 })();

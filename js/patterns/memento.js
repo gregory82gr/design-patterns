@@ -174,11 +174,11 @@ draft.Restore(history.Pop()!); // @client-restore`,
       }
     },
     quiz: [
-      { q: 'Who creates a memento?', options: ['The caretaker', 'The originator, from its own state', 'The client by copying fields', 'A static factory'], answer: 1, explain: 'Only the originator knows its internal state and how to capture it.' },
-      { q: 'What can the caretaker do with a memento?', options: ['Read and change its state', 'Store it and give it back; it cannot read its contents', 'Restore the originator by itself', 'Nothing'], answer: 1, explain: 'Opaqueness is what preserves encapsulation.' },
-      { q: 'Why copy the list when creating a snapshot?', options: ['For speed', 'Otherwise later edits to the original list would change the snapshot', 'C# requires it', 'To sort it'], answer: 1, explain: 'A snapshot that shares mutable state is not a snapshot.' },
-      { q: 'Memento vs Command for undo?', options: ['Memento stores the state before a change; Command stores how to reverse a change', 'They are the same', 'Command stores full snapshots', 'Memento executes operations'], answer: 0, explain: 'They are often combined: a command can keep a memento for its Undo.' },
-      { q: 'Which C# feature makes mementos easy and safe?', options: ['Immutable records (and immutable collections)', 'dynamic', 'goto', 'unsafe code'], answer: 0, explain: 'Immutable snapshots can be shared freely and never change after creation.' }
+      { q: 'Who creates a memento?', options: ['The caretaker', 'The originator, from its own state', 'The client by copying fields', 'The client, by copying the fields it can see'], answer: 1, explain: 'Only the originator knows its internal state and how to capture it.' },
+      { q: 'What can the caretaker do with a memento?', options: ['Read and change its saved state before restoring', 'Store it and give it back; it cannot read its contents', 'Restore the originator by itself', 'Merge two mementos into one'], answer: 1, explain: 'Opaqueness is what preserves encapsulation.' },
+      { q: 'Why copy the list when creating a snapshot?', options: ['To sort the snapshot', 'Otherwise later edits to the list would change the snapshot', 'To make the snapshot smaller than the original list', 'Because a snapshot must be smaller than the original'], answer: 1, explain: 'A snapshot that shares mutable state is not a snapshot.' },
+      { q: 'Memento vs Command for undo?', options: ['Memento stores the state before; Command stores how to reverse', 'Command stores the state before; Memento stores how to reverse', 'Memento runs operations; Command stores them', 'They store exactly the same data'], answer: 0, explain: 'They are often combined: a command can keep a memento for its Undo.' },
+      { q: 'Which C# feature makes mementos easy and safe?', options: ['Immutable records (and immutable collections)', 'dynamic objects with ExpandoObject', 'struct types with public mutable fields', 'static fields that hold the last state'], answer: 0, explain: 'Immutable snapshots can be shared freely and never change after creation.' }
     ]
   });
 })();

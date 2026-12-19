@@ -221,11 +221,11 @@ public OrderPage(OrderViewModel vm) { InitializeComponent(); BindingContext = vm
     },
     quiz: [
       { q: 'What does the view model know about the view?', options: ['Everything: it sets control values', 'Nothing: the view binds to it', 'Only the button names', 'Only the layout'], answer: 1, explain: 'Knowledge flows View \u2192 ViewModel \u2192 Model. The binding engine does the syncing.' },
-      { q: 'Which interface lets the binding engine know a property changed?', options: ['IDisposable', 'INotifyPropertyChanged', 'IEnumerable', 'ICloneable'], answer: 1, explain: 'The view model raises PropertyChanged; bindings listen and refresh the controls.' },
-      { q: 'How is a button\u2019s click handled in MVVM?', options: ['A Click event handler in code-behind', 'The button binds to an ICommand on the view model', 'The model handles it', 'The binding engine ignores it'], answer: 1, explain: 'Commands also provide CanExecute, which enables or disables the button.' },
+      { q: 'Which interface lets the binding engine know a property changed?', options: ['IObservable<T>', 'INotifyPropertyChanged', 'INotifyCollectionChanged only', 'IChangeTracking'], answer: 1, explain: 'The view model raises PropertyChanged; bindings listen and refresh the controls.' },
+      { q: 'How is a button\u2019s click handled in MVVM?', options: ['A Click handler in the code-behind file', 'The button binds to an ICommand on the view model', 'An event that the model subscribes to', 'A trigger in the model class that calls the view'], answer: 1, explain: 'Commands also provide CanExecute, which enables or disables the button.' },
       { q: 'A tablet layout needs a second label showing the total. What code changes?', options: ['Every event handler that updates totals', 'None: add a label bound to Total', 'The model', 'The command'], answer: 1, explain: 'Any number of controls can bind to the same property.' },
       { q: 'Which pattern is INotifyPropertyChanged an example of?', options: ['Observer', 'Singleton', 'Builder', 'Adapter'], answer: 0, explain: 'The view model is the subject; bindings are observers.' },
-      { q: 'What does [NotifyPropertyChangedFor(nameof(Total))] do in CommunityToolkit.Mvvm?', options: ['Makes Total read-only', 'Raises PropertyChanged for Total when the annotated property changes', 'Caches Total', 'Binds Total to the model'], answer: 1, explain: 'Derived properties need to be announced when their inputs change.' }
+      { q: 'What does [NotifyPropertyChangedFor(nameof(Total))] do in CommunityToolkit.Mvvm?', options: ['Makes Total read-only in the view', 'Raises PropertyChanged for Total when this one changes', 'Caches Total until this property changes', 'Binds Total to the same field in the model'], answer: 1, explain: 'Derived properties need to be announced when their inputs change.' }
     ]
   });
 })();

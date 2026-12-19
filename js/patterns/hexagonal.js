@@ -231,11 +231,11 @@ public sealed class FakeNotifier : INotifier { public List<string> Sent { get; }
       }
     },
     quiz: [
-      { q: 'What is a driving (primary) port?', options: ['An interface the core uses to reach a database', 'An interface through which the outside world drives the application, such as IBookRoom', 'A network port', 'A controller'], answer: 1, explain: 'Driving adapters call driving ports; the core implements them.' },
-      { q: 'What is a driven (secondary) port?', options: ['An interface the core needs and an adapter implements, such as IRoomCalendar', 'A REST endpoint', 'The Slack API', 'A UI'], answer: 0, explain: 'The core calls driven ports; infrastructure adapters implement them.' },
+      { q: 'What is a driving (primary) port?', options: ['An interface the core uses to reach a database', 'An interface the outside uses to drive the core', 'An adapter that implements an interface of the core', 'The TCP port the application listens on'], answer: 1, explain: 'Driving adapters call driving ports; the core implements them.' },
+      { q: 'What is a driven (secondary) port?', options: ['An interface the core needs and an adapter implements', 'An interface the outside uses to call the core', 'A REST endpoint that the outside world uses to drive the core', 'A UI component that calls a use case'], answer: 0, explain: 'The core calls driven ports; infrastructure adapters implement them.' },
       { q: 'In Hexagonal Architecture, what is a unit test?', options: ['Something outside the architecture', 'Just another driving adapter', 'A driven port', 'Infrastructure'], answer: 1, explain: 'Cockburn\u2019s goal was that tests drive the app exactly like users and programs do.' },
-      { q: 'How does Hexagonal differ from Clean Architecture?', options: ['Opposite dependency rules', 'Hexagonal stresses inside/outside and the symmetry of driving and driven sides; Clean adds named inner rings', 'Hexagonal has no interfaces', 'Clean has no adapters'], answer: 1, explain: 'They share the dependency rule; the emphasis differs.' },
-      { q: 'Adding a Microsoft Teams bot as a new way to book rooms requires\u2026', options: ['Changing BookingService', 'A new driving adapter calling IBookRoom', 'A new database', 'A new driven port'], answer: 1, explain: 'New channels are new adapters on the driving side.' }
+      { q: 'How does Hexagonal differ from Clean Architecture?', options: ['Hexagonal points dependencies outward; Clean inward', 'Hexagonal stresses inside/outside; Clean names rings', 'Hexagonal has no interfaces; Clean has many', 'Clean has no adapters; Hexagonal has many'], answer: 1, explain: 'They share the dependency rule; the emphasis differs.' },
+      { q: 'Adding a Microsoft Teams bot as a new way to book rooms requires\u2026', options: ['A change in BookingService for Teams', 'A new driving adapter calling IBookRoom', 'A new driven port', 'A new driven adapter'], answer: 1, explain: 'New channels are new adapters on the driving side.' }
     ]
   });
 })();

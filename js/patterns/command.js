@@ -217,11 +217,11 @@ manager.Redo();   // Ctrl+Y // @client-redo`,
       }
     },
     quiz: [
-      { q: 'What does the invoker know about a command?', options: ['Everything about the receiver', 'Only that it has Execute() (and Undo())', 'The command\u2019s concrete class', 'The command\u2019s private fields'], answer: 1, explain: 'That is the decoupling: the toolbar can trigger any command.' },
-      { q: 'Why does UppercaseCommand save _before?', options: ['For logging only', 'Because uppercase is not reversible from the result alone; undo needs the original', 'To speed up Execute', 'It doesn\u2019t need it'], answer: 1, explain: 'Commands save whatever they need to reverse their own effect.' },
+      { q: 'What does the invoker know about a command?', options: ['The receiver and the methods it will call', 'Only that it has Execute() (and Undo())', 'The command\'s concrete class', 'The parameters of each command'], answer: 1, explain: 'That is the decoupling: the toolbar can trigger any command.' },
+      { q: 'Why does UppercaseCommand save _before?', options: ['To log the text before the change', 'Uppercase can\'t be reversed from the result alone', 'To make Execute faster when it runs a second time', 'Because every command must store state'], answer: 1, explain: 'Commands save whatever they need to reverse their own effect.' },
       { q: 'What happens to the redo stack when a new command is executed?', options: ['Nothing', 'It is cleared', 'It is executed', 'It is merged with undo'], answer: 1, explain: 'A new action creates a new timeline; the old redo history no longer applies.' },
-      { q: 'Which .NET interface is a direct Command pattern application?', options: ['System.Windows.Input.ICommand', 'IDisposable', 'IEquatable<T>', 'IFormattable'], answer: 0, explain: 'Buttons bind to ICommand; the view model supplies Execute and CanExecute.' },
-      { q: 'Command vs Strategy?', options: ['Same thing', 'A command represents a request to perform (often stored/queued/undone); a strategy is an interchangeable algorithm used by a context', 'Strategy supports undo', 'Command must be a singleton'], answer: 1, explain: 'Both are objects with a method, but their roles differ.' }
+      { q: 'Which .NET interface is a direct Command pattern application?', options: ['System.Windows.Input.ICommand', 'IDisposable', 'System.IObservable<T>', 'System.IAsyncDisposable'], answer: 0, explain: 'Buttons bind to ICommand; the view model supplies Execute and CanExecute.' },
+      { q: 'Command vs Strategy?', options: ['A strategy can be undone; a command cannot be undone', 'A command is a request (queued, undone); a strategy an algorithm', 'A command is chosen by the context; a strategy by the invoker', 'They differ only in naming and folder structure'], answer: 1, explain: 'Both are objects with a method, but their roles differ.' }
     ]
   });
 })();

@@ -205,10 +205,10 @@ public sealed class Order // @context
       }
     },
     quiz: [
-      { q: 'In the State pattern, where is the rule "a shipped order cannot be cancelled"?', options: ['In Order.Cancel with a switch', 'In ShippedState (by not allowing Cancel)', 'In the client', 'In a database trigger'], answer: 1, explain: 'Each state class owns the rules for that state.' },
+      { q: 'In the State pattern, where is the rule "a shipped order cannot be cancelled"?', options: ['In Order.Cancel, with a switch on status', 'In ShippedState (by not allowing Cancel)', 'In the client, before calling Cancel', 'In the base OrderState class'], answer: 1, explain: 'Each state class owns the rules for that state.' },
       { q: 'What does a transition look like in code?', options: ['Changing an enum and re-running switches', 'Replacing the context\u2019s current state object', 'Creating a new context', 'Throwing an exception'], answer: 1, explain: 'TransitionTo(next) swaps the reference; behavior changes with it.' },
-      { q: 'State vs Strategy?', options: ['Strategies are chosen by the client and are independent; states know their successors and change themselves', 'They are unrelated', 'State is always a singleton', 'Strategy changes at runtime, State never does'], answer: 0, explain: 'Same structure, different intent and dynamics.' },
-      { q: 'Adding a "Returned" state reachable from Delivered means\u2026', options: ['Editing every method\u2019s switch', 'A new ReturnedState class and an override of a Return event in DeliveredState', 'Changing the Order constructor', 'Nothing'], answer: 1, explain: 'Changes stay local to the states involved.' },
+      { q: 'State vs Strategy?', options: ['Strategies are chosen by the client; states pick their successors', 'States are chosen by the client; strategies pick their successors', 'A state is always a singleton; a strategy never is', 'Strategy changes at runtime; State never does'], answer: 0, explain: 'Same structure, different intent and dynamics.' },
+      { q: 'Adding a "Returned" state reachable from Delivered means\u2026', options: ['A new case in the switch of every Order method', 'A ReturnedState class and a Return override in DeliveredState', 'A new flag on the Order class', 'A new ReturnedState class and no other change anywhere'], answer: 1, explain: 'Changes stay local to the states involved.' },
       { q: 'Which library builds state machines declaratively in .NET?', options: ['Stateless', 'Newtonsoft.Json', 'Dapper', 'Polly'], answer: 0, explain: 'Stateless lets you configure states, triggers and permitted transitions as data.' }
     ]
   });

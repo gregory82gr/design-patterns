@@ -46,7 +46,7 @@
       ],
       whenUse: [
         'A class contains a workflow that needs an object, but subclasses should choose its concrete type.',
-        'You are building a framework or library and want users to extend it by subclassing (e.g. "override CreateX to customise").',
+        'You are building a framework or library and want users to extend it by subclassing (e.g. "override CreateX to customize").',
         'You want to keep construction details out of the code that uses the object.'
       ],
       whenNot: [
@@ -190,9 +190,9 @@ service.Notify("${st.to}", "${st.message.replace(/"/g, '\\"')}"); // @clientcall
     },
     quiz: [
       { q: 'What is the "factory method" in this example?', options: ['Notify()', 'CreateNotification()', 'Deliver()', 'The constructor of EmailService'], answer: 1, explain: 'CreateNotification is the overridable method that decides which product is created.' },
-      { q: 'Where does the shared business workflow live?', options: ['In every concrete product', 'In the abstract creator (NotificationService)', 'In the client', 'In INotification'], answer: 1, explain: 'The creator holds the logic that uses the product; subclasses only supply the product.' },
-      { q: 'Factory Method vs Abstract Factory?', options: ['Same thing', 'Factory Method creates one product via inheritance; Abstract Factory creates families of related products via composition', 'Abstract Factory uses inheritance only', 'Factory Method requires DI'], answer: 1, explain: 'Abstract Factory is an object with several creation methods for a family (e.g. Button + Checkbox for one theme).' },
-      { q: 'Adding a Slack channel with this design means\u2026', options: ['Editing Notify() with a new if', 'Adding SlackNotification and SlackService classes', 'Changing INotification', 'Changing every existing creator'], answer: 1, explain: 'Open/Closed: extend with new classes; existing code stays untouched.' },
+      { q: 'Where does the shared business workflow live?', options: ['In every concrete product', 'In the abstract creator (NotificationService)', 'In the client that creates and calls Notify', 'In the INotification interface'], answer: 1, explain: 'The creator holds the logic that uses the product; subclasses only supply the product.' },
+      { q: 'Factory Method vs Abstract Factory?', options: ['FM: a family via an object; AF: one product via a subclass', 'FM: one product via a subclass; AF: a family via an object', 'FM needs DI; AF works without it', 'AF is a static method; FM is an instance method'], answer: 1, explain: 'Abstract Factory is an object with several creation methods for a family (e.g. Button + Checkbox for one theme).' },
+      { q: 'Adding a Slack channel with this design means\u2026', options: ['Editing Notify() to add a new branch for Slack', 'Adding SlackNotification and SlackService classes', 'Changing the INotification interface', 'Editing every existing creator'], answer: 1, explain: 'Open/Closed: extend with new classes; existing code stays untouched.' },
       { q: 'In a typical ASP.NET Core app, a lighter alternative is often\u2026', options: ['A Singleton', 'Injecting INotification or a factory delegate through DI', 'Reflection with Activator.CreateInstance everywhere', 'A static global variable'], answer: 1, explain: 'DI already decouples construction; use Factory Method when you need the inheritance-based extension point.' }
     ]
   });

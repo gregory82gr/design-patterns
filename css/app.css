@@ -321,6 +321,8 @@ input.input { width: 260px; max-width: 100%; }
 .narration { min-height: 3.2em; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); font-size: .97rem; }
 
 .diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fit-toggle { display: none; float: right; margin: -4px 0 6px; font: inherit; font-size: .78rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--text); cursor: pointer; }
+.fit-toggle + .diagram-scroll { clear: both; }
 .diagram { width: 100%; height: auto; display: block; min-width: 560px; font-family: var(--font); }
 .diagram.runtime { min-width: 520px; }
 @media (max-width: 700px) {
@@ -328,6 +330,10 @@ input.input { width: 260px; max-width: 100%; }
   .diagram.uml.principle { min-width: 600px; }
   .diagram.runtime { min-width: 600px; }
   .diagram-scroll::after { content: "\2194  swipe to see the whole diagram"; display: block; position: sticky; left: 0; font-size: .75rem; color: var(--muted); padding-top: 6px; }
+  .fit-toggle { display: inline-flex; }
+  .diagram-scroll.fit .diagram { min-width: 0 !important; }
+  .diagram-scroll.fit::after { content: "Tap \2194  Actual size to read small labels"; }
+  .tabs.more { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
   .panel { padding: 14px; }
 }
 .legend { font-size: .78rem; color: var(--muted); }

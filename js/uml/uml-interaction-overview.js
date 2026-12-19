@@ -116,8 +116,8 @@ public async Task<IResult> CheckoutAsync(HttpContext http, Cart cart) // @start
     },
     quiz: [
       { q: 'Which notation does an interaction overview diagram borrow for its flow?', options: ['Class diagram', 'Activity diagram', 'Deployment diagram', 'Use case diagram'], answer: 1, explain: 'Initial node, decisions, forks and final node come from activity diagrams.' },
-      { q: 'What does a "ref" frame mean?', options: ['A reference to another interaction drawn elsewhere', 'A database reference', 'A C# ref parameter', 'A required interface'], answer: 0, explain: 'It is an interaction use.' },
-      { q: 'When is it most useful?', options: ['When one scenario is too big for a single sequence diagram', 'For listing classes', 'For deployment', 'For a single method call'], answer: 0, explain: 'It ties several interactions together.' }
+      { q: 'What does a "ref" frame mean?', options: ['A reference to an interaction drawn elsewhere', 'A reference to a shared database table', 'A C# ref parameter passed between nodes', 'A required interface of a component'], answer: 0, explain: 'It is an interaction use.' },
+      { q: 'When is it most useful?', options: ['When one scenario is too big for one sequence diagram', 'When you need to show the classes and their fields', 'When you need exact timings of state changes', 'When the scenario has only one message'], answer: 0, explain: 'It ties several interactions together.' }
     ]
   });
 })();

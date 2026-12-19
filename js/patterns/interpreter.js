@@ -202,11 +202,11 @@ bool discount = (bool)rule.Interpret(ctx); // @client-run`,
       }
     },
     quiz: [
-      { q: 'What does the Interpreter pattern represent as objects?', options: ['Threads', 'Sentences of a small language, as a tree of grammar-rule objects', 'Database rows', 'HTTP requests'], answer: 1, explain: 'Each grammar rule is a class; a sentence is a tree (AST) of instances.' },
-      { q: 'What is the difference between terminal and nonterminal expressions?', options: ['Terminals are leaves (constants, variables); nonterminals combine child expressions', 'Terminals end the program', 'Nonterminals cannot be evaluated', 'There is no difference'], answer: 0, explain: 'Var and Const are leaves; And, Or and GreaterThan have children.' },
+      { q: 'What does the Interpreter pattern represent as objects?', options: ['The tokens produced by a lexer, as a list', 'Sentences of a small language, as a tree', 'The steps of a workflow, as a queue of commands', 'The states of a parser, as a table'], answer: 1, explain: 'Each grammar rule is a class; a sentence is a tree (AST) of instances.' },
+      { q: 'What is the difference between terminal and nonterminal expressions?', options: ['Terminals are leaves; nonterminals combine children', 'Terminals end the program; nonterminals continue it', 'Nonterminals are leaves; terminals combine children', 'Only terminals can be evaluated'], answer: 0, explain: 'Var and Const are leaves; And, Or and GreaterThan have children.' },
       { q: 'Which pattern is Interpreter structurally closest to?', options: ['Singleton', 'Composite', 'Adapter', 'Builder'], answer: 1, explain: 'An AST is a composite: nonterminals contain child expressions with the same interface.' },
-      { q: 'Does the GoF Interpreter pattern describe how to parse text?', options: ['Yes, in detail', 'No, it starts once the tree exists; parsing is a separate concern', 'Only for XML', 'Only with regex'], answer: 1, explain: 'Building the tree (parsing) is outside the pattern.' },
-      { q: 'How does .NET make expression trees fast?', options: ['It caches strings', 'Expression.Compile() turns the tree into an executable delegate', 'It uses threads', 'It cannot'], answer: 1, explain: 'Compiling avoids walking the tree on every evaluation.' }
+      { q: 'Does the GoF Interpreter pattern describe how to parse text?', options: ['Yes; parsing is its main step', 'No; it starts once the tree exists', 'Only for XML-based languages', 'Only with regular expressions'], answer: 1, explain: 'Building the tree (parsing) is outside the pattern.' },
+      { q: 'How does .NET make expression trees fast?', options: ['It caches the tree as a string', 'Expression.Compile() turns the tree into a delegate', 'It interprets each node in parallel on the thread pool', 'It converts the tree to SQL and runs it'], answer: 1, explain: 'Compiling avoids walking the tree on every evaluation.' }
     ]
   });
 })();

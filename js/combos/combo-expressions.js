@@ -212,12 +212,12 @@ public sealed class ConstantFolder : IExprVisitor<Expr> // @fold
       ]
     },
     quiz: [
-      { q: 'Why is every Interpreter also a Composite?', options: ['Because it uses inheritance', 'Because grammar rules contain other rules, so programs are trees', 'Because it is a GoF requirement', 'It isn\u2019t'], answer: 1, explain: 'Nonterminal expressions hold expressions: a recursive tree.' },
+      { q: 'Why is every Interpreter also a Composite?', options: ['Both patterns rely on inheritance', 'Grammar rules contain rules, so programs are trees', 'The GoF book defines them as one pattern in two parts', 'Both use a visitor to evaluate'], answer: 1, explain: 'Nonterminal expressions hold expressions: a recursive tree.' },
       { q: 'Which operation stays in the node classes in this design?', options: ['Printing', 'Evaluation', 'SQL translation', 'Optimization'], answer: 1, explain: 'Eval is the meaning of each rule; other operations go to visitors.' },
       { q: 'What does ConstantFolder return for Mul(Num 50, Num 2)?', options: ['The same Mul', 'Num(100)', 'A string', 'null'], answer: 1, explain: 'It rewrites the subtree into one literal.' },
-      { q: 'Which .NET API is this compound?', code: 'Expression<Func<Order, bool>> f = o => o.Total > 100;\nvar sql = new MySqlTranslator().Visit(f.Body);', options: ['System.Linq.Expressions with an ExpressionVisitor', 'HttpClient', 'Dependency injection', 'Channels'], answer: 0, explain: 'An expression tree (Composite + Interpreter) translated by a visitor.' },
-      { q: 'Why split NumExpr and BoolExpr?', options: ['Speed', 'So the C# compiler rejects ill-formed rules like And(Num, Num)', 'Records require it', 'To avoid visitors'], answer: 1, explain: 'The type system enforces part of the grammar.' },
-      { q: 'Rules are evaluated 50,000 times per second. What should you do?', options: ['Add more visitors', 'Compile the tree once to a delegate and call that', 'Make nodes mutable', 'Use Singleton'], answer: 1, explain: 'Interpreting a tree each time is slow; compile it.' }
+      { q: 'Which .NET API is this compound?', code: 'Expression<Func<Order, bool>> f = o => o.Total > 100;\nvar sql = new MySqlTranslator().Visit(f.Body);', options: ['System.Linq.Expressions with an ExpressionVisitor', 'Regex with RegexOptions.Compiled and named groups', 'Roslyn\'s CSharpScript with a SyntaxWalker', 'JsonDocument and JsonElement'], answer: 0, explain: 'An expression tree (Composite + Interpreter) translated by a visitor.' },
+      { q: 'Why split NumExpr and BoolExpr?', options: ['So numbers and booleans evaluate faster', 'So the compiler rejects rules like And(Num, Num)', 'Because records cannot hold numbers and booleans together', 'So each type gets its own visitor'], answer: 1, explain: 'The type system enforces part of the grammar.' },
+      { q: 'Rules are evaluated 50,000 times per second. What should you do?', options: ['Cache the result of every evaluation', 'Compile the tree once to a delegate and call that', 'Make the nodes mutable to reuse them', 'Evaluate the rules in parallel threads, one per core'], answer: 1, explain: 'Interpreting a tree each time is slow; compile it.' }
     ]
   });
 })();

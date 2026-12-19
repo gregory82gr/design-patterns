@@ -94,7 +94,7 @@ DPS.theory = {
         ['2003', 'Eric Evans\u2019 <em>Domain-Driven Design</em> puts the domain model at the center of the architecture.'],
         ['2005', 'John Gossman introduces <strong>MVVM</strong> for WPF; Alistair Cockburn describes <strong>Hexagonal Architecture</strong> (Ports and Adapters).'],
         ['2008', 'Jeffrey Palermo names the <strong>Onion Architecture</strong>.'],
-        ['~2010', 'Greg Young popularises <strong>CQRS</strong> and <strong>Event Sourcing</strong>.'],
+        ['~2010', 'Greg Young popularizes <strong>CQRS</strong> and <strong>Event Sourcing</strong>.'],
         ['2012', 'Robert C. Martin\u2019s <strong>Clean Architecture</strong> unifies these ideas under the Dependency Rule.']
       ]
     },
@@ -158,7 +158,7 @@ DPS.theory.solid = [
     timeline: [
       ['1972', 'David Parnas, <em>On the Criteria To Be Used in Decomposing Systems into Modules</em>: information hiding.'],
       ['1979', 'Constantine and Yourdon, <em>Structured Design</em>: coupling and cohesion as the measures of modularity.'],
-      ['1987', 'Barbara Liskov\u2019s OOPSLA keynote <em>Data Abstraction and Hierarchy</em> introduces the substitution idea (formalised with Jeannette Wing in 1994).'],
+      ['1987', 'Barbara Liskov\u2019s OOPSLA keynote <em>Data Abstraction and Hierarchy</em> introduces the substitution idea (formalized with Jeannette Wing in 1994).'],
       ['1988', 'Bertrand Meyer, <em>Object-Oriented Software Construction</em>: the Open/Closed Principle and Design by Contract.'],
       ['1995\u201396', 'Robert C. Martin publishes a series of articles in <em>C++ Report</em> on OCP, LSP, DIP and ISP, and collects them on Usenet (comp.object).'],
       ['2000', 'Martin\u2019s paper <em>Design Principles and Design Patterns</em> presents the principles together.'],
@@ -436,7 +436,7 @@ DPS.theory.uml = [
       ['Late 1980s\u20131994', 'The "method wars": dozens of object-oriented notations compete. The most popular are Grady Booch\u2019s <em>Booch method</em>, James Rumbaugh\u2019s <em>OMT</em> (Object Modeling Technique, 1991) and Ivar Jacobson\u2019s <em>OOSE/Objectory</em> with use cases (1992).'],
       ['1994\u20131995', 'Rumbaugh joins Booch at Rational Software, then Jacobson joins them. The "three amigos" merge their notations into the Unified Method, renamed the Unified Modeling Language.'],
       ['1997', 'The OMG adopts UML 1.1 as a standard, with input from IBM, Microsoft, Oracle, HP and others.'],
-      ['1999\u20132003', 'UML 1.3 to 1.5 refine the language. Martin Fowler\u2019s <em>UML Distilled</em> popularises a light, sketch-first way of using it.'],
+      ['1999\u20132003', 'UML 1.3 to 1.5 refine the language. Martin Fowler\u2019s <em>UML Distilled</em> popularizes a light, sketch-first way of using it.'],
       ['2005', 'UML 2.0: a major revision. Sequence diagrams get combined fragments (alt, loop, par); composite structure, timing and interaction overview diagrams are added. UML 1.4.2 becomes ISO/IEC 19501.'],
       ['2009', 'UML 2.2 adds the profile diagram, bringing the count to 14.'],
       ['2012', 'UML 2.4.1 becomes the international standard ISO/IEC 19505.'],
@@ -493,7 +493,7 @@ DPS.theory.uml = [
       ['M. Fowler, <em>UML Distilled</em>, 3rd ed. (2003).', 'The best short introduction; the source of the sketch / blueprint / programming language distinction.'],
       ['G. Booch, J. Rumbaugh, I. Jacobson, <em>The Unified Modeling Language User Guide</em>, 2nd ed. (2005).', 'By the three authors of UML.'],
       ['OMG, <em>Unified Modeling Language Specification 2.5.1</em> (2017).', 'The official reference, freely available from omg.org.'],
-      ['S. Brown, <em>The C4 model for visualising software architecture</em>.', 'A lighter, widely used approach that complements UML for architecture diagrams.']
+      ['S. Brown, <em>The C4 model for visualizing software architecture</em>.', 'A lighter, widely used approach that complements UML for architecture diagrams.']
     ]
   }
 ];

@@ -211,11 +211,11 @@ await alert.RaiseAsync("${EVENTS[st.ev % EVENTS.length]}"); // @client-raise`,
       }
     },
     quiz: [
-      { q: 'What problem does Bridge primarily solve?', options: ['Incompatible interfaces', 'A class hierarchy that grows as a Cartesian product of two dimensions', 'Too many instances', 'Slow object creation'], answer: 1, explain: 'Splitting the dimensions turns m \u00D7 n subclasses into m + n classes.' },
-      { q: 'In Bridge, the "abstraction" is\u2026', options: ['Always a C# interface', 'The high-level layer that clients use, which delegates to an implementor', 'The concrete platform code', 'A static class'], answer: 1, explain: 'Abstraction/implementation here means high-level vs platform layer, not interface vs class.' },
+      { q: 'What problem does Bridge primarily solve?', options: ['Two existing classes with incompatible interfaces', 'A hierarchy that grows as the product of two dimensions', 'A complex subsystem with too many classes', 'An object that is expensive to create'], answer: 1, explain: 'Splitting the dimensions turns m \u00D7 n subclasses into m + n classes.' },
+      { q: 'In Bridge, the "abstraction" is\u2026', options: ['Always a C# interface with no code', 'The high-level layer that delegates to an implementor', 'The concrete, platform-specific code', 'The abstract base class of all the implementors'], answer: 1, explain: 'Abstraction/implementation here means high-level vs platform layer, not interface vs class.' },
       { q: 'With 4 alert types and 5 channels, how many classes does Bridge need (ignoring the base types)?', options: ['20', '9', '5', '4'], answer: 1, explain: '4 + 5 = 9, instead of 4 \u00D7 5 = 20 combination subclasses.' },
-      { q: 'Bridge vs Adapter?', options: ['Bridge is designed up front to let two sides vary; Adapter makes existing, unrelated classes work together after the fact', 'They are the same', 'Adapter is designed up front', 'Bridge converts units'], answer: 0, explain: 'Both use composition; their intent and timing differ.' },
-      { q: 'Which .NET API has a Bridge-like structure?', options: ['ILogger and logging providers', 'Math.Max', 'string.Concat', 'Guid.NewGuid'], answer: 0, explain: 'Your code uses the ILogger abstraction; providers implement the delivery.' }
+      { q: 'Bridge vs Adapter?', options: ['Bridge is designed up front; Adapter fixes a mismatch after', 'Adapter is designed up front; Bridge fixes a mismatch after', 'Bridge changes the interface; Adapter keeps it', 'Bridge uses inheritance; Adapter uses composition'], answer: 0, explain: 'Both use composition; their intent and timing differ.' },
+      { q: 'Which .NET API has a Bridge-like structure?', options: ['ILogger and logging providers', 'IEnumerable<T> and LINQ operators', 'Task and async/await', 'Lazy<T>'], answer: 0, explain: 'Your code uses the ILogger abstraction; providers implement the delivery.' }
     ]
   });
 })();

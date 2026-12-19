@@ -214,11 +214,11 @@ app.MapPost("/checkout", async (Order o, PaymentClient p, CancellationToken ct) 
         lines: ['rlim'], rt: { objects: ['db'] }, after: x => { const q = x.rq; x.rs = Array(q).fill('R'); x.rq = 0; x.ps = []; x.pay = ''; }, log: { text: 'Slots released after 5 s', kind: 'info' } }]
     },
     quiz: [
-      { q: 'What does a bulkhead isolate?', options: ['Code modules', 'Resources (slots, threads, connections) per dependency or workload', 'Databases', 'Logs'], answer: 1, explain: 'One pool can be exhausted without starving the others.' },
-      { q: 'How can a slow but healthy dependency take down unrelated features?', options: ['By throwing exceptions', 'By holding shared resources so long that nothing is left for other calls', 'By corrupting data', 'It can\u2019t'], answer: 1, explain: 'Resource starvation spreads failures without any errors.' },
+      { q: 'What does a bulkhead isolate?', options: ['Code modules per feature', 'Resources (slots, connections) per dependency', 'Code modules per feature, in separate projects', 'Exceptions per call'], answer: 1, explain: 'One pool can be exhausted without starving the others.' },
+      { q: 'How can a slow but healthy dependency take down unrelated features?', options: ['By throwing exceptions to all of its callers', 'By holding shared resources until none are left', 'By returning corrupted data', 'By opening the circuit breaker'], answer: 1, explain: 'Resource starvation spreads failures without any errors.' },
       { q: 'What should happen when a bulkhead\u2019s pool and queue are full?', options: ['Wait forever', 'Reject the new work fast', 'Borrow slots from another pool', 'Restart the service'], answer: 1, explain: 'Fast rejection (load shedding) keeps latency bounded.' },
-      { q: 'Which Polly v8 strategy implements a bulkhead?', options: ['AddRetry', 'AddConcurrencyLimiter', 'AddHedging', 'AddFallback'], answer: 1, explain: 'It limits concurrent executions with an optional queue.' },
-      { q: 'What is the main cost of bulkheads?', options: ['Security risks', 'Idle slots in one pool can\u2019t serve another, so capacity is used less efficiently', 'They slow every call', 'They need a database'], answer: 1, explain: 'Isolation trades some efficiency for safety.' }
+      { q: 'Which Polly v8 strategy implements a bulkhead?', options: ['AddRetry', 'AddConcurrencyLimiter', 'AddHedging with a delay', 'AddRateLimiter with a window'], answer: 1, explain: 'It limits concurrent executions with an optional queue.' },
+      { q: 'What is the main cost of bulkheads?', options: ['Every call becomes slower', 'Idle slots in one pool can\'t serve another', 'It needs a database for the counters', 'It disables retries'], answer: 1, explain: 'Isolation trades some efficiency for safety.' }
     ]
   });
 })();

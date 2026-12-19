@@ -201,7 +201,7 @@ public sealed class CheckoutMediator : ICheckoutMediator // @cm
       { q: 'What do colleagues know in the Mediator pattern?', options: ['All other colleagues', 'Only the mediator', 'Nothing at all', 'Only their direct neighbors'], answer: 1, explain: 'That is what turns a mesh into a star.' },
       { q: 'Where do the interaction rules live?', options: ['Spread across colleagues', 'In the concrete mediator', 'In the client', 'In a database'], answer: 1, explain: 'Centralizing them makes them easy to find and change.' },
       { q: 'Main risk of the pattern?', options: ['Too many interfaces', 'The mediator becomes a god object', 'Colleagues become tightly coupled', 'It cannot be tested'], answer: 1, explain: 'Keep one mediator per screen or use case.' },
-      { q: 'Mediator vs Observer?', options: ['Observer broadcasts changes to independent subscribers; a mediator coordinates colleagues with specific rules', 'They are identical', 'Mediator is one-to-many broadcast', 'Observer centralizes rules'], answer: 0, explain: 'They are often combined: colleagues can notify the mediator via events.' },
+      { q: 'Mediator vs Observer?', options: ['Observer broadcasts to subscribers; a mediator applies coordination rules', 'A mediator broadcasts to subscribers; Observer applies coordination rules', 'Observer needs a central object; Mediator does not', 'They are two names for the same pattern'], answer: 0, explain: 'They are often combined: colleagues can notify the mediator via events.' },
       { q: 'Which .NET library is commonly (if loosely) called a mediator?', options: ['MediatR', 'Serilog', 'xUnit', 'AutoMapper'], answer: 0, explain: 'It dispatches requests to handlers so senders don\u2019t reference them directly.' }
     ]
   });

@@ -52,8 +52,8 @@ req.Headers.Add("Idempotency-Key", orderId.ToString()); // @idem`,
     {
       label: 'The payment service restarts',
       text: 'The payment service is down for 2 seconds while 1,000 checkouts are in flight.',
-      naive: { lines: ['loop', 'sleep'], nodes: ['client', 'api', 'others'], show: ['others'], verdict: 'err', result: 'All 1,000 clients sleep exactly 1 s and come back together, again and again: 4,000 requests in four synchronised waves, plus 1,000 blocked threads.', metrics: { 'requests in the outage': 4000, 'threads blocked': 1000 } },
-      pattern: { lines: ['backoff'], nodes: ['policy', 'api'], verdict: 'ok', result: 'Delays grow (200, 400, 800 ms) and are randomised, so retries arrive spread out. Waiting is asynchronous; no thread is blocked.', metrics: { 'requests in the outage': '~2,000, spread', 'threads blocked': 0 } }
+      naive: { lines: ['loop', 'sleep'], nodes: ['client', 'api', 'others'], show: ['others'], verdict: 'err', result: 'All 1,000 clients sleep exactly 1 s and come back together, again and again: 4,000 requests in four synchronized waves, plus 1,000 blocked threads.', metrics: { 'requests in the outage': 4000, 'threads blocked': 1000 } },
+      pattern: { lines: ['backoff'], nodes: ['policy', 'api'], verdict: 'ok', result: 'Delays grow (200, 400, 800 ms) and are randomized, so retries arrive spread out. Waiting is asynchronous; no thread is blocked.', metrics: { 'requests in the outage': '~2,000, spread', 'threads blocked': 0 } }
     },
     {
       label: 'A bad request',
@@ -71,7 +71,7 @@ req.Headers.Add("Idempotency-Key", orderId.ToString()); // @idem`,
   smells: [
     ['catch (Exception) around remote calls', 'Retries permanent errors and hides bugs.'],
     ['Thread.Sleep in request code', 'Blocks threads while waiting; scales badly.'],
-    ['Fixed delays without jitter', 'Synchronises clients into retry storms.'],
+    ['Fixed delays without jitter', 'Synchronizes clients into retry storms.'],
     ['Retrying non-idempotent operations', 'Duplicates side effects.']
   ],
   solid: [

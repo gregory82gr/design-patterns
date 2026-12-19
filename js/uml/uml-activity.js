@@ -132,11 +132,11 @@ public async Task FulfillAsync(Order order) // @start,place
       ]
     },
     quiz: [
-      { q: 'What does a thick black bar with one input and several outputs mean?', options: ['A decision', 'A fork: the outputs run in parallel', 'The end', 'A merge'], answer: 1, explain: 'Fork starts parallel branches; a join waits for them.' },
-      { q: 'Which C# construct is closest to a fork followed by a join?', options: ['if / else', 'await Task.WhenAll(a, b)', 'try / catch', 'switch'], answer: 1, explain: 'Both tasks run, and execution continues only when both are done.' },
-      { q: 'What is the difference between an activity final and a flow final?', options: ['None', 'Activity final ends everything; flow final ends only that branch', 'Flow final ends everything', 'Activity final is optional'], answer: 1, explain: 'Bull\u2019s-eye ends the activity; circle with X ends one flow.' },
-      { q: 'What are swimlanes (partitions) for?', options: ['Parallelism', 'Showing who performs each action', 'Loops', 'Data types'], answer: 1, explain: 'They group actions by responsible actor or component.' },
-      { q: 'Where do guards go?', options: ['On the outgoing flows of a decision, in square brackets', 'Inside actions', 'On the initial node', 'Nowhere'], answer: 0, explain: '[condition] labels choose the path.' }
+      { q: 'What does a thick black bar with one input and several outputs mean?', options: ['A decision: one output is taken', 'A fork: the outputs run in parallel', 'A merge of alternative flows', 'A join: wait for all outputs'], answer: 1, explain: 'Fork starts parallel branches; a join waits for them.' },
+      { q: 'Which C# construct is closest to a fork followed by a join?', options: ['if / else if / else with two branches', 'await Task.WhenAll(a, b)', 'a foreach loop', 'try / finally'], answer: 1, explain: 'Both tasks run, and execution continues only when both are done.' },
+      { q: 'What is the difference between an activity final and a flow final?', options: ['Flow final ends all flows; activity final ends one', 'Activity final ends all flows; flow final ends one', 'They are synonyms in UML 2.5', 'Activity final is used only in sub-activities'], answer: 1, explain: 'Bull\u2019s-eye ends the activity; circle with X ends one flow.' },
+      { q: 'What are swimlanes (partitions) for?', options: ['Showing which actions run in parallel', 'Showing who performs each action', 'Grouping actions into loops', 'Showing the data passed between actions'], answer: 1, explain: 'They group actions by responsible actor or component.' },
+      { q: 'Where do guards go?', options: ['On a decision\'s outgoing flows, in brackets', 'Inside the action that is conditional', 'On the incoming flow of a merge', 'In a note attached to the decision'], answer: 0, explain: '[condition] labels choose the path.' }
     ]
   });
 })();

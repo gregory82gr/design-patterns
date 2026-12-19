@@ -8,6 +8,17 @@
   const TABS = [['brief', 'Brief'], ['diagnose', 'Diagnose'], ['design', 'Design'], ['refactor', 'Refactor'], ['tests', 'Tests'], ['reflect', 'Reflect']];
 
   const code = proj => DPS.labCode[proj];
+  const loading = {};
+  function loadCode(proj) {
+    if (!loading[proj]) loading[proj] = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = `js/labs/code-${proj}.js`;
+      s.onload = () => (DPS.labCode && DPS.labCode[proj] ? resolve() : reject());
+      s.onerror = () => { delete loading[proj]; s.remove(); reject(); };
+      document.head.append(s);
+    });
+    return loading[proj];
+  }
   const stage = (proj, st) => code(proj).stages[st] || {};
   const text = (proj, hash) => code(proj).files[hash];
   const human = name => name.replace(/_/g, ' ');
@@ -206,7 +217,14 @@
     tabs: TABS,
     renderTab(panel, p, tab, ctx) {
       const f = { brief, diagnose, design, refactor, tests, reflect }[tab];
-      if (f) panel.append(...f(p, ctx).filter(Boolean));
+      if (!f) return;
+      const proj = p.sprint.proj;
+      if (DPS.labCode && DPS.labCode[proj]) { panel.append(...f(p, ctx).filter(Boolean)); return; }
+      // The solution sources are large, so they are loaded on first use (the service worker still precaches them).
+      const wait = h('p', { class: 'panel muted', role: 'status' }, 'Loading the code\u2026');
+      panel.append(wait);
+      loadCode(proj).then(() => { wait.remove(); panel.append(...f(p, ctx).filter(Boolean)); },
+        () => { wait.textContent = 'The lab code could not be loaded. Check your connection and reload the page.'; });
     },
 
     renderProject(root, p, ctx) {

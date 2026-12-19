@@ -4,20 +4,20 @@ An installable, offline-ready web app that teaches design patterns with **intera
 
 - **UML Diagrams** (first section): all 14 UML 2.x diagrams (class, object, package, component, composite structure, deployment, profile, use case, activity, state machine, sequence, communication, timing, interaction overview). Each has theory, the notation piece by piece in clickable figures, a real-world example, the mapping to C#, common mistakes, a "Step by step" tab that builds the diagram element by element next to the C# code, and a quiz.
 - **SOLID Principles** (foundations, before GoF): SRP, OCP, LSP, ISP, DIP, each with an in-depth Learn tab, a "Violation vs fix" comparison and a quiz, plus a "Spot the violation" challenge and a SOLID × patterns matrix.
-- **Labs**: three projects in sprints (junior to advanced) with real .NET solutions and failing tests under [`labs/`](labs). Brew & Byte café (junior), Quill editor (intermediate) and Northwind e-shop to microservices (advanced).
 - **Gang of Four**: all 23 classic patterns, plus an advanced "Patterns in combination" group: ten pages (MVC, undo, factories, pipelines, interpreters, event bus and more) where several patterns cooperate, with role-colored diagrams and compiled C#.
 - **Architectural**: MVC, MVP, MVVM, Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository.
 - **Microservices**: Saga (orchestration and choreography), API Gateway / BFF, Transactional Outbox, Inbox, Dead Letter Queue, Retry, Circuit Breaker, Timeout & Fallback, Bulkhead.
-- **Help** (`#/help`, with a context-sensitive **?** button in the top bar), a separate **About** page with the creator (`#/about`), and a cross-linked **Glossary** of about 100 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
+- **Labs**: three projects in sprints (junior to advanced) with real .NET solutions and failing tests under [`labs/`](labs). Brew & Byte café (junior), Quill editor (intermediate) and Northwind e-shop to microservices (advanced).
+- **Help** (`#/help`, with a context-sensitive **?** button in the top bar), a separate **About** page with the creator (`#/about`), and a cross-linked **Glossary** of about 120 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
 
-Each pattern has three tabs:
+Each GoF, architectural and microservices pattern has four tabs:
 
 | Tab | What you get |
 | --- | --- |
 | **Learn** | Problem, solution, analogy, participants, when to use / when *not* to use, real .NET examples, pros & cons |
 | **Without the pattern** | The naive code next to the pattern: pick a change request and see which classes and lines must be edited (red) versus what is simply added (green), with diagrams, code smells and a SOLID check |
 | **Interactive lab** | Controls that change the scenario, a step player (play / pause / step back / speed), an animated UML class diagram, a runtime object diagram, C# code whose running lines light up at each step, and a console |
-| **Quiz** | 5 questions with explanations; 80%+ marks the pattern complete |
+| **Quiz** | 3 to 8 questions with explanations; 80%+ marks the pattern complete |
 
 There is also a **"Which pattern fits?"** challenge with real-world scenarios. Progress and theme are stored in `localStorage`.
 
@@ -32,6 +32,17 @@ python3 -m http.server 8080
 
 Open http://localhost:8080. To install, use the browser's **Install app** button (Chrome/Edge) or **Share → Add to Home Screen** (iOS Safari).
 
+## Checks (CI)
+
+`.github/workflows/ci.yml` runs on every pull request:
+
+```bash
+node tools/check-static.mjs        # every app file is precached by sw.js; the lab code in the app matches labs/
+python3 -m http.server 8080 &      # then, with Playwright installed:
+node tools/check-site.mjs          # every page and tab at 390px: no JS errors, no overflow, well-formed quizzes
+tools/check-labs.sh labs/01-cafe   # starters: Tests green, Spec red; solutions: all green
+```
+
 ## Deploy
 
 Any static host works. For GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / root*.
@@ -45,7 +56,7 @@ sw.js                   Service worker (precache + offline). Bump VERSION on eve
 css/app.css             All styles, light/dark themes, responsive layout
 js/catalog.js           Sections and the full list of patterns (available + planned)
 js/engine.js            Diagram renderer, animated messages, C# highlighter, step player ("lab")
-js/app.js               Routing, views, quizzes, progress, theme, install
+js/app.js               Routing, views, quizzes, progress, theme, install, fit-to-screen for diagrams on phones
 js/patterns/*.js        One file per pattern
 js/principles/*.js      One file per SOLID principle
 js/without/*.js         "Without the pattern" comparisons (+ diagrams.js for their class diagrams)
@@ -57,6 +68,9 @@ js/umlkit.js            DPS.uk: UML shape helpers (classes, lifelines, states, n
 js/build.js             The "Step by step" diagram builder tab
 js/uml/*.js             One file per UML diagram page (kind: 'diagram')
 js/glossary.js          Glossary terms: [[term]] and {{pattern}} links inside definitions
+js/labs.js, js/labs/     Labs renderer and sprint content; js/labs/code-*.js are generated from labs/ and loaded on first use
+labs/                   The .NET solutions of the Labs (starter + solution per sprint)
+tools/                  CI checks (static, browser crawl, labs)
 icons/                  App icons
 ```
 

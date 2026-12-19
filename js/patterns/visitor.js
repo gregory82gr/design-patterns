@@ -202,11 +202,11 @@ cart.Apply(visitor); // @client-apply`,
       }
     },
     quiz: [
-      { q: 'What is double dispatch?', options: ['Calling a method twice', 'Selecting the code to run based on two runtime types: the element\u2019s (Accept) and the visitor\u2019s (Visit)', 'Running two threads', 'Using two interfaces'], answer: 1, explain: 'Accept dispatches on the element type; the callback Visit(this) dispatches on the visitor type.' },
-      { q: 'What becomes easy with Visitor?', options: ['Adding new element types', 'Adding new operations over existing element types', 'Removing interfaces', 'Making elements immutable'], answer: 1, explain: 'A new operation is a new visitor class.' },
-      { q: 'What becomes hard with Visitor?', options: ['Adding a new operation', 'Adding a new element type, because every visitor needs a new Visit method', 'Testing visitors', 'Traversing a list'], answer: 1, explain: 'That is the classic trade-off (the "expression problem").' },
-      { q: 'Which .NET class implements Visitor?', options: ['ExpressionVisitor', 'StringBuilder', 'HttpClient', 'Task'], answer: 0, explain: 'ExpressionVisitor walks and rewrites LINQ expression trees.' },
-      { q: 'A modern C# alternative for a small, closed hierarchy is\u2026', options: ['A switch expression with type patterns', 'Reflection', 'Global variables', 'goto'], answer: 0, explain: 'item switch { PhysicalProduct p => ..., ... } keeps operations outside the types without double dispatch.' }
+      { q: 'What is double dispatch?', options: ['Calling the same method twice per element', 'Choosing code by two runtime types: element and visitor', 'Choosing code by the static types at compile time', 'Visiting each element on two threads'], answer: 1, explain: 'Accept dispatches on the element type; the callback Visit(this) dispatches on the visitor type.' },
+      { q: 'What becomes easy with Visitor?', options: ['Adding new element types', 'Adding new operations over existing element types', 'Changing the element interfaces without breaking callers', 'Hiding the elements\' data'], answer: 1, explain: 'A new operation is a new visitor class.' },
+      { q: 'What becomes hard with Visitor?', options: ['Adding a new operation: elements must change', 'Adding a new element type: every visitor needs a method', 'Adding a new operation, since every element must change', 'Traversing elements in a list'], answer: 1, explain: 'That is the classic trade-off (the "expression problem").' },
+      { q: 'Which .NET class implements Visitor?', options: ['ExpressionVisitor', 'SyntaxFactory', 'StringBuilder', 'XmlSerializer'], answer: 0, explain: 'ExpressionVisitor walks and rewrites LINQ expression trees.' },
+      { q: 'A modern C# alternative for a small, closed hierarchy is\u2026', options: ['A switch expression with type patterns', 'Overloads chosen by the static type', 'Reflection over the type\'s methods', 'A static dictionary of type names'], answer: 0, explain: 'item switch { PhysicalProduct p => ..., ... } keeps operations outside the types without double dispatch.' }
     ]
   });
 })();

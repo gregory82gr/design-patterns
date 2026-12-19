@@ -102,11 +102,11 @@ Console.WriteLine(root.SizeKb()); // 2170 // @size`;
       ]
     },
     quiz: [
-      { q: 'What marks a box as an object rather than a class?', options: ['Italic name', 'Underlined name : Type', 'A stereotype', 'Rounded corners'], answer: 1, explain: 'Objects are written underlined, as name : Type or : Type.' },
-      { q: 'What do the slots of an object show?', options: ['Attribute types', 'Method signatures', 'Current attribute values', 'Multiplicities'], answer: 2, explain: 'Slots show values at this moment.' },
-      { q: 'A link in an object diagram is\u2026', options: ['An instance of an association', 'An inheritance', 'A dependency', 'A message'], answer: 0, explain: 'Links are to associations what objects are to classes.' },
-      { q: 'Why don\u2019t links carry multiplicities?', options: ['They are optional', 'Each link connects exactly two concrete objects; you can count them', 'UML forbids numbers', 'They are always 1..*'], answer: 1, explain: 'Multiplicities describe possibilities; links are facts.' },
-      { q: 'When is an object diagram most helpful?', options: ['To show deployment', 'To explain a recursive or tricky runtime structure', 'To list use cases', 'To show time constraints'], answer: 1, explain: 'Snapshots make trees and chains concrete.' }
+      { q: 'What marks a box as an object rather than a class?', options: ['The name is written in italics', 'Underlined name : Type', 'The box has the «instance» stereotype', 'The box has no operations compartment'], answer: 1, explain: 'Objects are written underlined, as name : Type or : Type.' },
+      { q: 'What do the slots of an object show?', options: ['The types of the attributes', 'The default values from the class', 'Current attribute values', 'The visibility of each attribute'], answer: 2, explain: 'Slots show values at this moment.' },
+      { q: 'A link in an object diagram is\u2026', options: ['An instance of an association', 'An instance of a generalization', 'A dependency between two classes', 'A message sent between objects'], answer: 0, explain: 'Links are to associations what objects are to classes.' },
+      { q: 'Why don\u2019t links carry multiplicities?', options: ['Multiplicities are implied by the class diagram', 'Each link joins two concrete objects; just count them', 'Links are always one-to-one by definition in UML 2.5', 'UML puts them on the object boxes instead'], answer: 1, explain: 'Multiplicities describe possibilities; links are facts.' },
+      { q: 'When is an object diagram most helpful?', options: ['To show which machines the objects run on', 'To explain a recursive or tricky runtime structure', 'To describe every possible state a class can be in', 'To specify the order of method calls'], answer: 1, explain: 'Snapshots make trees and chains concrete.' }
     ]
   });
 })();

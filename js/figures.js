@@ -165,10 +165,10 @@ window.DPS = window.DPS || {};
     `<g data-k="read">` + T(200, 252, 'Read side', { cls: 'fbold', a: 'start' }) + '</g>' +
     box('cmdh', 190, 42, 170, 56, 'c-green', 'Command handler', 'PlaceOrderHandler') +
     box('wm', 390, 42, 170, 56, 'c-rose', 'Write model', 'domain + rules') +
-    box('wdb', 590, 42, 170, 56, 'c-amber', 'Write store', 'normalised') +
+    box('wdb', 590, 42, 170, 56, 'c-amber', 'Write store', 'normalized') +
     box('qh', 190, 266, 170, 56, 'c-green', 'Query handler', 'GetOrdersQuery') +
     box('rm', 390, 266, 170, 56, 'c-blue', 'Read model', 'DTOs, no rules') +
-    box('rdb', 590, 266, 170, 56, 'c-amber', 'Read store', 'denormalised view') +
+    box('rdb', 590, 266, 170, 56, 'c-amber', 'Read store', 'denormalized view') +
     path('M76,150 C76,70 120,70 190,70', { label: 'command', lx: 112, ly: 66 }) + arrow(360, 70, 390, 70) + arrow(560, 70, 590, 70) +
     path('M190,294 C110,294 76,270 76,216', { label: 'query \u2192 DTOs', lx: 120, ly: 316 }) + arrow(390, 294, 360, 294) + arrow(590, 294, 560, 294) +
     `<g data-k="sync">` + arrow(675, 98, 675, 266, { dash: true }) + T(685, 172, 'events /', { cls: 'fsm flab', a: 'start' }) + T(685, 188, 'projection', { cls: 'fsm flab', a: 'start' }) + T(685, 204, '(eventual)', { cls: 'fsm flab', a: 'start' }) + '</g>' +
@@ -292,9 +292,9 @@ window.DPS = window.DPS || {};
         caption: 'Greg Young\u2019s CQRS (2010) splits the model that changes state from the model that answers questions. The stores can be the same database or different ones.',
         parts: {
           ui: 'The client sends commands and queries separately.', write: 'Write side: validates and applies changes with the full domain model.', read: 'Read side: returns ready-made DTOs fast, with no business rules.',
-          cmdh: 'Command handler: loads the aggregate, calls the domain, saves.', wm: 'Write model: the domain with its invariants.', wdb: 'Write store: normalised for consistency.',
-          qh: 'Query handler: reads directly, often with Dapper or a projection.', rm: 'Read model: shaped for one screen.', rdb: 'Read store: denormalised for fast reads.',
-          sync: ['Synchronisation', 'The read side is updated from the write side, often through events, so it can lag slightly behind (eventual consistency).']
+          cmdh: 'Command handler: loads the aggregate, calls the domain, saves.', wm: 'Write model: the domain with its invariants.', wdb: 'Write store: normalized for consistency.',
+          qh: 'Query handler: reads directly, often with Dapper or a projection.', rm: 'Read model: shaped for one screen.', rdb: 'Read store: denormalized for fast reads.',
+          sync: ['Synchronization', 'The read side is updated from the write side, often through events, so it can lag slightly behind (eventual consistency).']
         } }
     ],
     'event-sourcing': [
@@ -319,7 +319,7 @@ window.DPS = window.DPS || {};
     ]
   };
 
-  /* Shared SVG markers: #@ah (small filled arrow), #@ahs (reverse), #@tri (hollow triangle: generalisation),
+  /* Shared SVG markers: #@ah (small filled arrow), #@ahs (reverse), #@tri (hollow triangle: generalization),
      #@open (open arrowhead), #@fill (filled arrowhead: synchronous message), #@dia / #@fdia (hollow / filled diamond). */
   let figN = 0;
   function figSvg(f, extra) {
