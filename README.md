@@ -3,8 +3,10 @@
 An installable, offline-ready web app that teaches design patterns with **interactive, animated diagrams** and **modern C# (.NET 8+)**.
 
 - **SOLID Principles** (foundations, before GoF): SRP, OCP, LSP, ISP, DIP, each with an in-depth Learn tab, a "Violation vs fix" comparison and a quiz, plus a "Spot the violation" challenge and a SOLID × patterns matrix.
-- **Gang of Four**: Strategy, Observer, Factory Method and Decorator are ready; the other 19 are listed as coming soon.
-- **Architectural** (MVC, MVVM, Clean, CQRS…) and **Microservices** (Saga, Outbox, Inbox, Retry, Circuit Breaker…) sections are scaffolded.
+- **Gang of Four**: all 23 classic patterns.
+- **Architectural**: MVC, MVP, MVVM, Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository.
+- **Microservices**: Saga (orchestration and choreography), API Gateway / BFF, Transactional Outbox, Inbox, Dead Letter Queue, Retry, Circuit Breaker, Timeout & Fallback, Bulkhead.
+- **Help & About** (`#/help`, with a context-sensitive **?** button in the top bar) and a cross-linked **Glossary** of about 100 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
 
 Each pattern has three tabs:
 
@@ -47,6 +49,8 @@ js/principles/*.js      One file per SOLID principle
 js/without/*.js         "Without the pattern" comparisons (+ diagrams.js for their class diagrams)
 js/compare.js           Side-by-side change-request component
 js/theory.js            Overview texts, timelines, SOLID matrix, SOLID challenge
+js/help.js              Help & About sections (#/help/<id>) and app version
+js/glossary.js          Glossary terms: [[term]] and {{pattern}} links inside definitions
 icons/                  App icons
 ```
 
