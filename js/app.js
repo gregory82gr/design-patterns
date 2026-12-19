@@ -98,6 +98,8 @@
     const key = [r.view, r.section, r.pattern].join('/');
     renderSidebar(r);
     setNav(false);
+    const navKey = r.view === 'home' ? 'home' : r.section;
+    document.querySelectorAll('#bottomNav a').forEach(a => { const on = a.dataset.nav === navKey; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     lastRoute = r;
     if (key === lastKey && (r.view === 'help' || r.view === 'glossary')) { jumpTo(r.anchor); return; }
     if (key === lastKey && r.view === 'pattern') { showTab(r.tab); return; }
