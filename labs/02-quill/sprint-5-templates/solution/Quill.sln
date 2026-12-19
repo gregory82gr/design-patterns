@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quill.Spec", "Quill.Spec\Quill.Spec.csproj", "{98F5967C-1587-41C1-880E-76B62E37317B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quill.Tests", "Quill.Tests\Quill.Tests.csproj", "{1B5CB940-956B-40A3-963C-AE380FD5F1D9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quill", "Quill\Quill.csproj", "{2724F77C-9DA6-41D0-98AE-FF1DB40900A0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{98F5967C-1587-41C1-880E-76B62E37317B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98F5967C-1587-41C1-880E-76B62E37317B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98F5967C-1587-41C1-880E-76B62E37317B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98F5967C-1587-41C1-880E-76B62E37317B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B5CB940-956B-40A3-963C-AE380FD5F1D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B5CB940-956B-40A3-963C-AE380FD5F1D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B5CB940-956B-40A3-963C-AE380FD5F1D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B5CB940-956B-40A3-963C-AE380FD5F1D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2724F77C-9DA6-41D0-98AE-FF1DB40900A0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2724F77C-9DA6-41D0-98AE-FF1DB40900A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2724F77C-9DA6-41D0-98AE-FF1DB40900A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2724F77C-9DA6-41D0-98AE-FF1DB40900A0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
