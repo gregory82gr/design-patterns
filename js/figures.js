@@ -62,7 +62,7 @@ window.DPS = window.DPS || {};
       T(470, 168, 'Application Services', { a: 'start' }) + T(640, 168, 'Use Cases', { a: 'start' }) +
       T(470, 196, 'Infrastructure, UI, Tests', { a: 'start' }) + T(640, 196, 'Adapters + Drivers', { a: 'start' }) + '</g>' +
       T(470, 250, 'Hexagonal (Cockburn, 2005) draws the', { cls: 'fsm', a: 'start' }) + T(470, 268, 'same rule as a hexagon with ports.', { cls: 'fsm', a: 'start' }) +
-      T(470, 300, 'All three: the domain is in the centre', { cls: 'fsm', a: 'start' }) + T(470, 318, 'and knows nothing about the outside.', { cls: 'fsm', a: 'start' });
+      T(470, 300, 'All three: the domain is in the center', { cls: 'fsm', a: 'start' }) + T(470, 318, 'and knows nothing about the outside.', { cls: 'fsm', a: 'start' });
   })();
   const solution =
     box('web', 40, 36, 210, 58, 'c-blue', 'Shop.Web', 'endpoints, Program.cs') +
@@ -235,13 +235,13 @@ window.DPS = window.DPS || {};
           pres: 'Presenter (adapter): implements the output port and formats data for the view.'
         } },
       { title: 'The same idea as an onion', w: 780, h: 440, svg: onion,
-        caption: 'Jeffrey Palermo\u2019s Onion Architecture predates the Clean circles and uses the same rule: dependencies point to the centre.',
+        caption: 'Jeffrey Palermo\u2019s Onion Architecture predates the Clean circles and uses the same rule: dependencies point to the center.',
         parts: {
           infra: ['Infrastructure \u00B7 UI \u00B7 Tests', 'Outer ring: infrastructure (EF Core, file system, messaging), the UI (Web API) and tests. All replaceable.'],
           app: ['Application Services', 'Application Services: use cases that coordinate the domain and define interfaces for infrastructure.'],
           dsvc: ['Domain Services', 'Domain Services: business logic that doesn\u2019t belong to a single entity (pricing across products).'],
           dm: ['Domain Model', 'Domain Model: entities and value objects at the core.'],
-          map: 'The names differ, the rule is the same: the centre is pure business logic and the outside depends on it, never the reverse.'
+          map: 'The names differ, the rule is the same: the center is pure business logic and the outside depends on it, never the reverse.'
         } },
       { title: 'How it maps to a .NET solution', w: 780, h: 320, svg: solution,
         caption: 'A common four-project layout. The compiler enforces the dependency rule: Domain can\u2019t reference EF Core because the project reference doesn\u2019t exist.',
@@ -276,7 +276,7 @@ window.DPS = window.DPS || {};
     ],
     'vertical-slice': [
       { title: 'Layers vs. slices', w: 780, h: 370, svg: vslice,
-        caption: 'Jimmy Bogard\u2019s Vertical Slice Architecture organises code by feature (the columns) instead of by technical layer (the rows).',
+        caption: 'Jimmy Bogard\u2019s Vertical Slice Architecture organizes code by feature (the columns) instead of by technical layer (the rows).',
         parts: {
           layer: ['A layer', 'A layer groups one technical concern across all features. Adding a feature touches every layer folder.'],
           slice: ['A slice', 'A slice holds everything one feature needs, from endpoint to data access. Each slice can use the approach that suits it (EF Core here, Dapper there).']
@@ -366,7 +366,7 @@ window.DPS = window.DPS || {};
     const list = opts.list || DPS.figures[id];
     if (!list || !list.length) return null;
     const h = DPS.h;
-    const sec = h('section', { class: 'panel fig-panel' }, h('h2', null, opts.title || 'The big picture'),
+    const sec = h('section', { class: 'panel fig-panel' }, opts.title === false ? null : h('h2', null, opts.title || 'The big picture'),
       h('p', { class: 'muted small' }, opts.sub || 'Click or tap any part of a figure to read what it is.'));
     list.forEach(f => sec.append(figureEl(f)));
     return sec;

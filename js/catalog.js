@@ -111,7 +111,7 @@ DPS.sections = [
     id: 'architectural',
     title: 'Architectural',
     subtitle: 'How to shape a whole application',
-    blurb: 'Patterns that organise the layers and responsibilities of an application: UI patterns, layering and data flow.',
+    blurb: 'Patterns that organize the layers and responsibilities of an application: UI patterns, layering and data flow.',
     color: 'teal',
     groups: [
       {
@@ -128,7 +128,7 @@ DPS.sections = [
           ['layered', 'Layered (N-tier)', 'Separate presentation, business and data access layers.'],
           ['clean', 'Clean / Onion Architecture', 'Point dependencies inward toward the domain.'],
           ['hexagonal', 'Hexagonal (Ports & Adapters)', 'Isolate the core from infrastructure through ports.'],
-          ['vertical-slice', 'Vertical Slice', 'Organise code by feature instead of by layer.'],
+          ['vertical-slice', 'Vertical Slice', 'Organize code by feature instead of by layer.'],
           ['cqrs', 'CQRS', 'Separate the write model (commands) from the read model (queries).'],
           ['event-sourcing', 'Event Sourcing', 'Store state as a sequence of events.'],
           ['repository', 'Repository & Unit of Work', 'Abstract persistence behind collection-like interfaces.']

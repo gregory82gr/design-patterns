@@ -134,7 +134,8 @@ public sealed class CheckoutMediator : ICheckoutMediator // @cm
         UpdatePayButton(); // @recalc
     }
 
-    private void UpdatePayButton() => Pay.Enable(Terms.IsChecked && Shipping.HasSelection); // @pay`,
+    private void UpdatePayButton() => Pay.Enable(Terms.IsChecked && Shipping.HasSelection); // @pay
+}`,
     runtime: st => {
       const opts = SHIP[st.country];
       const price = st.country === 'CY' ? 9 : (st.ship === 0 ? 3 : 0);

@@ -94,8 +94,8 @@ builder.Build().Run();`;
         ['Communication path web \u2014 sql', '.WithReference(sql)'],
         ['Public HTTPS path', '.WithExternalHttpEndpoints()']
       ],
-      mistakes: ['<b>Mixing it with a component diagram.</b> Components are logical; nodes and artifacts are physical.', '<b>Unlabelled paths.</b> The protocol and port are often the most useful facts.', '<b>Drawing one huge diagram for all environments.</b> Draw one per environment if they really differ (development, production).'],
-      whenUse: ['You plan or document how a system is hosted.', 'You review security (what is exposed, what crosses the network).', 'You analyse availability and scaling.'],
+      mistakes: ['<b>Mixing it with a component diagram.</b> Components are logical; nodes and artifacts are physical.', '<b>Unlabeled paths.</b> The protocol and port are often the most useful facts.', '<b>Drawing one huge diagram for all environments.</b> Draw one per environment if they really differ (development, production).'],
+      whenUse: ['You plan or document how a system is hosted.', 'You review security (what is exposed, what crosses the network).', 'You analyze availability and scaling.'],
       whenNot: ['Everything runs in one process on one machine.', 'The infrastructure code is the single source of truth and a generated view already exists.'],
       dotnet: ['<b>.NET Aspire</b> describes the deployment model in C# (AppHost) and shows it live in its dashboard.', 'Azure\u2019s <b>Bicep visualizer</b> and Terraform graph render infrastructure-as-code as deployment-style diagrams.', 'The C4 model\u2019s deployment diagram is a lighter variant often used in architecture docs.'],
       seenIn: [['api-gateway', 'The gateway is a separate node in front of the services.'], ['bulkhead', 'Bulkheads can be separate nodes or pools.'], ['outbox', 'The relay process can run on its own node.']],
@@ -107,7 +107,7 @@ builder.Build().Run();`;
       steps: [
         { t: '<p><b>Start with the user\u2019s device.</b> A node with the \u00ABdevice\u00BB stereotype.</p>', tags: [] },
         { t: '<p><b>A node and an artifact.</b> App Service is a node; the web container image is an artifact deployed on it. The HTTPS path connects it to the browser.</p>', tags: ['web', 'client'] },
-        { t: '<p><b>The database.</b> A node with a \u00ABdatabase\u00BB stereotype and a path labelled with its protocol.</p>', tags: ['sql', 'p2'] },
+        { t: '<p><b>The database.</b> A node with a \u00ABdatabase\u00BB stereotype and a path labeled with its protocol.</p>', tags: ['sql', 'p2'] },
         { t: '<p><b>A message broker.</b> The web app publishes events to Service Bus.</p>', tags: ['bus', 'p3'] },
         { t: '<p><b>A second deployable.</b> The worker runs in its own container on another node and consumes the events.</p>', tags: ['worker', 'p4'] },
         { t: '<p><b>Read the map.</b> Now you can answer: what is public, what talks to what, and what stops if Service Bus is down.</p>', tags: ['rule'] }
@@ -116,7 +116,7 @@ builder.Build().Run();`;
     quiz: [
       { q: 'How is a node drawn in a deployment diagram?', options: ['As an ellipse', 'As a 3D box', 'As a stick figure', 'As a folder'], answer: 1, explain: 'Nodes are 3D boxes.' },
       { q: 'What is an artifact?', options: ['A class', 'A physical file such as a DLL or container image', 'A use case', 'A test'], answer: 1, explain: 'Artifacts are deployable files.' },
-      { q: 'What does a line between two nodes mean?', options: ['Inheritance', 'A communication path, usually labelled with a protocol', 'A dependency between classes', 'A loop'], answer: 1, explain: 'Communication paths show network links.' },
+      { q: 'What does a line between two nodes mean?', options: ['Inheritance', 'A communication path, usually labeled with a protocol', 'A dependency between classes', 'A loop'], answer: 1, explain: 'Communication paths show network links.' },
       { q: 'Which .NET tool describes a deployment model in C#?', options: ['.NET Aspire AppHost', 'xUnit', 'Polly', 'AutoMapper'], answer: 0, explain: 'The Aspire AppHost declares projects, containers and their connections.' }
     ]
   });

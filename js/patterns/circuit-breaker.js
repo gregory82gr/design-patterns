@@ -218,7 +218,7 @@ public sealed class CheckoutService(ShippingClient shipping) // @svc
       { q: 'What is the half-open state for?', options: ['Sending half the traffic', 'Letting a trial call through to test whether the dependency has recovered', 'Logging', 'Rate limiting'], answer: 1, explain: 'A successful probe closes the circuit; a failed one opens it again.' },
       { q: 'Which problem does a circuit breaker mainly prevent?', options: ['SQL injection', 'Cascading failures caused by waiting on a dead dependency', 'Memory leaks', 'Duplicate messages'], answer: 1, explain: 'Without it, timeouts and retries pile up across the system.' },
       { q: 'How should Retry and Circuit Breaker be combined?', options: ['Never together', 'Retry inside the breaker so the breaker can stop retries when open', 'Breaker inside every retry attempt only', 'Two breakers'], answer: 1, explain: 'When the circuit is open, retries end immediately.' },
-      { q: 'Which GoF pattern is the breaker\u2019s internal behaviour an example of?', options: ['State', 'Builder', 'Visitor', 'Flyweight'], answer: 0, explain: 'Closed, Open and Half-open change how Execute behaves.' }
+      { q: 'Which GoF pattern is the breaker\u2019s internal behavior an example of?', options: ['State', 'Builder', 'Visitor', 'Flyweight'], answer: 0, explain: 'Closed, Open and Half-open change how Execute behaves.' }
     ]
   });
 })();

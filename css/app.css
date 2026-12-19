@@ -703,3 +703,8 @@ table.notation pre.mini-code { min-height: 0; max-height: none; margin: 0; paddi
 
 /* Long inline code (fluent C# calls) wraps instead of widening the page on phones */
 :not(pre) > code { overflow-wrap: anywhere; }
+.panel-extra { display: inline-flex; align-items: center; gap: 12px; }
+.read-uml { font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.cmp-grid.cmp-stack { grid-template-columns: minmax(0, 1fr); }
+.cmp-stack .diagram.mini { min-width: 0; max-width: 760px; margin: 0 auto; display: block; }
+@media (max-width: 700px) { .cmp-stack .diagram.uml.mini { min-width: 560px; } }

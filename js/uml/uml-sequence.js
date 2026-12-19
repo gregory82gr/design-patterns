@@ -110,14 +110,14 @@ public sealed class OrderService( // @service
         actor: ['Actor', 'A lifeline for a person or external system, drawn as a stick figure.'],
         lifeline: ['Lifeline', 'A lifeline: a head box with <code>name:Type</code> (here an anonymous <code>:Client</code>) and a dashed line for its life during the scenario.'],
         act: ['Activation', 'An activation bar (execution specification): the object is running a method, or waiting for one it called.'],
-        found: ['Message', 'A message: a call or a signal from one lifeline to another, labelled with the operation and its arguments.'],
+        found: ['Message', 'A message: a call or a signal from one lifeline to another, labeled with the operation and its arguments.'],
         sync: ['Synchronous call', 'Solid line, filled arrowhead: a synchronous call. The caller waits until the reply comes back.'],
         self: ['Self call', 'A message to itself: a method calling another method of the same object. A small stacked activation shows the nested call.'],
         create: ['Create', 'Dashed line with an open arrow to the head of a new lifeline: the object is created at that moment.'],
         created: ['Created lifeline', 'The head of a created object is drawn at the height of its create message, not at the top.'],
         async: ['Asynchronous', 'Solid line, open arrowhead: an asynchronous message. The sender continues immediately; there is no reply.'],
         destroy: ['Destruction', 'A message that ends the object\u2019s life; the big X marks the end of the lifeline (in .NET: <code>Dispose()</code> or the end of a <code>using</code> block).'],
-        reply: ['Reply', 'Dashed line, open arrowhead: the reply to a synchronous call, labelled with the returned value.']
+        reply: ['Reply', 'Dashed line, open arrowhead: the reply to a synchronous call, labeled with the returned value.']
       } },
     { title: 'Combined fragments: if, optional, loops and parallel', w: 790, h: 386, svg: frags,
       caption: 'A fragment is a box with an operator in the corner and guards in square brackets. They give sequence diagrams the control flow of code.',
@@ -180,7 +180,7 @@ public sealed class OrderService( // @service
       ],
       mistakes: [
         '<b>Confusing <code>await</code> with an asynchronous message.</b> <code>await</code> still waits for the result, so it is a <em>synchronous</em> message in UML. A UML asynchronous message is fire-and-forget: an event, a queue message, a signal.',
-        '<b>Drawing every getter.</b> Show the messages that explain the scenario. Hide trivial calls or summarise them in a note.',
+        '<b>Drawing every getter.</b> Show the messages that explain the scenario. Hide trivial calls or summarize them in a note.',
         '<b>One diagram for all paths.</b> Many nested alt fragments make the diagram unreadable. Draw the main success scenario, then separate diagrams (or <code>ref</code>) for the important alternatives.',
         '<b>Replies with no source.</b> A reply must go back to the lifeline that made the call, and only after the call\u2019s activation ends.',
         '<b>Classes instead of objects.</b> Lifelines are participants (instances or roles), so write <code>:OrderService</code> or <code>svc:OrderService</code>, not just a class name.'

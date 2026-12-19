@@ -75,7 +75,7 @@ public async Task<Guid> PlaceOrderAsync(Cart cart) // @svc,m11
     learn: {
       intro: {
         text: `<p>A <strong>communication diagram</strong> (called a <em>collaboration diagram</em> in UML 1) shows the same thing as a sequence diagram: objects exchanging messages in one scenario. The difference is the layout. Objects are placed freely and connected by <strong>links</strong>; messages are short arrows along the links, ordered by <strong>sequence numbers</strong> such as 1, 1.1, 1.2.</p>
-<p>It trades the easy reading of time for a clear view of <em>structure</em>: who talks to whom, and how many partners each object has. An object at the centre of many links is a hub (or a God class). It is also quicker to sketch on a whiteboard because you never run out of horizontal space.</p>`,
+<p>It trades the easy reading of time for a clear view of <em>structure</em>: who talks to whom, and how many partners each object has. An object at the center of many links is a hub (or a God class). It is also quicker to sketch on a whiteboard because you never run out of horizontal space.</p>`,
         idea: 'Draw the objects and their links first, then write the numbered messages along the links. The numbers replace the time axis.',
         how: ['Find the <b>objects</b> and the <b>links</b> between them.', 'Read the messages in <b>number order</b>: 1, 1.1, 1.1.1, 1.2\u2026 A dot means "sent while handling" the parent message.', 'Read <b>guards</b> <code>[condition]</code> and <b>iteration</b> <code>*</code> before the message name.', 'Look at the <b>shape</b>: which object has the most links?'],
         principles: ['Who talks to whom', 'Coupling', 'Whiteboard sketches', 'Explaining collaborations']
@@ -118,7 +118,7 @@ public async Task<Guid> PlaceOrderAsync(Cart cart) // @svc,m11
       ]
     },
     quiz: [
-      { q: 'What replaces the time axis in a communication diagram?', options: ['Colours', 'Sequence numbers on the messages', 'Activation bars', 'Swimlanes'], answer: 1, explain: 'Numbers like 1, 1.1, 1.2 give the order.' },
+      { q: 'What replaces the time axis in a communication diagram?', options: ['Colors', 'Sequence numbers on the messages', 'Activation bars', 'Swimlanes'], answer: 1, explain: 'Numbers like 1, 1.1, 1.2 give the order.' },
       { q: 'What does 1.2.1 mean?', options: ['The 121st message', 'A message sent while handling message 1.2', 'An error code', 'A version number'], answer: 1, explain: 'Each dot adds a nesting level.' },
       { q: 'What does the * in "1.1*: Reserve(item)" mean?', options: ['Optional', 'Iteration', 'Asynchronous', 'Private'], answer: 1, explain: 'An asterisk marks repetition.' },
       { q: 'What is the communication diagram better at than the sequence diagram?', options: ['Showing exact timing', 'Showing who is linked to whom', 'Showing loops and alternatives', 'Showing deployment'], answer: 1, explain: 'Its layout follows the structure.' }

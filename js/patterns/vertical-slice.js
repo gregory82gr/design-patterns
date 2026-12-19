@@ -10,23 +10,23 @@
     name: 'Vertical Slice',
     section: 'architectural',
     category: 'Application',
-    tagline: 'Organise code by feature, so each request is one self-contained slice through all technical concerns.',
+    tagline: 'Organize code by feature, so each request is one self-contained slice through all technical concerns.',
     learn: {
       intro: {
-        text: `<p>Layered, Clean and Hexagonal architectures all split code <strong>horizontally</strong>, by technical concern: controllers here, services there, repositories somewhere else. But most changes are <em>features</em>: \u201Cadd cancel order\u201D, \u201Cspeed up the order details page\u201D. A feature cuts <em>across</em> every layer, so each change touches many folders, and shared services grow into large classes used by everything.</p><p>Vertical Slice Architecture, popularised by Jimmy Bogard around 2018, turns the axis by 90 degrees. Each <strong>request</strong> (command or query) becomes a <strong>slice</strong> that contains everything it needs: its endpoint, its request and response types, its validation, its handler and its data access. Slices live together, e.g. <code>Features/Orders/CancelOrder.cs</code>. The guiding rule is <strong>minimise coupling between slices, maximise cohesion within a slice</strong>.</p><p>Because slices are independent, each can use the simplest approach that works: a read slice can run one Dapper query and return a DTO; a write slice with complex rules can use a rich domain model. Shared code is extracted only when real duplication appears, not in advance. The pattern pairs naturally with CQRS (each slice is a command or a query) and with libraries such as MediatR, though plain Minimal API endpoints work too. Its risks are duplication between slices and inconsistency if the team has no shared conventions.</p>`,
+        text: `<p>Layered, Clean and Hexagonal architectures all split code <strong>horizontally</strong>, by technical concern: controllers here, services there, repositories somewhere else. But most changes are <em>features</em>: \u201Cadd cancel order\u201D, \u201Cspeed up the order details page\u201D. A feature cuts <em>across</em> every layer, so each change touches many folders, and shared services grow into large classes used by everything.</p><p>Vertical Slice Architecture, popularised by Jimmy Bogard around 2018, turns the axis by 90 degrees. Each <strong>request</strong> (command or query) becomes a <strong>slice</strong> that contains everything it needs: its endpoint, its request and response types, its validation, its handler and its data access. Slices live together, e.g. <code>Features/Orders/CancelOrder.cs</code>. The guiding rule is <strong>minimize coupling between slices, maximise cohesion within a slice</strong>.</p><p>Because slices are independent, each can use the simplest approach that works: a read slice can run one Dapper query and return a DTO; a write slice with complex rules can use a rich domain model. Shared code is extracted only when real duplication appears, not in advance. The pattern pairs naturally with CQRS (each slice is a command or a query) and with libraries such as MediatR, though plain Minimal API endpoints work too. Its risks are duplication between slices and inconsistency if the team has no shared conventions.</p>`,
         idea: 'Group all the code for one request (endpoint, validation, logic, data access) in one place, and keep slices independent of each other.',
-        how: ['Create a folder per feature area and a file or folder per request (command or query).', 'Inside a slice, put the endpoint, request/response types, validator and handler together.', 'Let each slice choose its own data access, from raw SQL to a rich domain model.', 'Extract shared code (domain entities, cross-cutting behaviours) only when duplication becomes real.'],
+        how: ['Create a folder per feature area and a file or folder per request (command or query).', 'Inside a slice, put the endpoint, request/response types, validator and handler together.', 'Let each slice choose its own data access, from raw SQL to a rich domain model.', 'Extract shared code (domain entities, cross-cutting behaviors) only when duplication becomes real.'],
         principles: ['High cohesion', 'Low coupling', 'Common Closure Principle']
       },
       exampleTitle: 'Order features in a web shop API',
-      problem: `<p>The shop\u2019s orders code is layered: <code>OrdersController</code> has 14 actions, <code>OrderService</code> 1,200 lines, <code>OrderRepository</code> 40 methods used by everyone. Adding \u201Ccancel order\u201D means editing four files in four folders. Optimising the \u201Corder details\u201D query risks breaking three other features that share the same repository method.</p>`,
+      problem: `<p>The shop\u2019s orders code is layered: <code>OrdersController</code> has 14 actions, <code>OrderService</code> 1,200 lines, <code>OrderRepository</code> 40 methods used by everyone. Adding \u201Ccancel order\u201D means editing four files in four folders. Optimizing the \u201Corder details\u201D query risks breaking three other features that share the same repository method.</p>`,
       solution: `<p>Each request becomes a slice: <code>Features/Orders/PlaceOrder.cs</code>, <code>GetOrder.cs</code>, <code>CancelOrder.cs</code>. <code>CancelOrder.cs</code> contains its endpoint mapping, <code>Command</code> record, validator and handler, and loads the <code>Order</code> aggregate to apply the domain rule. <code>GetOrder.cs</code> reads with a single SQL query into a DTO. Adding a feature means adding a file.</p>`,
       analogy: 'A food court versus a single big kitchen. In the big kitchen (layers), one station chops for every dish, one fries for every dish; changing a dish means negotiating with every station. In a food court (slices), each stall makes its own dish end to end and can change its recipe alone.',
       participants: [
         ['Slice (CancelOrder)', 'One request end to end: endpoint, request/response, validation, handler, data access.'],
         ['Feature folder (Features/Orders)', 'Groups related slices.'],
         ['Shared kernel (Order aggregate, DbContext)', 'Code genuinely shared by slices, extracted when needed.'],
-        ['Cross-cutting behaviours (logging, validation, transactions)', 'Pipelines or filters applied to all slices.']
+        ['Cross-cutting behaviors (logging, validation, transactions)', 'Pipelines or filters applied to all slices.']
       ],
       whenUse: [
         'Feature-heavy applications where most changes are \u201Cadd or change one request\u201D.',
@@ -40,7 +40,7 @@
       ],
       dotnet: [
         'Minimal APIs: each slice exposes <code>static void Map(IEndpointRouteBuilder app)</code> and is registered at start-up.',
-        'MediatR or Wolverine: each slice has a request and a handler; pipeline behaviours add validation and logging.',
+        'MediatR or Wolverine: each slice has a request and a handler; pipeline behaviors add validation and logging.',
         'FluentValidation validators live next to their request.',
         'Libraries such as Carter, FastEndpoints and ErrorOr are popular in slice-based .NET code.'
       ],
@@ -81,7 +81,7 @@
       },
       map: [['a1', 'Slice (command)', 'PlaceOrder.cs, CancelOrder.cs'], ['b1', 'Slice (query)', 'GetOrder.cs: one SQL query'], ['shared', 'Shared kernel', 'Order aggregate, ShopDbContext'], ['l2', 'Technical concerns', 'endpoint, validation, handler, data, inside each slice']]
     },
-    labIntro: 'The grid shows the same order features organised two ways. Choose <b>By layer</b> or <b>By feature</b>, then add the <b>Cancel order</b> feature or optimise the <b>Get order</b> query, and count how many files and folders each change touches.',
+    labIntro: 'The grid shows the same order features organized two ways. Choose <b>By layer</b> or <b>By feature</b>, then add the <b>Cancel order</b> feature or optimize the <b>Get order</b> query, and count how many files and folders each change touches.',
     uml: {
       width: 900, height: 300,
       frames: [{ x: 10, y: 8, w: 880, h: 200, label: 'Features/Orders' }],
@@ -161,13 +161,13 @@ PlaceOrder.Map(app); GetOrder.Map(app); CancelOrder.Map(app); // @program
       return { width: 800, height: 335, objects: objs, links, frames };
     },
     controls: api => {
-      const seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Organise code' },
+      const seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Organize code' },
         ...[['layer', 'By layer'], ['slice', 'By feature (slices)']].map(([k, l]) => h('button', { class: 'seg-btn', 'data-k': k, role: 'radio', onclick: () => api.run(s => { s.mode = k; s.cancel = false; s.touched = []; s.fast = false; s.risk = false; }) }, l)));
       return h('div', { class: 'ctl-row' },
-        h('div', { class: 'ctl' }, h('span', null, 'Organise code'), seg),
+        h('div', { class: 'ctl' }, h('span', null, 'Organize code'), seg),
         h('div', { class: 'ctl ctl-actions' },
           h('button', { class: 'btn btn-primary', onclick: () => api.run('add') }, 'Add \u201CCancel order\u201D'),
-          h('button', { class: 'btn', onclick: () => api.run('tune') }, 'Optimise \u201CGet order\u201D query')));
+          h('button', { class: 'btn', onclick: () => api.run('tune') }, 'Optimize \u201CGet order\u201D query')));
     },
     updateControls: (root, st) => {
       root.querySelectorAll('.seg-btn').forEach(b => { const on = b.dataset.k === st.mode; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
@@ -175,7 +175,7 @@ PlaceOrder.Map(app); GetOrder.Map(app); CancelOrder.Map(app); // @program
     actions: {
       add: st => {
         const slice = st.mode === 'slice';
-        if (st.cancel) return [{ text: 'Cancel order already exists. Switch the organisation to reset.', lines: [] }];
+        if (st.cancel) return [{ text: 'Cancel order already exists. Switch the organization to reset.', lines: [] }];
         if (slice) return [
           { text: 'Create one new file, <code>Features/Orders/CancelOrder.cs</code>, with the request and its validator.', lines: ['cancel', 'cancel-req'], uml: { nodes: ['cancel'] },
             rt: { objects: ['cancel-ep'] }, after: x => { x.cancel = true; x.touched = ['cancel-ep']; x.risk = false; } },
@@ -198,18 +198,18 @@ PlaceOrder.Map(app); GetOrder.Map(app); CancelOrder.Map(app); // @program
         if (slice) return [
           { text: 'The Get order query is slow. In the slice, the query belongs to <code>GetOrder</code> alone.', lines: ['get', 'get-data'], uml: { nodes: ['get'] }, rt: { objects: ['get-ep', 'get-data'], links: ['l-get-1'] }, after: x => { x.touched = ['get-data']; x.risk = false; } },
           { text: 'Rewrite it to read a denormalised column, without a JOIN. No other feature uses this SQL, so nothing else can break.', lines: ['get-data'], uml: { nodes: ['get', 'db'], edges: ['e-get'] },
-            rt: { objects: ['get-data'] }, after: x => { x.fast = true; }, log: { text: 'GetOrder optimised: 1 file changed, 0 other features at risk', kind: 'ok' } }
+            rt: { objects: ['get-data'] }, after: x => { x.fast = true; }, log: { text: 'GetOrder optimized: 1 file changed, 0 other features at risk', kind: 'ok' } }
         ];
         return [
           { text: 'Layered: the details page calls <code>OrderRepository.GetWithLines(id)</code>. That method is shared.', lines: ['layered'], rt: { objects: ['get-data'] }, after: x => { x.touched = ['get-data']; } },
           { text: 'It is also used by PlaceOrder (to return the created order) and by Cancel (to check status). Changing its query or return shape risks both, so you either add a near-duplicate method or retest everything.', lines: ['layered'],
-            rt: { objects: ['get-data', 'place-data', 'cancel-data'] }, after: x => { x.touched = ['get-data', 'place-data', 'cancel-data']; x.fast = true; x.risk = true; }, log: { text: 'GetOrder optimised: shared repository method changed; 2 other features must be retested', kind: 'warn' } }
+            rt: { objects: ['get-data', 'place-data', 'cancel-data'] }, after: x => { x.touched = ['get-data', 'place-data', 'cancel-data']; x.fast = true; x.risk = true; }, log: { text: 'GetOrder optimized: shared repository method changed; 2 other features must be retested', kind: 'warn' } }
         ];
       }
     },
     quiz: [
-      { q: 'How does Vertical Slice Architecture organise code?', options: ['By technical layer', 'By feature/request: each slice contains everything for one request', 'By database table', 'By team member'], answer: 1, explain: 'Slices cut through all technical concerns for one request.' },
-      { q: 'What is the guiding rule of vertical slices?', options: ['Every slice must use the same data access', 'Minimise coupling between slices, maximise cohesion within a slice', 'Always use MediatR', 'No shared code at all'], answer: 1, explain: 'Shared code is allowed, but extracted deliberately.' },
+      { q: 'How does Vertical Slice Architecture organize code?', options: ['By technical layer', 'By feature/request: each slice contains everything for one request', 'By database table', 'By team member'], answer: 1, explain: 'Slices cut through all technical concerns for one request.' },
+      { q: 'What is the guiding rule of vertical slices?', options: ['Every slice must use the same data access', 'Minimize coupling between slices, maximise cohesion within a slice', 'Always use MediatR', 'No shared code at all'], answer: 1, explain: 'Shared code is allowed, but extracted deliberately.' },
       { q: 'May a read slice bypass the domain model and query SQL directly?', options: ['Never', 'Yes, if it is a simple query with no business rules', 'Only with EF Core', 'Only in tests'], answer: 1, explain: 'Each slice uses the simplest suitable approach.' },
       { q: 'Which pattern pairs naturally with vertical slices?', options: ['Singleton', 'CQRS: each slice is a command or a query', 'Abstract Factory', 'Flyweight'], answer: 1, explain: 'Commands and queries map one-to-one to slices.' },
       { q: 'What is the main risk of vertical slices?', options: ['Too much coupling', 'Duplication and inconsistent styles between slices', 'Slow builds', 'They need microservices'], answer: 1, explain: 'Team conventions and deliberate shared code manage that risk.' }

@@ -55,7 +55,7 @@ b.AddTimeout(TimeSpan.FromMilliseconds(500)); // @timeout`,
     {
       label: 'Ops asks: how often are we degraded?',
       text: 'The product owner wants to know how often customers see bestsellers instead of personal recommendations.',
-      naive: { lines: ['catch'], nodes: ['page'], verdict: 'err', result: '<code>catch (Exception)</code> swallows everything into an empty list. Timeouts, bugs and deserialisation errors look the same and nothing is measured.', metrics: { 'visibility': 'none' } },
+      naive: { lines: ['catch'], nodes: ['page'], verdict: 'err', result: '<code>catch (Exception)</code> swallows everything into an empty list. Timeouts, bugs and deserialization errors look the same and nothing is measured.', metrics: { 'visibility': 'none' } },
       pattern: { lines: ['fallback'], nodes: ['pipe'], verdict: 'ok', result: 'Polly emits telemetry for every timeout and fallback (OnFallback, metrics via OpenTelemetry). Degradation is visible on a dashboard.', metrics: { 'visibility': 'metrics per event' } }
     },
     {

@@ -39,7 +39,7 @@
       },
       exampleTitle: 'Calling a payment API from the order service',
       problem: `<p>The order service calls the payment service over HTTP. A few times an hour the payment service is redeployed or a pod is rescheduled, and for half a second requests fail with <code>503</code>. Each of those becomes \u201CPayment failed, please try again\u201D for a customer. A developer added a <code>for</code> loop that retries three times immediately, and during the next real outage the payment service received four times its normal traffic.</p>`,
-      solution: `<p>The typed <code>PaymentClient</code> uses <code>Microsoft.Extensions.Http.Resilience</code> with a retry strategy: up to 3 retries, exponential backoff from 200 ms, jitter, and only for transient outcomes. Each payment request carries an <code>Idempotency-Key</code> equal to the order id, so a retried charge is recognised and not repeated.</p>`,
+      solution: `<p>The typed <code>PaymentClient</code> uses <code>Microsoft.Extensions.Http.Resilience</code> with a retry strategy: up to 3 retries, exponential backoff from 200 ms, jitter, and only for transient outcomes. Each payment request carries an <code>Idempotency-Key</code> equal to the order id, so a retried charge is recognized and not repeated.</p>`,
       analogy: 'Calling a busy phone line. You don\u2019t hang up and redial instantly a hundred times; you wait a bit, then a bit longer. And if the operator says \u201Cthis number does not exist\u201D, redialling won\u2019t help.',
       participants: [
         ['Caller (OrderService)', 'Performs the operation through the resilience pipeline.'],

@@ -131,8 +131,8 @@
         h('h1', null, 'Learn design patterns by ', h('span', { class: 'grad' }, 'watching them run')),
         h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams, each built step by step.'),
         h('div', { class: 'hero-actions' },
-          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/solid' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with the SOLID foundations'),
-          h('a', { class: 'btn btn-lg', href: '#/uml' }, 'Learn UML first'),
+          h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/uml' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with UML diagrams'),
+          h('a', { class: 'btn btn-lg', href: '#/solid' }, 'SOLID foundations'),
           h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?')),
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
@@ -268,7 +268,7 @@
   function helpAnchorFor(r) {
     if (r.view === 'pattern' && r.section === 'uml') return 'uml';
     if (r.view === 'pattern') return r.tab === 'lab' ? 'lab' : r.tab === 'without' ? 'without' : r.tab === 'quiz' ? 'quiz' : 'learn';
-    if (r.view === 'section' || r.view === 'challenge') return 'organise';
+    if (r.view === 'section' || r.view === 'challenge') return 'organize';
     if (r.view === 'glossary') return 'glossary';
     if (r.view === 'about') return 'privacy';
     return 'start';
@@ -491,7 +491,7 @@
           h('thead', null, h('tr', null, h('th', null, 'Element'), h('th', null, 'Looks like'), h('th', null, 'Means'))),
           h('tbody', null, ...L.notation.map(([n, look, mean]) => h('tr', null, h('td', null, h('b', null, n)), h('td', { html: look }), h('td', { html: mean }))))))) : null,
       ex ? h('h2', { class: 'example-title' }, h('span', { class: 'eyebrow' }, 'Real-world example'), h('br'), L.exampleTitle || 'In practice') : null,
-      ex ? DPS.renderFigures(p.id, { list: ex, title: L.exampleTitle || 'Example', sub: L.exampleSub || 'Click any part to see what it says about the system.' }) : null,
+      ex ? DPS.renderFigures(p.id, { list: ex, title: false, sub: L.exampleSub || 'Click any part to see what it says about the system.' }) : null,
       p.build ? h('div', { class: 'btn-row' }, h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/build` }, 'Build this diagram step by step \u2192')) : null,
       L.mapping ? h('section', { class: 'panel prose' }, h('h2', null, L.mappingTitle || 'From C# to the diagram'),
         L.mappingIntro ? h('p', { html: L.mappingIntro }) : null,
@@ -525,7 +525,7 @@
     const W = p.without;
     return h('div', { class: 'learn' },
       W && W.naive.uml ? h('section', { class: 'panel' }, h('h2', null, 'Picture it: before and after'),
-        h('div', { class: 'cmp-grid' },
+        h('div', { class: 'cmp-grid cmp-stack' },
           h('div', { class: 'cmp-side bad' }, h('header', { class: 'cmp-head' }, h('span', { class: 'cmp-badge bad' }, `Violates ${p.short}`), h('h3', null, W.naive.label)), diag(W.naive.uml, 'tone-bad')),
           h('div', { class: 'cmp-side good' }, h('header', { class: 'cmp-head' }, h('span', { class: 'cmp-badge good' }, `Follows ${p.short}`), h('h3', null, W.pattern.label)), diag(W.pattern.uml, 'tone-good'))),
         h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/without` }, 'Try the change requests \u2192')) : null,
@@ -546,7 +546,8 @@
       h('td', null, h('b', null, role)), h('td', null, h('code', null, ex))));
     return h('section', { class: 'panel principle-panel' },
       h('header', { class: 'panel-head' }, h('h2', null, 'Structure (principle UML)'), DPS.umlLegend()),
-      h('p', { class: 'muted small' }, p.section === 'gof' ? 'The canonical participants from the GoF book. Hover or tap a row to see where each role sits in the diagram.' : 'The canonical parts of this architecture and the rules between them. Hover or tap a row to see where each part sits in the diagram.'),
+      h('p', { class: 'muted small' }, p.section === 'gof' ? 'The canonical participants from the GoF book. ' : p.section === 'microservices' ? 'The canonical participants of this pattern and how they depend on each other. ' : 'The canonical parts of this architecture and the rules between them. ',
+        'Hover or tap a row to see where each role sits in the diagram. New to the notation? Read ', h('a', { href: '#/uml/uml-class' }, 'the class diagram'), ' first.'),
       h('div', { class: 'principle-grid' },
         h('div', { class: 'diagram-scroll' }, svg),
         h('table', { class: 'role-map' }, h('thead', null, h('tr', null, h('th', null, 'Role'), h('th', null, 'In our example'))), h('tbody', null, ...rows))));

@@ -4,7 +4,7 @@
   /* ---------- figure 1: anatomy of a class ---------- */
   const anatomy = (() => {
     const x = 210, y = 30, w = 320;
-    const attrs = ['- id : Guid', '+ Status : OrderStatus', '# createdAt : DateTime', '_+ MaxLines : int = 100'];
+    const attrs = ['- id : Guid', '+ Status : OrderStatus', '# createdAt : DateTime', '_+ MaxLines : int = 100 {readOnly}'];
     const ops = ['+ AddLine(p : Product, qty : int) : void', '+ Total() : decimal', '- Recalculate() : void'];
     const hh = clsH(attrs, ops);
     const yA = y + 28, yO = y + 28 + attrs.length * 16 + 8;
@@ -79,7 +79,7 @@
 
   const shopParts = {
     customer: 'Customer: a class with two public properties. It has no operations compartment here because none matter for this diagram.',
-    order: 'Order: the centre of the model. Attributes in the middle compartment, operations at the bottom, with parameter and return types.',
+    order: 'Order: the center of the model. Attributes in the middle compartment, operations at the bottom, with parameter and return types.',
     'c-o': ['Customer \u2014 Order', 'Association with multiplicities: one Customer is linked to zero or more Orders. The role name <i>orders</i> is the property name on Customer.'],
     line: 'OrderLine: one line of an order (product + quantity).',
     comp: ['Composition', 'Composition (filled diamond at the whole): an Order owns its lines. Lines are created by the Order and are deleted with it. 1..* means at least one line.'],
@@ -157,8 +157,8 @@ public sealed class PayPal : IPaymentMethod // @paypal,real
         ops: ['Operations', 'Operations: methods, written <code>visibility name(param : Type) : ReturnType</code>.'],
         vis: ['Visibility', '<b>+</b> public, <b>-</b> private, <b>#</b> protected, <b>~</b> package (closest C# match: <code>internal</code>).'],
         type: ['Name : Type', 'UML writes the name first and the type after a colon, the reverse of C#: <code>Guid id</code> becomes <code>id : Guid</code>.'],
-        static: ['Static', 'An <u>underlined</u> member is static: it belongs to the class, not to each object (<code>public static int MaxLines = 100;</code>).'],
-        default: ['Default value', 'An initial value after <code>=</code>, like a field initialiser in C#.'],
+        static: ['Static', 'An <u>underlined</u> member is static: it belongs to the class, not to each object (<code>public static readonly int MaxLines = 100;</code>).'],
+        default: ['Default value', 'An initial value after <code>=</code>, like a field initializer in C#.'],
         sig: ['Signature', 'Parameters as <code>name : Type</code>, then the return type after the closing parenthesis. <code>void</code> is often left out.'],
         abstract: ['Abstract class', 'An <i>italic</i> name (or the {abstract} property) marks an abstract class; italic operations are abstract methods.'],
         iface: ['Interface', 'The «interface» stereotype. Some tools draw a small circle (lollipop) instead. Operations are implicitly public and abstract.'],
@@ -196,7 +196,7 @@ public sealed class PayPal : IPaymentMethod // @paypal,real
           'Read each <b>line</b>: dashed means weaker (uses, implements), solid means structural (has, is).',
           'Look at the <b>arrowhead</b>: a hollow triangle is inheritance or implementation, a diamond marks the whole in a whole/part relationship.',
           'Read the <b>multiplicities</b> at the ends of associations as sentences: "one customer has zero or more orders".'],
-        principles: ['Designing types', 'Documenting patterns', 'Domain modelling', 'Code reviews']
+        principles: ['Designing types', 'Documenting patterns', 'Domain modeling', 'Code reviews']
       },
       notation: [
         ['Visibility', '<code>+ - # ~</code>', 'public, private, protected, package (≈ <code>internal</code>)'],
@@ -210,7 +210,7 @@ public sealed class PayPal : IPaymentMethod // @paypal,real
         ['Constraint', '<code>{ordered}</code>, <code>{readOnly}</code>, <code>{unique}</code>', 'an extra rule written in braces'],
         ['Generic type', 'small dashed box on the corner with <code>T</code>', 'a generic class such as <code>Repository&lt;T&gt;</code>']
       ],
-      exampleTitle: 'Modelling an online shop',
+      exampleTitle: 'Modeling an online shop',
       mappingIntro: 'The rule of thumb: <b>fields</b> become attributes or associations, <b>base types</b> become generalization or realization, and <b>parameters and locals</b> become dependencies.',
       mapping: [
         ['Attribute <code>+ Name : string</code>', 'public string Name { get; init; }'],
@@ -220,7 +220,7 @@ public sealed class PayPal : IPaymentMethod // @paypal,real
         ['Dependency <code>Order ⇢ IPaymentMethod</code>', 'public bool Pay(IPaymentMethod method) { ... }'],
         ['Generalization <code>Manager ▷ Employee</code>', 'public class Manager : Employee { }'],
         ['Realization <code>CardPayment ⇢▷ IPaymentMethod</code>', 'public sealed class CardPayment : IPaymentMethod { }'],
-        ['Static, underlined', 'public static int MaxLines = 100;']
+        ['Static, underlined', 'public static readonly int MaxLines = 100;']
       ],
       mistakes: [
         '<b>Drawing every field and method.</b> A diagram is a message, not a printout of the code. Show only what supports the point you are making.',
@@ -259,7 +259,7 @@ public sealed class PayPal : IPaymentMethod // @paypal,real
         { t: '<p><b>Composition.</b> The order creates its lines inside <code>AddLine</code> and keeps them in a private list; nobody else holds them. That ownership is a <b>filled diamond</b> on the Order side. <code>1..*</code>: at least one line.</p>', tags: ['comp'] },
         { t: '<p><b>Directed association.</b> Each line points to one <code>Product</code>, but a product does not know its lines. The open arrowhead shows the direction you can navigate.</p>', tags: ['assoc', 'product'] },
         { t: '<p><b>An enumeration.</b> <code>OrderStatus</code> is drawn with the «enumeration» stereotype and its literals. It is already the type of <code>Status</code>; the dashed arrow just makes the dependency visible.</p>', tags: ['enum', 'enum-use'] },
-        { t: '<p><b>A dependency.</b> <code>Pay</code> takes an <code>IPaymentMethod</code> as a parameter but does not store it. That is a dependency: a dashed line with an open arrow, often labelled «use».</p>', tags: ['dep', 'iface'] },
+        { t: '<p><b>A dependency.</b> <code>Pay</code> takes an <code>IPaymentMethod</code> as a parameter but does not store it. That is a dependency: a dashed line with an open arrow, often labeled «use».</p>', tags: ['dep', 'iface'] },
         { t: '<p><b>Realization.</b> Two classes implement the interface: dashed lines with a hollow triangle pointing at <code>IPaymentMethod</code>. Merging the lines into one triangle keeps the diagram calm.</p>', tags: ['real', 'card', 'paypal'] },
         { t: '<p><b>Read it back.</b> If the diagram is right, you can say it as sentences. A note (folded corner) can carry text that no notation expresses.</p>', tags: [] }
       ]

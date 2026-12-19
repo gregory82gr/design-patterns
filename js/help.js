@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.2.1', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.2.2', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -10,7 +10,7 @@ DPS.help = [
 <ol class="path">
   <li><a href="#/uml"><b>UML diagrams</b></a>: the visual language the rest of the app uses. Learn to read class and sequence diagrams first; come back for the others when you need them.</li>
   <li><a href="#/solid"><b>SOLID principles</b></a>: the five ideas that explain <em>why</em> patterns look the way they do. Start here if patterns feel like magic.</li>
-  <li><a href="#/gof"><b>Gang of Four</b></a>: the 23 classic object-oriented patterns, grouped into creational, structural and behavioural.</li>
+  <li><a href="#/gof"><b>Gang of Four</b></a>: the 23 classic object-oriented patterns, grouped into creational, structural and behavioral.</li>
   <li><a href="#/architectural"><b>Architectural patterns</b></a>: how whole applications are structured (MVC, MVVM, Clean, Hexagonal, CQRS ...).</li>
   <li><a href="#/microservices"><b>Microservices</b></a>: keeping distributed systems consistent and resilient (sagas, outbox, retries, circuit breakers ...).</li>
 </ol>
@@ -33,7 +33,7 @@ DPS.help = [
 </ul>
 <p>Start with the <b>class</b> and <b>sequence</b> diagrams: they are the two you will meet most in the pattern pages.</p>` },
 
-  { id: 'organise', icon: '\u2630', title: 'How the app is organised', html: `
+  { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
   <li><b>Bottom bar</b> (phones and small tablets): one tap to Home or to any of the five sections.</li>
   <li><b>Sidebar</b> (the \u2630 button on phones): the five sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
@@ -48,7 +48,7 @@ DPS.help = [
 <p>The Learn tab goes from general to concrete:</p>
 <ol>
   <li><b>Introduction</b>: the problem the pattern solves in general, its history and how it works, with the key idea in one sentence and the principles it builds on. No specific example yet.</li>
-  <li><b>The pattern in principle</b>: the canonical UML class diagram (the generic roles, as in the original catalogue) and a table that maps each role to the class that plays it in the example.</li>
+  <li><b>The pattern in principle</b>: the canonical UML class diagram (the generic roles, as in the original catalog) and a table that maps each role to the class that plays it in the example.</li>
   <li><b>Real-world example</b>: a concrete problem, the solution, an everyday analogy and the participants.</li>
   <li><b>Use it when / Don\u2019t use it when</b>, <b>In .NET and C#</b> (where the framework already uses or provides the pattern), <b>Pros and cons</b>, how it relates to SOLID, <b>Key terms</b> from the glossary and <b>Related patterns</b>.</li>
 </ol>` },
@@ -76,7 +76,7 @@ DPS.help = [
   <li><b>Class diagram (UML)</b>: the classes involved in the current step are highlighted; the others fade.</li>
   <li><b>Objects at runtime</b>: the actual objects. Tokens travel along the links for each call; state changes (counters, statuses, queues) update live. See <a href="#/help/diagrams">Reading the diagrams</a>.</li>
   <li><b>C# (.NET 8+)</b>: the lines that run in the current step are highlighted and scrolled into view. <b>Copy</b> copies the code.</li>
-  <li><b>Console</b>: a log of outcomes, coloured green for success, amber for warnings and red for errors. Compare runs by changing a scenario and running again.</li>
+  <li><b>Console</b>: a log of outcomes, colored green for success, amber for warnings and red for errors. Compare runs by changing a scenario and running again.</li>
 </ul>
 <p>On a phone the panels are stacked; scroll down to see the runtime view and the code.</p>` },
 
@@ -187,8 +187,8 @@ DPS.about = `
   <li>A static web app in plain JavaScript, HTML and CSS, with no frameworks, no build step and no external services. Diagrams are drawn as SVG in the browser.</li>
   <li>The C# examples target .NET 8 or later and use current APIs (records, primary constructors, minimal APIs, Polly v8).</li>
   <li>Installable and offline-capable (service worker), hosted on GitHub Pages.</li>
-  <li>Released under the MIT licence. <a data-repo target="_blank" rel="noopener">Source code on GitHub \u2192</a></li>
+  <li>Released under the MIT license. <a data-repo target="_blank" rel="noopener">Source code on GitHub \u2192</a></li>
 </ul>
-<h2>Licence</h2>
-<p>The code is published under the MIT licence. You may use and share it; please keep the copyright line.</p>
+<h2>License</h2>
+<p>The code is published under the MIT license. You may use and share it; please keep the copyright line.</p>
 <p class="muted small" data-version></p>`;

@@ -28,7 +28,7 @@
     S(7, G('f2', poly([[590, 405], [120, 405], [120, 440]])) + action('receive', 45, 440, 150, 38, 'Receive parcel') + line(120, 478, 120, 500) + final('end2', 120, 512))
   ].join('');
   const code = `
-public async Task FulfilAsync(Order order) // @start,place
+public async Task FulfillAsync(Order order) // @start,place
 {
     var inStock = await stock.IsAvailableAsync(order); // @check
     if (!inStock) // @decision,no
@@ -48,7 +48,7 @@ public async Task FulfilAsync(Order order) // @start,place
 
   DPS.figures['uml-activity'] = [
     { title: 'Actions, decisions and parallel flows', w: 780, h: 392, svg: anatomy,
-      caption: 'Activity diagrams are flowcharts with precise semantics, including parallel work. Imagine a token travelling along the arrows.',
+      caption: 'Activity diagrams are flowcharts with precise semantics, including parallel work. Imagine a token traveling along the arrows.',
       parts: {
         initial: ['Initial node', 'A black dot: where the flow starts.'],
         flow: ['Control flow', 'An arrow from one node to the next: when the first finishes, the next can start.'],
@@ -64,7 +64,7 @@ public async Task FulfilAsync(Order order) // @start,place
       } }
   ];
   DPS.figures['uml-activity:example'] = [
-    { title: 'Order fulfilment across three departments', w: 800, h: 540, svg: ful.replace(/data-s="\d+"/g, ''),
+    { title: 'Order fulfillment across three departments', w: 800, h: 540, svg: ful.replace(/data-s="\d+"/g, ''),
       caption: 'Swimlanes (partitions) show who does each action. Parallel work between departments is a fork and a join.',
       parts: {
         'lane-c': ['Customer lane', 'A partition (swimlane): actions done by the customer.'], 'lane-s': ['Shop lane', 'Actions done by the shop system.'], 'lane-w': ['Warehouse lane', 'Actions done by the warehouse.'],
@@ -102,7 +102,7 @@ public async Task FulfilAsync(Order order) // @start,place
         ['Object node', 'rectangle', 'data flowing between actions'],
         ['Signal send / receive', 'arrow-shaped pentagon / notched box', 'send or wait for an event']
       ],
-      exampleTitle: 'Order fulfilment across three departments',
+      exampleTitle: 'Order fulfillment across three departments',
       mapping: [
         ['Action', 'await warehouse.ShipAsync(order);'],
         ['Decision with guards', 'if (!inStock) { ... } else { ... }'],
@@ -112,13 +112,13 @@ public async Task FulfilAsync(Order order) // @start,place
       ],
       mistakes: ['<b>Decisions without guards</b> or with guards that overlap. Exactly one outgoing flow must be possible.', '<b>A join with no matching fork</b>, or a fork whose branches never join: the activity can deadlock or never end.', '<b>Mixing decision and merge</b> in one diamond: use one diamond to split, another to bring paths together.', '<b>Every line of code as an action.</b> Actions should be meaningful steps.'],
       whenUse: ['You describe a business process with several roles.', 'A job or workflow has parallel steps and hand-offs.', 'You explain the steps of a use case with its alternatives.'],
-      whenNot: ['The interesting part is which objects talk to each other: use a sequence diagram.', 'The behaviour depends mainly on an object\u2019s current state: use a state machine.'],
+      whenNot: ['The interesting part is which objects talk to each other: use a sequence diagram.', 'The behavior depends mainly on an object\u2019s current state: use a state machine.'],
       dotnet: ['<code>Task.WhenAll</code> is a fork and join; <code>Parallel.ForEachAsync</code> is a fork over many items.', 'Workflow engines such as Elsa Workflows, Azure Durable Functions and Logic Apps run activity-style diagrams.', 'Mermaid <code>flowchart</code> and PlantUML <code>activity</code> (new syntax) draw them from text.'],
       seenIn: [['saga-orchestration', 'The orchestrator\u2019s steps and compensations form an activity.'], ['template-method', 'The template method is a fixed activity with replaceable actions.'], ['retry', 'A decision loops back to the call until the attempts run out.']],
       related: ['uml-state', 'uml-interaction-overview', 'uml-usecase']
     },
     build: {
-      intro: '<p>Draw an order fulfilment process with swimlanes, and compare it with an async C# method that does the same thing.</p>',
+      intro: '<p>Draw an order fulfillment process with swimlanes, and compare it with an async C# method that does the same thing.</p>',
       w: 800, h: 540, svg: ful, code,
       steps: [
         { t: '<p><b>Swimlanes first.</b> Three partitions: who does what.</p>', tags: [] },

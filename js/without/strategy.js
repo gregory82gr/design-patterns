@@ -109,7 +109,7 @@ public sealed class InvoiceService // @invoice
     ['Silent defaults', '<code>_ =&gt; ...</code> fallbacks hide missing cases from the compiler.']
   ],
   solid: [
-    ['ocp', 'restored', 'Without it, adding a method means editing tested code in several places. With it, you add a class and nothing else changes.'],
+    ['ocp', 'restored', 'Without it, adding a shipping option (say, a holiday rate) means editing the tested switch in OrderService. With it, you add a class and nothing else changes.'],
     ['srp', 'restored', 'Without it, one class knows every carrier\u2019s pricing. With it, each strategy is responsible to one carrier\u2019s rules.'],
     ['dip', 'restored', 'Without it, the calculator depends on concrete formulas. With it, it depends on <code>IShippingStrategy</code>, and concrete strategies are chosen in the composition root.'],
     ['lsp', 'tension', 'The pattern only works if every strategy keeps the same contract. A strategy that throws <code>NotSupportedException</code> for heavy parcels would break every context that uses it.'],

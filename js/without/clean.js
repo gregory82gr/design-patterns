@@ -1,6 +1,6 @@
 DPS.patterns.clean.without = {
   title: 'Without the pattern',
-  intro: `<p>The \u201Cwithout\u201D version here is not chaos; it is ordinary <strong>layered</strong> code where the business service depends directly on infrastructure: EF Core and the Stripe SDK. It is well organised, yet the most important code (the rules) is chained to the most volatile code (frameworks and vendors). The scenarios also show one case where Clean Architecture is the worse choice.</p>`,
+  intro: `<p>The \u201Cwithout\u201D version here is not chaos; it is ordinary <strong>layered</strong> code where the business service depends directly on infrastructure: EF Core and the Stripe SDK. It is well organized, yet the most important code (the rules) is chained to the most volatile code (frameworks and vendors). The scenarios also show one case where Clean Architecture is the worse choice.</p>`,
   naive: {
     label: 'Business layer depends on EF Core and Stripe',
     code: `

@@ -45,7 +45,7 @@ courier.MapPost("/deliveries/{id}/delivered", DeliverOrder.Handle); // @deliver
 
   DPS.figures['uml-usecase'] = [
     { title: 'Actors, goals and the system boundary', w: 780, h: 360, svg: anatomy,
-      caption: 'A use case diagram is a table of contents for the system\u2019s behaviour: who uses it and for what.',
+      caption: 'A use case diagram is a table of contents for the system\u2019s behavior: who uses it and for what.',
       parts: {
         boundary: ['System boundary', 'The rectangle is the system. Use cases inside, actors outside.'],
         actor: ['Actor', 'An actor is a role played by a person or another system that interacts with ours. "Customer", not "Maria".'],
@@ -55,10 +55,10 @@ courier.MapPost("/deliveries/{id}/delivered", DeliverOrder.Handle); // @deliver
         usecase: ['Use case', 'An ellipse names a goal the actor reaches with the system, as a verb phrase: "Browse catalog".'],
         base: ['Base use case', 'Place order: a base use case that includes Pay and can be extended by Apply coupon.'],
         included: ['Included use case', 'Pay: always performed as part of Place order.'],
-        extending: ['Extending use case', 'Apply coupon: optional behaviour that may be added to Place order.'],
+        extending: ['Extending use case', 'Apply coupon: optional behavior that may be added to Place order.'],
         assoc: ['Association', 'A plain line: this actor takes part in that use case.'], assoc2: ['Association', 'Member takes part in Track order.'],
         include: ['\u00ABinclude\u00BB', 'Dashed arrow from the base to the included use case: the base <em>always</em> runs it (like calling a function).'],
-        extend: ['\u00ABextend\u00BB', 'Dashed arrow from the extension to the base: the extension <em>sometimes</em> adds behaviour at an extension point. Note the reversed direction compared with include.'],
+        extend: ['\u00ABextend\u00BB', 'Dashed arrow from the extension to the base: the extension <em>sometimes</em> adds behavior at an extension point. Note the reversed direction compared with include.'],
         assoc3: ['Association', 'The payment provider takes part in Pay.']
       } }
   ];
@@ -93,7 +93,7 @@ courier.MapPost("/deliveries/{id}/delivered", DeliverOrder.Handle); // @deliver
         ['System boundary', 'rectangle with the system\u2019s name', 'what is in scope'],
         ['Association', 'plain line actor \u2014 use case', 'the actor takes part'],
         ['\u00ABinclude\u00BB', 'dashed arrow base \u2192 included', 'always performed as part of the base'],
-        ['\u00ABextend\u00BB', 'dashed arrow extension \u2192 base', 'optionally adds behaviour'],
+        ['\u00ABextend\u00BB', 'dashed arrow extension \u2192 base', 'optionally adds behavior'],
         ['Generalization', 'hollow triangle', 'a more specific actor or use case']
       ],
       exampleTitle: 'A food delivery app',
@@ -121,7 +121,7 @@ courier.MapPost("/deliveries/{id}/delivered", DeliverOrder.Handle); // @deliver
         { t: '<p><b>The main actor and goal.</b> A customer wants to order food. The line means "takes part in".</p>', tags: ['customer', 'order'] },
         { t: '<p><b>An included use case.</b> Ordering always involves paying, which involves an external payment service (a secondary actor on the right).</p>', tags: ['pay', 'inc', 'psp'] },
         { t: '<p><b>Another goal</b> of the same actor.</p>', tags: ['track'] },
-        { t: '<p><b>An extension.</b> Rating is optional extra behaviour during tracking. The arrow points to the base use case.</p>', tags: ['rate', 'ext'] },
+        { t: '<p><b>An extension.</b> Rating is optional extra behavior during tracking. The arrow points to the base use case.</p>', tags: ['rate', 'ext'] },
         { t: '<p><b>A second actor</b> with different goals and different permissions.</p>', tags: ['restaurant', 'accept'] },
         { t: '<p><b>A third actor.</b></p>', tags: ['courier', 'deliver'] },
         { t: '<p><b>Check the result.</b> Every actor has at least one goal; every goal has value on its own. No steps, no screens.</p>', tags: [] }
@@ -130,7 +130,7 @@ courier.MapPost("/deliveries/{id}/delivered", DeliverOrder.Handle); // @deliver
     quiz: [
       { q: 'What does an actor represent?', options: ['A specific person', 'A role played by a person or external system', 'A class in the code', 'A database'], answer: 1, explain: 'Actors are roles: Customer, not Maria.' },
       { q: 'Place order always performs Pay. Which relationship?', options: ['\u00ABextend\u00BB from Pay to Place order', '\u00ABinclude\u00BB from Place order to Pay', 'Generalization', 'Association'], answer: 1, explain: 'Always = include, arrow from the base to the included case.' },
-      { q: 'Apply coupon sometimes adds behaviour to Place order. Which way does the \u00ABextend\u00BB arrow point?', options: ['From Place order to Apply coupon', 'From Apply coupon to Place order', 'Both ways', 'No arrow'], answer: 1, explain: 'The extension points at the base use case it extends.' },
+      { q: 'Apply coupon sometimes adds behavior to Place order. Which way does the \u00ABextend\u00BB arrow point?', options: ['From Place order to Apply coupon', 'From Apply coupon to Place order', 'Both ways', 'No arrow'], answer: 1, explain: 'The extension points at the base use case it extends.' },
       { q: 'Which is a good use case name?', options: ['Click the Save button', 'Validate the email field', 'Order food', 'OrderController'], answer: 2, explain: 'A use case is a goal with value for the actor.' },
       { q: 'What does the rectangle around the use cases mean?', options: ['A package', 'The system boundary', 'A database', 'A loop'], answer: 1, explain: 'It separates what we build from the actors outside.' }
     ]

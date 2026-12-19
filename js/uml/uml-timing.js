@@ -89,10 +89,10 @@ builder.Services.AddResiliencePipeline("payments", pipeline => pipeline // @brea
     learn: {
       intro: {
         text: `<p>A <strong>timing diagram</strong> turns the sequence diagram on its side and adds a ruler. Time runs from left to right; each lifeline is a row, and the height of its line shows its <strong>state</strong> at each moment. <strong>Duration</strong> and <strong>time constraints</strong> state the exact timing requirements.</p>
-<p>It comes from electronics (logic analyser traces) and is the least used UML diagram in business software, but it is the right tool whenever <em>when</em> and <em>how long</em> matter: timeouts, retries with back-off, circuit breakers, rate limits, caches that expire, SLAs.</p>`,
+<p>It comes from electronics (logic analyzer traces) and is the least used UML diagram in business software, but it is the right tool whenever <em>when</em> and <em>how long</em> matter: timeouts, retries with back-off, circuit breakers, rate limits, caches that expire, SLAs.</p>`,
         idea: 'Like a heartbeat monitor per object: the line moves up and down between states as time passes.',
         how: ['Read the <b>ruler</b> at the bottom first: unit and scale.', 'For each <b>row</b>, follow the line from left to right; each level is a state.', 'Look for <b>vertical steps</b>: state changes, and the messages that cause them.', 'Read the <b>constraints</b> in braces: <code>{5 s}</code>, <code>{\u2264 2 s}</code>, <code>t = 26</code>.'],
-        principles: ['Timeouts and SLAs', 'Resilience behaviour', 'Real-time and devices', 'Performance discussions']
+        principles: ['Timeouts and SLAs', 'Resilience behavior', 'Real-time and devices', 'Performance discussions']
       },
       notation: [
         ['Lifeline row', 'horizontal band with the name on the left', 'one participant'],
@@ -111,7 +111,7 @@ builder.Services.AddResiliencePipeline("payments", pipeline => pipeline // @brea
         ['Duration constraint <code>{\u2264 2 s}</code> per call', '.AddTimeout(TimeSpan.FromSeconds(2))']
       ],
       mistakes: ['<b>No units on the ruler.</b> "10" means nothing without ms or s.', '<b>Too many lifelines.</b> Two to four rows are readable; more becomes a wiring diagram.', '<b>Using it for ordering only.</b> If exact times don\u2019t matter, a sequence diagram is simpler.'],
-      whenUse: ['Timeouts, back-off, break durations and expiry times must be agreed or explained.', 'You analyse an incident where timing mattered.', 'You design device or real-time behaviour.'],
+      whenUse: ['Timeouts, back-off, break durations and expiry times must be agreed or explained.', 'You analyze an incident where timing mattered.', 'You design device or real-time behavior.'],
       whenNot: ['Only the order of events matters.', 'There is no requirement on durations.'],
       dotnet: ['Polly v8 options (timeouts, retry delays, circuit breaker durations) are timing constraints written in code.', 'OpenTelemetry traces show real durations; a timing diagram states the intended ones.', 'PlantUML supports timing diagrams (<code>robust</code> and <code>concise</code> lifelines); Mermaid does not.'],
       seenIn: [['circuit-breaker', 'Closed, Open and Half-open over time with a break duration.'], ['retry', 'Back-off delays between attempts.'], ['timeout', 'The time limit on each call.']],

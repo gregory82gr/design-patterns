@@ -76,5 +76,5 @@ public sealed class OrderRepository(ShopDbContext db) : IOrderRepository // @rep
     ['ocp', 'restored', 'New features are new slices; existing slices stay closed.'],
     ['isp', 'supports', 'No large service interfaces that every caller depends on.']
   ],
-  takeaway: '<p>Vertical slices optimise for the most common kind of change: one feature at a time. Keep business rules in shared domain objects, and accept a little duplication as the price of independence.</p>'
+  takeaway: '<p>Vertical slices optimize for the most common kind of change: one feature at a time. Keep business rules in shared domain objects, and accept a little duplication as the price of independence.</p>'
 };

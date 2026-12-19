@@ -98,7 +98,7 @@ Console.WriteLine(root.SizeKb()); // 2170 // @size`;
         { t: '<p><b>An object without a variable.</b> The file is created inline, but it still exists, so it gets a box. We give it a name for readability; <code>: File</code> would also be correct.</p>', tags: ['readme'] },
         { t: '<p><b>The tree grows.</b> Files added to docs are linked to docs, not to root.</p>', tags: ['cv'] },
         { t: '<p><b>A complete snapshot.</b> Five objects, four links: one concrete case of the rule "a folder contains 0..* items".</p>', tags: ['photo'] },
-        { t: '<p><b>Use it to check behaviour.</b> Walking the links gives the total size. A snapshot makes the recursion easy to follow.</p>', tags: ['size'] }
+        { t: '<p><b>Use it to check behavior.</b> Walking the links gives the total size. A snapshot makes the recursion easy to follow.</p>', tags: ['size'] }
       ]
     },
     quiz: [
