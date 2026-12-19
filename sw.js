@@ -2,7 +2,7 @@
    App files (HTML/JS/CSS/manifest) are network-first, so an online visit always gets the
    latest deploy; the cache is the offline fallback. Icons and other static files are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v3.6.0';
+const VERSION = 'v3.6.1';
 const CACHE = `dps-${VERSION}`;
 const ASSETS = [
   './',
@@ -146,7 +146,9 @@ const ASSETS = [
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/icon-maskable-512.png'
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon-32.png'
 ];
 
 self.addEventListener('install', event => {

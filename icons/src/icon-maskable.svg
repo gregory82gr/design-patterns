@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".25" cy=".15" r=".8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs><rect width="512" height="512" fill="url(#bg)"/><rect width="512" height="512" fill="url(#shine)"/><g transform="translate(256 256) scale(.72) translate(-256 -256)">
+  
+  
+  <g stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".85">
+    <path d="M256 230 V256 M156 256 H356 M156 256 V300 M356 256 V300"/>
+  </g>
+  <path d="M256 206 L233 236 H279 Z" fill="#fff"/>
+  <g fill="#fff">
+    <rect x="186" y="96" width="140" height="112" rx="22"/>
+    <rect x="86" y="300" width="140" height="112" rx="22"/>
+    <rect x="286" y="300" width="140" height="112" rx="22"/>
+  </g>
+  <g fill="#6d28d9">
+    <rect x="186" y="134" width="140" height="8" opacity=".55"/>
+    <rect x="208" y="160" width="76" height="10" rx="5" opacity=".35"/>
+    <rect x="208" y="180" width="52" height="10" rx="5" opacity=".35"/>
+    <rect x="86" y="338" width="140" height="8" fill="#4f46e5" opacity=".55"/>
+    <rect x="108" y="364" width="70" height="10" rx="5" opacity=".35"/>
+    <rect x="108" y="384" width="46" height="10" rx="5" opacity=".35"/>
+    <rect x="286" y="338" width="140" height="8" opacity=".55"/>
+    <rect x="308" y="364" width="70" height="10" rx="5" opacity=".35"/>
+    <rect x="308" y="384" width="46" height="10" rx="5" opacity=".35"/>
+  </g>
+
+</g></svg>
