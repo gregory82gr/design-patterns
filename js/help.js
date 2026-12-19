@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.6', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.7', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -92,7 +92,7 @@ DPS.help = [
   <li><b>C# (.NET 8+)</b>: the lines that run in the current step are highlighted and scrolled into view. <b>Copy</b> copies the code.</li>
   <li><b>Console</b>: a log of outcomes, colored green for success, amber for warnings and red for errors. Compare runs by changing a scenario and running again.</li>
 </ul>
-<p>On a phone the panels are stacked; scroll down to see the runtime view and the code.</p>` },
+<p>On a phone the panels are stacked; scroll down to see the runtime view and the code. Wide diagrams scroll sideways and follow the step that is playing; tap <b>Fit to screen</b> above a diagram to see all of it at once, and <b>Actual size</b> to read small labels again. Your choice applies to every diagram.</p>` },
 
   { id: 'diagrams', icon: '\u25A6', title: 'Reading the diagrams', html: `
 <h3>Class diagrams</h3>

@@ -119,10 +119,10 @@ public sealed class InvoicePrinter(IPrinter printer) // @client
     takeaway: '<p>When you write an interface, picture the <strong>caller</strong>, not the implementer. Ask: what is the smallest promise this client needs?</p>'
   },
   quiz: [
-    { q: 'ISP says clients should not be forced to depend on\u2026', options: ['Concrete classes', 'Methods they do not use', 'Abstract classes', 'Other clients'], answer: 1, explain: 'Clients should depend only on the members they actually call.' },
-    { q: 'Where did Martin first apply ISP?', options: ['At Microsoft, for COM', 'At Xerox, splitting a large Job class used by all printer tasks', 'In the GoF book', 'In Smalltalk-80'], answer: 1, explain: 'A change for one task rebuilt everything; segregated interfaces fixed it.' },
+    { q: 'ISP says clients should not be forced to depend on\u2026', options: ['Concrete classes they do not own', 'Methods they do not use', 'Abstract classes', 'Other clients'], answer: 1, explain: 'Clients should depend only on the members they actually call.' },
+    { q: 'Where did Martin first apply ISP?', options: ['At Microsoft, while designing COM', 'At Xerox, splitting a large Job class', 'In the GoF book, for Facade', 'In Smalltalk-80, for MVC'], answer: 1, explain: 'A change for one task rebuilt everything; segregated interfaces fixed it.' },
     { q: 'A class implements an interface member with throw new NotImplementedException(). This suggests\u2026', options: ['ISP and LSP problems', 'Good defensive coding', 'A Singleton', 'Nothing'], answer: 0, explain: 'The interface is too wide (ISP) and the class cannot honor it (LSP).' },
     { q: 'What is a "role interface"?', options: ['An interface that mirrors all public methods of a class', 'An interface shaped around what one kind of client needs', 'An interface for user roles', 'An abstract class'], answer: 1, explain: 'Role interfaces are client-shaped; header interfaces mirror an implementation.' },
-    { q: 'Which .NET API choice follows ISP?', options: ['Taking IReadOnlyList<T> when you only read', 'Taking List<T> everywhere', 'Using Stream.CanSeek flags', 'Using object'], answer: 0, explain: 'Asking only for read access keeps the client\u2019s dependency minimal.' }
+    { q: 'Which .NET API choice follows ISP?', options: ['Taking IReadOnlyList<T> when you only read', 'Taking List<T> in every method', 'Checking Stream.CanSeek first', 'Taking object and casting it'], answer: 0, explain: 'Asking only for read access keeps the client\u2019s dependency minimal.' }
   ]
 });

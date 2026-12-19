@@ -77,6 +77,48 @@
       h('a', { class: 'side-link' + (route.view === 'glossary' ? ' active' : ''), href: '#/glossary' }, 'Glossary')));
   }
 
+  /* ---------- phones: fit wide diagrams on demand, show that tab bars scroll ---------- */
+  const FIT_KEY = 'dps.fit';
+  let fitAll = (() => { try { return localStorage.getItem(FIT_KEY) === '1'; } catch { return false; } })();
+  function applyFit(wrap) {
+    wrap.classList.toggle('fit', fitAll);
+    const b = wrap.previousElementSibling;
+    if (b && b.classList.contains('fit-toggle')) {
+      b.textContent = fitAll ? '\u2194 Actual size' : '\u2922 Fit to screen';
+      b.setAttribute('aria-pressed', fitAll);
+    }
+  }
+  function enhance(root) {
+    root.querySelectorAll('.diagram-scroll:not([data-fit])').forEach(wrap => {
+      wrap.dataset.fit = '1';
+      const btn = h('button', { type: 'button', class: 'fit-toggle', onclick: () => {
+        fitAll = !fitAll;
+        try { localStorage.setItem(FIT_KEY, fitAll ? '1' : '0'); } catch { /* private mode */ }
+        document.querySelectorAll('.diagram-scroll[data-fit]').forEach(applyFit);
+      } });
+      wrap.before(btn);
+      applyFit(wrap);
+    });
+    root.querySelectorAll('svg:not([role]):not([aria-hidden])').forEach(svg => {
+      const box = svg.getBoundingClientRect();
+      if (svg.closest('button, a')) { svg.setAttribute('aria-hidden', 'true'); return; } // icons inside labelled controls
+      if ((box.width && box.width < 60) || +svg.getAttribute('width') < 60) { svg.setAttribute('aria-hidden', 'true'); return; } // legend samples next to their text
+      const head = svg.closest('section, .panel, figure');
+      const title = head && head.querySelector('h2, h3, figcaption');
+      const names = [...new Set([...svg.querySelectorAll('g[data-id] text')].map(t => t.textContent.trim()).filter(Boolean))].slice(0, 8);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', (title ? title.textContent.trim() : 'Diagram') + (names.length ? ': ' + names.join(', ') : ''));
+    });
+    root.querySelectorAll('.tabs:not([data-more])').forEach(tabs => {
+      tabs.dataset.more = '1';
+      const upd = () => tabs.classList.toggle('more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4);
+      tabs.addEventListener('scroll', upd, { passive: true });
+      new ResizeObserver(upd).observe(tabs);
+      upd();
+    });
+  }
+  new MutationObserver(() => enhance(main)).observe(main, { childList: true, subtree: true });
+
   /* ---------- routing ---------- */
   function parse() {
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -418,7 +460,7 @@
     const p = main._pattern;
     document.body.classList.toggle('lab-mode', !!p && tab === 'lab');
     if (!p) return;
-    main.querySelectorAll('.tab').forEach(t => { const on = t.dataset.tab === tab; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
+    main.querySelectorAll('.tab').forEach(t => { const on = t.dataset.tab === tab; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); if (on && t.parentElement.scrollWidth > t.parentElement.clientWidth) t.parentElement.scrollLeft = t.offsetLeft - 16; });
     main.querySelectorAll('.tab-panel').forEach(panel => {
       const on = panel.dataset.panel === tab;
       panel.hidden = !on;

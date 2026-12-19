@@ -133,8 +133,8 @@ builder.Services.AddResiliencePipeline("payments", pipeline => pipeline // @brea
     quiz: [
       { q: 'In a timing diagram, which way does time run?', options: ['Top to bottom', 'Left to right', 'Right to left', 'It has no time axis'], answer: 1, explain: 'Time runs along the horizontal axis.' },
       { q: 'What does a vertical step in a lifeline\u2019s line mean?', options: ['An error', 'A state change', 'A new object', 'A loop'], answer: 1, explain: 'The line jumps to the level of the new state.' },
-      { q: 'How is "the break lasts 30 seconds" written?', options: ['[30 s]', '{30 s} duration constraint', '\u00AB30 s\u00BB', '30 s*'], answer: 1, explain: 'Constraints go in braces.' },
-      { q: 'Which situation suits a timing diagram best?', options: ['Listing use cases', 'Explaining circuit breaker timings', 'Showing class inheritance', 'Packaging projects'], answer: 1, explain: 'When durations matter.' }
+      { q: 'How is "the break lasts 30 seconds" written?', options: ['[30 s] guard', '{30 s} duration constraint', '«30 s» stereotype', 'after (30 s) / CloseBreaker()'], answer: 1, explain: 'Constraints go in braces.' },
+      { q: 'Which situation suits a timing diagram best?', options: ['Showing which objects send which messages', 'Explaining circuit breaker timings', 'Showing how classes inherit from each other', 'Showing which actor triggers which use case'], answer: 1, explain: 'When durations matter.' }
     ]
   });
 })();

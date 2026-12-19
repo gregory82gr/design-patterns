@@ -118,8 +118,8 @@ public async Task<Guid> PlaceOrderAsync(Cart cart) // @svc,m11
       ]
     },
     quiz: [
-      { q: 'What replaces the time axis in a communication diagram?', options: ['Colors', 'Sequence numbers on the messages', 'Activation bars', 'Swimlanes'], answer: 1, explain: 'Numbers like 1, 1.1, 1.2 give the order.' },
-      { q: 'What does 1.2.1 mean?', options: ['The 121st message', 'A message sent while handling message 1.2', 'An error code', 'A version number'], answer: 1, explain: 'Each dot adds a nesting level.' },
+      { q: 'What replaces the time axis in a communication diagram?', options: ['The vertical position of the links', 'Sequence numbers on the messages', 'Activation bars on each object', 'Arrows that get longer over time'], answer: 1, explain: 'Numbers like 1, 1.1, 1.2 give the order.' },
+      { q: 'What does 1.2.1 mean?', options: ['The 121st message of the interaction', 'A message sent while handling message 1.2', 'Message 1, then 2, then 1 again', 'The second reply to message 1'], answer: 1, explain: 'Each dot adds a nesting level.' },
       { q: 'What does the * in "1.1*: Reserve(item)" mean?', options: ['Optional', 'Iteration', 'Asynchronous', 'Private'], answer: 1, explain: 'An asterisk marks repetition.' },
       { q: 'What is the communication diagram better at than the sequence diagram?', options: ['Showing exact timing', 'Showing who is linked to whom', 'Showing loops and alternatives', 'Showing deployment'], answer: 1, explain: 'Its layout follows the structure.' }
     ]

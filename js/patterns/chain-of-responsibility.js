@@ -184,10 +184,10 @@ Decision d = chain.Handle(new ExpenseClaim("maria", ${st.amount}m, "Conference")
     },
     quiz: [
       { q: 'What does the sender of a request know in Chain of Responsibility?', options: ['Which handler will process it', 'Only the head of the chain', 'Every handler in the chain', 'The last handler'], answer: 1, explain: 'That is the decoupling: who handles the request is decided by the chain.' },
-      { q: 'How do you add a fraud check before all approvers?', options: ['Edit every approver', 'Create a new handler and make it the new head of the chain', 'Change ExpenseService\u2019s if/else', 'Subclass the board approver'], answer: 1, explain: 'The chain is configuration; inserting a handler doesn\u2019t change the others.' },
-      { q: 'What risk must you design for?', options: ['Requests handled twice', 'A request reaching the end of the chain unhandled', 'Handlers knowing too much', 'Too few classes'], answer: 1, explain: 'Add a terminal handler or a default decision.' },
-      { q: 'Which ASP.NET Core feature is a chain of responsibility (pipeline variant)?', options: ['Middleware with next()', 'Razor views', 'appsettings.json', 'Tag helpers'], answer: 0, explain: 'Each middleware may short-circuit or call the next one.' },
-      { q: 'Chain of Responsibility vs Decorator?', options: ['Identical', 'Both link objects, but a handler may stop the request; decorators always forward and add behavior', 'Decorators can stop the request; handlers cannot', 'Neither links objects'], answer: 1, explain: 'The pipeline variant blurs the line; intent decides the name.' }
+      { q: 'How do you add a fraud check before all approvers?', options: ['Add a fraud check inside every approver', 'Add a new handler as the new head of the chain', 'Add a new if at the top of ExpenseService.Approve', 'Subclass the first approver'], answer: 1, explain: 'The chain is configuration; inserting a handler doesn\u2019t change the others.' },
+      { q: 'What risk must you design for?', options: ['Requests handled twice by two different handlers', 'A request reaching the end of the chain unhandled', 'Handlers knowing the next handler', 'Handlers being created too often'], answer: 1, explain: 'Add a terminal handler or a default decision.' },
+      { q: 'Which ASP.NET Core feature is a chain of responsibility (pipeline variant)?', options: ['Middleware with next()', 'Razor view components', 'Options binding', 'Tag helpers'], answer: 0, explain: 'Each middleware may short-circuit or call the next one.' },
+      { q: 'Chain of Responsibility vs Decorator?', options: ['A decorator may stop the request; a handler always forwards', 'A handler may stop the request; a decorator always forwards', 'A handler changes the interface; a decorator keeps it', 'Only decorators are linked to the next object'], answer: 1, explain: 'The pipeline variant blurs the line; intent decides the name.' }
     ]
   });
 })();

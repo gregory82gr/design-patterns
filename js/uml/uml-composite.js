@@ -120,10 +120,10 @@ internal sealed class EfOrderRepository(ShopDbContext db) // @repo,c3
       ]
     },
     quiz: [
-      { q: 'What does a composite structure diagram show?', options: ['The inside of one class or component: parts, connectors, ports', 'The deployment to servers', 'The order of messages', 'Use cases'], answer: 0, explain: 'It opens one structured classifier.' },
-      { q: 'What is the difference between a connector and an association?', options: ['None', 'A connector holds only inside the context of the enclosing classifier', 'Connectors are dashed', 'Associations are runtime only'], answer: 1, explain: 'Connectors link parts in this context; associations hold for all instances of the types.' },
-      { q: 'A dashed part box means\u2026', options: ['It is abstract', 'It is referenced, not owned', 'It is optional', 'It is deprecated'], answer: 1, explain: 'Dashed = reference property.' },
-      { q: 'In a .NET module, what usually plays the role of the connectors?', options: ['Constructor parameters filled by DI', 'Static fields', 'Comments', 'Exceptions'], answer: 0, explain: 'The container connects parts through their constructors.' }
+      { q: 'What does a composite structure diagram show?', options: ['The parts, ports and connectors inside one classifier', 'The nodes and artifacts the classifier is deployed to', 'The messages between parts over time', 'The states a component moves through'], answer: 0, explain: 'It opens one structured classifier.' },
+      { q: 'What is the difference between a connector and an association?', options: ['A connector is drawn dashed, an association solid', 'A connector holds only inside its enclosing classifier', 'A connector always has multiplicity 1', 'Associations exist only at runtime'], answer: 1, explain: 'Connectors link parts in this context; associations hold for all instances of the types.' },
+      { q: 'A dashed part box means\u2026', options: ['It is abstract', 'It is referenced, not owned', 'It is optional (0..1)', 'It is created lazily, on first use'], answer: 1, explain: 'Dashed = reference property.' },
+      { q: 'In a .NET module, what usually plays the role of the connectors?', options: ['Constructor parameters filled by DI', 'Static fields set at startup', 'Events raised between the parts', 'Base classes shared by the parts'], answer: 0, explain: 'The container connects parts through their constructors.' }
     ]
   });
 })();

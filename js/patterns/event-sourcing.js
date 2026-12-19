@@ -207,12 +207,12 @@ var then = BankAccount.Rebuild((await store.Read(stream, ct)).Take(n)); // @trav
       }
     },
     quiz: [
-      { q: 'What is the source of truth in Event Sourcing?', options: ['The current-state table', 'The append-only sequence of events', 'The read models', 'The cache'], answer: 1, explain: 'Everything else is derived from the events.' },
-      { q: 'How is an aggregate\u2019s current state obtained?', options: ['SELECT the row', 'Replay (fold) its events in order', 'Ask the projection', 'From the command'], answer: 1, explain: 'state = events.Aggregate(initial, Apply).' },
-      { q: 'A withdrawal would overdraw the account. What is stored?', options: ['A MoneyWithdrawn event with a negative balance', 'Nothing in the stream: the command is rejected and no event is emitted', 'An UPDATE', 'The whole account'], answer: 1, explain: 'Events record facts that happened; a rejected command didn\u2019t change anything.' },
-      { q: 'How are concurrent writes to the same stream detected?', options: ['Locks on the read model', 'Append with an expected version (optimistic concurrency)', 'They are not', 'Timestamps'], answer: 1, explain: 'If the stream moved on, the append fails and the command is retried.' },
-      { q: 'How do you fix a wrong event that was already stored?', options: ['Edit it', 'Delete it', 'Append a compensating/correcting event', 'Rebuild the database'], answer: 2, explain: 'Like a ledger: history is never rewritten.' },
-      { q: 'Why does Event Sourcing pair well with CQRS?', options: ['It doesn\u2019t', 'Querying current state needs projections, i.e. read models fed by events', 'It removes the need for commands', 'It needs MediatR'], answer: 1, explain: 'The event stream naturally feeds many read models.' }
+      { q: 'What is the source of truth in Event Sourcing?', options: ['The current-state table', 'The append-only sequence of events', 'The projections', 'The latest snapshot of the aggregate'], answer: 1, explain: 'Everything else is derived from the events.' },
+      { q: 'How is an aggregate\u2019s current state obtained?', options: ['SELECT the current row by id', 'Replay (fold) its events in order', 'Read it from the projection', 'Load the latest command'], answer: 1, explain: 'state = events.Aggregate(initial, Apply).' },
+      { q: 'A withdrawal would overdraw the account. What is stored?', options: ['A MoneyWithdrawn event with a negative balance', 'Nothing: the command is rejected, no event', 'A WithdrawalFailed event that changes the balance', 'The withdrawal, marked for later rollback'], answer: 1, explain: 'Events record facts that happened; a rejected command didn\u2019t change anything.' },
+      { q: 'How are concurrent writes to the same stream detected?', options: ['Locks on the read model rows for the stream', 'Append with an expected version number', 'Comparing event timestamps', 'A distributed transaction'], answer: 1, explain: 'If the stream moved on, the append fails and the command is retried.' },
+      { q: 'How do you fix a wrong event that was already stored?', options: ['Edit the stored event', 'Delete the event and replay the stream', 'Append a compensating/correcting event', 'Change the projection only'], answer: 2, explain: 'Like a ledger: history is never rewritten.' },
+      { q: 'Why does Event Sourcing pair well with CQRS?', options: ['Event Sourcing removes the need for commands', 'Queries need projections fed by the events', 'CQRS stores the events for it', 'Both require MediatR'], answer: 1, explain: 'The event stream naturally feeds many read models.' }
     ]
   });
 })();

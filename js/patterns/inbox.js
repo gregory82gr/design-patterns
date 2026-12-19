@@ -145,11 +145,11 @@ public sealed class OrderPlacedHandler(ShippingDb db) : IMessageHandler<OrderPla
       redeliver: st => st.last == null ? [{ text: 'Nothing has been delivered yet. Deliver a message first.', lines: ['handler'], log: { text: 'No message to redeliver', kind: 'info' } }] : deliverSteps(st, st.last, true)
     },
     quiz: [
-      { q: 'Why do consumers receive duplicate messages?', options: ['Brokers are buggy', 'At-least-once delivery: unacknowledged messages are redelivered, and producers may publish twice', 'Because of JSON', 'Only with HTTP'], answer: 1, explain: 'Duplicates are part of the delivery contract.' },
-      { q: 'Why must the inbox insert be in the same transaction as the business change?', options: ['For speed', 'So a crash can\u2019t record the id without the change, or the change without the id', 'It doesn\u2019t matter', 'To save space'], answer: 1, explain: 'Atomicity keeps \u201Cprocessed\u201D and \u201Ceffect applied\u201D in sync.' },
-      { q: 'What should the consumer do with a duplicate?', options: ['Throw', 'Dead-letter it', 'Acknowledge it and do nothing', 'Process it again'], answer: 2, explain: 'Otherwise the broker keeps redelivering it.' },
-      { q: 'What protects against two copies processed at the same moment?', options: ['A lock in memory', 'A unique key on MessageId', 'Thread.Sleep', 'A bigger queue'], answer: 1, explain: 'The second insert fails and the duplicate is treated as already processed.' },
-      { q: 'Outbox + Inbox together give ...', options: ['At-most-once', 'Effectively-once processing', 'Lower latency', 'Ordering guarantees'], answer: 1, explain: 'At-least-once delivery, deduplicated on arrival.' }
+      { q: 'Why do consumers receive duplicate messages?', options: ['Brokers copy each message to every consumer', 'At-least-once delivery redelivers unacked ones', 'JSON serialization duplicates messages on retries', 'Only HTTP-based brokers do that'], answer: 1, explain: 'Duplicates are part of the delivery contract.' },
+      { q: 'Why must the inbox insert be in the same transaction as the business change?', options: ['So the inbox insert is faster', 'So a crash can\'t save one without the other', 'So the broker sees the acknowledgement sooner', 'So the message is removed from the queue'], answer: 1, explain: 'Atomicity keeps \u201Cprocessed\u201D and \u201Ceffect applied\u201D in sync.' },
+      { q: 'What should the consumer do with a duplicate?', options: ['Throw so the broker retries it', 'Move it to the dead-letter queue', 'Acknowledge it and do nothing', 'Process it again to be safe'], answer: 2, explain: 'Otherwise the broker keeps redelivering it.' },
+      { q: 'What protects against two copies processed at the same moment?', options: ['A lock object in memory', 'A unique key on MessageId', 'A short Thread.Sleep', 'Ordering the queue by id'], answer: 1, explain: 'The second insert fails and the duplicate is treated as already processed.' },
+      { q: 'Outbox + Inbox together give ...', options: ['At-most-once delivery', 'Effectively-once processing', 'Guaranteed message order', 'Exactly-once delivery'], answer: 1, explain: 'At-least-once delivery, deduplicated on arrival.' }
     ]
   });
 

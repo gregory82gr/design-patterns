@@ -128,9 +128,9 @@ modelBuilder.Entity<Order>().OwnsOne(o => o.Total); // @applyx,money`;
       ]
     },
     quiz: [
-      { q: 'What does a stereotype do?', options: ['Creates a new kind of an existing UML element', 'Deletes elements', 'Draws a sequence', 'Defines a database'], answer: 0, explain: 'Stereotypes specialise metaclasses such as Class or Component.' },
+      { q: 'What does a stereotype do?', options: ['Defines a new kind of an existing UML element', 'Adds a new attribute to one class in the model', 'Groups elements into a namespace', 'Marks an element as abstract'], answer: 0, explain: 'Stereotypes specialize metaclasses such as Class or Component.' },
       { q: 'Which arrow connects a stereotype to the metaclass it extends?', options: ['Hollow triangle, solid line', 'Filled triangle, solid line', 'Dashed open arrow', 'Diamond'], answer: 1, explain: 'Extension uses a filled triangle.' },
-      { q: 'How is a tagged value written on an element?', options: ['\u00ABvalue\u00BB', '{name = value}', '[value]', '#value'], answer: 1, explain: 'Tagged values go in braces.' },
+      { q: 'How is a tagged value written on an element?', options: ['«name = value»', '{name = value}', '[name: value]', 'name := value'], answer: 1, explain: 'Tagged values go in braces.' },
       { q: 'Which is a standard UML stereotype you see everywhere?', options: ['\u00ABinterface\u00BB', '\u00ABcontroller\u00BB', '\u00ABAggregateRoot\u00BB', '\u00ABmicroservice\u00BB'], answer: 0, explain: '\u00ABinterface\u00BB and \u00ABenumeration\u00BB are standard keywords.' }
     ]
   });

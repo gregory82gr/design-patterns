@@ -55,6 +55,7 @@ public class CharacterizationTests
         Assert.Contains("1 x Muffin", receipt);
     }
 
-    [Fact(Skip = "Impossible to test today: the till reads DateTime.Now directly. Sprint 1 fixes this.")]
-    public void Happy_hour_takes_20_percent_off_drinks() { }
+    // Happy hour used to be untestable here: the till read DateTime.Now directly.
+    // Since sprint 1 it is covered through IClock by Sprint1_TestabilityTests,
+    // so the skipped placeholder that stood here is gone.
 }

@@ -115,9 +115,9 @@ builder.Build().Run();`;
     },
     quiz: [
       { q: 'How is a node drawn in a deployment diagram?', options: ['As an ellipse', 'As a 3D box', 'As a stick figure', 'As a folder'], answer: 1, explain: 'Nodes are 3D boxes.' },
-      { q: 'What is an artifact?', options: ['A class', 'A physical file such as a DLL or container image', 'A use case', 'A test'], answer: 1, explain: 'Artifacts are deployable files.' },
-      { q: 'What does a line between two nodes mean?', options: ['Inheritance', 'A communication path, usually labeled with a protocol', 'A dependency between classes', 'A loop'], answer: 1, explain: 'Communication paths show network links.' },
-      { q: 'Which .NET tool describes a deployment model in C#?', options: ['.NET Aspire AppHost', 'xUnit', 'Polly', 'AutoMapper'], answer: 0, explain: 'The Aspire AppHost declares projects, containers and their connections.' }
+      { q: 'What is an artifact?', options: ['A node that hosts running software', 'A physical file such as a DLL or container image', 'An interface that a component exposes to others', 'A class marked with «file»'], answer: 1, explain: 'Artifacts are deployable files.' },
+      { q: 'What does a line between two nodes mean?', options: ['A dependency between two artifacts', 'A communication path, usually labeled with a protocol', 'The node on the left hosts the node on the right', 'Both nodes run the same artifact'], answer: 1, explain: 'Communication paths show network links.' },
+      { q: 'Which .NET tool describes a deployment model in C#?', options: ['.NET Aspire AppHost', 'A Dockerfile', 'appsettings.json', 'MSBuild .targets files'], answer: 0, explain: 'The Aspire AppHost declares projects, containers and their connections.' }
     ]
   });
 })();

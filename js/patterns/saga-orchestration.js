@@ -215,10 +215,10 @@ public sealed class OrderSaga : MassTransitStateMachine<OrderState> // @saga
       }
     },
     quiz: [
-      { q: 'Why can\u2019t a multi-service order use one ACID transaction?', options: ['It can', 'Each service owns its own database; distributed transactions are slow, blocking and often unsupported', 'JSON can\u2019t be transactional', 'Because of HTTP'], answer: 1, explain: 'Sagas use local transactions plus compensations instead.' },
-      { q: 'What is a compensating transaction?', options: ['A database rollback', 'A new action that semantically undoes a completed step', 'A retry', 'A timeout'], answer: 1, explain: 'E.g. a refund undoes a charge that really happened.' },
-      { q: 'In which order are compensations run?', options: ['Same order as the steps', 'Reverse order of the completed steps', 'Random', 'All at once, always'], answer: 1, explain: 'Like unwinding a stack.' },
-      { q: 'What does the orchestrator persist?', options: ['Nothing', 'Its current state and the data needed for compensation, per saga instance', 'All messages forever', 'The participants\u2019 databases'], answer: 1, explain: 'So it can resume after a crash.' },
+      { q: 'Why can\u2019t a multi-service order use one ACID transaction?', options: ['JSON payloads cannot be part of a transaction', 'Each service owns its DB; 2PC is slow or unsupported', 'HTTP does not support transactions', 'Message brokers forbid transactions across queues'], answer: 1, explain: 'Sagas use local transactions plus compensations instead.' },
+      { q: 'What is a compensating transaction?', options: ['A database rollback of the completed step', 'A new action that semantically undoes a step', 'A retry of the failed step', 'A timeout that cancels the step'], answer: 1, explain: 'E.g. a refund undoes a charge that really happened.' },
+      { q: 'In which order are compensations run?', options: ['The same order as the steps', 'Reverse order of the completed steps', 'All at once, in parallel', 'Only the failed step is compensated'], answer: 1, explain: 'Like unwinding a stack.' },
+      { q: 'What does the orchestrator persist?', options: ['Nothing; it is stateless', 'Its state and compensation data, per saga', 'Every message, forever', 'A copy of each participant\'s database'], answer: 1, explain: 'So it can resume after a crash.' },
       { q: 'Which ACID property do sagas give up?', options: ['Atomicity of each local step', 'Durability', 'Isolation', 'Consistency of each service'], answer: 2, explain: 'Other transactions can see intermediate states; use semantic locks like PENDING.' }
     ]
   });

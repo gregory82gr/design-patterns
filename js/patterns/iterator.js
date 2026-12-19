@@ -179,10 +179,10 @@ var leads = chart.BreadthFirst().Where(e => e.Role.EndsWith("lead")).Take(2); //
       }
     },
     quiz: [
-      { q: 'Where is the traversal state (stack/queue) kept?', options: ['In the collection', 'In the iterator object', 'In the client', 'In a static field'], answer: 1, explain: 'That is why several iterations can run at the same time over the same collection.' },
-      { q: 'What does yield return do?', options: ['Ends the method', 'Returns one element and pauses the method until the next MoveNext()', 'Creates a list of all elements first', 'Runs the loop in parallel'], answer: 1, explain: 'The compiler turns the method into a state machine that resumes after each yield.' },
+      { q: 'Where is the traversal state (stack/queue) kept?', options: ['In the collection, in a current-index field', 'In the iterator object', 'In the client', 'In a static field'], answer: 1, explain: 'That is why several iterations can run at the same time over the same collection.' },
+      { q: 'What does yield return do?', options: ['Ends the method and returns that single item', 'Returns one item and pauses until the next MoveNext()', 'Builds the full list first, then returns it', 'Runs the loop body on another thread'], answer: 1, explain: 'The compiler turns the method into a state machine that resumes after each yield.' },
       { q: 'Breadth-first traversal uses\u2026', options: ['A stack', 'A queue', 'Recursion only', 'A hash set'], answer: 1, explain: 'FIFO order visits the tree level by level; a stack (LIFO) goes deep first.' },
-      { q: 'A risk of lazy IEnumerable<T> from a database?', options: ['It is always eager', 'Enumerating it twice can run the query twice', 'It cannot be used with foreach', 'It hides exceptions'], answer: 1, explain: 'Materialize with ToList() when you need to iterate more than once.' },
+      { q: 'A risk of lazy IEnumerable<T> from a database?', options: ['It loads all rows into memory first', 'Enumerating it twice can run the query twice', 'It cannot be used with foreach', 'It closes the connection after one item'], answer: 1, explain: 'Materialize with ToList() when you need to iterate more than once.' },
       { q: 'Which pair of .NET interfaces is the Iterator pattern?', options: ['IDisposable / IAsyncDisposable', 'IEnumerable<T> / IEnumerator<T>', 'IComparable / IComparer', 'IObservable / IObserver'], answer: 1, explain: 'GetEnumerator creates the iterator; MoveNext/Current traverse.' }
     ]
   });

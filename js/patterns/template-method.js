@@ -181,11 +181,11 @@ await importer.ImportAsync("supplier-feed.${st.imp === 'excel' ? 'xlsx' : st.imp
       }
     },
     quiz: [
-      { q: 'Why is the template method itself usually not virtual?', options: ['For performance', 'So subclasses cannot change the order of the steps', 'C# does not allow it', 'To allow multiple inheritance'], answer: 1, explain: 'The invariant sequence is the whole point; subclasses only fill in steps.' },
-      { q: 'What is a hook?', options: ['An abstract method', 'A virtual method with a default implementation that subclasses may override', 'An event handler', 'A static method'], answer: 1, explain: 'Hooks are optional extension points; abstract steps are mandatory.' },
-      { q: 'The "Hollywood principle" means\u2026', options: ['Subclasses call the base class whenever they want', 'The base class calls the subclass\u2019s steps, not the other way round', 'Use singletons', 'Avoid inheritance'], answer: 1, explain: '"Don\u2019t call us, we\u2019ll call you."' },
-      { q: 'Template Method vs Strategy?', options: ['Template Method varies steps by inheritance at compile time; Strategy varies the whole algorithm by composition at runtime', 'They are identical', 'Strategy uses inheritance', 'Template Method is chosen at runtime'], answer: 0, explain: 'Same goal (vary part of an algorithm), different mechanism.' },
-      { q: 'Which .NET class uses Template Method?', options: ['BackgroundService (override ExecuteAsync)', 'string', 'Guid', 'Math'], answer: 0, explain: 'The host calls StartAsync, which calls your ExecuteAsync.' }
+      { q: 'Why is the template method itself usually not virtual?', options: ['For performance: non-virtual calls are faster', 'So subclasses cannot change the order of the steps', 'C# does not allow virtual template methods', 'So the base class can be sealed'], answer: 1, explain: 'The invariant sequence is the whole point; subclasses only fill in steps.' },
+      { q: 'What is a hook?', options: ['An abstract method that every subclass must implement', 'A virtual method with a default that subclasses may override', 'An event that subclasses subscribe to in their constructor', 'A private method called by the template'], answer: 1, explain: 'Hooks are optional extension points; abstract steps are mandatory.' },
+      { q: 'The "Hollywood principle" means\u2026', options: ['Subclasses call base methods when they need them', 'The base class calls the subclass\'s steps, not the reverse', 'The subclass decides the order of the steps', 'Callers create subclasses, never the base class directly'], answer: 1, explain: '"Don\u2019t call us, we\u2019ll call you."' },
+      { q: 'Template Method vs Strategy?', options: ['TM varies steps by inheritance; Strategy swaps the algorithm by composition', 'TM swaps the algorithm by composition; Strategy varies steps by inheritance', 'TM is chosen at runtime; Strategy at compile time', 'They differ only in naming'], answer: 0, explain: 'Same goal (vary part of an algorithm), different mechanism.' },
+      { q: 'Which .NET class uses Template Method?', options: ['BackgroundService (override ExecuteAsync)', 'IHostedService (implement StartAsync)', 'Task.Run', 'HttpClient'], answer: 0, explain: 'The host calls StartAsync, which calls your ExecuteAsync.' }
     ]
   });
 })();

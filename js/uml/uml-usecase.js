@@ -128,11 +128,11 @@ courier.MapPost("/deliveries/{id}/delivered", DeliverOrder.Handle); // @deliver
       ]
     },
     quiz: [
-      { q: 'What does an actor represent?', options: ['A specific person', 'A role played by a person or external system', 'A class in the code', 'A database'], answer: 1, explain: 'Actors are roles: Customer, not Maria.' },
+      { q: 'What does an actor represent?', options: ['One specific named user of the system', 'A role played by a person or external system', 'A class in the domain model that the user edits', 'A screen of the application'], answer: 1, explain: 'Actors are roles: Customer, not Maria.' },
       { q: 'Place order always performs Pay. Which relationship?', options: ['\u00ABextend\u00BB from Pay to Place order', '\u00ABinclude\u00BB from Place order to Pay', 'Generalization', 'Association'], answer: 1, explain: 'Always = include, arrow from the base to the included case.' },
       { q: 'Apply coupon sometimes adds behavior to Place order. Which way does the \u00ABextend\u00BB arrow point?', options: ['From Place order to Apply coupon', 'From Apply coupon to Place order', 'Both ways', 'No arrow'], answer: 1, explain: 'The extension points at the base use case it extends.' },
       { q: 'Which is a good use case name?', options: ['Click the Save button', 'Validate the email field', 'Order food', 'OrderController'], answer: 2, explain: 'A use case is a goal with value for the actor.' },
-      { q: 'What does the rectangle around the use cases mean?', options: ['A package', 'The system boundary', 'A database', 'A loop'], answer: 1, explain: 'It separates what we build from the actors outside.' }
+      { q: 'What does the rectangle around the use cases mean?', options: ['A package of related use cases', 'The system boundary', 'The team that builds the system', 'The deployment node'], answer: 1, explain: 'It separates what we build from the actors outside.' }
     ]
   });
 })();

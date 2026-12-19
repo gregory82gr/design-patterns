@@ -83,7 +83,7 @@ Assert.Equal(56.80m, vm.Total);`, metrics: { 'needs UI': 'no' } }
   ],
   smells: [
     ['Duplicated recalculation', 'The total formula is copied into every handler that can change an input.'],
-    ['Manual synchronisation', 'Code writes to labels and button states one by one.'],
+    ['Manual synchronization', 'Code writes to labels and button states one by one.'],
     ['Hidden dependencies', '<code>new HttpOrderService()</code> inside a handler can\u2019t be replaced in a test.']
   ],
   solid: [
@@ -91,5 +91,5 @@ Assert.Equal(56.80m, vm.Total);`, metrics: { 'needs UI': 'no' } }
     ['dip', 'restored', 'The view model depends on <code>IOrderService</code>, injected; the view depends only on bindings.'],
     ['ocp', 'supports', 'New views and new controls bind to existing properties without changing the view model.']
   ],
-  takeaway: '<p>MVVM turns \u201Cupdate these five controls\u201D into \u201Cthis property changed\u201D. The binding engine does the synchronisation, so screen logic lives in one testable class and views can be redesigned freely.</p>'
+  takeaway: '<p>MVVM turns \u201Cupdate these five controls\u201D into \u201Cthis property changed\u201D. The binding engine does the synchronization, so screen logic lives in one testable class and views can be redesigned freely.</p>'
 };

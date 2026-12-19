@@ -267,6 +267,20 @@
     });
   }
 
+  /* ---------- keep the active part of a wide diagram in view (phones) ---------- */
+  function panToHighlight(svg) {
+    const wrap = svg.closest('.diagram-scroll');
+    if (!wrap || wrap.scrollWidth <= wrap.clientWidth + 2) return;
+    const hs = svg.querySelectorAll('g.hl');
+    if (!hs.length) return;
+    const wr = wrap.getBoundingClientRect();
+    let l = Infinity, r = -Infinity;
+    hs.forEach(g => { const b = g.getBoundingClientRect(); l = Math.min(l, b.left); r = Math.max(r, b.right); });
+    l += wrap.scrollLeft - wr.left; r += wrap.scrollLeft - wr.left;
+    const target = r - l <= wrap.clientWidth ? (l + r) / 2 - wrap.clientWidth / 2 : l - 8;
+    wrap.scrollTo({ left: Math.max(0, target), behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }
+
   /* ---------- C# highlighting ---------- */
   const KW = new Set(('abstract as async await base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach get goto if implicit in init int interface internal is lock long namespace new null object operator out override params private protected public readonly record ref required return sbyte sealed set short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile when where while with yield nameof').split(' '));
 
@@ -470,6 +484,7 @@
       renderUml(umlSvg, pattern.uml, step ? Object.assign({ dim: extraUml.dim }, step.uml) : extraUml);
       renderRuntime(rtSvg, pattern.runtime(state), step ? step.rt : null);
       highlightCodeTags(codeBox, step ? step.lines : []);
+      if (step) { panToHighlight(umlSvg); panToHighlight(rtSvg); }
       if (step) {
         narr.innerHTML = step.text;
         counter.textContent = `Step ${idx + 1} / ${steps.length}`;
@@ -509,5 +524,5 @@
     return { destroy: () => pause() };
   }
 
-  Object.assign(DPS, { umlLegend, h, esc, clone, renderUml, renderRuntime, animateToken, renderCode, highlightCodeTags, highlightLine, mountLab });
+  Object.assign(DPS, { panToHighlight, umlLegend, h, esc, clone, renderUml, renderRuntime, animateToken, renderCode, highlightCodeTags, highlightLine, mountLab });
 })();

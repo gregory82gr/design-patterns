@@ -9,20 +9,20 @@
     tagline: 'Use one model to change data (commands) and a different, read-optimized model to query it.',
     learn: {
       intro: {
-        text: `<p>Command Query Responsibility Segregation starts from an old rule. In 1988 Bertrand Meyer proposed <strong>Command-Query Separation</strong> for methods: a method should either <em>change</em> state (a command) or <em>return</em> data (a query), never both. Around 2010 Greg Young applied the same idea to whole models: use <strong>one model for writes and another for reads</strong>.</p><p>Why? Writes and reads have opposite needs. Writes must enforce business rules and consistency, so they go through a rich domain model (an aggregate such as <code>Order</code>) and a normalised schema. Reads must be fast and shaped like the screen: \u201Cmy orders with item count, total and status\u201D is one flat row, not an aggregate with lines and products joined at query time. In a single model, reads pay for the write model\u2019s structure, and writes get cluttered with properties that exist only for screens.</p><p>With CQRS, <strong>commands</strong> (<code>PlaceOrder</code>) are handled by command handlers that load aggregates, apply rules and save. <strong>Queries</strong> (<code>GetMyOrders</code>) are handled by query handlers that read a <strong>read model</strong>: a denormalised table, view or document built for that screen. A <strong>projection</strong> keeps the read model up to date from the writes, either in the same transaction (simple, consistent) or asynchronously through events (scalable, but <strong>eventually consistent</strong>: a query right after a command may not see it yet). CQRS can be as light as separate classes over the same database, or as heavy as separate stores; choose the lightest form that solves your problem.</p>`,
+        text: `<p>Command Query Responsibility Segregation starts from an old rule. In 1988 Bertrand Meyer proposed <strong>Command-Query Separation</strong> for methods: a method should either <em>change</em> state (a command) or <em>return</em> data (a query), never both. Around 2010 Greg Young applied the same idea to whole models: use <strong>one model for writes and another for reads</strong>.</p><p>Why? Writes and reads have opposite needs. Writes must enforce business rules and consistency, so they go through a rich domain model (an aggregate such as <code>Order</code>) and a normalized schema. Reads must be fast and shaped like the screen: \u201Cmy orders with item count, total and status\u201D is one flat row, not an aggregate with lines and products joined at query time. In a single model, reads pay for the write model\u2019s structure, and writes get cluttered with properties that exist only for screens.</p><p>With CQRS, <strong>commands</strong> (<code>PlaceOrder</code>) are handled by command handlers that load aggregates, apply rules and save. <strong>Queries</strong> (<code>GetMyOrders</code>) are handled by query handlers that read a <strong>read model</strong>: a denormalized table, view or document built for that screen. A <strong>projection</strong> keeps the read model up to date from the writes, either in the same transaction (simple, consistent) or asynchronously through events (scalable, but <strong>eventually consistent</strong>: a query right after a command may not see it yet). CQRS can be as light as separate classes over the same database, or as heavy as separate stores; choose the lightest form that solves your problem.</p>`,
         idea: 'Separate the model that changes state (commands, enforcing rules) from the model that answers questions (queries, shaped for screens).',
         how: ['Split requests into commands (change state, return nothing or an id) and queries (return data, change nothing).', 'Handle commands through the domain model and the write store.', 'Handle queries with simple, direct reads of a read model shaped for each screen.', 'Keep read models up to date with a projection, synchronously or asynchronously via events.'],
         principles: ['Command-Query Separation', 'Single Responsibility', 'Optimize for the use case']
       },
       exampleTitle: 'Orders: rich rules on write, fast lists on read',
       problem: `<p>The \u201CMy orders\u201D page loads every <code>Order</code> aggregate with <code>Include(o => o.Lines).ThenInclude(l => l.Product)</code>, computes totals in memory and maps to DTOs. It is the slowest page in the shop. Meanwhile <code>Order</code> has gained properties like <code>DisplayStatus</code> and <code>ItemCountForList</code> that exist only for screens and clutter the domain.</p>`,
-      solution: `<p>Commands such as <code>PlaceOrder</code> go through <code>PlaceOrderHandler</code> and the <code>Order</code> aggregate into the normalised tables. A projection maintains an <code>OrderSummaries</code> table with one flat row per order (count, total, status). <code>GetMyOrdersHandler</code> runs one indexed <code>SELECT</code> against it. The domain model loses its screen-only properties.</p>`,
+      solution: `<p>Commands such as <code>PlaceOrder</code> go through <code>PlaceOrderHandler</code> and the <code>Order</code> aggregate into the normalized tables. A projection maintains an <code>OrderSummaries</code> table with one flat row per order (count, total, status). <code>GetMyOrdersHandler</code> runs one indexed <code>SELECT</code> against it. The domain model loses its screen-only properties.</p>`,
       analogy: 'A library. Returning or borrowing a book (commands) goes through the librarian, who checks your card and the rules. Finding a book (queries) uses the catalog, a separate index organized for searching, updated after each change.',
       participants: [
         ['Command (PlaceOrder)', 'An intent to change state; named in the imperative.'],
         ['Command handler + aggregate (PlaceOrderHandler, Order)', 'Enforces rules and writes the change.'],
         ['Query (GetMyOrders) + query handler', 'Returns data; never changes state.'],
-        ['Read model (OrderSummaries)', 'Denormalised data shaped for a screen or API.'],
+        ['Read model (OrderSummaries)', 'Denormalized data shaped for a screen or API.'],
         ['Projection (OrderSummaryProjector)', 'Updates the read model when the write model changes.']
       ],
       whenUse: [
@@ -39,7 +39,7 @@
         'MediatR or Wolverine: <code>IRequest</code> for commands and queries with separate handlers (in-process CQRS).',
         'Read side with Dapper or EF Core <code>AsNoTracking()</code> and projections to DTOs; write side with EF Core aggregates.',
         'Asynchronous projections with the Transactional Outbox and MassTransit, or with Marten\u2019s projections over an event store.',
-        'SQL Server indexed views or materialised tables as simple read models.'
+        'SQL Server indexed views or materialized tables as simple read models.'
       ],
       pros: ['Each side is optimized for its job.', 'Simpler domain model (no screen-only properties).', 'Reads can scale independently.'],
       cons: ['More code: two models plus projections.', 'Asynchronous projections bring eventual consistency.', 'Read models must be rebuilt when their shape changes.'],
@@ -105,7 +105,7 @@ public sealed class PlaceOrderHandler(ShopDbContext db${st.mode === 'async' ? ',
     public async Task<Guid> Handle(PlaceOrder cmd, CancellationToken ct) // @ch
     {
         var order = Order.Place(cmd.CustomerId, cmd.Lines); // aggregate enforces rules // @agg
-        db.Orders.Add(order); // normalised: Orders + OrderLines // @wdb
+        db.Orders.Add(order); // normalized: Orders + OrderLines // @wdb
 ${st.mode === 'sync'
   ? `        db.OrderSummaries.Add(OrderSummary.From(order)); // projection in the SAME transaction // @sync
         await db.SaveChangesAsync(ct); // both or nothing // @sync`
@@ -138,7 +138,7 @@ public sealed class GetMyOrdersHandler(DbConnection cn) : IRequestHandler<GetMyO
           { id: 'client', x: 10, y: 135, w: 140, label: ': Client', sub: st.last === 'stale' ? `sees ${st.visible} of ${st.written}` : 'UI', round: true, cls: st.last === 'stale' ? 'err' : '' },
           { id: 'ch', x: 185, y: 40, w: 180, label: ': PlaceOrderHandler', sub: 'command' },
           { id: 'agg', x: 390, y: 40, w: 170, label: ': Order', sub: 'aggregate + rules', cls: 'core' },
-          { id: 'wdb', x: 585, y: 40, w: 190, label: ': Write DB', sub: `${st.written} orders (normalised)` },
+          { id: 'wdb', x: 585, y: 40, w: 190, label: ': Write DB', sub: `${st.written} orders (normalized)` },
           { id: 'proj', x: 585, y: 137, w: 190, label: as ? ': Projector (async)' : ': Projection (same tx)', sub: as ? `${st.written - st.visible} pending` : 'in SaveChanges', cls: as && st.written > st.visible ? 'err' : '' },
           { id: 'qh', x: 185, y: 230, w: 180, label: ': GetMyOrdersHandler', sub: 'query' },
           { id: 'rdb', x: 585, y: 230, w: 190, label: ': OrderSummaries', sub: `${st.visible} rows (flat)` }
@@ -176,7 +176,7 @@ public sealed class GetMyOrdersHandler(DbConnection cn) : IRequestHandler<GetMyO
             rt: { objects: ['client', 'ch'], links: ['l-cmd'] }, msg: { from: 'client', to: 'ch', label: 'PlaceOrder' }, after: x => { x.last = ''; } },
           { text: 'The handler goes through the <b>write model</b>: <code>Order.Place</code> checks the rules (at least one line, stock limits, credit).', lines: ['agg'], uml: { nodes: ['ch', 'agg'], edges: ['e-agg'] },
             rt: { objects: ['ch', 'agg'], links: ['l-agg'] }, msg: { kind: 'create', from: 'ch', to: 'agg', label: 'Order.Place(...)' } },
-          { text: 'The order is saved in normalised tables (<code>Orders</code>, <code>OrderLines</code>), designed for consistency, not for screens.', lines: ['wdb'], uml: { nodes: ['agg', 'wdb'], edges: ['e-wdb'] },
+          { text: 'The order is saved in normalized tables (<code>Orders</code>, <code>OrderLines</code>), designed for consistency, not for screens.', lines: ['wdb'], uml: { nodes: ['agg', 'wdb'], edges: ['e-wdb'] },
             rt: { objects: ['agg', 'wdb'], links: ['l-wdb'] }, msg: { from: 'agg', to: 'wdb', label: 'INSERT' }, after: x => { x.written++; } }
         ];
         if (!as) steps.push({ text: 'In the same <code>SaveChanges</code>, the projection writes the flat summary row. Write and read models are updated together: always consistent, but every write pays for the read model.', lines: ['sync'],
@@ -212,12 +212,12 @@ public sealed class GetMyOrdersHandler(DbConnection cn) : IRequestHandler<GetMyO
       }
     },
     quiz: [
-      { q: 'What does CQRS separate?', options: ['Frontend and backend', 'The model for changing state (commands) from the model for reading it (queries)', 'Databases from caches', 'Tests from code'], answer: 1, explain: 'It applies Meyer\u2019s Command-Query Separation to whole models.' },
-      { q: 'What should a command return?', options: ['The full updated entity', 'Nothing, or at most an id / success result', 'A list of all orders', 'HTML'], answer: 1, explain: 'Commands change state; queries return data.' },
-      { q: 'What is a read model?', options: ['The aggregate', 'Data denormalised and shaped for a specific screen or query', 'A database backup', 'A cache of commands'], answer: 1, explain: 'One flat row per order, ready to display.' },
-      { q: 'What is the cost of updating read models asynchronously?', options: ['Data loss', 'Eventual consistency: a query just after a command may not see the change', 'Slower writes', 'No cost'], answer: 1, explain: 'UIs must be designed for the gap.' },
-      { q: 'Does CQRS require separate databases or Event Sourcing?', options: ['Yes, always', 'No: it can be separate handlers and models over the same database', 'Only separate databases', 'Only Event Sourcing'], answer: 1, explain: 'Choose the lightest form that solves the problem.' },
-      { q: 'When is CQRS probably not worth it?', options: ['Simple CRUD with the same shape for reads and writes', 'Heavy read traffic', 'Complex rules', 'Many different screens'], answer: 0, explain: 'Two models for one shape is overhead.' }
+      { q: 'What does CQRS separate?', options: ['The frontend code from the backend code and the API', 'The model that changes state from the model that reads it', 'The database from the cache', 'Synchronous calls from asynchronous ones'], answer: 1, explain: 'It applies Meyer\u2019s Command-Query Separation to whole models.' },
+      { q: 'What should a command return?', options: ['The full updated entity, so the UI can refresh', 'Nothing, or at most an id / success result', 'The current read model', 'The list of affected rows'], answer: 1, explain: 'Commands change state; queries return data.' },
+      { q: 'What is a read model?', options: ['The aggregate that enforces the rules', 'Data shaped for one screen or query', 'A copy of the write tables', 'A log of the commands received'], answer: 1, explain: 'One flat row per order, ready to display.' },
+      { q: 'What is the cost of updating read models asynchronously?', options: ['Data loss whenever the read model update fails', 'Eventual consistency: a read right after may be stale', 'Commands become slower to process', 'Reads must wait for every write'], answer: 1, explain: 'UIs must be designed for the gap.' },
+      { q: 'Does CQRS require separate databases or Event Sourcing?', options: ['Yes, a separate read database is required', 'No: separate models over one database is enough', 'Yes, Event Sourcing is required', 'Only when using MediatR'], answer: 1, explain: 'Choose the lightest form that solves the problem.' },
+      { q: 'When is CQRS probably not worth it?', options: ['Simple CRUD with one shape for reads and writes', 'Heavy read traffic on a few screens', 'Complex business rules on the write side', 'Many different screens'], answer: 0, explain: 'Two models for one shape is overhead.' }
     ]
   });
 })();

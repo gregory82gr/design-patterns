@@ -190,12 +190,12 @@ public sealed class History // @history
       ]
     },
     quiz: [
-      { q: 'Why does ReplaceAllCommand take a memento while InsertCommand does not?', options: ['Replace is slower', 'Its inverse is hard to compute; Insert\u2019s inverse is a simple Delete', 'Insert cannot be undone', 'Mementos are required by ICommand'], answer: 1, explain: 'Use a memento when the inverse is not cheap.' },
+      { q: 'Why does ReplaceAllCommand take a memento while InsertCommand does not?', options: ['Replace runs slower, so its result is cached for undo', 'Its inverse is hard to compute; Insert\'s is a Delete', 'Insert can never be undone', 'ICommand requires a memento for bulk edits'], answer: 1, explain: 'Use a memento when the inverse is not cheap.' },
       { q: 'Who is the caretaker of the memento in this compound?', options: ['TextDocument', 'The command that took it', 'The UI', 'The garbage collector'], answer: 1, explain: 'Each command keeps the snapshot it needs.' },
-      { q: 'How does C# keep the memento opaque?', options: ['A public record', 'An empty public interface and a private nested class', 'A static field', 'Reflection'], answer: 1, explain: 'Narrow interface outside, wide interface inside the originator.' },
+      { q: 'How does C# keep the memento opaque?', options: ['A public record with init-only properties', 'An empty public interface and a private nested class', 'An internal class in another assembly', 'A sealed class with a private constructor and public fields'], answer: 1, explain: 'Narrow interface outside, wide interface inside the originator.' },
       { q: 'After two undos, the user types a new character. What must happen to the redo stack?', options: ['Nothing', 'It must be cleared', 'It is replayed', 'It is merged into undo'], answer: 1, explain: 'A new action starts a new branch; the old redo actions no longer apply.' },
       { q: 'Which patterns are here?', code: 'public void Apply(Filter f)\n{\n    var before = _image.CreateSnapshot();\n    _history.Push(new Change(f.Name, () => _image.Restore(before)));\n    f.Run(_image);\n}', options: ['Command and Memento', 'Strategy and Observer', 'Decorator and Proxy', 'Builder only'], answer: 0, explain: 'A snapshot (Memento) is stored inside an undoable change object (Command).' },
-      { q: 'When is Memento alone, without Command, a good choice?', options: ['Never', 'When state is small and immutable, so keeping previous versions is cheap', 'When you need macros', 'When actions have trivial inverses'], answer: 1, explain: 'With small immutable state, a list of versions is the simplest undo.' }
+      { q: 'When is Memento alone, without Command, a good choice?', options: ['When each action has a simple and exact inverse', 'When state is small and immutable, so copies are cheap', 'When you need macros made of many actions', 'When actions must be queued and replayed later'], answer: 1, explain: 'With small immutable state, a list of versions is the simplest undo.' }
     ]
   });
 })();

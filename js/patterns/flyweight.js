@@ -195,11 +195,11 @@ foreach (var poi in pois) // 3,000 points of interest // @loop
       }
     },
     quiz: [
-      { q: 'What is intrinsic state?', options: ['State unique to each object', 'State shared by many objects and stored once in the flyweight', 'State stored in the database', 'Static fields only'], answer: 1, explain: 'Intrinsic state is context-independent and shareable; extrinsic state is per object.' },
-      { q: 'Why must flyweights be immutable?', options: ['For performance only', 'Because they are shared: a change through one context would affect all others', 'Because C# requires it', 'They don\u2019t need to be'], answer: 1, explain: 'Shared mutable state would leak changes between unrelated markers.' },
-      { q: 'What does the flyweight factory do?', options: ['Creates a new flyweight per request', 'Returns an existing flyweight for a key, creating it only on the first request', 'Deletes unused objects', 'Serializes objects'], answer: 1, explain: 'Caching by key is what guarantees sharing.' },
-      { q: 'Which .NET feature is a flyweight?', options: ['String interning', 'async/await', 'LINQ', 'Exceptions'], answer: 0, explain: 'Equal string literals share a single instance.' },
-      { q: 'When should you NOT use Flyweight?', options: ['Millions of similar objects', 'When you haven\u2019t measured a memory problem and object counts are small', 'When intrinsic state is immutable', 'In games'], answer: 1, explain: 'It adds complexity; use it when profiling shows the need.' }
+      { q: 'What is intrinsic state?', options: ['State unique to each object', 'State shared by many objects, stored once', 'State unique to each object, kept in the flyweight', 'State passed in by the client on every call'], answer: 1, explain: 'Intrinsic state is context-independent and shareable; extrinsic state is per object.' },
+      { q: 'Why must flyweights be immutable?', options: ['Immutable objects use less memory', 'Shared: a change through one user affects all others', 'C# requires objects in a dictionary to be readonly', 'So they can be serialized'], answer: 1, explain: 'Shared mutable state would leak changes between unrelated markers.' },
+      { q: 'What does the flyweight factory do?', options: ['Creates a new flyweight for every request', 'Returns the flyweight for a key, creating it once', 'Removes flyweights nobody uses', 'Copies the extrinsic state into each new flyweight'], answer: 1, explain: 'Caching by key is what guarantees sharing.' },
+      { q: 'Which .NET feature is a flyweight?', options: ['String interning', 'Boxing of value types', 'StringBuilder', 'Lazy<T>'], answer: 0, explain: 'Equal string literals share a single instance.' },
+      { q: 'When should you NOT use Flyweight?', options: ['When there are millions of similar objects', 'When counts are small and memory was never measured', 'When the intrinsic state is immutable and shared', 'When the extrinsic state is small'], answer: 1, explain: 'It adds complexity; use it when profiling shows the need.' }
     ]
   });
 })();

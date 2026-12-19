@@ -164,11 +164,11 @@ public sealed class ShippedState : OrderState // @shipped
       ]
     },
     quiz: [
-      { q: 'What makes it safe to share one PaidState among all paid orders?', options: ['It is sealed', 'It holds no per-order data; the order is passed in as a parameter', 'It is static', 'C# copies it automatically'], answer: 1, explain: 'No extrinsic state inside the flyweight means sharing is safe.' },
+      { q: 'What makes it safe to share one PaidState among all paid orders?', options: ['It is sealed, so no subclass can add per-order fields', 'It holds no per-order data; the order is passed in', 'It is a struct, so it is copied', 'Its methods are static'], answer: 1, explain: 'No extrinsic state inside the flyweight means sharing is safe.' },
       { q: 'A developer adds "public int RetryCount" to PaidState. What happens?', options: ['Nothing', 'All paid orders share one counter', 'It doesn\u2019t compile', 'Each order gets its own counter'], answer: 1, explain: 'Instance data in a shared object is shared by every context.' },
       { q: 'In Flyweight terms, Order.PaidAt is\u2026', options: ['Intrinsic state', 'Extrinsic state', 'A flyweight factory', 'A memento'], answer: 1, explain: 'It differs per order, so it stays in the context.' },
-      { q: 'How is a transition implemented here?', options: ['new PaidState()', 'Changing which shared object the order points to', 'Copying the state', 'Modifying the state\u2019s fields'], answer: 1, explain: 'order.CurrentState = Paid: a reference change.' },
-      { q: 'Which patterns are in this code?', code: 'public abstract class Shape\n{\n    public static readonly Shape Circle = new CircleShape();\n    public abstract double Area(double size);\n}\nsealed class CircleShape : Shape\n{\n    public override double Area(double size) => Math.PI * size * size;\n}', options: ['Flyweight (shared stateless instances, extrinsic size passed in)', 'Decorator', 'Observer', 'Builder'], answer: 0, explain: 'One shared CircleShape; the varying size is passed as a parameter.' }
+      { q: 'How is a transition implemented here?', options: ['Creating a new PaidState object and storing it in the order', 'Changing which shared object the order points to', 'Copying the state into the order', 'Changing a field on the state object'], answer: 1, explain: 'order.CurrentState = Paid: a reference change.' },
+      { q: 'Which patterns are in this code?', code: 'public abstract class Shape\n{\n    public static readonly Shape Circle = new CircleShape();\n    public abstract double Area(double size);\n}\nsealed class CircleShape : Shape\n{\n    public override double Area(double size) => Math.PI * size * size;\n}', options: ['Flyweight (shared stateless instances)', 'Prototype (cloned shape objects)', 'Decorator (wrapping each shape)', 'Builder (shapes built step by step)'], answer: 0, explain: 'One shared CircleShape; the varying size is passed as a parameter.' }
     ]
   });
 })();

@@ -203,11 +203,11 @@ public sealed class AnalyticsModule // @analytics
     },
     quiz: [
       { q: 'Which pattern decides that modules talk only to the bus?', options: ['Observer', 'Mediator', 'Facade', 'Proxy'], answer: 1, explain: 'Mediator replaces many-to-many references with a hub.' },
-      { q: 'Which pattern is inside EventBus.Publish?', options: ['Observer: notify every subscriber in the list', 'Builder', 'Memento', 'Strategy'], answer: 0, explain: 'A list of subscribers per event type, notified one by one.' },
-      { q: 'Why does Publish iterate over list.ToArray()?', options: ['Speed', 'A handler may unsubscribe during notification, which would modify the list being iterated', 'Arrays are thread-safe', 'Delegates require it'], answer: 1, explain: 'Iterating a copy avoids "collection was modified" exceptions.' },
-      { q: 'A module publishes "SendInvoiceEmail" and expects exactly one handler. What is wrong?', options: ['Nothing', 'It is a command disguised as an event; use a direct call or a request', 'The name is too long', 'It should be a struct'], answer: 1, explain: 'Events are facts that zero or more modules may react to.' },
+      { q: 'Which pattern is inside EventBus.Publish?', options: ['Observer: notify every subscriber', 'Mediator: route to one colleague', 'Strategy: pick one handler', 'Command: queue the event'], answer: 0, explain: 'A list of subscribers per event type, notified one by one.' },
+      { q: 'Why does Publish iterate over list.ToArray()?', options: ['Arrays are faster to iterate than lists', 'A handler may unsubscribe during notification', 'Arrays are thread-safe for writes', 'Delegates cannot be stored in a List'], answer: 1, explain: 'Iterating a copy avoids "collection was modified" exceptions.' },
+      { q: 'A module publishes "SendInvoiceEmail" and expects exactly one handler. What is wrong?', options: ['Events must not carry data', 'It is a command disguised as an event', 'An event bus cannot have one handler', 'The name should be in the past tense'], answer: 1, explain: 'Events are facts that zero or more modules may react to.' },
       { q: 'Which patterns are in this code?', code: 'services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<Program>());\n// ...\nawait mediator.Publish(new OrderPlaced(id));\n// several INotificationHandler<OrderPlaced> classes react', options: ['Mediator + Observer', 'Decorator + Proxy', 'Builder + Composite', 'Singleton only'], answer: 0, explain: 'MediatR notifications are an event bus: one hub, many handlers.' },
-      { q: 'What is the main cost of an event bus?', options: ['Memory', 'Indirection: you cannot see who reacts by reading the publisher', 'It needs a database', 'It forbids testing'], answer: 1, explain: 'Decoupling hides the flow; logging and conventions compensate.' }
+      { q: 'What is the main cost of an event bus?', options: ['Every event is stored in memory forever', 'You can\'t see who reacts by reading the publisher', 'It needs a database to store and deliver every event', 'Handlers cannot be unit tested'], answer: 1, explain: 'Decoupling hides the flow; logging and conventions compensate.' }
     ]
   });
 })();

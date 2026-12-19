@@ -183,11 +183,11 @@ public sealed class DocumentsController(IDocumentService docs) { /* docs.OpenAsy
       }
     },
     quiz: [
-      { q: 'What do a proxy and its real subject share?', options: ['Nothing', 'The same interface, so clients can\u2019t tell them apart', 'The same base class with virtual methods only', 'A static instance'], answer: 1, explain: 'Same interface is what makes the proxy transparent to the client.' },
+      { q: 'What do a proxy and its real subject share?', options: ['Nothing: the proxy has its own unrelated interface', 'The same interface, so clients can\'t tell them apart', 'The same base class with virtual methods only', 'A static instance that all clients share'], answer: 1, explain: 'Same interface is what makes the proxy transparent to the client.' },
       { q: 'A proxy that creates the real object only on first use is a\u2026', options: ['Protection proxy', 'Virtual proxy', 'Remote proxy', 'Adapter'], answer: 1, explain: 'Virtual proxies defer expensive creation; Lazy<T> is a ready-made holder for that.' },
-      { q: 'Proxy vs Decorator: what differs?', options: ['The structure', 'The intent: a proxy controls access to its subject; a decorator adds responsibilities', 'Decorators can\u2019t be stacked', 'Proxies must be remote'], answer: 1, explain: 'Their class diagrams are nearly identical; their purposes are not.' },
-      { q: 'Which .NET feature generates proxies at runtime?', options: ['DispatchProxy / EF Core lazy-loading proxies', 'string.Format', 'Span<T>', 'record structs'], answer: 0, explain: 'DispatchProxy and EF Core\u2019s lazy-loading proxies create proxy types dynamically.' },
-      { q: 'A risk of remote proxies?', options: ['They are too fast', 'They make remote calls look like cheap local calls, hiding latency and failures', 'They can\u2019t implement interfaces', 'They require singletons'], answer: 1, explain: 'Callers must still design for timeouts and partial failure.' }
+      { q: 'Proxy vs Decorator: what differs?', options: ['The structure: a proxy has no subject reference', 'The intent: a proxy controls access; a decorator adds', 'A decorator cannot be stacked; a proxy can', 'A proxy must always be remote'], answer: 1, explain: 'Their class diagrams are nearly identical; their purposes are not.' },
+      { q: 'Which .NET feature generates proxies at runtime?', options: ['DispatchProxy / EF Core lazy-loading proxies', 'Source generators that create records', 'Expression.Compile()', 'Expression.Compile() on a lambda'], answer: 0, explain: 'DispatchProxy and EF Core\u2019s lazy-loading proxies create proxy types dynamically.' },
+      { q: 'A risk of remote proxies?', options: ['They cannot implement the subject\'s interfaces', 'Remote calls look cheap, hiding latency and failures', 'They always cache stale data', 'They require the remote subject to be a singleton'], answer: 1, explain: 'Callers must still design for timeouts and partial failure.' }
     ]
   });
 })();

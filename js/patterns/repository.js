@@ -193,11 +193,11 @@ builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ShopDbContex
       }
     },
     quiz: [
-      { q: 'What does a Repository provide?', options: ['A UI', 'Collection-like access to aggregates, hiding how they are stored', 'A message queue', 'Caching only'], answer: 1, explain: 'Fowler: it mediates between the domain and data mapping using a collection-like interface.' },
-      { q: 'What does a Unit of Work do?', options: ['Schedules jobs', 'Tracks changes during a business transaction and commits them atomically', 'Validates input', 'Maps DTOs'], answer: 1, explain: 'Either all tracked changes are saved, or none.' },
-      { q: 'Which EF Core types already implement these patterns?', options: ['DbSet<T> is a repository; DbContext is a unit of work', 'Only migrations', 'IQueryable', 'None'], answer: 0, explain: 'SaveChanges commits the change tracker in one transaction.' },
-      { q: 'Why should all repositories in one request share a DbContext?', options: ['To save memory', 'So their changes are committed together in one unit of work', 'It is required by C#', 'For logging'], answer: 1, explain: 'Separate contexts would mean separate transactions.' },
-      { q: 'What is a common problem with a generic IRepository<T> exposing IQueryable?', options: ['It is too fast', 'It leaks persistence details to callers and adds little over DbSet', 'It cannot be tested', 'It requires Dapper'], answer: 1, explain: 'Prefer aggregate-specific repositories with domain-named methods, or use DbContext directly.' }
+      { q: 'What does a Repository provide?', options: ['A cache in front of the database', 'Collection-like access to aggregates', 'A queue of pending database writes', 'Direct access to SQL for every kind of query'], answer: 1, explain: 'Fowler: it mediates between the domain and data mapping using a collection-like interface.' },
+      { q: 'What does a Unit of Work do?', options: ['Schedules background jobs for the request', 'Tracks changes and commits them atomically', 'Validates input before saving', 'Maps entities to DTOs for the API'], answer: 1, explain: 'Either all tracked changes are saved, or none.' },
+      { q: 'Which EF Core types already implement these patterns?', options: ['DbSet is a repository; DbContext a unit of work', 'DbContext is a repository; DbSet a unit of work', 'Only the migrations do', 'IQueryable is the unit of work'], answer: 0, explain: 'SaveChanges commits the change tracker in one transaction.' },
+      { q: 'Why should all repositories in one request share a DbContext?', options: ['So they share one database connection pool', 'So their changes commit together in one unit of work', 'So queries are cached across repositories', 'So each repository can commit its own changes'], answer: 1, explain: 'Separate contexts would mean separate transactions.' },
+      { q: 'What is a common problem with a generic IRepository<T> exposing IQueryable?', options: ['It makes every query slower than raw SQL', 'It leaks persistence details and adds little', 'It cannot be mocked in unit tests', 'It only works with Dapper'], answer: 1, explain: 'Prefer aggregate-specific repositories with domain-named methods, or use DbContext directly.' }
     ]
   });
 })();
