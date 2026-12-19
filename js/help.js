@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.3', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.4', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -35,15 +35,28 @@ DPS.help = [
 
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
-  <li><b>Bottom bar</b> (phones and small tablets): one tap to Home or to any of the five sections.</li>
+  <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the five sections or to the Labs.</li>
   <li><b>Sidebar</b> (the \u2630 button on phones): the five sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and a classification table. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
+  <li><b>Labs</b>: three projects in sprints (junior, intermediate, advanced) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
   <li><b>Pattern pages</b>: a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. At the bottom, buttons lead to the previous and next pattern of the section.</li>
   <li><b>Home</b>: your progress per section and a \u201CContinue\u201D button that takes you back to the last pattern you opened.</li>
   <li><b>Top bar</b>: <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>
 </ul>` },
+
+  { id: 'labs', icon: '\u2697', title: 'The Labs section', html: `
+<p>Labs are projects in sprints. Each sprint gives you a ticket, code that needs to change, and real .NET solutions in the repository under <code>labs/</code>: a <code>starter/</code> to work in and a <code>solution/</code> to compare with.</p>
+<ul>
+  <li><b>Brief</b>: the ticket, its acceptance criteria and the commands to get the code.</li>
+  <li><b>Diagnose</b>: click a smell to highlight where it lives in the code you inherit; answer the questions before opening the answers.</li>
+  <li><b>Design</b>: the target design as a clickable diagram, the decisions behind it, and hints you open one at a time.</li>
+  <li><b>Refactor</b>: small safe steps, common mistakes and the reference solution (files marked new or changed).</li>
+  <li><b>Tests</b>: the spec test by test; click a test name to jump to it.</li>
+  <li><b>Reflect</b>: questions, a senior\u2019s review and a self-check. Ticking every box lets you mark the sprint complete.</li>
+</ul>
+<p>Run <code>dotnet test X.Tests</code> (must stay green) and <code>dotnet test X.Spec</code> (red until you finish) in the starter folder. The <a href="#/labs">Labs overview</a> explains the rules.</p>` },
 
   { id: 'learn', icon: '\u{1F4D6}', title: 'The Learn tab', html: `
 <p>The Learn tab goes from general to concrete:</p>

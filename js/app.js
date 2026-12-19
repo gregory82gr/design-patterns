@@ -15,7 +15,7 @@
   const isDone = id => (progress.quiz[id] && progress.quiz[id].best >= 0.8);
   const available = id => !!DPS.patterns[id];
   function sectionStats(sec) {
-    const ids = sec.groups.flatMap(g => g.patterns.map(p => p[0]));
+    const ids = sec.groups.flatMap(g => g.patterns.map(p => p[0])).filter(id => !(DPS.patterns[id] && DPS.patterns[id].kind === 'labproject'));
     const av = ids.filter(available);
     return { total: ids.length, available: av.length, done: av.filter(isDone).length };
   }
@@ -89,7 +89,8 @@
     if (parts[1] === 'challenge') return { view: 'challenge', section: sec.id };
     if (!parts[1]) return { view: 'section', section: sec.id };
     if (!available(parts[1])) return { view: 'section', section: sec.id };
-    return { view: 'pattern', section: sec.id, pattern: parts[1], tab: tabsFor(DPS.patterns[parts[1]]).some(t => t[0] === parts[2]) ? parts[2] : 'learn' };
+    const tl = tabsFor(DPS.patterns[parts[1]]);
+    return { view: 'pattern', section: sec.id, pattern: parts[1], tab: tl.some(t => t[0] === parts[2]) ? parts[2] : tl[0][0] };
   }
 
   let lastKey = '', lastRoute = { view: 'home' };
@@ -221,6 +222,8 @@
 
   function tabsFor(p) {
     if (!p) return [['learn', 'Learn']];
+    if (p.kind === 'sprint') return DPS.labs.tabs;
+    if (p.kind === 'labproject') return [['learn', 'Overview']];
     const t = [['learn', 'Learn']];
     if (p.build) t.push(['build', 'Step by step']);
     if (p.without) t.push(['without', p.kind === 'principle' ? 'Violation vs fix' : 'Without the pattern']);
@@ -267,6 +270,7 @@
 
   function helpAnchorFor(r) {
     if (r.view === 'pattern' && r.section === 'uml') return 'uml';
+    if (r.section === 'labs') return 'labs';
     if (r.view === 'pattern') return r.tab === 'lab' ? 'lab' : r.tab === 'without' ? 'without' : r.tab === 'quiz' ? 'quiz' : 'learn';
     if (r.view === 'section' || r.view === 'challenge') return 'organize';
     if (r.view === 'glossary') return 'glossary';
@@ -398,7 +402,7 @@
         h('span', { class: 'badge-cat cat-' + p.category.toLowerCase() }, p.category),
         h('h1', null, p.name),
         h('p', { class: 'lead' }, p.tagline),
-        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : p.kind === 'diagram' ? 'Shows: ' : p.kind === 'combo' ? 'Combines: ' : 'Intent: '), cat.intent)),
+        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : p.kind === 'diagram' ? 'Shows: ' : p.kind === 'combo' ? 'Combines: ' : p.kind === 'sprint' ? 'Goal: ' : p.kind === 'labproject' ? 'You will: ' : 'Intent: '), cat.intent)),
       tabs,
       ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },
@@ -407,6 +411,8 @@
     main._pattern = p;
     showTab(tab);
   }
+
+  const labCtx = { isDone, markDone: id => { progress.quiz[id] = { best: 1 }; save(); renderSidebar(parse()); } };
 
   function showTab(tab) {
     const p = main._pattern;
@@ -418,7 +424,8 @@
       panel.hidden = !on;
       if (on && !panel.dataset.ready) {
         panel.dataset.ready = '1';
-        if (tab === 'learn') renderLearn(panel, p);
+        if (p.kind === 'sprint') DPS.labs.renderTab(panel, p, tab, labCtx);
+        else if (tab === 'learn') renderLearn(panel, p);
         if (tab === 'lab') currentLab = DPS.mountLab(panel, p);
         if (tab === 'build') currentLab = DPS.mountBuild(panel, p);
         if (tab === 'quiz') renderQuiz(panel, p);
@@ -430,6 +437,7 @@
   }
 
   function renderLearn(root, p) {
+    if (p.kind === 'labproject') return DPS.labs.renderProject(root, p, labCtx);
     const L = p.learn;
     const relatedLinks = (L.related || []).map(id => {
       const c = DPS.findCatalogEntry(id);

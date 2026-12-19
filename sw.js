@@ -2,7 +2,7 @@
    App files (HTML/JS/CSS/manifest) are network-first, so an online visit always gets the
    latest deploy; the cache is the offline fallback. Icons and other static files are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v3.3.0';
+const VERSION = 'v3.4.0';
 const CACHE = `dps-${VERSION}`;
 const ASSETS = [
   './',
@@ -40,6 +40,10 @@ const ASSETS = [
   './js/combos/combo-event-bus.js',
   './js/combos/combo-builder-composite.js',
   './js/combos/combo-proxy-decorator.js',
+  './js/labs.js',
+  './js/labs/overview.js',
+  './js/labs/code-cafe.js',
+  './js/labs/cafe.js',
   './js/engine.js',
   './js/app.js',
   './js/patterns/strategy.js',

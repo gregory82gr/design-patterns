@@ -4,6 +4,7 @@ An installable, offline-ready web app that teaches design patterns with **intera
 
 - **UML Diagrams** (first section): all 14 UML 2.x diagrams (class, object, package, component, composite structure, deployment, profile, use case, activity, state machine, sequence, communication, timing, interaction overview). Each has theory, the notation piece by piece in clickable figures, a real-world example, the mapping to C#, common mistakes, a "Step by step" tab that builds the diagram element by element next to the C# code, and a quiz.
 - **SOLID Principles** (foundations, before GoF): SRP, OCP, LSP, ISP, DIP, each with an in-depth Learn tab, a "Violation vs fix" comparison and a quiz, plus a "Spot the violation" challenge and a SOLID × patterns matrix.
+- **Labs**: three projects in sprints (junior to advanced) with real .NET solutions and failing tests under [`labs/`](labs). Project 1, the Brew & Byte café, is ready.
 - **Gang of Four**: all 23 classic patterns, plus an advanced "Patterns in combination" group: ten pages (MVC, undo, factories, pipelines, interpreters, event bus and more) where several patterns cooperate, with role-colored diagrams and compiled C#.
 - **Architectural**: MVC, MVP, MVVM, Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository.
 - **Microservices**: Saga (orchestration and choreography), API Gateway / BFF, Transactional Outbox, Inbox, Dead Letter Queue, Retry, Circuit Breaker, Timeout & Fallback, Bulkhead.
