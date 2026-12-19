@@ -389,3 +389,111 @@ DPS.challenges.solid = {
     ['Adding an export format requires edits in ReportExporter, ContentTypeResolver and FileNameBuilder.', 'ocp', 'Shotgun surgery: the set of formats is not behind an abstraction.']
   ]
 };
+
+/* ---------- UML section overview ---------- */
+DPS.umlTree = function () {
+  const { T } = DPS.fig, { line, poly } = DPS.uk;
+  const leaf = (id, x, y, name, w) => `<g data-k="${id}"><rect class="fs c-neutral" x="${x}" y="${y}" width="${w || 190}" height="26" rx="5"/>` + T(x + 10, y + 18, name, { a: 'start' }) + '</g>';
+  const head = (k, x, y, w, name, c) => `<g data-k="${k}"><rect class="fs ${c}" x="${x}" y="${y}" width="${w}" height="34" rx="6"/>` + T(x + w / 2, y + 22, name, { cls: 'fbold' }) + '</g>';
+  const st = [['uml-class', 'Class'], ['uml-object', 'Object'], ['uml-package', 'Package'], ['uml-component', 'Component'], ['uml-composite', 'Composite structure'], ['uml-deployment', 'Deployment'], ['uml-profile', 'Profile']];
+  const be = [['uml-usecase', 'Use case'], ['uml-activity', 'Activity'], ['uml-state', 'State machine']];
+  const ia = [['uml-sequence', 'Sequence'], ['uml-communication', 'Communication'], ['uml-timing', 'Timing'], ['uml-interaction-overview', 'Interaction overview']];
+  let s = head('root', 290, 8, 200, 'UML 2.5 diagram', 'c-neutral');
+  s += head('structure', 40, 76, 220, 'Structure diagrams (7)', 'c-blue') + head('behavior', 420, 76, 220, 'Behavior diagrams (7)', 'c-violet');
+  s += poly([[150, 76], [150, 60], [360, 60], [360, 44]], { end: 'tri' }) + poly([[530, 76], [530, 60], [420, 60], [420, 44]], { end: 'tri' });
+  s += `<line class="fu" x1="56" y1="110" x2="56" y2="${130 + 6 * 34 + 13}"/>`;
+  st.forEach(([id, n], i) => { const y = 130 + i * 34; s += line(56, y + 13, 76, y + 13, { end: 'none' }) + leaf(id, 76, y, n + ' diagram', 220); });
+  s += `<line class="fu" x1="436" y1="110" x2="436" y2="${130 + 3 * 34 + 17}"/>`;
+  be.forEach(([id, n], i) => { const y = 130 + i * 34; s += line(436, y + 13, 456, y + 13, { end: 'none' }) + leaf(id, 456, y, n + ' diagram'); });
+  const iy = 130 + 3 * 34;
+  s += line(436, iy + 17, 456, iy + 17, { end: 'none' }) + head('interaction', 456, iy, 220, 'Interaction diagrams (4)', 'c-amber');
+  s += `<line class="fu" x1="472" y1="${iy + 34}" x2="472" y2="${iy + 50 + 3 * 34 + 13}"/>`;
+  ia.forEach(([id, n], i) => { const y = iy + 50 + i * 34; s += line(472, y + 13, 492, y + 13, { end: 'none' }) + leaf(id, 492, y, n + ' diagram', 210); });
+  const parts = {
+    root: ['UML 2.5 diagram', 'UML 2.5.1 defines 14 kinds of diagram. They are views of one model: the same class can appear in a class diagram, a sequence diagram and a state machine.'],
+    structure: ['Structure diagrams', 'What the system <em>is</em>: its parts and how they relate. They don\u2019t show time.'],
+    behavior: ['Behavior diagrams', 'What the system <em>does</em>: goals, flows, states and the messages between objects.'],
+    interaction: ['Interaction diagrams', 'A subgroup of behavior diagrams that show objects exchanging messages.']
+  };
+  st.concat(be, ia).forEach(([id]) => {
+    const c = DPS.findCatalogEntry(id);
+    if (c) parts[id] = [c.name, `${c.intent} <a href="#/uml/${id}">Open the ${c.name} page \u2192</a>`];
+  });
+  return { title: 'The UML diagram family', w: 720, h: iy + 50 + 4 * 34 + 10, svg: s, parts,
+    caption: 'The 14 diagrams of UML 2.5, as the specification groups them. Click any box to read what it shows.' };
+};
+
+DPS.theory.uml = [
+  {
+    title: 'What is UML?',
+    html: `<p>The <strong>Unified Modeling Language</strong> (UML) is a standard visual language for describing software: its structure, its behaviour and how it is deployed. It is maintained by the Object Management Group (OMG) and also published as an ISO standard (ISO/IEC 19505).</p>
+<p>UML is a <em>language</em>, not a method. It tells you how to draw a class, a message or a state so that every reader understands it the same way; it does not tell you which diagrams to draw or in what order. That is why you can use it on a whiteboard for five minutes or in a tool for a whole system.</p>
+<p>Every other section of this school uses it. The arrows in the pattern pages are UML class diagrams, the labs show object diagrams and messages, and the architecture figures use package and component ideas. If those boxes and arrows are new to you, this section is the place to start.</p>`
+  },
+  {
+    title: 'A short history',
+    timeline: [
+      ['Late 1980s\u20131994', 'The "method wars": dozens of object-oriented notations compete. The most popular are Grady Booch\u2019s <em>Booch method</em>, James Rumbaugh\u2019s <em>OMT</em> (Object Modeling Technique, 1991) and Ivar Jacobson\u2019s <em>OOSE/Objectory</em> with use cases (1992).'],
+      ['1994\u20131995', 'Rumbaugh joins Booch at Rational Software, then Jacobson joins them. The "three amigos" merge their notations into the Unified Method, renamed the Unified Modeling Language.'],
+      ['1997', 'The OMG adopts UML 1.1 as a standard, with input from IBM, Microsoft, Oracle, HP and others.'],
+      ['1999\u20132003', 'UML 1.3 to 1.5 refine the language. Martin Fowler\u2019s <em>UML Distilled</em> popularises a light, sketch-first way of using it.'],
+      ['2005', 'UML 2.0: a major revision. Sequence diagrams get combined fragments (alt, loop, par); composite structure, timing and interaction overview diagrams are added. UML 1.4.2 becomes ISO/IEC 19501.'],
+      ['2009', 'UML 2.2 adds the profile diagram, bringing the count to 14.'],
+      ['2012', 'UML 2.4.1 becomes the international standard ISO/IEC 19505.'],
+      ['2017', 'UML 2.5.1, the current version, simplifies the specification without changing the diagrams.'],
+      ['Today', 'Text-based tools (PlantUML, Mermaid) put diagrams next to code in Git; the C4 model and SysML build on UML ideas.']
+    ]
+  },
+  {
+    title: 'The 14 diagrams',
+    html: `<p>UML splits its diagrams into two families. <strong>Structure diagrams</strong> show what exists: classes, objects, packages, components, nodes. <strong>Behavior diagrams</strong> show what happens: goals, workflows, states and, in the <strong>interaction</strong> subgroup, the messages objects exchange.</p>`,
+    figure: () => DPS.umlTree()
+  },
+  {
+    title: 'Sketch, blueprint or program?',
+    html: `<p>Martin Fowler describes three ways teams use UML. Know which one you are in, because each needs a different level of detail.</p>
+<ul>
+<li><strong>Sketch.</strong> Quick, partial diagrams to think and talk: on a whiteboard, in a pull request, in a design review. Only what matters for the question; correctness of every arrowhead is less important than shared understanding. This is how most developers use UML today, and how this school uses it.</li>
+<li><strong>Blueprint.</strong> Complete, detailed diagrams that someone else implements, or that document a finished system. Useful for contracts, regulated industries and large teams, expensive to keep in sync.</li>
+<li><strong>Programming language.</strong> Diagrams precise enough to generate code (Model-Driven Architecture, executable UML). Popular in embedded and safety-critical systems, rare in web development.</li>
+</ul>
+<p>In practice, two diagrams cover most needs: the <a href="#/uml/uml-class">class diagram</a> for structure and the <a href="#/uml/uml-sequence">sequence diagram</a> for behaviour. Learn those two well, and learn to <em>read</em> the others so you recognise them when you meet them.</p>`
+  },
+  {
+    title: 'Which diagram answers which question?',
+    html: `<div class="table-scroll"><table class="notation"><thead><tr><th>Your question</th><th>Draw</th></tr></thead><tbody>
+<tr><td>What types are there and how are they related?</td><td><a href="#/uml/uml-class">Class</a></td></tr>
+<tr><td>What does memory look like at this moment?</td><td><a href="#/uml/uml-object">Object</a></td></tr>
+<tr><td>Which project or namespace may use which?</td><td><a href="#/uml/uml-package">Package</a></td></tr>
+<tr><td>Which modules or services exist and what contracts join them?</td><td><a href="#/uml/uml-component">Component</a></td></tr>
+<tr><td>How is this module wired inside?</td><td><a href="#/uml/uml-composite">Composite structure</a></td></tr>
+<tr><td>Where does it run, and what talks over the network?</td><td><a href="#/uml/uml-deployment">Deployment</a></td></tr>
+<tr><td>What labels does our team put on elements?</td><td><a href="#/uml/uml-profile">Profile</a></td></tr>
+<tr><td>Who uses the system, for what?</td><td><a href="#/uml/uml-usecase">Use case</a></td></tr>
+<tr><td>What are the steps of this process, and who does each?</td><td><a href="#/uml/uml-activity">Activity</a></td></tr>
+<tr><td>Which changes of status are allowed?</td><td><a href="#/uml/uml-state">State machine</a></td></tr>
+<tr><td>Who calls whom, in what order, in this scenario?</td><td><a href="#/uml/uml-sequence">Sequence</a></td></tr>
+<tr><td>Who talks to whom (structure of a scenario)?</td><td><a href="#/uml/uml-communication">Communication</a></td></tr>
+<tr><td>How long does each state last? When do timeouts fire?</td><td><a href="#/uml/uml-timing">Timing</a></td></tr>
+<tr><td>How do several scenarios fit together?</td><td><a href="#/uml/uml-interaction-overview">Interaction overview</a></td></tr>
+</tbody></table></div>`
+  },
+  {
+    title: 'Good habits',
+    html: `<ul>
+<li><strong>One diagram, one question.</strong> Give each diagram a title that says what it answers, and leave out what doesn\u2019t help answer it.</li>
+<li><strong>Keep diagrams next to the code.</strong> Text formats (Mermaid, PlantUML) in the repository get reviewed and updated with the code.</li>
+<li><strong>Prefer the standard notation.</strong> A hollow triangle means inheritance to every reader; a custom arrow means a legend nobody reads.</li>
+<li><strong>Diagrams are not the design.</strong> They are a way to talk about it. Throw sketches away when they have done their job.</li>
+</ul>`
+  },
+  {
+    title: 'Further reading',
+    reading: [
+      ['M. Fowler, <em>UML Distilled</em>, 3rd ed. (2003).', 'The best short introduction; the source of the sketch / blueprint / programming language distinction.'],
+      ['G. Booch, J. Rumbaugh, I. Jacobson, <em>The Unified Modeling Language User Guide</em>, 2nd ed. (2005).', 'By the three authors of UML.'],
+      ['OMG, <em>Unified Modeling Language Specification 2.5.1</em> (2017).', 'The official reference, freely available from omg.org.'],
+      ['S. Brown, <em>The C4 model for visualising software architecture</em>.', 'A lighter, widely used approach that complements UML for architecture diagrams.']
+    ]
+  }
+];

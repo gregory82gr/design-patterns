@@ -1,13 +1,14 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.1', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.2', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
 <p><b>Design Patterns School</b> teaches software design patterns in depth, with modern C# (.NET 8+) and diagrams you can watch run. It is free, works offline and keeps your progress only on this device.</p>
 <h3>A suggested path</h3>
 <ol class="path">
+  <li><a href="#/uml"><b>UML diagrams</b></a>: the visual language the rest of the app uses. Learn to read class and sequence diagrams first; come back for the others when you need them.</li>
   <li><a href="#/solid"><b>SOLID principles</b></a>: the five ideas that explain <em>why</em> patterns look the way they do. Start here if patterns feel like magic.</li>
   <li><a href="#/gof"><b>Gang of Four</b></a>: the 23 classic object-oriented patterns, grouped into creational, structural and behavioural.</li>
   <li><a href="#/architectural"><b>Architectural patterns</b></a>: how whole applications are structured (MVC, MVVM, Clean, Hexagonal, CQRS ...).</li>
@@ -22,9 +23,19 @@ DPS.help = [
   <li>Take the <b>Quiz</b>. With 80% or more the pattern is marked complete with a \u2713.</li>
 </ol>` },
 
+  { id: 'uml', icon: '\u25AD', title: 'The UML diagrams section', html: `
+<p>The first section teaches the language the rest of the app is drawn in. Its <a href="#/uml">overview</a> covers the history of UML (Booch, Rumbaugh, Jacobson, the OMG, UML 2.x), the family tree of the 14 diagrams and a table of which diagram answers which question.</p>
+<p>Each diagram page has three tabs:</p>
+<ul>
+  <li><b>Learn</b>: an introduction, the notation piece by piece (click any element of the figure to see what it means), a notation table, a real-world example drawn as a clickable figure, the mapping from UML to modern C#, common mistakes, when to use it and where it appears in the rest of the app.</li>
+  <li><b>Step by step</b>: the example diagram is built one element at a time. Use <b>Next</b>, <b>Back</b>, <b>Play all</b> or the \u2190 \u2192 keys; each step explains the new element and highlights the C# lines it corresponds to.</li>
+  <li><b>Quiz</b>: as for the patterns, 80% or more marks the diagram complete.</li>
+</ul>
+<p>Start with the <b>class</b> and <b>sequence</b> diagrams: they are the two you will meet most in the pattern pages.</p>` },
+
   { id: 'organise', icon: '\u2630', title: 'How the app is organised', html: `
 <ul>
-  <li><b>Sidebar</b> (the \u2630 button on phones): the four sections, each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
+  <li><b>Sidebar</b> (the \u2630 button on phones): the five sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and a classification table. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
   <li><b>Pattern pages</b>: a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. At the bottom, buttons lead to the previous and next pattern of the section.</li>

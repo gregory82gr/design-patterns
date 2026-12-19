@@ -4,6 +4,44 @@ window.DPS = window.DPS || {};
 
 DPS.sections = [
   {
+    id: 'uml',
+    title: 'UML Diagrams',
+    subtitle: 'The visual language every other section uses',
+    blurb: 'All 14 diagrams of UML 2.5: what each one shows, how to read and draw it, and how it maps to C#. Start here if the arrows and boxes in the pattern pages are new to you.',
+    color: 'sky',
+    groups: [
+      {
+        name: 'Structure diagrams',
+        patterns: [
+          ['uml-class', 'Class Diagram', 'The types in a system, their members and the relationships between them.'],
+          ['uml-object', 'Object Diagram', 'A snapshot of the objects that exist at one moment and how they are linked.'],
+          ['uml-package', 'Package Diagram', 'How the model is grouped into namespaces or projects and how the groups depend on each other.'],
+          ['uml-component', 'Component Diagram', 'Replaceable parts of a system and the interfaces they provide and require.'],
+          ['uml-composite', 'Composite Structure Diagram', 'The internal parts of one class or component, their ports and connectors.'],
+          ['uml-deployment', 'Deployment Diagram', 'Where the software runs: machines, containers, artifacts and the links between them.'],
+          ['uml-profile', 'Profile Diagram', 'Stereotypes and tagged values that extend UML for a specific platform or domain.']
+        ]
+      },
+      {
+        name: 'Behavior diagrams',
+        patterns: [
+          ['uml-usecase', 'Use Case Diagram', 'Who uses the system and which goals they reach with it.'],
+          ['uml-activity', 'Activity Diagram', 'A workflow or algorithm as a flow of actions, decisions and parallel branches.'],
+          ['uml-state', 'State Machine Diagram', 'The states an object can be in and the events that move it between them.']
+        ]
+      },
+      {
+        name: 'Interaction diagrams',
+        patterns: [
+          ['uml-sequence', 'Sequence Diagram', 'The messages objects exchange over time to carry out one scenario.'],
+          ['uml-communication', 'Communication Diagram', 'The same messages as a sequence diagram, drawn on the links between objects.'],
+          ['uml-timing', 'Timing Diagram', 'How the state of one or more objects changes along a time axis, with exact timings.'],
+          ['uml-interaction-overview', 'Interaction Overview Diagram', 'An activity diagram whose nodes are whole interactions: the big picture of a scenario.']
+        ]
+      }
+    ]
+  },
+  {
     id: 'solid',
     title: 'SOLID Principles',
     subtitle: 'The foundations every pattern builds on',

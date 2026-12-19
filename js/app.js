@@ -56,7 +56,7 @@
     sidebar.append(h('a', { class: 'side-link home' + (route.view === 'home' ? ' active' : ''), href: '#/' }, 'Home'));
     for (const sec of DPS.sections) {
       const st = sectionStats(sec);
-      const open = route.section === sec.id || (route.view === 'home' && (sec.id === 'gof' || sec.id === 'solid'));
+      const open = route.section === sec.id || (route.view === 'home' && (sec.id === 'gof' || sec.id === 'solid' || sec.id === 'uml'));
       const d = h('details', { class: 'side-sec c-' + sec.color, open });
       d.append(h('summary', null, h('span', null, sec.title), h('span', { class: 'side-count' }, st.available ? `${st.done}/${st.available}` : 'soon')));
       d.append(h('a', { class: 'side-link overview' + (route.view === 'section' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}` }, 'Overview'));
@@ -127,9 +127,10 @@
       h('section', { class: 'hero' },
         h('p', { class: 'eyebrow' }, 'Interactive \u00B7 C# \u00B7 Works offline'),
         h('h1', null, 'Learn design patterns by ', h('span', { class: 'grad' }, 'watching them run')),
-        h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in.'),
+        h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams, each built step by step.'),
         h('div', { class: 'hero-actions' },
           h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/solid' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with the SOLID foundations'),
+          h('a', { class: 'btn btn-lg', href: '#/uml' }, 'Learn UML first'),
           h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?')),
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
@@ -172,10 +173,10 @@
       const jump = id => e => { e.preventDefault(); const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth' }); };
       main.append(h('nav', { class: 'toc', 'aria-label': 'On this page' }, h('span', { class: 'muted small-label' }, 'On this page:'),
         ...blocks.map(b => h('a', { class: 'chip', href: '#', onclick: jump(slug(b.title)) }, b.title)),
-        h('a', { class: 'chip on', href: '#', onclick: jump('patterns-list') }, (sec.id === 'solid' ? 'The principles' : 'The patterns') + ' \u2193')));
+        h('a', { class: 'chip on', href: '#', onclick: jump('patterns-list') }, listTitle(sec) + ' \u2193')));
       main.append(h('div', { class: 'theory' }, ...blocks.map(b => theoryBlock(b, slug(b.title), sec))));
     }
-    main.append(h('h2', { class: 'example-title', id: 'patterns-list' }, h('span', { class: 'eyebrow' }, sec.title), h('br'), sec.id === 'solid' ? 'The principles' : 'The patterns'));
+    main.append(h('h2', { class: 'example-title', id: 'patterns-list' }, h('span', { class: 'eyebrow' }, sec.title), h('br'), listTitle(sec)));
     const ch = challengeFor(sec.id);
     if (ch) main.append(h('a', { class: 'card callout-card', href: `#/${sec.id}/challenge` }, h('strong', null, ch.title), h('span', null, ' ' + ch.lead + ' \u2192')));
     for (const g of sec.groups) {
@@ -187,6 +188,8 @@
     }
   }
 
+  const listTitle = sec => (sec.id === 'solid' ? 'The principles' : sec.id === 'uml' ? 'The diagrams' : 'The patterns');
+
   function theoryBlock(b, id, sec) {
     const body = h('div');
     if (b.html) body.innerHTML = b.html;
@@ -194,6 +197,7 @@
     if (b.reading) body.append(h('ul', { class: 'reading' }, ...b.reading.map(([r, n]) => h('li', null, h('span', { html: r }), h('span', { class: 'muted' }, ' ' + n)))));
     if (b.classification) body.append(classificationTable(sec));
     if (b.matrix) body.append(solidMatrix());
+    if (b.figure && DPS.figureEl) body.append(DPS.figureEl(b.figure()));
     return h('section', { class: 'panel prose theory-block', id }, h('h2', null, b.title), body);
   }
 
@@ -216,6 +220,7 @@
   function tabsFor(p) {
     if (!p) return [['learn', 'Learn']];
     const t = [['learn', 'Learn']];
+    if (p.build) t.push(['build', 'Step by step']);
     if (p.without) t.push(['without', p.kind === 'principle' ? 'Violation vs fix' : 'Without the pattern']);
     if (p.uml) t.push(['lab', 'Interactive lab']);
     if (p.quiz) t.push(['quiz', 'Quiz']);
@@ -259,6 +264,7 @@
   }
 
   function helpAnchorFor(r) {
+    if (r.view === 'pattern' && r.section === 'uml') return 'uml';
     if (r.view === 'pattern') return r.tab === 'lab' ? 'lab' : r.tab === 'without' ? 'without' : r.tab === 'quiz' ? 'quiz' : 'learn';
     if (r.view === 'section' || r.view === 'challenge') return 'organise';
     if (r.view === 'glossary') return 'glossary';
@@ -390,7 +396,7 @@
         h('span', { class: 'badge-cat cat-' + p.category.toLowerCase() }, p.category),
         h('h1', null, p.name),
         h('p', { class: 'lead' }, p.tagline),
-        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : 'Intent: '), cat.intent)),
+        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : p.kind === 'diagram' ? 'Shows: ' : 'Intent: '), cat.intent)),
       tabs,
       ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },
@@ -412,6 +418,7 @@
         panel.dataset.ready = '1';
         if (tab === 'learn') renderLearn(panel, p);
         if (tab === 'lab') currentLab = DPS.mountLab(panel, p);
+        if (tab === 'build') currentLab = DPS.mountBuild(panel, p);
         if (tab === 'quiz') renderQuiz(panel, p);
         if (tab === 'without') DPS.mountCompare(panel, p.without, p.kind === 'principle'
           ? { badBadge: `Violates ${p.short}`, goodBadge: `Follows ${p.short}`, solidTitle: 'Related principles' }
@@ -428,6 +435,7 @@
       return available(id) ? h('a', { class: 'chip on', href: `#/${c.section.id}/${id}` }, c.name) : h('span', { class: 'chip', title: 'Coming soon' }, c.name);
     });
     const I = L.intro;
+    if (p.kind === 'diagram') return renderDiagramLearn(root, p, relatedLinks);
     root.append(
       h('div', { class: 'learn' },
         I ? h('section', { class: 'panel prose intro' },
@@ -461,6 +469,43 @@
           h('dl', { class: 'smells' }, ...L.relatedPatterns.flatMap(([id, t]) => { const c = DPS.findCatalogEntry(id); return [h('dt', null, available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : h('span', null, c.name, h('span', { class: 'muted' }, ' (coming soon)'))), h('dd', { html: t })]; }))) : null,
         keyTermsPanel(p.id),
         relatedLinks.length ? h('section', { class: 'panel' }, h('h2', null, 'Related patterns'), h('div', { class: 'chips' }, ...relatedLinks)) : null));
+  }
+
+  /* Learn tab for a UML diagram page. */
+  function renderDiagramLearn(root, p, relatedLinks) {
+    const L = p.learn, I = L.intro;
+    const ex = DPS.figures[p.id + ':example'];
+    root.append(h('div', { class: 'learn' },
+      h('section', { class: 'panel prose intro' },
+        h('h2', null, 'Introduction'),
+        h('div', { html: I.text }),
+        h('div', { class: 'key-idea' }, h('b', null, 'Key idea: '), I.idea),
+        h('h3', null, 'How to read it'),
+        h('ol', { class: 'how' }, ...I.how.map(x => h('li', { html: x }))),
+        h('div', { class: 'chips principles' }, h('span', { class: 'muted small-label' }, 'Used for:'), ...I.principles.map(x => h('span', { class: 'chip' }, x)))),
+      DPS.renderFigures(p.id, { title: 'The notation, piece by piece', sub: 'Click or tap any part of the diagram, or a button below it, to read what it means.' }),
+      L.notation ? h('section', { class: 'panel prose' }, h('h2', null, 'Notation at a glance'),
+        h('div', { class: 'table-scroll' }, h('table', { class: 'notation' },
+          h('thead', null, h('tr', null, h('th', null, 'Element'), h('th', null, 'Looks like'), h('th', null, 'Means'))),
+          h('tbody', null, ...L.notation.map(([n, look, mean]) => h('tr', null, h('td', null, h('b', null, n)), h('td', { html: look }), h('td', { html: mean }))))))) : null,
+      ex ? h('h2', { class: 'example-title' }, h('span', { class: 'eyebrow' }, 'Real-world example'), h('br'), L.exampleTitle || 'In practice') : null,
+      ex ? DPS.renderFigures(p.id, { list: ex, title: L.exampleTitle || 'Example', sub: L.exampleSub || 'Click any part to see what it says about the system.' }) : null,
+      p.build ? h('div', { class: 'btn-row' }, h('a', { class: 'btn btn-primary', href: `#/${p.section}/${p.id}/build` }, 'Build this diagram step by step \u2192')) : null,
+      L.mapping ? h('section', { class: 'panel prose' }, h('h2', null, L.mappingTitle || 'From C# to the diagram'),
+        L.mappingIntro ? h('p', { html: L.mappingIntro }) : null,
+        h('div', { class: 'table-scroll' }, h('table', { class: 'notation mapping' },
+          h('thead', null, h('tr', null, h('th', null, 'In the diagram'), h('th', null, 'In C#'))),
+          h('tbody', null, ...L.mapping.map(([u, c]) => h('tr', null, h('td', { html: u }), h('td', null, h('pre', { class: 'code mini-code', html: c.split('\n').map(DPS.highlightLine).join('\n') })))))))) : null,
+      L.mistakes ? h('section', { class: 'panel prose avoid' }, h('h2', null, 'Common mistakes'), h('ul', { class: 'crosses' }, ...L.mistakes.map(x => h('li', { html: x })))) : null,
+      L.whenUse ? h('div', { class: 'two-col' },
+        h('section', { class: 'panel use' }, h('h2', null, 'Draw it when'), h('ul', { class: 'checks' }, ...L.whenUse.map(x => h('li', { html: x })))),
+        h('section', { class: 'panel avoid' }, h('h2', null, 'Skip it when'), h('ul', { class: 'crosses' }, ...L.whenNot.map(x => h('li', { html: x }))))) : null,
+      L.dotnet ? h('section', { class: 'panel prose' }, h('h2', null, 'Tools and .NET'), h('ul', null, ...L.dotnet.map(x => h('li', { html: x })))) : null,
+      L.history ? h('section', { class: 'panel prose' }, h('h2', null, 'Origins'), h('div', { html: L.history })) : null,
+      L.seenIn ? h('section', { class: 'panel' }, h('h2', null, 'Where you meet it in this app'),
+        h('dl', { class: 'smells' }, ...L.seenIn.flatMap(([id, t]) => { const c = DPS.findCatalogEntry(id); return c ? [h('dt', null, available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : c.name), h('dd', { html: t })] : []; }))) : null,
+      keyTermsPanel(p.id),
+      relatedLinks.length ? h('section', { class: 'panel' }, h('h2', null, 'Related diagrams'), h('div', { class: 'chips' }, ...relatedLinks)) : null));
   }
 
   function keyTermsPanel(id) {
