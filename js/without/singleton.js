@@ -9,7 +9,7 @@ public sealed class AppConfig // @class
     private readonly Dictionary<string, string> _settings; // @settings
     public AppConfig() => _settings = LoadFromFile("appsettings.json"); // @ctor
     public string Get(string key) => _settings[key]; // @get
-    public void Reload() => /* re-read the file into _settings */; // @reload
+    public void Reload() { /* re-read the file into _settings */ } // @reload
 }
 
 public sealed class OrderService // @orders
@@ -55,7 +55,7 @@ public sealed class AppConfig : IAppConfig // @class
     public static AppConfig Instance => _lazy.Value; // @instance
     private AppConfig() => _settings = LoadFromFile("appsettings.json"); // @ctor
     public string Get(string key) => _settings[key]; // @get
-    public void Reload() => /* re-read once, everyone sees it */; // @reload
+    public void Reload() { /* re-read once, everyone sees it */ } // @reload
 }
 
 public sealed class ReportJob // @static-use

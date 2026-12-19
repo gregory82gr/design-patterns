@@ -49,10 +49,10 @@ builder.Services.AddScoped<IOrderRepository, EfOrderRepository>(); // @d4
         members: ['Members', 'Elements inside a package can be listed with visibility: <code>+</code> public (visible outside), <code>-</code> private (like <code>internal</code>).'],
         contain: ['Containment', 'The circle with a plus is an alternative way to draw "this package owns that element".'],
         other: ['Another package', 'A package that uses Shop.Domain.'],
-        dep: ['\u00ABimport\u00BB', 'A dependency labelled \u00ABimport\u00BB: the public names of Shop.Domain become usable in Shop.Application without qualification, like a <code>using</code> directive.'],
+        dep: ['\u00ABimport\u00BB', 'A dependency labeled \u00ABimport\u00BB: the public names of Shop.Domain become usable in Shop.Application without qualification, like a <code>using</code> directive.'],
         access: ['Shop.Infrastructure', 'Another package.'],
         dep2: ['\u00ABaccess\u00BB', '\u00ABaccess\u00BB is a private import: the names are usable inside, but not re-exported to packages that import this one.'],
-        dep3: ['Plain dependency', 'An unlabelled dashed arrow: one package needs the other in some way.']
+        dep3: ['Plain dependency', 'An unlabeled dashed arrow: one package needs the other in some way.']
       } }
   ];
   DPS.figures['uml-package:example'] = [
@@ -84,9 +84,9 @@ builder.Services.AddScoped<IOrderRepository, EfOrderRepository>(); // @d4
         ['Package', 'folder with a tab', 'a group of model elements (project, namespace)'],
         ['Nested package', 'folder inside a folder', '<code>Shop.Domain.Orders</code>'],
         ['Dependency', 'dashed line, open arrow', 'the source needs the target'],
-        ['\u00ABimport\u00BB', 'labelled dependency', 'public import: like <code>using</code>, and visible to others'],
-        ['\u00ABaccess\u00BB', 'labelled dependency', 'private import'],
-        ['\u00ABmerge\u00BB', 'labelled dependency', 'combine the contents of two packages (rare outside UML\u2019s own spec)'],
+        ['\u00ABimport\u00BB', 'labeled dependency', 'public import: like <code>using</code>, and visible to others'],
+        ['\u00ABaccess\u00BB', 'labeled dependency', 'private import'],
+        ['\u00ABmerge\u00BB', 'labeled dependency', 'combine the contents of two packages (rare outside UML\u2019s own spec)'],
         ['Containment', 'circle with a plus', 'the package owns the element']
       ],
       exampleTitle: 'A layered .NET solution',
@@ -108,7 +108,7 @@ builder.Services.AddScoped<IOrderRepository, EfOrderRepository>(); // @d4
       intro: '<p>Draw the package diagram of a four-project solution and see the project references and <code>using</code> directives behind each arrow.</p>',
       w: 790, h: 410, svg: sol, code,
       steps: [
-        { t: '<p><b>Start from the centre.</b> Shop.Domain contains two nested namespaces. It has no references, so no arrow leaves it.</p>', tags: ['domain'] },
+        { t: '<p><b>Start from the center.</b> Shop.Domain contains two nested namespaces. It has no references, so no arrow leaves it.</p>', tags: ['domain'] },
         { t: '<p><b>Add a dependency.</b> Application references Domain: a dashed arrow from the user to the used.</p>', tags: ['app', 'd1'] },
         { t: '<p><b>Infrastructure</b> needs Application (to implement its interfaces) and Domain (to map its entities).</p>', tags: ['infra', 'd2', 'd3'] },
         { t: '<p><b>The host.</b> Shop.Web references Application and Infrastructure so it can register services in dependency injection.</p>', tags: ['web', 'd4'] },

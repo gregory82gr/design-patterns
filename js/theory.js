@@ -8,7 +8,7 @@ DPS.theory = {
       title: 'What is a design pattern?',
       html: `<p>A <strong>design pattern</strong> is a named, reusable description of a solution to a problem that keeps coming back in software design. It is not a piece of code you copy and paste, and it is not a library. It is closer to a <em>recipe with a rationale</em>: it tells you which objects to create, how they relate and talk to each other, and, just as important, what you gain and what you pay by doing it that way.</p>
 <p>The idea comes from architecture. Christopher Alexander wrote: <q>Each pattern describes a problem which occurs over and over again in our environment, and then describes the core of the solution to that problem, in such a way that you can use this solution a million times over, without ever doing it the same way twice.</q> The last part matters: a pattern is an <em>abstract</em> solution. Every implementation looks a little different, but the structure underneath is the same.</p>
-<p>Patterns are <strong>discovered, not invented</strong>. The authors of the classic catalogue did not design 23 new techniques; they noticed solutions that experienced developers were already using in many successful systems, gave them names, and documented them. That shared vocabulary is perhaps their biggest value: saying "wrap it in a decorator" communicates a whole design in four words.</p>`
+<p>Patterns are <strong>discovered, not invented</strong>. The authors of the classic catalog did not design 23 new techniques; they noticed solutions that experienced developers were already using in many successful systems, gave them names, and documented them. That shared vocabulary is perhaps their biggest value: saying "wrap it in a decorator" communicates a whole design in four words.</p>`
     },
     {
       title: 'A short history',
@@ -43,24 +43,24 @@ DPS.theory = {
 <div class="purpose cat-behavioral"><h4>Behavioral</h4><p><strong>In plain English:</strong> how objects <em>work together</em> at runtime.</p><p>They describe algorithms, the assignment of responsibilities, and the patterns of <em>communication</em> between objects: who calls whom, who decides, and how control flows. They are about the dynamics of a system, not its shape.</p></div>
 </div>
 <h3>2. Scope: classes or objects?</h3>
-<p><strong>Class patterns</strong> work through <em>inheritance</em>. The relationship between classes is fixed at compile time. <strong>Object patterns</strong> work through <em>composition</em>: one object holds a reference to another, and the relationship can change at runtime. Only four patterns are class-scoped; most of the catalogue prefers objects, which reflects the book\u2019s second principle below.</p>`
+<p><strong>Class patterns</strong> work through <em>inheritance</em>. The relationship between classes is fixed at compile time. <strong>Object patterns</strong> work through <em>composition</em>: one object holds a reference to another, and the relationship can change at runtime. Only four patterns are class-scoped; most of the catalog prefers objects, which reflects the book\u2019s second principle below.</p>`
     },
     {
-      title: 'The catalogue at a glance',
+      title: 'The catalog at a glance',
       classification: true
     },
     {
       title: 'Two principles behind the whole book',
       html: `<ol class="elements">
 <li><strong>"Program to an interface, not an implementation."</strong> Declare variables and parameters by abstract types (interfaces or abstract classes). Clients then depend only on <em>what</em> an object can do, not on <em>which</em> class does it. In C#: <code>IShippingStrategy strategy</code> rather than <code>StandardShipping strategy</code>.</li>
-<li><strong>"Favor object composition over class inheritance."</strong> Inheritance is "white-box" reuse: subclasses see the internals of their parent and are bound to it at compile time. Composition is "black-box" reuse: objects interact through interfaces and can be swapped at runtime. Most patterns in the catalogue are ways of achieving flexibility through composition.</li>
+<li><strong>"Favor object composition over class inheritance."</strong> Inheritance is "white-box" reuse: subclasses see the internals of their parent and are bound to it at compile time. Composition is "black-box" reuse: objects interact through interfaces and can be swapped at runtime. Most patterns in the catalog are ways of achieving flexibility through composition.</li>
 </ol>
-<p>Many patterns also apply a third idea that the book shows again and again: <strong>encapsulate what varies</strong>. Find the part of the design that is likely to change, and hide it behind a stable interface. Later these ideas were summarised by Robert C. Martin as the SOLID principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion).</p>`
+<p>Many patterns also apply a third idea that the book shows again and again: <strong>encapsulate what varies</strong>. Find the part of the design that is likely to change, and hide it behind a stable interface. Later these ideas were summarized by Robert C. Martin as the SOLID principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion).</p>`
     },
     {
       title: 'Patterns today: a critical view',
       html: `<ul>
-<li><strong>Patterns are a response to language limits.</strong> In C# a one-method Strategy is often just a <code>Func&lt;T, TResult&gt;</code>, Iterator is <code>yield return</code>, and Observer is <code>event</code>. Knowing the pattern still helps you recognise the design behind the language feature.</li>
+<li><strong>Patterns are a response to language limits.</strong> In C# a one-method Strategy is often just a <code>Func&lt;T, TResult&gt;</code>, Iterator is <code>yield return</code>, and Observer is <code>event</code>. Knowing the pattern still helps you recognize the design behind the language feature.</li>
 <li><strong>Overuse is a real risk.</strong> Adding a pattern "just in case" adds indirection and classes without benefit. Apply a pattern when the problem it solves is actually present, which is why every pattern here lists when <em>not</em> to use it.</li>
 <li><strong>Singleton is controversial.</strong> It is global state in disguise, it hides dependencies and makes testing harder. In modern .NET the DI container\u2019s <code>AddSingleton</code> lifetime usually replaces the hand-written pattern.</li>
 <li><strong>The vocabulary is timeless.</strong> Frameworks change; the problems of creating, composing and coordinating objects do not. That is why the 1994 names are still used daily in code reviews and documentation.</li>
@@ -69,7 +69,7 @@ DPS.theory = {
     {
       title: 'Further reading',
       reading: [
-        ['Gamma, Helm, Johnson, Vlissides. <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>. Addison-Wesley, 1994.', 'The original catalogue.'],
+        ['Gamma, Helm, Johnson, Vlissides. <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>. Addison-Wesley, 1994.', 'The original catalog.'],
         ['Alexander, Ishikawa, Silverstein. <em>A Pattern Language</em>. Oxford University Press, 1977.', 'Where the idea of patterns comes from.'],
         ['Freeman, Robson. <em>Head First Design Patterns</em>, 2nd ed. O\u2019Reilly, 2020.', 'A gentle, visual introduction.'],
         ['Norvig. <em>Design Patterns in Dynamic Languages</em>. Talk, 1996.', 'Why some patterns disappear with better language features.'],
@@ -81,7 +81,7 @@ DPS.theory = {
   architectural: [
     {
       title: 'From object design to application design',
-      html: `<p>GoF patterns organise a handful of classes. <strong>Architectural patterns</strong> work at a larger scale: they decide how a whole application is split into parts, which part may depend on which, and how data and control flow between them. Frank Buschmann and colleagues described them as patterns that express a fundamental structural organisation for software systems, providing a set of predefined subsystems and rules for their relationships.</p>
+      html: `<p>GoF patterns organize a handful of classes. <strong>Architectural patterns</strong> work at a larger scale: they decide how a whole application is split into parts, which part may depend on which, and how data and control flow between them. Frank Buschmann and colleagues described them as patterns that express a fundamental structural organization for software systems, providing a set of predefined subsystems and rules for their relationships.</p>
 <p>The central question in almost all of them is <strong>dependency direction</strong>: business rules are the most valuable and most stable part of a system, so they should not depend on details that change often, such as the UI, the database or a web framework.</p>`
     },
     {
@@ -89,9 +89,9 @@ DPS.theory = {
       timeline: [
         ['1978\u201379', 'Trygve Reenskaug formulates <strong>Model-View-Controller</strong> while visiting Xerox PARC, for Smalltalk-80.'],
         ['1988', 'Bertrand Meyer defines <strong>Command-Query Separation</strong>: a method should either change state or return data, not both. CQRS later applies the idea to whole models.'],
-        ['1996', '<em>Pattern-Oriented Software Architecture, Vol. 1</em> (Buschmann et al.) catalogues Layers, Pipes and Filters, Broker, MVC and more.'],
+        ['1996', '<em>Pattern-Oriented Software Architecture, Vol. 1</em> (Buschmann et al.) catalogs Layers, Pipes and Filters, Broker, MVC and more.'],
         ['2002', 'Martin Fowler\u2019s <em>Patterns of Enterprise Application Architecture</em>: Repository, Unit of Work, Service Layer, Data Mapper.'],
-        ['2003', 'Eric Evans\u2019 <em>Domain-Driven Design</em> puts the domain model at the centre of the architecture.'],
+        ['2003', 'Eric Evans\u2019 <em>Domain-Driven Design</em> puts the domain model at the center of the architecture.'],
         ['2005', 'John Gossman introduces <strong>MVVM</strong> for WPF; Alistair Cockburn describes <strong>Hexagonal Architecture</strong> (Ports and Adapters).'],
         ['2008', 'Jeffrey Palermo names the <strong>Onion Architecture</strong>.'],
         ['~2010', 'Greg Young popularises <strong>CQRS</strong> and <strong>Event Sourcing</strong>.'],
@@ -100,7 +100,7 @@ DPS.theory = {
     },
     {
       title: 'How they are grouped here',
-      html: `<p><strong>Presentation patterns</strong> (MVC, MVP, MVVM) separate what the user sees from the logic and data behind it, so each can change and be tested independently. <strong>Application structure patterns</strong> (Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing) decide how the rest of the system is organised and which way dependencies point.</p>`
+      html: `<p><strong>Presentation patterns</strong> (MVC, MVP, MVVM) separate what the user sees from the logic and data behind it, so each can change and be tested independently. <strong>Application structure patterns</strong> (Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing) decide how the rest of the system is organized and which way dependencies point.</p>`
     }
   ],
 
@@ -426,7 +426,7 @@ DPS.umlTree = function () {
 DPS.theory.uml = [
   {
     title: 'What is UML?',
-    html: `<p>The <strong>Unified Modeling Language</strong> (UML) is a standard visual language for describing software: its structure, its behaviour and how it is deployed. It is maintained by the Object Management Group (OMG) and also published as an ISO standard (ISO/IEC 19505).</p>
+    html: `<p>The <strong>Unified Modeling Language</strong> (UML) is a standard visual language for describing software: its structure, its behavior and how it is deployed. It is maintained by the Object Management Group (OMG) and also published as an ISO standard (ISO/IEC 19505).</p>
 <p>UML is a <em>language</em>, not a method. It tells you how to draw a class, a message or a state so that every reader understands it the same way; it does not tell you which diagrams to draw or in what order. That is why you can use it on a whiteboard for five minutes or in a tool for a whole system.</p>
 <p>Every other section of this school uses it. The arrows in the pattern pages are UML class diagrams, the labs show object diagrams and messages, and the architecture figures use package and component ideas. If those boxes and arrows are new to you, this section is the place to start.</p>`
   },
@@ -457,7 +457,7 @@ DPS.theory.uml = [
 <li><strong>Blueprint.</strong> Complete, detailed diagrams that someone else implements, or that document a finished system. Useful for contracts, regulated industries and large teams, expensive to keep in sync.</li>
 <li><strong>Programming language.</strong> Diagrams precise enough to generate code (Model-Driven Architecture, executable UML). Popular in embedded and safety-critical systems, rare in web development.</li>
 </ul>
-<p>In practice, two diagrams cover most needs: the <a href="#/uml/uml-class">class diagram</a> for structure and the <a href="#/uml/uml-sequence">sequence diagram</a> for behaviour. Learn those two well, and learn to <em>read</em> the others so you recognise them when you meet them.</p>`
+<p>In practice, two diagrams cover most needs: the <a href="#/uml/uml-class">class diagram</a> for structure and the <a href="#/uml/uml-sequence">sequence diagram</a> for behavior. Learn those two well, and learn to <em>read</em> the others so you recognize them when you meet them.</p>`
   },
   {
     title: 'Which diagram answers which question?',

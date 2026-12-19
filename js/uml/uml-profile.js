@@ -88,7 +88,7 @@ modelBuilder.Entity<Order>().OwnsOne(o => o.Total); // @applyx,money`;
 <p>A <strong>profile diagram</strong> shows those definitions. You rarely draw one from scratch, but you read profiles every day: \u00ABinterface\u00BB and \u00ABenumeration\u00BB are standard stereotypes, and industry languages such as SysML (systems engineering) and many architecture tools are UML profiles. Knowing how they work explains every pair of guillemets \u00AB \u00BB you see in this school.</p>`,
         idea: 'A stereotype is a label with rules. The profile diagram defines the labels; class and component diagrams use them.',
         how: ['Find the <b>profile</b> package.', 'Read each <b>stereotype</b> and the <b>metaclass</b> it extends (filled triangle).', 'Read the stereotype\u2019s attributes: they are the <b>tagged values</b> each use can set.', 'See where the profile is <b>applied</b> and how the stereotypes appear in the model.'],
-        principles: ['Domain vocabulary', 'Platform modelling', 'Code generation', 'Consistent diagrams']
+        principles: ['Domain vocabulary', 'Platform modeling', 'Code generation', 'Consistent diagrams']
       },
       notation: [
         ['Profile', 'package with \u00ABprofile\u00BB', 'a set of extensions'],

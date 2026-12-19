@@ -135,7 +135,7 @@ window.DPS = window.DPS || {};
     return s + '</g>';
   }
 
-  /* State (rounded) with optional internal behaviours. */
+  /* State (rounded) with optional internal behaviors. */
   function state(k, x, y, w, hh, name, lines, o = {}) {
     let s = `<g${K(k)}><rect class="fs ${o.c || 'c-violet'}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${o.rx || 14}"/>` + T(x + w / 2, y + 19, name, { cls: 'fbold' });
     if (lines && lines.length) {

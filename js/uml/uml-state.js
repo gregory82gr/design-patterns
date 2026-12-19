@@ -53,14 +53,14 @@ public sealed class Order(IPayments payments)
 }`;
 
   DPS.figures['uml-state'] = [
-    { title: 'States, transitions and internal behaviour', w: 780, h: 300, svg: anatomy,
+    { title: 'States, transitions and internal behavior', w: 780, h: 300, svg: anatomy,
       caption: 'A state machine describes one object (or system) that reacts differently to the same event depending on the state it is in.',
       parts: {
         initial: ['Initial pseudostate', 'The black dot points to the state the object starts in.'],
         t0: ['Initial transition', 'The transition taken when the object is created.'],
         state: ['State', 'A rounded rectangle: a situation in which the object waits for events or does something.'],
-        internal: ['Internal behaviour', '<b>entry /</b> runs when entering, <b>exit /</b> when leaving, <b>do /</b> runs while in the state and can be interrupted by an event.'],
-        trans: ['Transition', 'An arrow labelled <code>trigger [guard] / effect</code>: when the event <code>start</code> arrives and <code>hasJob</code> is true, run <code>Log()</code> and move to Running.'],
+        internal: ['Internal behavior', '<b>entry /</b> runs when entering, <b>exit /</b> when leaving, <b>do /</b> runs while in the state and can be interrupted by an event.'],
+        trans: ['Transition', 'An arrow labeled <code>trigger [guard] / effect</code>: when the event <code>start</code> arrives and <code>hasJob</code> is true, run <code>Log()</code> and move to Running.'],
         back: ['Completion or event', 'Another transition back to Idle on the event <code>done</code>.'],
         t2: ['Two transitions', 'Pause and resume move between Running and Paused.'],
         self: ['Self-transition', 'A transition back to the same state. It exits and re-enters (running exit and entry). For no exit/entry, write an internal transition inside the state: <code>tick / count++</code>.'],
@@ -89,8 +89,8 @@ public sealed class Order(IPayments payments)
       intro: {
         text: `<p>A <strong>state machine diagram</strong> (often just "state diagram") describes the <em>lifecycle</em> of one object: the <strong>states</strong> it can be in, the <strong>events</strong> it reacts to, and the <strong>transitions</strong> between states. The same event can have different effects in different states, or be forbidden: <code>Ship()</code> is fine for a paid order and an error for a draft.</p>
 <p>The notation comes from David Harel\u2019s statecharts (1987), which added nesting and concurrency to classic finite state machines. Use it whenever an entity has a status field with rules about which changes are allowed: orders, documents, tickets, connections, the circuit breaker in this school\u2019s Microservices section.</p>`,
-        idea: 'Rounded boxes are situations; arrows are allowed changes, labelled event [condition] / action.',
-        how: ['Start at the <b>black dot</b>: the initial state.', 'Read each <b>transition</b> as <code>event [guard] / effect</code>. All three parts are optional.', 'Look inside states for <b>entry</b>, <b>exit</b> and <b>do</b> behaviours.', 'Notice what is <b>missing</b>: an event with no transition from a state is ignored or forbidden there.', 'Follow arrows to the <b>final state</b> (bull\u2019s-eye), if there is one.'],
+        idea: 'Rounded boxes are situations; arrows are allowed changes, labeled event [condition] / action.',
+        how: ['Start at the <b>black dot</b>: the initial state.', 'Read each <b>transition</b> as <code>event [guard] / effect</code>. All three parts are optional.', 'Look inside states for <b>entry</b>, <b>exit</b> and <b>do</b> behaviors.', 'Notice what is <b>missing</b>: an event with no transition from a state is ignored or forbidden there.', 'Follow arrows to the <b>final state</b> (bull\u2019s-eye), if there is one.'],
         principles: ['Lifecycles', 'Business rules', 'Protocols and connections', 'UI states']
       },
       notation: [
@@ -98,7 +98,7 @@ public sealed class Order(IPayments payments)
         ['Initial pseudostate', 'black dot', 'where it starts'],
         ['Final state', 'bull\u2019s-eye', 'it has finished'],
         ['Transition', '<code>event [guard] / effect</code>', 'allowed change'],
-        ['Internal behaviour', '<code>entry /</code>, <code>exit /</code>, <code>do /</code>', 'runs on entering, leaving, while in the state'],
+        ['Internal behavior', '<code>entry /</code>, <code>exit /</code>, <code>do /</code>', 'runs on entering, leaving, while in the state'],
         ['Composite state', 'state containing states', 'sub-states share outer transitions'],
         ['Choice', 'diamond', 'dynamic branch on guards'],
         ['History', 'circled <b>H</b>', 'return to the last active sub-state'],
@@ -112,7 +112,7 @@ public sealed class Order(IPayments payments)
         ['Forbidden event', 'throw new InvalidOperationException($"Ship not allowed in {State}");'],
         ['Library', '// Stateless: machine.Configure(Draft).Permit(Trigger.Place, Placed);']
       ],
-      mistakes: ['<b>Confusing it with an activity diagram.</b> Activity boxes are steps that finish; states are situations that last until an event arrives.', '<b>Actions as states.</b> "Sending email" is an activity; "Waiting for confirmation" is a state.', '<b>Unlabelled transitions.</b> Every arrow (except completion transitions) needs a trigger.', '<b>Forgetting forbidden events.</b> Decide and document what happens when an event arrives in the wrong state.'],
+      mistakes: ['<b>Confusing it with an activity diagram.</b> Activity boxes are steps that finish; states are situations that last until an event arrives.', '<b>Actions as states.</b> "Sending email" is an activity; "Waiting for confirmation" is a state.', '<b>Unlabeled transitions.</b> Every arrow (except completion transitions) needs a trigger.', '<b>Forgetting forbidden events.</b> Decide and document what happens when an event arrives in the wrong state.'],
       whenUse: ['An entity has a status with rules about allowed changes.', 'A component reacts to events differently over time (connections, circuit breakers, UI).', 'You want to test every allowed and forbidden transition.'],
       whenNot: ['The object has only one or two states.', 'You describe a process across several objects: use an activity or sequence diagram.'],
       dotnet: ['The <b>State</b> pattern implements a state machine with one class per state.', '<b>Stateless</b> (NuGet) builds state machines from a fluent configuration and can export them as diagrams.', 'Polly\u2019s circuit breaker is a state machine: Closed, Open, Half-open.', 'Mermaid <code>stateDiagram-v2</code> and PlantUML draw them from text.'],
@@ -136,7 +136,7 @@ public sealed class Order(IPayments payments)
     },
     quiz: [
       { q: 'How is a transition label structured?', options: ['state / event', 'event [guard] / effect', '[effect] event', 'guard : event'], answer: 1, explain: 'Trigger, optional guard in brackets, optional effect after a slash.' },
-      { q: 'What does "entry / StartTimer()" inside a state mean?', options: ['StartTimer runs every time the state is entered', 'StartTimer is a state', 'StartTimer runs on exit', 'It is a comment'], answer: 0, explain: 'entry behaviour runs on every entry.' },
+      { q: 'What does "entry / StartTimer()" inside a state mean?', options: ['StartTimer runs every time the state is entered', 'StartTimer is a state', 'StartTimer runs on exit', 'It is a comment'], answer: 0, explain: 'entry behavior runs on every entry.' },
       { q: 'Which is a good state name?', options: ['SendEmail', 'Waiting for payment', 'Calculate total', 'Click'], answer: 1, explain: 'States are situations that last; actions are activities.' },
       { q: 'Which design pattern implements a state machine with one class per state?', options: ['Strategy', 'State', 'Builder', 'Proxy'], answer: 1, explain: 'The State pattern.' },
       { q: 'Who invented statecharts, the basis of UML state machines?', options: ['David Harel', 'Grady Booch', 'Martin Fowler', 'Kent Beck'], answer: 0, explain: 'Harel, 1987.' }

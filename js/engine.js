@@ -397,8 +397,8 @@
         panel('Try it', h('div', null, controlsHost, player), null, 'panel-controls'),
         h('div', { class: 'lab-grid' },
           h('div', { class: 'lab-col' },
-            panel('Class diagram (UML)', h('div', { class: 'diagram-scroll' }, umlSvg), umlLegend(), 'panel-uml'),
-            panel('Objects at runtime', h('div', { class: 'diagram-scroll' }, rtSvg), null, 'panel-rt')),
+            panel('Class diagram (UML)', h('div', { class: 'diagram-scroll' }, umlSvg), h('span', { class: 'panel-extra' }, h('a', { class: 'read-uml', href: '#/uml/uml-class', title: 'How to read a class diagram' }, 'How to read'), umlLegend()), 'panel-uml'),
+            panel('Objects at runtime', h('div', { class: 'diagram-scroll' }, rtSvg), h('a', { class: 'read-uml', href: '#/uml/uml-object', title: 'How to read an object diagram' }, 'How to read'), 'panel-rt')),
           panel('C# (.NET 8+)', codeBox, copyBtn, 'panel-code')),
         panel('Console', consoleBox, clearBtn, 'panel-console')));
 
