@@ -529,7 +529,7 @@ DPS.theory.ai = [
 <li><strong>Level 0 \u00B7 How an LLM works</strong> (ready), in four circles. Circle 0: numbers, vectors, similarity and probabilities in an interactive 3D space. Circle 1: tokens and embeddings. Circle 2: prediction, attention and sampling. Circle 3: training, the context window, hallucinations and the variations you will hear about. No code yet, just a clear picture.</li>
 <li><strong>Level 1 \u00B7 The LLM as a component</strong> (ready), four steps around Level 0 plus a checkpoint. Calling a model from C# with Microsoft.Extensions.AI, prompt patterns, structured output and function calling. Its \u201CWithout the pattern\u201D example is a prompt that breaks as soon as the input changes.</li>
 <li><strong>Level 2 \u00B7 Knowledge and context: RAG</strong> (ready), in four rings: basic RAG, better retrieval, choosing and running, safe answers. Naive RAG, chunking, vector and hybrid search, reranking, GraphRAG, RAG versus fine-tuning, semantic caching, model routing and guardrails.</li>
-<li><strong>Level 3 \u00B7 Agents</strong> (coming). Tool use, ReAct, memory, planning and reflection, the five workflows (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), multi-agent systems, human in the loop and agentic RAG.</li>
+<li><strong>Level 3 \u00B7 Agents</strong> (ready), in four rings: the agent loop, memory and planning, workflows and teams, safe autonomy. Tool use and the agent loop, ReAct, agent memory, planning and reflection, the five workflows (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), multi-agent systems, human in the loop and agentic RAG, with C# on Microsoft Agent Framework.</li>
 <li><strong>Level 4 \u00B7 In production</strong> (coming). Evaluation, tracing, cost and security, including prompt injection.</li>
 </ol>
 <p>A fourth Labs project, a <strong>support assistant in .NET</strong>, will tie it together: it starts as a single prompt and becomes a RAG system, then an agent, then a system you can measure. Its tests run against a fake model, so you will not need an API key.</p>`
@@ -572,7 +572,9 @@ DPS.theory.ai = [
       ['C. Huyen, <em>AI Engineering</em> (O\u2019Reilly, 2025).', 'Building applications on top of models: evaluation, RAG, agents, production.'],
       ['A. Vaswani et al., <em>Attention Is All You Need</em> (2017).', 'The original Transformer paper, short and readable once you finish this level.'],
       ['Anthropic, <em>Building effective agents</em> (2024).', 'The workflow and agent patterns of Level 3.'],
-      ['Microsoft Learn, <em>Microsoft.Extensions.AI</em>.', 'The .NET abstractions used from Level 1 on.']
+      ['Microsoft Learn, <em>Microsoft.Extensions.AI</em>.', 'The .NET abstractions used from Level 1 on.'],
+      ['S. Yao et al., <em>ReAct: Synergizing Reasoning and Acting in Language Models</em> (2022).', 'The paper behind the ReAct lesson.'],
+      ['Microsoft Learn, <em>Microsoft Agent Framework</em>.', 'Agents, sessions, workflows and approvals in .NET, used in Level 3.']
     ]
   }
 ];

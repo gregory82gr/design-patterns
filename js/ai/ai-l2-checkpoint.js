@@ -56,7 +56,7 @@
         'Choose RAG for knowledge and fine-tuning for behavior; cache and route to control cost.',
         'Guard both sides of the model, with fallbacks and logs.'
       ],
-      next: null
+      next: 'ai-tool-use'
     },
     quiz: [
       { q: 'What does the \u201Caugment\u201D step of RAG do?', options: ['Puts sources into the prompt', 'Trains the model on documents', 'Adds more embedding dimensions', 'Raises the temperature'], answer: 0, explain: 'Augment means adding the retrieved chunks to the prompt.' },

@@ -36,12 +36,19 @@ window.DPS = window.DPS || {};
     { name: 'Safe answers', cls: 'c-violet', short: 'guardrails on the way in and out' }
   ];
   DPS.ai.L2 = L2;
+  const L3 = [
+    { name: 'The agent loop', cls: 'c-amber', short: 'act, look at the result, decide again' },
+    { name: 'Memory and planning', cls: 'c-green', short: 'remember, plan, check your own work' },
+    { name: 'Workflows and teams', cls: 'c-blue', short: 'five workflows, several agents' },
+    { name: 'Safe autonomy', cls: 'c-violet', short: 'people approve, agents look things up' }
+  ];
+  DPS.ai.L3 = L3;
   function hereMark(level, c) {
-    const R = level === 1 ? L1 : level === 2 ? L2 : CIRCLES, C = R[c];
+    const R = level === 1 ? L1 : level === 2 ? L2 : level === 3 ? L3 : CIRCLES, C = R[c];
     const rings = [44, 33, 22, 11].map((r, i) => { const k = 3 - i; return `<circle cx="48" cy="48" r="${r}" class="here-ring${k === c ? ' on ' + R[k].cls : ''}${k < c ? ' done' : ''}"/>`; }).join('');
-    const title = level === 1 ? `Level 1 \u00B7 Step ${c + 1} of 4 \u00B7 ${C.name}` : level === 2 ? `Level 2 \u00B7 Ring ${c + 1} of 4 \u00B7 ${C.name}` : `Circle ${c} \u00B7 ${C.name}`;
+    const title = level === 1 ? `Level 1 \u00B7 Step ${c + 1} of 4 \u00B7 ${C.name}` : level >= 2 ? `Level ${level} \u00B7 Ring ${c + 1} of 4 \u00B7 ${C.name}` : `Circle ${c} \u00B7 ${C.name}`;
     const sub = level >= 1
-      ? (c === 0 ? `Builds on ${level === 1 ? 'all of Level 0' : 'Levels 0 and 1'}. The center of Level ${level}: everything after it extends it.` : `Builds on Level${level === 1 ? ' 0' : 's 0\u20131'} and ${R.slice(0, c).map(x => x.name).join(', ')}.`)
+      ? (c === 0 ? `Builds on ${level === 1 ? 'all of Level 0' : 'Levels 0\u2013' + (level - 1)}. The center of Level ${level}: everything after it extends it.` : `Builds on Level${level === 1 ? ' 0' : 's 0\u2013' + (level - 1)} and ${R.slice(0, c).map(x => x.name).join(', ')}.`)
       : (c === 0 ? 'The center. Everything outside builds on it.' : `Builds on circle${c > 1 ? 's 0\u2013' + (c - 1) : ' 0'}: ${CIRCLES.slice(0, c).map(x => x.short).join('; ')}.`);
     return h('div', { class: 'here' },
       h('span', { class: 'here-svg', html: `<svg viewBox="0 0 96 96" aria-hidden="true">${rings}</svg>` }),

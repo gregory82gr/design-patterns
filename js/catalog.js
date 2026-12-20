@@ -261,7 +261,8 @@ DPS.sections = [
           ['ai-workflows', 'The five workflows', 'Prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer.'],
           ['ai-multi-agent', 'Multi-agent systems', 'Several specialized agents that hand work to each other.'],
           ['ai-hitl', 'Human in the loop', 'Ask a person before an action that can\u2019t be undone.'],
-          ['ai-agentic-rag', 'Agentic RAG', 'An agent that decides what to look up and when.']
+          ['ai-agentic-rag', 'Agentic RAG', 'An agent that decides what to look up and when.'],
+          ['ai-l3-checkpoint', 'Level 3 checkpoint', 'One support assistant built from every agent pattern, and a test on all of Level 3.']
         ]
       },
       {
