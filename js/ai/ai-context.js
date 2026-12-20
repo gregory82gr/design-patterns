@@ -48,7 +48,7 @@
         {
           title: 'When the window is full, the oldest text falls out',
           picture: `<p>Back at the full desk: the worker pushes the oldest page into the bin to make room. Usually that\u2019s fine. Sometimes the oldest page said \u201CIMPORTANT: allergic to peanuts\u201D.</p>`,
-          seeText: '<p>Shrink the window with the slider and watch what the model can still see. Then read its answer.</p>',
+          guide: { see: 'A slider for the size of the context window, a bar showing how full it is, the model’s answer to the last question, and the whole conversation with the token count of each message. Messages that don’t fit appear faded and struck through: they are not sent at all.', play: ['Leave the slider at 230: everything fits, and the answer respects the peanut allergy (green).', 'Move the slider slowly left. At about 200 the first message no longer fits and fades out.', 'Read the answer now (red): the model suggests peanuts, confidently, because it never saw the allergy.', 'Move it further left and watch more of the conversation disappear, newest messages last.'], keep: 'The model sees only what is inside the window for this one call. When there isn’t room, the oldest text is usually dropped, and the model gives no warning: it answers with whatever it has. Deciding what stays in the window is your code’s job.' },
           see: { widget: 'context', opts: {
             start: 230, min: 60, max: 260, reserve: 20, keyMsg: 0,
             messages: [

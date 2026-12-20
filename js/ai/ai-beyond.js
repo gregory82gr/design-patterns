@@ -52,6 +52,7 @@
         {
           title: 'Mixture of experts: only some of the model works on each token',
           picture: `<p>A large hospital has fifty specialists, but you don\u2019t see all fifty. Reception reads your symptoms and sends you to two of them. The hospital knows a lot in total, yet each visit costs only two doctors\u2019 time.</p>`,
+          guide: { see: 'A row of tokens, a router, and eight boxes for the eight experts. Lit boxes are the experts working on the selected token, with the share each contributes. Grey boxes are resting.', play: ['Tap <b>def</b>: two experts light up.', 'Tap <b>Paris</b>: a different pair works.', 'Tap each token and count: always 2 of 8.'], keep: 'The model contains a lot of knowledge (all eight experts), but for each token only a quarter of it does any work. That’s how mixture-of-experts models are large but still affordable to run.' },
           see: { widget: 'moe', opts: { tokens: [
             ['def', { 2: 0.7, 5: 0.3 }], ['sum', { 2: 0.55, 7: 0.45 }], ['(', { 5: 0.6, 2: 0.4 }],
             ['Paris', { 1: 0.65, 4: 0.35 }], ['is', { 3: 0.5, 6: 0.5 }], ['lovely', { 4: 0.6, 8: 0.4 }]
@@ -62,6 +63,7 @@
         {
           title: 'Reasoning models: think before you answer',
           picture: `<p>Asked a tricky puzzle, you can blurt out the first answer that comes to mind, or grab scrap paper and work it out. The scrap paper takes longer, and it is much more often right.</p>`,
+          guide: { see: 'A classic trick question and a button that reveals two answers: one given straight away, one worked out step by step.', play: ['Read the question and answer it in your head, quickly, before anything else.', 'Press <b>Show both answers</b>.', 'Compare your answer with the fast one and with the step-by-step one.'], keep: 'The quick answer “feels right” and is wrong; writing the steps catches the mistake. Reasoning models do the step-by-step part on their own, as extra tokens before the answer, which costs time and money but fixes many mistakes.' },
           see: { widget: 'think', opts: {
             q: 'A bat and a ball cost 1.10 euros together. The bat costs 1.00 euro more than the ball. How much is the ball?',
             fast: '<b>0.10 euros.</b> Feels right, and it is wrong: then the bat would be 1.10 and the total 1.20.',
@@ -79,6 +81,7 @@
         {
           title: 'Diffusion: how images are generated',
           picture: `<p>A sculptor said the statue was already inside the marble: he only removed what didn\u2019t belong. A diffusion model starts with a block of random noise and, step by step, removes the noise that doesn\u2019t belong to \u201Ca small house under the sun\u201D.</p>`,
+          guide: { see: 'A small square picture made of colored cells, and a slider for how much <b>noise</b> is left. At 10 the picture is pure random grey; at 0 it is finished.', play: ['Press <b>Denoise step by step</b> and watch the picture appear.', 'Drag the slider yourself from 10 to 0, slowly. Around 6 or 5 you can already guess the shape.', 'Notice that the whole picture sharpens at once, not row by row.'], keep: 'An image generator starts from noise and removes a little at each step, guided by the prompt. A text model writes one token after another; a diffusion model refines the whole picture together.' },
           see: { widget: 'diffusion', opts: { art } },
           name: `<p>A <dfn>diffusion model</dfn> learns by watching real images being buried in noise, and learning to undo one small step of it. To generate, it starts from pure noise and denoises many times, guided by the text prompt (through an embedding of it). Most image and video generators work this way. Unlike an LLM, it refines the <em>whole</em> picture at every step instead of producing it piece by piece.</p>`
         },

@@ -53,10 +53,23 @@ window.DPS = window.DPS || {};
       h('div', { class: 'stage s-picture' }, h('div', { class: 'stage-tag t-picture' }, 'Picture it'), h('div', { class: 'prose', html: c.picture })),
       h('div', { class: 'stage s-see' }, h('div', { class: 'stage-tag t-see' }, 'See it'),
         c.seeText ? h('div', { class: 'prose', html: c.seeText }) : null,
+        c.guide ? guideEl(c.guide) : null,
         visual(c.see),
         c.seeAfter ? h('div', { class: 'prose', html: c.seeAfter }) : null),
       h('div', { class: 'stage s-name' }, h('div', { class: 'stage-tag t-name' }, 'Name it'), h('div', { class: 'prose', html: c.name })));
   }
+
+  /* "How to read this" box above an interactive tool: what you see, how to play, what to understand. */
+  function guideEl(g) {
+    return h('details', { class: 'reveal emb-guide', open: true },
+      h('summary', null, g.title || 'How to use this (start here)'),
+      h('div', { class: 'prose small' },
+        h('p', { html: '<b>What you see.</b> ' + g.see }),
+        h('p', null, h('b', null, 'How to play.')),
+        h('ol', null, ...g.play.map(x => h('li', { html: x }))),
+        h('p', { html: '<b>What to understand.</b> ' + g.keep })));
+  }
+  DPS.ai.guideEl = guideEl;
 
   function visual(s) {
     if (!s) return null;

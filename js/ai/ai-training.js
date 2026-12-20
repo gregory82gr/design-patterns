@@ -73,7 +73,7 @@
         {
           title: 'Learning means walking downhill',
           picture: `<p>You are on a hillside in thick fog and want to reach the valley. You can\u2019t see it, but you can feel which way the ground slopes under your feet. Take a step downhill, feel again, take another step. Eventually you reach low ground.</p>`,
-          seeText: '<p>The curve shows how wrong the model is (the error) for each setting of one knob. Press <b>Step</b> a few times, then try a much larger step size.</p>',
+          guide: { see: 'A curve. Left to right is one knob of the model; up and down is how wrong the model is with that setting (the <b>error</b>). The red ball is the current setting. The best setting is the lowest point of the curve.', play: ['Press <b>Step</b> a few times: each step moves the ball downhill. The orange dots are where it has been.', 'Press <b>Run</b> and watch it settle. Does it reach the lowest valley, or stop in a smaller dip?', 'Press <b>Start over</b>, move <b>Step size</b> to 5 or more and press <b>Run</b>: the ball jumps across the valley or flies off.', 'Try <b>Start on the right</b>: from there the ball gets stuck in a different dip.'], keep: 'Training is this, repeated billions of times for billions of knobs at once: measure the error, feel which way is downhill, take a small step. Too big a step overshoots; and where you start can decide where you end up.' },
           see: { widget: 'descent' },
           seeAfter: '<p class="muted small">Notice two things. With a huge step the ball jumps right over the valley or off the hill. And from some starting points the ball settles in a small dip that is not the lowest point. Real training faces both problems, in billions of dimensions at once.</p>',
           name: `<p>The error is called the <dfn>loss</dfn>. The slope tells which way to turn each knob to reduce it; following it step by step is <dfn>gradient descent</dfn>. The step size is the <dfn>learning rate</dfn>. Training an LLM is gradient descent repeated billions of times, each step nudging every parameter a tiny bit.</p>`
@@ -93,7 +93,7 @@
         {
           title: 'Stage 3: learn what people prefer (RLHF)',
           picture: `<p>A chef cooks two versions of a dish, and tasters say which one they like better. The chef doesn\u2019t get a recipe, only \u201Cthis one, not that one\u201D, thousands of times. Slowly the cooking shifts toward what people enjoy.</p>`,
-          seeText: '<p>Be the rater. Which answer would you choose?</p>',
+          guide: { see: 'A question and two possible answers, A and B, as a model might write them.', play: ['Read both answers.', 'Tap the button under the one you would rather receive.', 'Read the note: it explains why most human raters choose as they do.'], keep: 'This is the human part of training (RLHF). People don’t write the correct answer; they only say which of two is better. Thousands of such choices teach the model to be clearer, more helpful and safer.' },
           see: { widget: 'prefer', opts: {
             q: 'My code throws NullReferenceException. What should I do?',
             answers: ['Some object is null. Fix it.', 'It means you used a variable that holds null. Look at the line in the stack trace, check which variable on it can be null, and either set it or check it first (for example with ?. or an if).'],
