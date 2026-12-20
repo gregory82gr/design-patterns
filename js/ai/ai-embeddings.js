@@ -15,7 +15,7 @@
         {
           title: 'Meaning as a place on a map',
           picture: `<p>In a supermarket, nobody tells you that apples and bananas are related: you see it, because they sit on the same shelf, while the bicycle pumps are three aisles away. Now imagine a map where <em>every word</em> has a spot, placed so that related words are neighbors.</p>`,
-          seeText: '<p>Tap two words to compare them. Then drag the <b>?</b> into a neighborhood and see which words it lands near.</p>',
+          seeText: '<p>A map of 16 words. Read the short guide first, then try the suggested pairs, then explore on your own.</p>',
           see: { widget: 'embedmap', opts: {} },
           name: `<p>An <dfn>embedding</dfn> is a list of numbers that places a piece of text in a \u201Cmeaning space\u201D. Texts with similar meanings get nearby positions. No one places the words by hand: an <dfn>embedding model</dfn> learns the positions from huge amounts of text, from the simple fact that words used in similar sentences tend to mean similar things.</p>`
         },

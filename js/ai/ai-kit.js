@@ -204,11 +204,16 @@ window.DPS = window.DPS || {};
       svg.innerHTML = s;
       if (sel.length === 2) {
         const a = EMB[sel[0]], b = EMB[sel[1]], c = cos([a[1], a[2]], [b[1], b[2]]);
-        out.innerHTML = `<b>${a[0]}</b> and <b>${b[0]}</b>: similarity <b>${c.toFixed(2)}</b> (${simWord(c)}).`;
-      } else if (sel.length === 1) out.innerHTML = `Selected <b>${EMB[sel[0]][0]}</b>. Tap a second word to compare.`;
+        const ang = Math.round(Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI);
+        const meaning = c > 0.9 ? 'The two arrows point almost the same way, so the model treats these words as close in meaning.'
+          : c > 0.5 ? 'The arrows point in roughly the same direction: related, but not the same kind of thing.'
+          : c > -0.2 ? 'The arrows are close to a right angle: as far as the model is concerned, these words have little to do with each other.'
+          : 'The arrows point to opposite sides. In this tiny 2-number toy that just means “unrelated”; real models rarely go this low.';
+        out.innerHTML = `<b>${a[0]}</b> (${a[1]}, ${a[2]}) and <b>${b[0]}</b> (${b[1]}, ${b[2]}): similarity <b>${c.toFixed(2)}</b>, ${simWord(c)}. The angle between the arrows is about ${ang}°. ${meaning}`;
+      } else if (sel.length === 1) { const e = EMB[sel[0]]; out.innerHTML = `<b>${e[0]}</b> is stored as two numbers: <b>(${e[1]}, ${e[2]})</b>, that is, ${Math.abs(e[1])} steps ${e[1] >= 0 ? 'right' : 'left'} and ${Math.abs(e[2])} steps ${e[2] >= 0 ? 'up' : 'down'} from the center. Those two numbers are its embedding. Tap a second word to compare.`; }
       else out.innerHTML = showMath ? '<b>king \u2212 man + woman</b> lands right on <b>queen</b>. The step from man to woman is the same arrow as the step from king to queen.' : 'Tap two words to compare them.';
       const ranked = EMB.map(e => [e[0], cos(probe, [e[1], e[2]])]).sort((a, b) => b[1] - a[1]).slice(0, 3);
-      near.innerHTML = 'Closest in meaning to <b>?</b>: ' + ranked.map(([w, c]) => `${w} (${c.toFixed(2)})`).join(', ') + '. Drag it around.';
+      near.innerHTML = 'The purple <b>?</b> is closest in meaning to: ' + ranked.map(([w, c]) => `<b>${w}</b> (${c.toFixed(2)})`).join(', ') + '. Drag it into another group and watch the list change.';
     }
     const ptFromEvent = e => { const m = svg.getScreenCTM().inverse(); const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(m); return [Math.max(-165, Math.min(165, q.x)), Math.max(-165, Math.min(165, -q.y))]; };
     let dragging = false;
@@ -229,9 +234,17 @@ window.DPS = window.DPS || {};
     });
     function toggle(k) { showMath = false; sel = sel.includes(k) ? sel.filter(x => x !== k) : sel.length >= 2 ? [k] : [...sel, k]; draw(); const f = svg.querySelector(`.emb-pt[data-k="${k}"]`); if (f) f.focus(); }
     draw();
-    return box(h('div', { class: 'emb-wrap' }, svg), out, near,
+    const pair = (a, b) => { showMath = false; sel = [EMB.findIndex(e => e[0] === a), EMB.findIndex(e => e[0] === b)]; draw(); };
+    const guide = o.math ? null : h('details', { class: 'reveal emb-guide', open: true },
+      h('summary', null, 'How to read this map (start here)'),
+      h('div', { class: 'prose small', html: `<p><b>What you see.</b> Each dot is one word. Its place on the map is given by just <b>two numbers</b>: how far right or left, and how far up or down from the center. Those two numbers <em>are</em> the word’s embedding in this toy. The colors only help your eye: orange animals, green food, blue vehicles, pink people. The model itself knows nothing about colors or group names.</p>
+<p><b>How to play.</b></p><ol><li>Tap one word: you see its two numbers and an arrow from the center to it.</li><li>Tap a second word: a second arrow appears, and below the map you get their <b>similarity</b>, a number from −1 to 1.</li><li>Drag the purple <b>?</b> anywhere: it is a new “meaning”, and the text under the map lists the words closest to it.</li></ol>
+<p><b>What to understand.</b> Words used in similar sentences get similar numbers, so they end up as neighbors, pointing the same way from the center. The smaller the angle between two arrows, the higher the similarity. That is all “meaning as numbers” is: closeness on a map. A search engine that works by meaning does exactly this: it finds the dots nearest to your question’s dot.</p>` }));
+    const tries = o.math ? null : h('div', { class: 'chips' }, h('span', { class: 'muted small-label' }, 'Try these pairs:'),
+      ...[['dog', 'puppy'], ['apple', 'banana'], ['dog', 'apple'], ['dog', 'car']].map(([a, b]) => h('button', { type: 'button', class: 'chip', onclick: () => pair(a, b) }, `${a} + ${b}`)));
+    return box(guide, tries, h('div', { class: 'emb-wrap' }, svg), out, near,
       h('div', { class: 'btn-row' }, o.math ? btn('Try king \u2212 man + woman', () => { sel = []; showMath = true; draw(); }) : null, btn('Clear', () => { sel = []; showMath = false; draw(); })),
-      h('p', { class: 'muted small' }, 'A toy with 2 numbers per word, so it fits on a screen. Real models use hundreds or thousands of numbers per word, which leaves room for every kind of similarity at once. With only two, some groups end up on opposite sides, which is why a few pairs score below zero.'));
+      h('p', { class: 'muted small' }, 'Why only two numbers? So the map fits on a screen. A real model gives every word hundreds or thousands of numbers, a map with that many directions. You can\u2019t draw it, but the idea is the same: neighbors in meaning are neighbors on the map. With only two numbers some groups are forced onto opposite sides, which is why a few pairs score below zero here.'));
   };
 
   /* ---------- attention ---------- */
