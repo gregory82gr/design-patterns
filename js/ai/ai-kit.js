@@ -21,14 +21,24 @@ window.DPS = window.DPS || {};
     { n: 3, name: 'Training and limits', cls: 'c-violet', short: 'training, context, hallucinations, variations' }
   ];
   DPS.ai.CIRCLES = CIRCLES;
-  function hereMark(c) {
-    const C = CIRCLES[c];
-    const rings = [44, 33, 22, 11].map((r, i) => { const k = 3 - i; return `<circle cx="48" cy="48" r="${r}" class="here-ring${k === c ? ' on ' + CIRCLES[k].cls : ''}${k < c ? ' done' : ''}"/>`; }).join('');
+  /* Level 1 grows the same way: each step is a ring around Level 0. */
+  const L1 = [
+    { name: 'Talking to a model', cls: 'c-amber', short: 'messages, roles, options, streaming' },
+    { name: 'Prompt patterns', cls: 'c-green', short: 'instructions, format, examples, delimiters' },
+    { name: 'Structured output', cls: 'c-blue', short: 'JSON that matches a C# type' },
+    { name: 'Function calling', cls: 'c-violet', short: 'the model asks, your code acts' }
+  ];
+  DPS.ai.L1 = L1;
+  function hereMark(level, c) {
+    const R = level === 1 ? L1 : CIRCLES, C = R[c];
+    const rings = [44, 33, 22, 11].map((r, i) => { const k = 3 - i; return `<circle cx="48" cy="48" r="${r}" class="here-ring${k === c ? ' on ' + R[k].cls : ''}${k < c ? ' done' : ''}"/>`; }).join('');
+    const title = level === 1 ? `Level 1 \u00B7 Step ${c + 1} of 4 \u00B7 ${C.name}` : `Circle ${c} \u00B7 ${C.name}`;
+    const sub = level === 1
+      ? (c === 0 ? 'Builds on all of Level 0. The center of Level 1: every later step sends messages like these.' : `Builds on Level 0 and ${R.slice(0, c).map(x => x.name.toLowerCase()).join(', ')}.`)
+      : (c === 0 ? 'The center. Everything outside builds on it.' : `Builds on circle${c > 1 ? 's 0\u2013' + (c - 1) : ' 0'}: ${CIRCLES.slice(0, c).map(x => x.short).join('; ')}.`);
     return h('div', { class: 'here' },
       h('span', { class: 'here-svg', html: `<svg viewBox="0 0 96 96" aria-hidden="true">${rings}</svg>` }),
-      h('div', null, h('div', { class: 'small-label muted' }, 'You are here'),
-        h('b', null, `Circle ${c} \u00B7 ${C.name}`),
-        h('div', { class: 'muted small' }, c === 0 ? 'The center. Everything outside builds on it.' : `Builds on circle${c > 1 ? 's 0\u2013' + (c - 1) : ' 0'}: ${CIRCLES.slice(0, c).map(x => x.short).join('; ')}.`)));
+      h('div', null, h('div', { class: 'small-label muted' }, 'You are here'), h('b', null, title), h('div', { class: 'muted small' }, sub)));
   }
   DPS.ai.figs.circles = {
     w: 480, h: 470, title: 'Level 0 in four circles',
@@ -53,7 +63,7 @@ window.DPS = window.DPS || {};
     const link = id => { const c = DPS.findCatalogEntry(id); return c ? (ctx.available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : h('span', null, c.name)) : null; };
     root.append(h('div', { class: 'learn lesson' },
       h('section', { class: 'panel prose intro' },
-        p.circle != null ? hereMark(p.circle) : null,
+        p.circle != null ? hereMark(p.level, p.circle) : null,
         h('div', { class: 'chips lesson-meta' }, h('span', { class: 'chip' }, `Level ${p.level}`), h('span', { class: 'chip' }, `About ${p.minutes} minutes`), h('span', { class: 'chip' }, `${L.concepts.length} ideas`)),
         h('h2', null, 'Why this matters'),
         h('div', { html: L.why }),
