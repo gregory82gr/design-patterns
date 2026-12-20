@@ -247,7 +247,8 @@ DPS.sections = [
           ['ai-graphrag', 'GraphRAG', 'Retrieve through a graph of entities and relations.'],
           ['ai-rag-vs-finetune', 'RAG or fine-tuning?', 'When to give the model facts and when to change the model.'],
           ['ai-caching-routing', 'Semantic caching and model routing', 'Reuse answers to similar questions and send each request to the right model.'],
-          ['ai-guardrails', 'Guardrails', 'Check what goes into the model and what comes out.']
+          ['ai-guardrails', 'Guardrails', 'Check what goes into the model and what comes out.'],
+          ['ai-l2-checkpoint', 'Level 2 checkpoint', 'One question through a complete RAG pipeline, and a test on all of Level 2.']
         ]
       },
       {

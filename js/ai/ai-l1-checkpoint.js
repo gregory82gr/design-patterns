@@ -58,7 +58,7 @@
         'Structured output gives typed data; validate it before acting on it.',
         'Function calling lets the model ask; your code acts, with permission checks and confirmations.'
       ],
-      next: null
+      next: 'ai-rag'
     },
     quiz: [
       { q: 'A chatbot forgets the customer\u2019s name between messages. What should the code do?', options: ['Resend the chat history', 'Raise MaxOutputTokens', 'Lower the temperature', 'Switch to streaming'], answer: 0, explain: 'Calls are stateless; memory is the history your code sends.' },
