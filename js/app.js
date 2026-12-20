@@ -51,13 +51,15 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
 
   /* ---------- sidebar ---------- */
+  // Every section starts collapsed on load; sections the reader opens stay open while they navigate.
+  const openSecs = new Set();
   function renderSidebar(route) {
     sidebar.innerHTML = '';
     sidebar.append(h('a', { class: 'side-link home' + (route.view === 'home' ? ' active' : ''), href: '#/' }, 'Home'));
     for (const sec of DPS.sections) {
       const st = sectionStats(sec);
-      const open = route.section === sec.id || (route.view === 'home' && (sec.id === 'gof' || sec.id === 'solid' || sec.id === 'uml'));
-      const d = h('details', { class: 'side-sec c-' + sec.color, open });
+      const d = h('details', { class: 'side-sec c-' + sec.color, open: openSecs.has(sec.id) });
+      d.addEventListener('toggle', () => { if (d.open) openSecs.add(sec.id); else openSecs.delete(sec.id); });
       d.append(h('summary', null, h('span', null, sec.title), h('span', { class: 'side-count' }, st.available ? `${st.done}/${st.available}` : 'soon')));
       d.append(h('a', { class: 'side-link overview' + (route.view === 'section' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}` }, 'Overview'));
       const ch = challengeFor(sec.id);
