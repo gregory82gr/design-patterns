@@ -512,6 +512,12 @@ DPS.theory.ai = [
 <p>No background in AI or math is assumed. If you can write a C# method, you can follow this section.</p>`
   },
   {
+    title: 'Level 0 in circles: start from the center',
+    html: `<p>Level 0 is built like an onion. At the center is a small core with no AI in it at all: how things are described with numbers, how lists of numbers behave like arrows, and how to measure that two arrows are alike. Every circle around it uses only the ideas inside it, so nothing appears out of nowhere.</p>
+<p>The core is taught with a <strong>3D space you can turn with your finger</strong>. Once vectors, distance and angles feel natural there, embeddings, attention and sampling are the same ideas with more numbers. Each lesson shows a small \u201Cyou are here\u201D marker with its circle.</p>`,
+    figure: () => DPS.ai.figs.circles
+  },
+  {
     title: 'How the words fit together',
     html: `<p>People use \u201CAI\u201D, \u201Cmachine learning\u201D and \u201CLLM\u201D as if they meant the same thing. They are circles inside circles. Tap a circle to read what it means.</p>`,
     figure: () => DPS.ai.figs.nested
@@ -520,7 +526,7 @@ DPS.theory.ai = [
     title: 'The road map: five levels',
     html: `<p>Each level builds on the one before it, so the order matters more here than in the other sections.</p>
 <ol class="elements">
-<li><strong>Level 0 \u00B7 How an LLM works</strong> (ready). Tokens, embeddings, attention, the context window, sampling, training, hallucinations, and the variations you will hear about. No code yet, just a clear picture.</li>
+<li><strong>Level 0 \u00B7 How an LLM works</strong> (ready), in four circles. Circle 0: numbers, vectors, similarity and probabilities in an interactive 3D space. Circle 1: tokens and embeddings. Circle 2: prediction, attention and sampling. Circle 3: training, the context window, hallucinations and the variations you will hear about. No code yet, just a clear picture.</li>
 <li><strong>Level 1 \u00B7 The LLM as a component</strong> (coming). Calling a model from C# with Microsoft.Extensions.AI, prompt patterns, structured output and function calling. Its \u201CWithout the pattern\u201D example is a prompt that breaks as soon as the input changes.</li>
 <li><strong>Level 2 \u00B7 Knowledge and context: RAG</strong> (coming). Naive RAG, chunking, vector and hybrid search, reranking, GraphRAG, RAG versus fine-tuning, semantic caching, model routing and guardrails.</li>
 <li><strong>Level 3 \u00B7 Agents</strong> (coming). Tool use, ReAct, memory, planning and reflection, the five workflows (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), multi-agent systems, human in the loop and agentic RAG.</li>

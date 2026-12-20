@@ -57,7 +57,7 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-training', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 18,
+    id: 'ai-training', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 3, minutes: 18,
     name: 'How a model is trained',
     tagline: 'Billions of knobs, one simple rule for turning them, and three stages that turn a text predictor into an assistant.',
     lesson: {
@@ -68,7 +68,7 @@
           title: 'A model is billions of knobs',
           picture: `<p>A sound engineer\u2019s mixing desk has hundreds of knobs. Set them well and the band sounds great; set them badly and it\u2019s noise. Nobody sets them by reading a manual: they listen, adjust, listen again. Now imagine a desk with hundreds of billions of knobs.</p>`,
           see: { figure: net },
-          name: `<p>A <dfn>neural network</dfn> is layers of simple units connected by <dfn>weights</dfn>. The weights (plus a few other numbers) are the <dfn>parameters</dfn>. When you hear \u201Ca 70B model\u201D, it means 70 billion parameters. The Transformer from lesson 4 is a neural network; its attention and feed-forward parts are full of these weights.</p>`
+          name: `<p>A <dfn>neural network</dfn> is layers of simple units connected by <dfn>weights</dfn>. The weights (plus a few other numbers) are the <dfn>parameters</dfn>. When you hear \u201Ca 70B model\u201D, it means 70 billion parameters. The Transformer from the attention lesson is a neural network; its attention and feed-forward parts are full of these weights.</p>`
         },
         {
           title: 'Learning means walking downhill',
@@ -134,7 +134,7 @@
         'Stage 1 pre-training (next-token prediction on huge text) gives knowledge and language; it sets a knowledge cutoff.',
         'Stage 2 fine-tuning teaches the assistant format; stage 3 RLHF teaches what people prefer, including safety.'
       ],
-      next: 'ai-hallucination'
+      next: 'ai-context'
     },
     quiz: [
       { q: 'What are a model\u2019s parameters?', options: ['The numbers (weights) adjusted in training', 'The options you pass when calling it', 'The words in its vocabulary', 'The documents it was trained on'], answer: 0, explain: 'Parameters are the weights and other learned numbers; \u201C70B\u201D means 70 billion of them.' },

@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-hallucination', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 14,
+    id: 'ai-hallucination', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 3, minutes: 14,
     name: 'Why models make things up',
     tagline: 'Fluent, confident and wrong: where hallucinations come from, and why every pattern in the next levels fights them.',
     lesson: {
@@ -31,7 +31,7 @@
 <div class="cause"><b>Gaps</b><span>Rare facts appear only a few times in training text, so the model stores them weakly or not at all.</span></div>
 <div class="cause"><b>Cutoff</b><span>Anything after the training data ends is unknown, but the model may still answer from older patterns.</span></div>
 <div class="cause"><b>Missing context</b><span>The facts it needs (your orders, your policies) were never in the prompt.</span></div>
-<div class="cause"><b>Snowballing</b><span>One wrong token early in the answer becomes the base for everything after it (lesson 1\u2019s loop).</span></div>
+<div class="cause"><b>Snowballing</b><span>One wrong token early in the answer becomes the base for everything after it (the generation loop).</span></div>
 <div class="cause"><b>Rewarded guessing</b><span>Training and benchmarks have long scored a confident guess above an honest \u201CI don\u2019t know\u201D.</span></div>
 </div>` },
           name: `<p>The common thread: the model was asked to produce text without the facts it needed in its context. Supplying those facts and asking the model to stick to them is called <dfn>grounding</dfn>. An answer that is backed by text in the prompt is <dfn>grounded</dfn>; one that is not, isn\u2019t, however good it sounds.</p>`

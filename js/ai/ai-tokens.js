@@ -20,12 +20,12 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-tokens', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 12,
+    id: 'ai-tokens', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 1, minutes: 12,
     name: 'Tokens: how a model reads',
     tagline: 'Models don\u2019t read letters or words. They read tokens, and that explains prices, limits and some very odd mistakes.',
     lesson: {
       why: `<p>Every model price list, every \u201Cmaximum length\u201D and every limit you will meet is counted in <b>tokens</b>. Tokens also explain why a brilliant model can fail to count the letters in \u201Cstrawberry\u201D. Ten minutes here will save you real money and confusion later.</p>`,
-      before: ['ai-llm'],
+      before: ['ai-numbers'],
       concepts: [
         {
           title: 'Text is cut into pieces',
@@ -54,7 +54,7 @@
           picture: `<p>A taxi meter runs on distance, not on how many passengers ride. A model\u2019s meter runs on tokens: the ones you send in and the ones it writes back.</p>`,
           see: { html: `<div class="table-scroll"><table class="notation"><thead><tr><th>What</th><th>Counted in</th><th>Why you care</th></tr></thead><tbody>
 <tr><td><b>Price</b></td><td>tokens in + tokens out</td><td>Output tokens usually cost several times more than input tokens.</td></tr>
-<tr><td><b>Maximum input</b></td><td>tokens</td><td>The context window (lesson 5) is a token budget.</td></tr>
+<tr><td><b>Maximum input</b></td><td>tokens</td><td>The context window (the context window lesson) is a token budget.</td></tr>
 <tr><td><b>Maximum answer</b></td><td>tokens</td><td>A \u201Cmax tokens\u201D setting cuts the answer off, even mid-sentence.</td></tr>
 <tr><td><b>Speed</b></td><td>tokens per second</td><td>Longer answers take longer, one token at a time.</td></tr>
 </tbody></table></div>` },

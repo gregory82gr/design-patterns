@@ -1,6 +1,6 @@
 (function () {
   const { T, box, arrow, path } = DPS.fig;
-  const L = (id, t) => `<a href="#/ai/${id}">${t}</a>`;
+  const L = (id, t) => `<a href="#/ai/${id}">${t || (DPS.findCatalogEntry(id) || { name: id }).name}</a>`;
 
   const journey = {
     w: 480, h: 560, title: 'The journey of one answer',
@@ -24,25 +24,25 @@
       box('done', 40, 490, 340, 50, 'c-green', 'The full answer', 'fluent, and only as true as the context allowed'),
     parts: {
       q: ['Your question', `The app adds instructions and the conversation so far: the model keeps nothing between calls (${L('ai-context', 'context window')}).`],
-      win: ['The context window', `Everything inside the dashed box must fit the model\u2019s token budget, including the answer as it grows (${L('ai-context', 'lesson 5')}).`],
-      tok: ['Tokenizer', `Text becomes pieces from a fixed vocabulary, each with an id. Cost and limits are counted here (${L('ai-tokens', 'lesson 2')}).`],
-      emb: ['Embeddings', `Each id becomes a vector that places it in meaning space (${L('ai-embeddings', 'lesson 3')}).`],
-      tf: ['Transformer layers', `Attention lets every token gather context from the others; feed-forward blocks process it. The weights come from pre-training, fine-tuning and RLHF (${L('ai-attention', 'lesson 4')}, ${L('ai-training', 'lesson 7')}).`],
-      prob: ['Probabilities', `The last layer gives a score to every token in the vocabulary; softmax turns the scores into odds (${L('ai-sampling', 'lesson 6')}).`],
-      samp: ['Sampling', `One token is picked from the odds. Temperature and top-p decide how adventurous the pick is (${L('ai-sampling', 'lesson 6')}).`],
-      new: ['One new token', `It is added to the text, and the whole loop runs again. That is why answers appear word by word (${L('ai-llm', 'lesson 1')}).`],
-      done: ['The full answer', `When the model emits an end token (or hits the length limit) the answer is complete. If the facts were missing from the context, it may still sound sure and be wrong (${L('ai-hallucination', 'lesson 8')}).`]
+      win: ['The context window', `Everything inside the dashed box must fit the model\u2019s token budget, including the answer as it grows (${L('ai-context')}).`],
+      tok: ['Tokenizer', `Text becomes pieces from a fixed vocabulary, each with an id. Cost and limits are counted here (${L('ai-tokens')}).`],
+      emb: ['Embeddings', `Each id becomes a vector that places it in meaning space (${L('ai-embeddings')}).`],
+      tf: ['Transformer layers', `Attention lets every token gather context from the others; feed-forward blocks process it. The weights come from pre-training, fine-tuning and RLHF (${L('ai-attention')}, ${L('ai-training')}).`],
+      prob: ['Probabilities', `The last layer gives a score to every token in the vocabulary; softmax turns the scores into odds (${L('ai-sampling')}).`],
+      samp: ['Sampling', `One token is picked from the odds. Temperature and top-p decide how adventurous the pick is (${L('ai-sampling')}).`],
+      new: ['One new token', `It is added to the text, and the whole loop runs again. That is why answers appear word by word (${L('ai-llm')}).`],
+      done: ['The full answer', `When the model emits an end token (or hits the length limit) the answer is complete. If the facts were missing from the context, it may still sound sure and be wrong (${L('ai-hallucination')}).`]
     },
     caption: 'Tap each step. Every link opens the lesson where it was explained.'
   };
 
   DPS.registerPattern({
-    id: 'ai-checkpoint', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 15,
+    id: 'ai-checkpoint', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 3, minutes: 15,
     name: 'Level 0 checkpoint',
     tagline: 'Put the pieces together: follow one answer from your question to the last word, then check yourself on all of Level 0.',
     lesson: {
-      why: `<p>You have met nine ideas one at a time. Here they come together in the order a model actually uses them, so you can see how each one depends on the others. If every step below makes sense, you are ready for Level 1, where you start calling models from C#.</p>`,
-      before: ['ai-llm', 'ai-tokens', 'ai-embeddings', 'ai-attention', 'ai-context', 'ai-sampling', 'ai-training', 'ai-hallucination', 'ai-beyond'],
+      why: `<p>You have built Level 0 in four circles: numbers and vectors, then text as numbers, then the model, then training and limits. Here they come together in the order a model actually uses them, so you can see how each one depends on the others. If every step below makes sense, you are ready for Level 1, where you start calling models from C#.</p>`,
+      before: ['ai-similarity', 'ai-probabilities', 'ai-llm', 'ai-tokens', 'ai-embeddings', 'ai-attention', 'ai-context', 'ai-sampling', 'ai-training', 'ai-hallucination', 'ai-beyond'],
       concepts: [
         {
           title: 'One answer, from start to finish',
@@ -81,6 +81,8 @@
       { q: 'Which training stage gives a model most of its knowledge?', options: ['Pre-training on huge amounts of text', 'Fine-tuning on example conversations', 'Learning from human preferences', 'Choosing the temperature at runtime'], answer: 0, explain: 'Pre-training is where knowledge and language skill come from; the later stages mostly shape behavior.' },
       { q: 'A model invents a confident answer about a paper that doesn\u2019t exist. What is the main cure?', options: ['Ground it: supply real sources in the prompt', 'Ask the same question again, louder', 'Raise the temperature so it tries harder', 'Switch to a model with more layers'], answer: 0, explain: 'Hallucinations come mostly from missing facts. Grounding, the core of RAG, supplies them.' },
       { q: 'What is special about a mixture-of-experts model?', options: ['Only some experts run for each token', 'It is several chatbots in one window', 'It consults human experts online', 'It has no attention layers at all'], answer: 0, explain: 'A router picks a few experts per token, so a big model costs about as much as a smaller one to run.' },
+      { q: 'Two embeddings point almost the same way but one is much longer. What is their cosine similarity?', options: ['Close to 1', 'Close to 0', 'Close to \u22121', 'Exactly 0.5'], answer: 0, explain: 'Cosine similarity compares only the direction of the arrows, not their length.' },
+      { q: 'What turns the model\u2019s raw scores into odds that add up to 100%?', options: ['Softmax', 'The tokenizer', 'Attention', 'Fine-tuning'], answer: 0, explain: 'Softmax makes every score positive and divides by the total, giving a probability distribution.' },
       { q: 'Why are model calls called stateless?', options: ['Nothing is kept between calls', 'They never return any answer', 'They don\u2019t use any parameters', 'They run without a tokenizer'], answer: 0, explain: 'Each call starts blank; your code sends the history and any memory every time.' }
     ]
   });

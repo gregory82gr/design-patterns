@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.8', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.9', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -35,11 +35,11 @@ DPS.help = [
 <p>Start with the <b>class</b> and <b>sequence</b> diagrams: they are the two you will meet most in the pattern pages.</p>` },
 
   { id: 'ai', icon: '\u25C9', title: 'The AI Patterns section', html: `
-<p>The <a href="#/ai">AI Patterns</a> section is organized in levels, and the order matters: each level builds on the one before. Level 0, <em>How an LLM works</em>, needs no background in AI or math.</p>
+<p>The <a href="#/ai">AI Patterns</a> section is organized in levels, and the order matters: each level builds on the one before. Level 0, <em>How an LLM works</em>, needs no background in AI or math. It is taught in four concentric circles: start with Circle 0, the core (numbers, vectors and similarity in a 3D space you can turn), then move outward. A small \u201Cyou are here\u201D marker at the top of each lesson shows its circle.</p>
 <p>Each lesson has two tabs, <b>Learn</b> and <b>Quiz</b>. The Learn tab is a short list of ideas, and every idea has the same three steps:</p>
 <ul>
   <li><b>Picture it</b>: an everyday comparison.</li>
-  <li><b>See it</b>: a figure you can tap, or a small simulation with buttons and sliders. Play with it: nothing can break.</li>
+  <li><b>See it</b>: a figure you can tap, or a small simulation with buttons and sliders. Play with it: nothing can break. Each one has a short guide above it: what you see, how to play, what to understand. 3D spaces turn when you drag their empty part; Front, Side and Top give fixed views.</li>
   <li><b>Name it</b>: the real term, which is also in the <a href="#/glossary">glossary</a>.</li>
 </ul>
 <p>Boxes called <b>Under the hood</b> hold the little math there is (cosine similarity, the attention formula, softmax, gradient descent). They are closed by default and optional. Every lesson ends with <b>What to keep</b>; the quiz marks the lesson complete at 80%. The last page of a level is a checkpoint that ties the level together.</p>` },

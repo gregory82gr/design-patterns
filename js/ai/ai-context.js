@@ -22,7 +22,7 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-context', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 12,
+    id: 'ai-context', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 3, minutes: 12,
     name: 'The context window',
     tagline: 'The model\u2019s short-term memory: what it can see in one call, and what silently falls out.',
     lesson: {
@@ -76,7 +76,7 @@
       ],
       dev: [
         'Your code owns the history. Store it, send it with each call, and decide what to drop when it grows.',
-        'Count tokens before sending (lesson 2) and always leave room for the answer.',
+        'Count tokens before sending (the Tokens lesson) and always leave room for the answer.',
         'Put the most important instructions at the start, and repeat critical rules near the end of a long prompt.',
         'Send the few documents that matter, not the whole database. Level 2 is about choosing them.'
       ],
@@ -90,7 +90,7 @@
         'When the window fills up, something is dropped, and the model will not tell you.',
         'More context is not always better: the middle of long prompts is used less well, and every token costs.'
       ],
-      next: 'ai-sampling'
+      next: 'ai-hallucination'
     },
     quiz: [
       { q: 'What does the context window limit?', options: ['The tokens of one call, input plus output', 'The number of users who can chat at once', 'How many calls you can make per day', 'The size of the model\u2019s training data'], answer: 0, explain: 'It is the token budget of a single call, and the answer counts toward it.' },
