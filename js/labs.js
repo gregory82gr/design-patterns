@@ -114,7 +114,7 @@
           h('span', { class: 'ticket-meta' }, meter(S.difficulty), h('span', { class: 'muted small' }, ' ' + S.hours))),
         h('h2', null, B.subject),
         h('div', { class: 'prose', html: B.body })),
-      section('Acceptance criteria', h('p', { class: 'muted small' }, 'Each line is checked by a test in the Spec project.'), list(B.acceptance, 'checks')),
+      section('Acceptance criteria', h('p', { class: 'muted small' }, 'Each line is checked by a test in the Spec project.'), list(B.acceptance, 'checks criteria')),
       B.constraints ? section('Constraints', list(B.constraints)) : null,
       section('You will practice', practiceChips(S.practices), S.prereq ? h('p', { class: 'muted small', html: S.prereq }) : null),
       section('Get the code', commands(S))
