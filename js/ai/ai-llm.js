@@ -55,11 +55,12 @@
   Object.keys(tree).filter(k => !k.includes('|')).forEach(k => { if (!tree[k + '|and']) tree[k + '|and'] = A; });
 
   DPS.registerPattern({
-    id: 'ai-llm', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 15,
+    id: 'ai-llm', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 2, minutes: 15,
     name: 'What is a language model?',
     tagline: 'Before tokens, vectors and agents: what this thing actually is, and the one trick it performs.',
     lesson: {
-      why: `<p>You will soon call language models from your code the way you call a database or a web API. To do that safely you need a correct picture of what is on the other side. Not a magic brain, and not a search engine, but something stranger and simpler: <b>a program that has read a huge amount of text and is very good at guessing what text comes next</b>.</p><p>This lesson builds that picture from zero. No math, no code until the end.</p>`,
+      why: `<p>You will soon call language models from your code the way you call a database or a web API. To do that safely you need a correct picture of what is on the other side. Not a magic brain, and not a search engine, but something stranger and simpler: <b>a program that has read a huge amount of text and is very good at guessing what text comes next</b>.</p><p>This lesson builds that picture from zero, using the tokens, vectors and probabilities from the inner circles. No new math, no code until the end.</p>`,
+      before: ['ai-embeddings', 'ai-probabilities'],
       concepts: [
         {
           title: 'Circles inside circles',
@@ -124,7 +125,7 @@ return Verdict.Ok;</pre><p class="small">Works until spammers write \u201CW1N M0
         'An LLM does one thing: given text, it predicts the next token. Answers are built by repeating this, one token at a time.',
         'To your code it is a slow, paid, sometimes-wrong function from text to text.'
       ],
-      next: 'ai-tokens'
+      next: 'ai-attention'
     },
     quiz: [
       { q: 'What is the one thing an LLM is trained to do?', options: ['Predict the next piece of text', 'Look answers up in a database', 'Apply rules written by experts', 'Search the web for every question'], answer: 0, explain: 'Everything an LLM does is built on next-token prediction, repeated many times.' },

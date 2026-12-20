@@ -12,12 +12,48 @@ window.DPS = window.DPS || {};
   DPS.ai = { widgets: W };
 
   /* ---------- lesson page ---------- */
+  DPS.ai.figs = DPS.ai.figs || {};
+  /* Level 0 is taught in concentric circles: an inner core that everything else builds on. */
+  const CIRCLES = [
+    { n: 0, name: 'The core: thinking in numbers', cls: 'c-amber', short: 'numbers, vectors, similarity, probabilities' },
+    { n: 1, name: 'Text becomes numbers', cls: 'c-green', short: 'tokens and embeddings' },
+    { n: 2, name: 'The model', cls: 'c-blue', short: 'prediction, attention, sampling' },
+    { n: 3, name: 'Training and limits', cls: 'c-violet', short: 'training, context, hallucinations, variations' }
+  ];
+  DPS.ai.CIRCLES = CIRCLES;
+  function hereMark(c) {
+    const C = CIRCLES[c];
+    const rings = [44, 33, 22, 11].map((r, i) => { const k = 3 - i; return `<circle cx="48" cy="48" r="${r}" class="here-ring${k === c ? ' on ' + CIRCLES[k].cls : ''}${k < c ? ' done' : ''}"/>`; }).join('');
+    return h('div', { class: 'here' },
+      h('span', { class: 'here-svg', html: `<svg viewBox="0 0 96 96" aria-hidden="true">${rings}</svg>` }),
+      h('div', null, h('div', { class: 'small-label muted' }, 'You are here'),
+        h('b', null, `Circle ${c} \u00B7 ${C.name}`),
+        h('div', { class: 'muted small' }, c === 0 ? 'The center. Everything outside builds on it.' : `Builds on circle${c > 1 ? 's 0\u2013' + (c - 1) : ' 0'}: ${CIRCLES.slice(0, c).map(x => x.short).join('; ')}.`)));
+  }
+  DPS.ai.figs.circles = {
+    w: 480, h: 470, title: 'Level 0 in four circles',
+    svg: `<circle data-k="c3" class="fs c-violet" cx="240" cy="240" r="222"/><circle data-k="c2" class="fs c-blue" cx="240" cy="240" r="166"/>` +
+      `<circle data-k="c1" class="fs c-green" cx="240" cy="240" r="112"/><circle data-k="c0" class="fs c-amber" cx="240" cy="240" r="58"/>` +
+      DPS.fig.T(240, 40, 'Circle 3', { cls: 'fbold' }) + DPS.fig.T(240, 58, 'Training and limits', { cls: 'fsm fmuted' }) +
+      DPS.fig.T(240, 96, 'Circle 2', { cls: 'fbold' }) + DPS.fig.T(240, 114, 'The model', { cls: 'fsm fmuted' }) +
+      DPS.fig.T(240, 152, 'Circle 1', { cls: 'fbold' }) + DPS.fig.T(240, 170, 'Text becomes numbers', { cls: 'fsm fmuted' }) +
+      DPS.fig.T(240, 236, 'Circle 0', { cls: 'fbold' }) + DPS.fig.T(240, 254, 'Numbers', { cls: 'fsm fmuted' }),
+    parts: {
+      c0: ['Circle 0 \u00B7 The core: thinking in numbers', 'No AI yet. Describing things with numbers in 1D, 2D and an interactive 3D space; vectors as arrows; distance, angle, dot product and cosine similarity; many dimensions; scores to probabilities. Everything else is built on this.'],
+      c1: ['Circle 1 \u00B7 Text becomes numbers', 'Tokens (how text is cut into pieces with ids) and embeddings (how each piece becomes a vector whose direction carries meaning).'],
+      c2: ['Circle 2 \u00B7 The model', 'What a language model is and its one trick, predicting the next token; attention, which uses dot products to link words; and sampling, a spin of the probability wheel.'],
+      c3: ['Circle 3 \u00B7 Training and limits', 'How the numbers inside a model are learned, the context window, why models make things up, the variations you will hear about, and a checkpoint for all of Level 0.']
+    },
+    caption: 'Start in the center and move outward. Each circle uses only ideas from the circles inside it. Tap a circle to read what it holds.'
+  };
+
   DPS.ai.renderLesson = function (root, p, ctx) {
     const L = p.lesson;
     const jump = id => e => { e.preventDefault(); const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     const link = id => { const c = DPS.findCatalogEntry(id); return c ? (ctx.available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : h('span', null, c.name)) : null; };
     root.append(h('div', { class: 'learn lesson' },
       h('section', { class: 'panel prose intro' },
+        p.circle != null ? hereMark(p.circle) : null,
         h('div', { class: 'chips lesson-meta' }, h('span', { class: 'chip' }, `Level ${p.level}`), h('span', { class: 'chip' }, `About ${p.minutes} minutes`), h('span', { class: 'chip' }, `${L.concepts.length} ideas`)),
         h('h2', null, 'Why this matters'),
         h('div', { html: L.why }),

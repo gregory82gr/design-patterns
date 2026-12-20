@@ -19,7 +19,7 @@
     parts: {
       img: ['The photo', 'The image is cut into small square <b>patches</b>, typically 14 to 16 pixels a side, so a photo becomes hundreds of pieces.'],
       patch: ['Patch tokens', 'A <b>vision encoder</b> turns each patch into a vector, the same kind of embedding a word gets. To the Transformer, a patch is just another token.'],
-      text: ['Text tokens', 'Your question, tokenized as usual (lesson 2).'],
+      text: ['Text tokens', 'Your question, tokenized as usual (the Tokens lesson).'],
       tf: ['One Transformer', 'Image tokens and text tokens go through the same layers. Attention lets \u201Cwhat is in this\u201D look at the patches with the roof and the walls.'],
       ans: ['The answer', 'Written one text token at a time, exactly as before. Images cost tokens too, often hundreds per picture.']
     },
@@ -42,7 +42,7 @@
   ];
 
   DPS.registerPattern({
-    id: 'ai-beyond', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 16,
+    id: 'ai-beyond', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 3, minutes: 16,
     name: 'Beyond the basic LLM',
     tagline: 'Mixture of experts, reasoning models, models that see, diffusion and open models: the variations you will hear about, in plain words.',
     lesson: {

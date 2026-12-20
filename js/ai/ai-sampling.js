@@ -4,12 +4,12 @@
   const prompt = 'For breakfast I usually eat';
 
   DPS.registerPattern({
-    id: 'ai-sampling', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 14,
+    id: 'ai-sampling', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 2, minutes: 14,
     name: 'Temperature and sampling',
     tagline: 'The model offers many possible next words. Sampling picks one, and temperature decides how adventurous the pick is.',
     lesson: {
       why: `<p>Every model API has settings called <b>temperature</b> and <b>top-p</b>. They decide whether the model plays it safe or takes chances, and they are the reason the same question can get different answers. Set them well and your app is reliable where it must be and creative where it may be.</p>`,
-      before: ['ai-llm'],
+      before: ['ai-llm', 'ai-probabilities'],
       concepts: [
         {
           title: 'The model gives odds, then something picks',
@@ -40,7 +40,7 @@
 <tr><td>General chat, explanations, summaries</td><td><b>about 0.5 \u2013 1</b></td><td>Natural wording, little risk.</td></tr>
 <tr><td>Brainstorming, names, stories</td><td><b>about 1 \u2013 1.3</b></td><td>Variety is the point; you will pick the best.</td></tr>
 </tbody></table></div>` },
-          name: `<p>These are starting points, not laws; test with your own prompts. Two warnings. Even at temperature 0, answers may still vary slightly between calls, so never build logic that depends on exact wording. And some models, especially reasoning models (lesson 9), accept only their default settings.</p>`
+          name: `<p>These are starting points, not laws; test with your own prompts. Two warnings. Even at temperature 0, answers may still vary slightly between calls, so never build logic that depends on exact wording. And some models, especially reasoning models (the Beyond lesson), accept only their default settings.</p>`
         }
       ],
       hood: [

@@ -3,7 +3,7 @@
 
   const stack = {
     w: 480, h: 480, title: 'Inside a Transformer, bottom to top',
-    svg: box('out', 40, 14, 400, 54, 'c-rose', 'Scores for every token \u2192 next token', 'the prediction from lesson 1') +
+    svg: box('out', 40, 14, 400, 54, 'c-rose', 'Scores for every token \u2192 next token', 'the prediction from the language model lesson') +
       arrow(240, 104, 240, 70) +
       `<rect data-k="block" class="fs c-neutral fdash" x="20" y="106" width="440" height="214" rx="14"/>` +
       T(450, 126, 'one layer', { cls: 'fsm fmuted', a: 'end' }) +
@@ -17,22 +17,22 @@
       box('tok', 120, 452, 240, 26, 'c-blue', 'Tokens: The | cat | sat', null, { rx: 6 }),
     parts: {
       tok: ['Tokens', 'The ids from the tokens lesson.'],
-      emb: ['Embeddings', 'Each token id is swapped for its vector (lesson 3). A little extra information about the <b>position</b> of each token is added, so the model knows word order.'],
+      emb: ['Embeddings', 'Each token id is swapped for its vector (the Embeddings lesson). A little extra information about the <b>position</b> of each token is added, so the model knows word order.'],
       att: ['Attention', 'Every token looks at the other tokens and takes in what is relevant: \u201Cit\u201D picks up information from \u201Canimal\u201D. Many <b>attention heads</b> do this side by side, each looking for a different kind of link.'],
       ff: ['Feed-forward', 'A small neural network applied to each token on its own. A good mental model: attention gathers information, feed-forward thinks about it. Much of what the model \u201Cknows\u201D is stored in these weights.'],
       block: ['One layer', 'Attention plus feed-forward make one layer. Large models stack dozens of them (GPT-3 has 96). Lower layers tend to handle grammar and nearby words; higher layers handle meaning and long-range links.'],
-      out: ['The prediction', 'After the last layer, the vector of the last token is turned into one score per vocabulary token. Those scores become the probabilities you saw in lesson 1.']
+      out: ['The prediction', 'After the last layer, the vector of the last token is turned into one score per vocabulary token. Those scores become the probabilities you saw in the language model lesson.']
     },
     caption: 'Tap any part, from the bottom up. This whole stack runs once for every token the model writes.'
   };
 
   DPS.registerPattern({
-    id: 'ai-attention', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 18,
+    id: 'ai-attention', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 2, minutes: 18,
     name: 'Transformers and attention',
     tagline: 'The idea behind every modern LLM: let each word look at every other word and decide which ones matter.',
     lesson: {
       why: `<p>The \u201CT\u201D in GPT stands for <b>Transformer</b>, the design published by Google researchers in 2017 that made today\u2019s models possible. You don\u2019t need its math to use LLMs, but one idea inside it, <b>attention</b>, explains a lot: why models handle long sentences well, why more context helps, and why cost grows with the length of your prompt.</p>`,
-      before: ['ai-embeddings'],
+      before: ['ai-llm', 'ai-similarity'],
       concepts: [
         {
           title: 'A word\u2019s meaning depends on its neighbors',
@@ -61,13 +61,13 @@
           title: 'Many heads, many layers',
           picture: `<p>A newspaper article passes through several proofreaders. One checks grammar, one checks names and dates, one checks tone. Then the improved draft goes through another round, and another. Each round, the text gets a little more refined.</p>`,
           see: { figure: stack },
-          name: `<p>A <dfn>Transformer</dfn> is a stack of identical <dfn>layers</dfn>. Each layer has several <dfn>attention heads</dfn> (the proofreaders, each tracking a different kind of link) followed by a <dfn>feed-forward network</dfn>. The parameters from lesson 1 live in these layers: they are what training adjusts.</p>`
+          name: `<p>A <dfn>Transformer</dfn> is a stack of identical <dfn>layers</dfn>. Each layer has several <dfn>attention heads</dfn> (the proofreaders, each tracking a different kind of link) followed by a <dfn>feed-forward network</dfn>. The parameters from the language model lesson live in these layers: they are what training adjusts.</p>`
         },
         {
           title: 'Why the Transformer won',
           picture: `<p>Reading a page through a drinking straw, one word at a time, you must remember everything you have passed. Seeing the whole page at once, your eyes can jump straight to whatever matters. Older models read through the straw; Transformers see the whole page.</p>`,
           see: { html: `<div class="two-col"><div class="think-col bad"><h4>Before 2017: one word after another</h4><p class="seq">The \u2192 animal \u2192 didn\u2019t \u2192 cross \u2192 \u2026 \u2192 it</p><p class="small">By the time the model reaches \u201Cit\u201D, \u201Canimal\u201D is ten steps back and half forgotten. And step 10 can\u2019t start before step 9 finishes, so training is slow.</p></div><div class="think-col good"><h4>Transformer: all words at once</h4><p class="seq">it \u2194 every other word, directly</p><p class="small">Distance doesn\u2019t matter: \u201Cit\u201D looks straight at \u201Canimal\u201D. All positions are computed in parallel, which suits graphics cards perfectly, so models could finally be trained on enormous amounts of text.</p></div></div>` },
-          name: `<p>The older designs were <dfn>recurrent neural networks</dfn> (RNNs). The 2017 paper <em>Attention Is All You Need</em> dropped recurrence for attention alone. When a model <em>writes</em>, each token may only look back at the tokens before it, never ahead: this is called <dfn>causal attention</dfn>, and it is why the generation loop of lesson 1 works one token at a time.</p>`
+          name: `<p>The older designs were <dfn>recurrent neural networks</dfn> (RNNs). The 2017 paper <em>Attention Is All You Need</em> dropped recurrence for attention alone. When a model <em>writes</em>, each token may only look back at the tokens before it, never ahead: this is called <dfn>causal attention</dfn>, and it is why the generation loop of the language model lesson works one token at a time.</p>`
         }
       ],
       hood: [
@@ -97,7 +97,7 @@
         'A Transformer is a stack of layers, each with attention heads and a feed-forward network.',
         'It won because it handles long-distance links directly and trains in parallel on graphics cards. Longer prompts cost more because every pair of tokens is compared.'
       ],
-      next: 'ai-context'
+      next: 'ai-sampling'
     },
     quiz: [
       { q: 'In \u201CThe animal didn\u2019t cross the street because it was too tired\u201D, how does the model work out what \u201Cit\u201D means?', options: ['Attention links \u201Cit\u201D to \u201Canimal\u201D', 'A grammar rule says \u201Cit\u201D means the subject', 'It always picks the nearest noun', 'It asks the user to clarify'], answer: 0, explain: 'Self-attention gives \u201Cit\u201D a high weight on \u201Canimal\u201D, learned from text, not from a written rule.' },

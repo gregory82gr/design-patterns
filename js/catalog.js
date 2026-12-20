@@ -193,15 +193,35 @@ DPS.sections = [
     color: 'violet',
     groups: [
       {
-        name: 'Level 0 \u00B7 How an LLM works (start here)',
+        name: 'Level 0 \u00B7 Circle 0: The core, thinking in numbers (start here)',
+        patterns: [
+          ['ai-numbers', 'Describing things with numbers', 'One number puts a thing on a line, two on a map, three in a 3D space you can turn.'],
+          ['ai-vectors', 'Vectors: arrows made of numbers', 'Length, direction, adding and subtracting arrows, all in 3D.'],
+          ['ai-similarity', 'How alike are two things?', 'Distance, angle, dot product and cosine similarity, by moving points in 3D.'],
+          ['ai-dimensions', 'From 3 to 1,000 dimensions', 'Why the same math works when the space can no longer be drawn.'],
+          ['ai-probabilities', 'From scores to probabilities', 'Shares, softmax and a spinning wheel: how scores become a fair random pick.']
+        ]
+      },
+      {
+        name: 'Level 0 \u00B7 Circle 1: Text becomes numbers',
+        patterns: [
+          ['ai-tokens', 'Tokens: how a model reads', 'Why models read pieces of words, and why that decides cost, limits and odd mistakes.'],
+          ['ai-embeddings', 'Embeddings: meaning as numbers', 'How words become points on a map, where similar meanings sit close together.']
+        ]
+      },
+      {
+        name: 'Level 0 \u00B7 Circle 2: The model',
         patterns: [
           ['ai-llm', 'What is a language model?', 'What AI, machine learning and LLMs are, and the one trick an LLM performs: guessing the next word.'],
-          ['ai-tokens', 'Tokens: how a model reads', 'Why models read pieces of words, and why that decides cost, limits and odd mistakes.'],
-          ['ai-embeddings', 'Embeddings: meaning as numbers', 'How words become points on a map, where similar meanings sit close together.'],
           ['ai-attention', 'Transformers and attention', 'How a model works out which words in a sentence matter to each other.'],
-          ['ai-context', 'The context window', 'The model\u2019s short-term memory: what it can see, and what falls out.'],
-          ['ai-sampling', 'Temperature and sampling', 'How the model picks one word from many, and how to make it bolder or safer.'],
+          ['ai-sampling', 'Temperature and sampling', 'How the model picks one word from many, and how to make it bolder or safer.']
+        ]
+      },
+      {
+        name: 'Level 0 \u00B7 Circle 3: Training and limits',
+        patterns: [
           ['ai-training', 'How a model is trained', 'Pre-training, fine-tuning and learning from human feedback, and what a model learns at each stage.'],
+          ['ai-context', 'The context window', 'The model\u2019s short-term memory: what it can see, and what falls out.'],
           ['ai-hallucination', 'Why models make things up', 'Where confident wrong answers come from, and the first defenses against them.'],
           ['ai-beyond', 'Beyond the basic LLM', 'Mixture of experts, reasoning models, images and diffusion: the variations you will hear about.'],
           ['ai-checkpoint', 'Level 0 checkpoint', 'Follow one answer from your question to the last word, then test everything from Level 0.']

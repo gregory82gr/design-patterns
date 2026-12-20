@@ -5,12 +5,12 @@
   const dog = vals(11), cat = near(dog, 5), car = vals(97);
 
   DPS.registerPattern({
-    id: 'ai-embeddings', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, minutes: 15,
+    id: 'ai-embeddings', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 1, minutes: 15,
     name: 'Embeddings: meaning as numbers',
     tagline: 'How a computer can tell that \u201Cpuppy\u201D is close to \u201Cdog\u201D and far from \u201Cbus\u201D: by giving every piece of text a place on a map.',
     lesson: {
       why: `<p>Computers compare numbers easily and meanings not at all. <b>Embeddings</b> bridge that gap: they turn text into numbers in such a way that similar meanings get similar numbers. They are the first thing an LLM does with your tokens, and they are the engine of search by meaning, which is the heart of RAG in Level 2.</p>`,
-      before: ['ai-tokens'],
+      before: ['ai-tokens', 'ai-similarity'],
       concepts: [
         {
           title: 'Meaning as a place on a map',
@@ -28,10 +28,10 @@
         {
           title: 'Similar means \u201Cpointing the same way\u201D',
           picture: `<p>Two hikers stand at the same spot and point. If they point at the same mountain, their arms are almost parallel. If they point at different mountains, there is an angle between them. The smaller the angle, the more they agree.</p>`,
-          guide: { see: 'The same map of words, now with arrows. Every word is an arrow from the center (0, 0) to its dot. Similarity is about the <b>angle</b> between two arrows, not about how long they are.', play: ['Tap <b>king</b> and then <b>queen</b>: two arrows with a small angle, high similarity.', 'Tap <b>Clear</b>, then <b>man</b> and <b>king</b>. Notice the step from man to king.', 'Press <b>Try king − man + woman</b>: green dashed arrows start at king, take away “man”, add “woman”, and land in the circle on <b>queen</b>.'], keep: 'Because words are arrows, you can do arithmetic with meaning. A direction in the map can stand for an idea, here “female version of”. That is why we call embeddings <em>vectors</em>: lists of numbers you can add, subtract and compare.' },
-          see: { widget: 'embedmap', opts: { math: true } },
-          seeAfter: '<p>The arrow from <b>man</b> to <b>woman</b> is the same as the arrow from <b>king</b> to <b>queen</b>. Directions in the space can stand for ideas, such as \u201Cfemale version of\u201D.</p>',
-          name: `<p>The usual way to compare two embeddings is <dfn>cosine similarity</dfn>: a score from \u22121 to 1 that measures how closely the two arrows point the same way. About 1 means \u201Cvery similar\u201D, around 0 means \u201Cunrelated\u201D. It is the measure search engines use to rank results by meaning.</p>`
+          guide: { title: 'How to use this 3D word space (start here)', see: 'Seven words placed in a 3D space, like the fruits in Circle 0. To make it readable we gave the three directions names: <b>royal</b>, <b>female</b> and <b>animal</b>. Tap two words and you get an arrow to each, with their angle and cosine similarity.', play: ['Tap <b>dog + puppy</b>: almost the same direction, cosine close to 1.', 'Tap <b>king + queen</b>: both royal, they differ only in the \u201Cfemale\u201D direction. A fairly small angle, cosine about 0.8.', 'Tap <b>king + dog</b>: a wide angle, low similarity. One is royal, the other an animal.', 'Press <b>king − man + woman</b>. The violet arrow starts at king and takes away man: what is left is \u201Croyalty\u201D. The green arrow adds woman, and lands exactly on <b>queen</b>.', 'Drag the space to turn it. Look from the <b>Top</b>: man → woman and king → queen are the same step, side by side.'], keep: 'Words are vectors, so you can compare them (angle, cosine) and do arithmetic with them (adding and subtracting arrows, from Circle 0). A direction in the space can stand for an idea, here \u201Cfemale version of\u201D. Real models learn hundreds of such directions without names.' },
+          see: { widget: 'words3d' },
+          seeAfter: '<p>The step from <b>man</b> to <b>woman</b> is the same arrow as the step from <b>king</b> to <b>queen</b>. That is what lets the arithmetic work. In a real model the directions are found by training, not named by people, and the result lands <em>near</em> queen rather than exactly on it.</p>',
+          name: `<p>The usual way to compare two embeddings is the <dfn>cosine similarity</dfn> you met in Circle 0: a score from \u22121 to 1 that measures how closely the two arrows point the same way. About 1 means \u201Cvery similar\u201D, around 0 means \u201Cunrelated\u201D. It is the measure search engines use to rank results by meaning.</p>`
         },
         {
           title: 'Whole sentences have a place too',
@@ -54,8 +54,8 @@
         },
         {
           title: 'Vector arithmetic: king \u2212 man + woman',
-          html: `<p>Subtracting vectors gives the arrow from one point to another. In the toy map, king = (90, \u2212140), man = (60, \u2212100), woman = (100, \u221260):</p>
-<p class="formula">king \u2212 man + woman = (90 \u2212 60 + 100, \u2212140 + 100 \u2212 60) = (130, \u2212100) = queen</p>
+          html: `<p>Subtracting vectors gives the arrow from one point to another. In the toy 3D space (royal, female, animal), king = (8, 1, 1), man = (3, 1, 1), woman = (3, 8, 1):</p>
+<p class="formula">king \u2212 man + woman = (8 \u2212 3 + 3, 1 \u2212 1 + 8, 1 \u2212 1 + 1) = (8, 8, 1) = queen</p>
 <p>In real embeddings the result is not exactly \u201Cqueen\u201D, only closer to it than to any other word. This result, from the word2vec paper (2013), was the first striking sign that embeddings capture relations, not just similarity.</p>`
         }
       ],
@@ -89,7 +89,7 @@ static async Task<float> SimilarityAsync(
         'Real embeddings have hundreds or thousands of dimensions, learned from text, not set by hand.',
         'Sentences and documents have embeddings too: that is how search by meaning, and later RAG, works.'
       ],
-      next: 'ai-attention'
+      next: 'ai-llm'
     },
     quiz: [
       { q: 'What is an embedding?', options: ['A list of numbers that places text by meaning', 'A compressed copy of the original text', 'The id number of a token in the vocabulary', 'A rule that links two words with a synonym'], answer: 0, explain: 'An embedding is a vector: numbers chosen so that similar meanings end up close together.' },
