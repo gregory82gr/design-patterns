@@ -186,6 +186,74 @@ DPS.sections = [
     ]
   },
   {
+    id: 'ai',
+    title: 'AI Patterns',
+    subtitle: 'From how a language model works to agents in production',
+    blurb: 'Large language models, retrieval (RAG) and agents, taught from zero in five levels. Every idea starts with an everyday picture, then something you can see or play with, and only then the real term. Math stays in optional boxes.',
+    color: 'violet',
+    groups: [
+      {
+        name: 'Level 0 \u00B7 How an LLM works (start here)',
+        patterns: [
+          ['ai-llm', 'What is a language model?', 'What AI, machine learning and LLMs are, and the one trick an LLM performs: guessing the next word.'],
+          ['ai-tokens', 'Tokens: how a model reads', 'Why models read pieces of words, and why that decides cost, limits and odd mistakes.'],
+          ['ai-embeddings', 'Embeddings: meaning as numbers', 'How words become points on a map, where similar meanings sit close together.'],
+          ['ai-attention', 'Transformers and attention', 'How a model works out which words in a sentence matter to each other.'],
+          ['ai-context', 'The context window', 'The model\u2019s short-term memory: what it can see, and what falls out.'],
+          ['ai-sampling', 'Temperature and sampling', 'How the model picks one word from many, and how to make it bolder or safer.'],
+          ['ai-training', 'How a model is trained', 'Pre-training, fine-tuning and learning from human feedback, and what a model learns at each stage.'],
+          ['ai-hallucination', 'Why models make things up', 'Where confident wrong answers come from, and the first defenses against them.'],
+          ['ai-beyond', 'Beyond the basic LLM', 'Mixture of experts, reasoning models, images and diffusion: the variations you will hear about.'],
+          ['ai-checkpoint', 'Level 0 checkpoint', 'Follow one answer from your question to the last word, then test everything from Level 0.']
+        ]
+      },
+      {
+        name: 'Level 1 \u00B7 The LLM as a component',
+        patterns: [
+          ['ai-calling', 'Calling a model from C#', 'Chat messages, roles, options and streaming with Microsoft.Extensions.AI.'],
+          ['ai-prompting', 'Prompt patterns', 'Instructions, few-shot examples and step-by-step reasoning that survive new inputs.'],
+          ['ai-structured', 'Structured output', 'Make the model answer in JSON your code can trust.'],
+          ['ai-function-calling', 'Function calling', 'Let the model ask your code to run a function with arguments.']
+        ]
+      },
+      {
+        name: 'Level 2 \u00B7 Knowledge and context: RAG',
+        patterns: [
+          ['ai-rag', 'Retrieval-augmented generation', 'Look facts up first, then let the model answer from them.'],
+          ['ai-chunking', 'Chunking and indexing', 'Cut documents into pieces that retrieval can find.'],
+          ['ai-vector-search', 'Vector search', 'Find the chunks closest in meaning to a question.'],
+          ['ai-hybrid-search', 'Hybrid search and reranking', 'Combine keyword and vector search, then put the best results first.'],
+          ['ai-graphrag', 'GraphRAG', 'Retrieve through a graph of entities and relations.'],
+          ['ai-rag-vs-finetune', 'RAG or fine-tuning?', 'When to give the model facts and when to change the model.'],
+          ['ai-caching-routing', 'Semantic caching and model routing', 'Reuse answers to similar questions and send each request to the right model.'],
+          ['ai-guardrails', 'Guardrails', 'Check what goes into the model and what comes out.']
+        ]
+      },
+      {
+        name: 'Level 3 \u00B7 Agents',
+        patterns: [
+          ['ai-tool-use', 'Tool use and the agent loop', 'A model that acts, observes the result and decides again.'],
+          ['ai-react', 'ReAct', 'Interleave reasoning and actions.'],
+          ['ai-memory', 'Agent memory', 'Short-term, long-term and shared memory for agents.'],
+          ['ai-planning', 'Planning and reflection', 'Make a plan, check the work, try again.'],
+          ['ai-workflows', 'The five workflows', 'Prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer.'],
+          ['ai-multi-agent', 'Multi-agent systems', 'Several specialized agents that hand work to each other.'],
+          ['ai-hitl', 'Human in the loop', 'Ask a person before an action that can\u2019t be undone.'],
+          ['ai-agentic-rag', 'Agentic RAG', 'An agent that decides what to look up and when.']
+        ]
+      },
+      {
+        name: 'Level 4 \u00B7 In production (LLMOps)',
+        patterns: [
+          ['ai-evaluation', 'Evaluation', 'Measure answer quality with test sets, metrics and model judges.'],
+          ['ai-tracing', 'Tracing and observability', 'See every prompt, tool call and token of a request.'],
+          ['ai-cost', 'Cost and latency', 'Budgets, caching and smaller models where they are enough.'],
+          ['ai-security', 'Security and prompt injection', 'When a document tells your agent what to do.']
+        ]
+      }
+    ]
+  },
+  {
     id: 'labs',
     title: 'Labs',
     subtitle: 'Real projects that combine every section',
@@ -224,6 +292,12 @@ DPS.sections = [
           ['shop-4', 'Sprint 4: Two services, no lost messages', 'Transactional outbox and idempotent consumers.'],
           ['shop-5', 'Sprint 5: A distributed checkout', 'An orchestrated saga with compensation.'],
           ['shop-6', 'Sprint 6: When payment is down', 'Retries, backoff and a circuit breaker, tested with a fake clock.']
+        ]
+      },
+      {
+        name: 'Project 4 \u00B7 Support assistant with AI (advanced)',
+        patterns: [
+          ['lab-assistant', 'Support assistant: the project', 'Grow a single prompt into RAG, then an agent, then a system you can measure and trust.']
         ]
       }
     ]

@@ -172,7 +172,7 @@
       h('section', { class: 'hero' },
         h('p', { class: 'eyebrow' }, 'Interactive \u00B7 C# \u00B7 Works offline'),
         h('h1', null, 'Learn design patterns by ', h('span', { class: 'grad' }, 'watching them run')),
-        h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams, each built step by step.'),
+        h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams, each built step by step. New to AI? The AI Patterns section starts from zero.'),
         h('div', { class: 'hero-actions' },
           h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/uml' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with UML diagrams'),
           h('a', { class: 'btn btn-lg', href: '#/solid' }, 'SOLID foundations'),
@@ -233,7 +233,7 @@
     }
   }
 
-  const listTitle = sec => (sec.id === 'solid' ? 'The principles' : sec.id === 'uml' ? 'The diagrams' : 'The patterns');
+  const listTitle = sec => (sec.id === 'solid' ? 'The principles' : sec.id === 'uml' ? 'The diagrams' : sec.id === 'ai' ? 'The lessons' : 'The patterns');
 
   function theoryBlock(b, id, sec) {
     const body = h('div');
@@ -313,6 +313,7 @@
   function helpAnchorFor(r) {
     if (r.view === 'pattern' && r.section === 'uml') return 'uml';
     if (r.section === 'labs') return 'labs';
+    if (r.section === 'ai') return 'ai';
     if (r.view === 'pattern') return r.tab === 'lab' ? 'lab' : r.tab === 'without' ? 'without' : r.tab === 'quiz' ? 'quiz' : 'learn';
     if (r.view === 'section' || r.view === 'challenge') return 'organize';
     if (r.view === 'glossary') return 'glossary';
@@ -444,7 +445,7 @@
         h('span', { class: 'badge-cat cat-' + p.category.toLowerCase() }, p.category),
         h('h1', null, p.name),
         h('p', { class: 'lead' }, p.tagline),
-        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : p.kind === 'diagram' ? 'Shows: ' : p.kind === 'combo' ? 'Combines: ' : p.kind === 'sprint' ? 'Goal: ' : p.kind === 'labproject' ? 'You will: ' : 'Intent: '), cat.intent)),
+        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : p.kind === 'diagram' ? 'Shows: ' : p.kind === 'combo' ? 'Combines: ' : p.kind === 'sprint' ? 'Goal: ' : p.kind === 'labproject' ? 'You will: ' : p.kind === 'lesson' ? 'You will learn: ' : 'Intent: '), cat.intent)),
       tabs,
       ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },
@@ -480,6 +481,7 @@
 
   function renderLearn(root, p) {
     if (p.kind === 'labproject') return DPS.labs.renderProject(root, p, labCtx);
+    if (p.kind === 'lesson') return DPS.ai.renderLesson(root, p, { keyTermsPanel, available });
     const L = p.learn;
     const relatedLinks = (L.related || []).map(id => {
       const c = DPS.findCatalogEntry(id);
@@ -694,12 +696,13 @@
       prev ? h('p', { class: 'muted' }, `Your best: ${Math.round(prev.best * 100)}%`) : null,
       h('button', { class: 'btn btn-primary', onclick: () => { intro.remove(); quizRunner(box, p.quiz, {
         best: () => (progress.quiz[p.id] ? progress.quiz[p.id].best : 0),
+        passText: p.kind === 'lesson' ? 'Great job! Lesson completed.' : undefined,
         onDone: pct => {
           const q = progress.quiz[p.id] || { best: 0 };
           q.best = Math.max(q.best, pct); q.last = pct; q.at = Date.now();
           progress.quiz[p.id] = q; save(); renderSidebar(parse());
         },
-        extra: h('a', { class: 'btn', href: `#/${p.section}/${p.id}/lab` }, 'Back to the lab')
+        extra: p.uml ? h('a', { class: 'btn', href: `#/${p.section}/${p.id}/lab` }, 'Back to the lab') : h('a', { class: 'btn', href: `#/${p.section}/${p.id}` }, p.kind === 'lesson' ? 'Back to the lesson' : 'Back to Learn')
       }); } }, 'Start quiz'));
     const box = h('div');
     root.append(intro, box);

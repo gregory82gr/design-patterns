@@ -497,3 +497,76 @@ DPS.theory.uml = [
     ]
   }
 ];
+
+/* ---------- AI Patterns ---------- */
+DPS.theory.ai = [
+  {
+    title: 'Start here',
+    html: `<p>Artificial intelligence has its own architectures and patterns, just like object-oriented code and distributed systems. They fall into three families, and this section teaches all three, in order:</p>
+<ol class="elements">
+<li><strong>The model itself.</strong> How a large language model (LLM) is built and trained: tokens, embeddings, the Transformer, attention. You will not build one, but you must understand it to use it well.</li>
+<li><strong>Retrieval patterns (RAG and relatives).</strong> A model only knows what it saw in training. Retrieval patterns look facts up first and hand them to the model with the question.</li>
+<li><strong>Agent patterns.</strong> A model that can call tools, look at the results and decide what to do next. The patterns decide how much freedom it gets, and where a person must say yes.</li>
+</ol>
+<p>Everything here is <strong>widely recognized</strong>: ideas from published research and from the documentation of the major model providers and frameworks, not one-off tricks. Where a field is still moving, the lesson says so.</p>
+<p>No background in AI or math is assumed. If you can write a C# method, you can follow this section.</p>`
+  },
+  {
+    title: 'How the words fit together',
+    html: `<p>People use \u201CAI\u201D, \u201Cmachine learning\u201D and \u201CLLM\u201D as if they meant the same thing. They are circles inside circles. Tap a circle to read what it means.</p>`,
+    figure: () => DPS.ai.figs.nested
+  },
+  {
+    title: 'The road map: five levels',
+    html: `<p>Each level builds on the one before it, so the order matters more here than in the other sections.</p>
+<ol class="elements">
+<li><strong>Level 0 \u00B7 How an LLM works</strong> (ready). Tokens, embeddings, attention, the context window, sampling, training, hallucinations, and the variations you will hear about. No code yet, just a clear picture.</li>
+<li><strong>Level 1 \u00B7 The LLM as a component</strong> (coming). Calling a model from C# with Microsoft.Extensions.AI, prompt patterns, structured output and function calling. Its \u201CWithout the pattern\u201D example is a prompt that breaks as soon as the input changes.</li>
+<li><strong>Level 2 \u00B7 Knowledge and context: RAG</strong> (coming). Naive RAG, chunking, vector and hybrid search, reranking, GraphRAG, RAG versus fine-tuning, semantic caching, model routing and guardrails.</li>
+<li><strong>Level 3 \u00B7 Agents</strong> (coming). Tool use, ReAct, memory, planning and reflection, the five workflows (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), multi-agent systems, human in the loop and agentic RAG.</li>
+<li><strong>Level 4 \u00B7 In production</strong> (coming). Evaluation, tracing, cost and security, including prompt injection.</li>
+</ol>
+<p>A fourth Labs project, a <strong>support assistant in .NET</strong>, will tie it together: it starts as a single prompt and becomes a RAG system, then an agent, then a system you can measure. Its tests run against a fake model, so you will not need an API key.</p>`
+  },
+  {
+    title: 'How every lesson teaches',
+    html: `<p>Each lesson is a short list of ideas, and every idea is taught in the same three steps:</p>
+<ol class="elements">
+<li><strong>Picture it.</strong> An everyday comparison: a phone keyboard, a library, a map. If the comparison makes sense, the idea will too.</li>
+<li><strong>See it.</strong> A figure you can tap or a small simulation you can play with. Change something and watch what happens.</li>
+<li><strong>Name it.</strong> Only now the real term, in one or two sentences. Every new term is also in the <a href="#/glossary">glossary</a>.</li>
+</ol>
+<p>Math appears only in boxes called <strong>Under the hood</strong>, closed by default. Open them if you are curious; skip them if not. Nothing later depends on them.</p>
+<p>Each lesson ends with <strong>What to keep</strong>, a few sentences to remember, and a short quiz. Score 80% or more before you move on.</p>`
+  },
+  {
+    title: 'A short history',
+    timeline: [
+      ['1950', 'Alan Turing asks \u201CCan machines think?\u201D and proposes the imitation game, later called the Turing test.'],
+      ['1956', 'The Dartmouth workshop gives the field its name: <em>artificial intelligence</em>.'],
+      ['1958', 'Frank Rosenblatt\u2019s perceptron: the first artificial neuron that learns from examples.'],
+      ['1986', 'Rumelhart, Hinton and Williams popularize <em>backpropagation</em>, the way neural networks with many layers learn.'],
+      ['2012', 'AlexNet wins the ImageNet image-recognition contest by a wide margin. <em>Deep learning</em> takes off, powered by graphics cards.'],
+      ['2013', 'word2vec (Mikolov and colleagues, Google) turns words into vectors: <code>king \u2212 man + woman \u2248 queen</code>.'],
+      ['2017', '<em>Attention Is All You Need</em> (Vaswani and colleagues, Google) introduces the <strong>Transformer</strong>, the design behind every modern LLM.'],
+      ['2018', 'OpenAI\u2019s GPT and Google\u2019s BERT show that a Transformer pre-trained on lots of text can be adapted to many tasks.'],
+      ['2020', 'GPT-3 (175 billion parameters) learns new tasks from a few examples in the prompt. The same year, Lewis and colleagues publish <strong>retrieval-augmented generation (RAG)</strong>.'],
+      ['2022', 'InstructGPT shows how human feedback (RLHF) turns a text predictor into an assistant; ChatGPT launches in November. Chain-of-thought prompting and the <strong>ReAct</strong> agent pattern are published.'],
+      ['2023', 'Models start to see images as well as text (GPT-4, Gemini). Open-weight models (Llama, Mistral) and mixture-of-experts (Mixtral) spread.'],
+      ['2024', '<em>Reasoning models</em> that think before they answer (OpenAI o1). Anthropic\u2019s <em>Building effective agents</em> names the five workflow patterns; the Model Context Protocol standardizes how models reach tools.'],
+      ['2025\u2013today', 'Agents move into everyday work, from coding assistants to support desks. Evaluation, tracing and security become an engineering discipline of their own (LLMOps).']
+    ]
+  },
+  {
+    title: 'Further reading',
+    reading: [
+      ['J. Alammar, <em>The Illustrated Transformer</em> (2018).', 'The classic picture-by-picture explanation of attention.'],
+      ['3Blue1Brown, <em>Neural networks</em> video series (chapters on transformers and attention, 2024).', 'Beautiful animations; the best place to start after Level 0.'],
+      ['A. Karpathy, <em>Deep Dive into LLMs like ChatGPT</em> (video, 2025).', 'Three hours on how a chat model is built, from data to RLHF, for a general audience.'],
+      ['C. Huyen, <em>AI Engineering</em> (O\u2019Reilly, 2025).', 'Building applications on top of models: evaluation, RAG, agents, production.'],
+      ['A. Vaswani et al., <em>Attention Is All You Need</em> (2017).', 'The original Transformer paper, short and readable once you finish this level.'],
+      ['Anthropic, <em>Building effective agents</em> (2024).', 'The workflow and agent patterns of Level 3.'],
+      ['Microsoft Learn, <em>Microsoft.Extensions.AI</em>.', 'The .NET abstractions used from Level 1 on.']
+    ]
+  }
+];

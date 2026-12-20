@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.7', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.8', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -13,6 +13,7 @@ DPS.help = [
   <li><a href="#/gof"><b>Gang of Four</b></a>: the 23 classic object-oriented patterns, grouped into creational, structural and behavioral.</li>
   <li><a href="#/architectural"><b>Architectural patterns</b></a>: how whole applications are structured (MVC, MVVM, Clean, Hexagonal, CQRS ...).</li>
   <li><a href="#/microservices"><b>Microservices</b></a>: keeping distributed systems consistent and resilient (sagas, outbox, retries, circuit breakers ...).</li>
+  <li><a href="#/ai"><b>AI Patterns</b></a>: how language models work, then RAG and agents. It starts from zero and can be read on its own.</li>
 </ol>
 <p>You don\u2019t have to follow the order. Every page links to the related principles, patterns and <a href="#/glossary">glossary</a> terms, so you can jump to whatever you need.</p>
 <h3>Studying one pattern (about 20 minutes)</h3>
@@ -33,10 +34,20 @@ DPS.help = [
 </ul>
 <p>Start with the <b>class</b> and <b>sequence</b> diagrams: they are the two you will meet most in the pattern pages.</p>` },
 
+  { id: 'ai', icon: '\u25C9', title: 'The AI Patterns section', html: `
+<p>The <a href="#/ai">AI Patterns</a> section is organized in levels, and the order matters: each level builds on the one before. Level 0, <em>How an LLM works</em>, needs no background in AI or math.</p>
+<p>Each lesson has two tabs, <b>Learn</b> and <b>Quiz</b>. The Learn tab is a short list of ideas, and every idea has the same three steps:</p>
+<ul>
+  <li><b>Picture it</b>: an everyday comparison.</li>
+  <li><b>See it</b>: a figure you can tap, or a small simulation with buttons and sliders. Play with it: nothing can break.</li>
+  <li><b>Name it</b>: the real term, which is also in the <a href="#/glossary">glossary</a>.</li>
+</ul>
+<p>Boxes called <b>Under the hood</b> hold the little math there is (cosine similarity, the attention formula, softmax, gradient descent). They are closed by default and optional. Every lesson ends with <b>What to keep</b>; the quiz marks the lesson complete at 80%. The last page of a level is a checkpoint that ties the level together.</p>` },
+
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
-  <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the five sections or to the Labs.</li>
-  <li><b>Sidebar</b> (the \u2630 button on phones): the five sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
+  <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the six sections or to the Labs.</li>
+  <li><b>Sidebar</b> (the \u2630 button on phones): the six sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and a classification table. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
   <li><b>Labs</b>: three projects in sprints (junior, intermediate, advanced) with real .NET solutions and tests in the repository.</li>
