@@ -43,7 +43,7 @@
         {
           title: 'Attention: every word looks at the others',
           picture: `<p>At a dinner table someone says \u201Cshe loved it\u201D. To understand, you glance back over the conversation: who is \u201Cshe\u201D, what is \u201Cit\u201D? You pay a lot of attention to a few earlier words and almost none to the rest.</p>`,
-          seeText: '<p>Tap <b>it</b> to see where the model looks. Then change the last word and tap <b>it</b> again.</p>',
+          guide: { see: 'One sentence, each word in its own box. The dark box is the word the model is reading right now. Every other box is colored by how much attention it gets from that word: the darker, the more. The percentage under each word is its share, and all shares add up to 100%.', play: ['The word <b>it</b> is already selected. Find the darkest box: <b>animal</b>, 55%. The model has worked out that “it” means the animal.', 'Press <b>Change “tired” ↔ “wide”</b>. Only the last word changed, yet now <b>street</b> is the darkest box.', 'Tap other words, such as <b>tired</b> or <b>cross</b>, and see where they look.', 'Words with no special link mostly look at themselves and their neighbors, the lighter pattern you see.'], keep: 'Attention is how a word gathers meaning from the rest of the sentence. The links are not written as rules by anyone; the model learned them, and they move when the context changes. Because every word looks at every other word, longer texts mean many more links to compute.' },
           see: { widget: 'attention', opts: {
             focus: 7, key: 'it', swapLabel: 'Change \u201Ctired\u201D \u2194 \u201Cwide\u201D',
             versions: [

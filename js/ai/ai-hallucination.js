@@ -10,7 +10,7 @@
         {
           title: 'Trained to sound right, not to be right',
           picture: `<p>Picture an exam where every blank answer scores zero, but a plausible guess sometimes scores a point. A smart student learns quickly: never leave a blank, always write something that sounds like an answer. Models were trained in a similar spirit, by predicting likely text and by tests that rewarded answers over \u201CI don\u2019t know\u201D.</p>`,
-          seeText: '<p>Compare three questions. Look at the bars, then at how sure the answer sounds.</p>',
+          guide: { see: 'Three tabs with three questions. For each, the bars show the model’s odds for the key word of its answer, and below them the answer it writes. “Check the facts” reveals the truth.', play: ['<b>A famous fact</b>: one bar near 100%. The model is right.', '<b>A rare fact</b>: the bars are short and similar, so the model doesn’t really know. Read the answer anyway: it sounds just as sure.', '<b>Something that doesn’t exist</b>: the most likely start is “In this paper…”, and the model goes on to describe a paper that was never written.', 'Open <b>Check the facts</b> in each tab.'], keep: 'You can’t see the bars when you use a model, only the confident sentence. Flat odds and peaked odds produce the same tone of voice. That is why a hallucination looks exactly like a correct answer, and why answers must be grounded and checked.' },
           see: { widget: 'confidence', opts: { cases: [
             { label: 'A famous fact', q: 'What is the capital of France?', dist: [['Paris', 0.97], ['Lyon', 0.01], ['Marseille', 0.01]], a: 'The capital of France is Paris.',
               truth: 'Correct. This fact appears countless times in training text, so one answer dominates the odds.' },
