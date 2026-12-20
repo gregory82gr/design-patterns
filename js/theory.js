@@ -527,7 +527,7 @@ DPS.theory.ai = [
     html: `<p>Each level builds on the one before it, so the order matters more here than in the other sections.</p>
 <ol class="elements">
 <li><strong>Level 0 \u00B7 How an LLM works</strong> (ready), in four circles. Circle 0: numbers, vectors, similarity and probabilities in an interactive 3D space. Circle 1: tokens and embeddings. Circle 2: prediction, attention and sampling. Circle 3: training, the context window, hallucinations and the variations you will hear about. No code yet, just a clear picture.</li>
-<li><strong>Level 1 \u00B7 The LLM as a component</strong> (coming). Calling a model from C# with Microsoft.Extensions.AI, prompt patterns, structured output and function calling. Its \u201CWithout the pattern\u201D example is a prompt that breaks as soon as the input changes.</li>
+<li><strong>Level 1 \u00B7 The LLM as a component</strong> (ready), four steps around Level 0 plus a checkpoint. Calling a model from C# with Microsoft.Extensions.AI, prompt patterns, structured output and function calling. Its \u201CWithout the pattern\u201D example is a prompt that breaks as soon as the input changes.</li>
 <li><strong>Level 2 \u00B7 Knowledge and context: RAG</strong> (coming). Naive RAG, chunking, vector and hybrid search, reranking, GraphRAG, RAG versus fine-tuning, semantic caching, model routing and guardrails.</li>
 <li><strong>Level 3 \u00B7 Agents</strong> (coming). Tool use, ReAct, memory, planning and reflection, the five workflows (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), multi-agent systems, human in the loop and agentic RAG.</li>
 <li><strong>Level 4 \u00B7 In production</strong> (coming). Evaluation, tracing, cost and security, including prompt injection.</li>

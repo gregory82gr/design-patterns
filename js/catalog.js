@@ -233,7 +233,8 @@ DPS.sections = [
           ['ai-calling', 'Calling a model from C#', 'Chat messages, roles, options and streaming with Microsoft.Extensions.AI.'],
           ['ai-prompting', 'Prompt patterns', 'Instructions, few-shot examples and step-by-step reasoning that survive new inputs.'],
           ['ai-structured', 'Structured output', 'Make the model answer in JSON your code can trust.'],
-          ['ai-function-calling', 'Function calling', 'Let the model ask your code to run a function with arguments.']
+          ['ai-function-calling', 'Function calling', 'Let the model ask your code to run a function with arguments.'],
+          ['ai-l1-checkpoint', 'Level 1 checkpoint', 'One support feature built with all four patterns, what is still missing, and a test on all of Level 1.']
         ]
       },
       {

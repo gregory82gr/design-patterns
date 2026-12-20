@@ -69,7 +69,8 @@
         'The context window is the model\u2019s whole world for one call; your code decides what goes in it.',
         'The model is fluent by training and true only when grounded in facts you supply.',
         'Next: Level 1, the LLM as a component in your C# code.'
-      ]
+      ],
+      next: 'ai-calling'
     },
     quiz: [
       { q: 'Put these in the order a model uses them: (a) sampling, (b) tokenizing, (c) attention, (d) embeddings.', options: ['b, d, c, a', 'd, b, a, c', 'a, b, c, d', 'c, d, b, a'], answer: 0, explain: 'Text is tokenized, tokens become embeddings, the Transformer applies attention, and finally one token is sampled from the odds.' },

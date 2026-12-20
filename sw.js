@@ -2,7 +2,7 @@
    App files (HTML/JS/CSS/manifest) are network-first, so an online visit always gets the
    latest deploy; the cache is the offline fallback. Icons and other static files are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v3.9.0';
+const VERSION = 'v3.10.0';
 const CACHE = `dps-${VERSION}`;
 const ASSETS = [
   './',
@@ -111,6 +111,12 @@ const ASSETS = [
   './js/ai/ai-hallucination.js',
   './js/ai/ai-beyond.js',
   './js/ai/ai-checkpoint.js',
+  './js/ai/ai-l1kit.js',
+  './js/ai/ai-calling.js',
+  './js/ai/ai-prompting.js',
+  './js/ai/ai-structured.js',
+  './js/ai/ai-function-calling.js',
+  './js/ai/ai-l1-checkpoint.js',
   './js/principles/srp.js',
   './js/principles/ocp.js',
   './js/principles/lsp.js',
