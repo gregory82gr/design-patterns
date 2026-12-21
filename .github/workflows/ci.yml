@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [labs/01-cafe, labs/02-quill, labs/03-shop]
+        project: [labs/01-cafe, labs/02-quill, labs/03-shop, labs/04-assistant]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4

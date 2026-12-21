@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lumen", "Lumen\Lumen.csproj", "{F767CECA-12D7-4CED-92BB-09B7EBE32D30}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lumen.Tests", "Lumen.Tests\Lumen.Tests.csproj", "{1E4F94C5-9A64-439C-9E07-CA51B8CC5AAF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lumen.Spec", "Lumen.Spec\Lumen.Spec.csproj", "{023D39A3-1FC7-4987-B726-1AFBD191F54D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F767CECA-12D7-4CED-92BB-09B7EBE32D30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F767CECA-12D7-4CED-92BB-09B7EBE32D30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F767CECA-12D7-4CED-92BB-09B7EBE32D30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F767CECA-12D7-4CED-92BB-09B7EBE32D30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E4F94C5-9A64-439C-9E07-CA51B8CC5AAF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E4F94C5-9A64-439C-9E07-CA51B8CC5AAF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E4F94C5-9A64-439C-9E07-CA51B8CC5AAF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E4F94C5-9A64-439C-9E07-CA51B8CC5AAF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{023D39A3-1FC7-4987-B726-1AFBD191F54D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{023D39A3-1FC7-4987-B726-1AFBD191F54D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{023D39A3-1FC7-4987-B726-1AFBD191F54D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{023D39A3-1FC7-4987-B726-1AFBD191F54D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

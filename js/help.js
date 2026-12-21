@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.13', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.14', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -50,7 +50,7 @@ DPS.help = [
   <li><b>Sidebar</b> (the \u2630 button on phones): the six sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and a classification table. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
-  <li><b>Labs</b>: three projects in sprints (junior, intermediate, advanced) with real .NET solutions and tests in the repository.</li>
+  <li><b>Labs</b>: four projects in sprints (junior, intermediate, advanced, and an AI support assistant) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
   <li><b>Pattern pages</b>: a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. At the bottom, buttons lead to the previous and next pattern of the section.</li>
   <li><b>Home</b>: your progress per section and a \u201CContinue\u201D button that takes you back to the last pattern you opened.</li>

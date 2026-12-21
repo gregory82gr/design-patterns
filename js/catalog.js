@@ -281,7 +281,7 @@ DPS.sections = [
     id: 'labs',
     title: 'Labs',
     subtitle: 'Real projects that combine every section',
-    blurb: 'Three projects of growing difficulty, each in sprints: a ticket, smelly code you inherit, a design to reach, real .NET solutions with failing tests, and a senior\u2019s review. You write the code.',
+    blurb: 'Four projects of growing difficulty, each in sprints: a ticket, smelly code you inherit, a design to reach, real .NET solutions with failing tests, and a senior\u2019s review. You write the code.',
     color: 'lime',
     groups: [
       {
@@ -319,9 +319,14 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Project 4 \u00B7 Support assistant with AI (advanced)',
+        name: 'Project 4 \u00B7 Lumen support assistant with AI (advanced)',
         patterns: [
-          ['lab-assistant', 'Support assistant: the project', 'Grow a single prompt into RAG, then an agent, then a system you can measure and trust.']
+          ['lab-assistant', 'Lumen: the project', 'Grow a single prompt into RAG, then an agent, then a system you can measure and trust.'],
+          ['assistant-1', 'Sprint 1: A prompt you can test', 'The model behind IChatClient, rules apart from customer text, a fake model.'],
+          ['assistant-2', 'Sprint 2: Fields, not prose', 'Structured output, checked in code, with a retry and a safe fallback.'],
+          ['assistant-3', 'Sprint 3: Answer from our policies', 'RAG with embeddings, numbered sources and a citation check.'],
+          ['assistant-4', 'Sprint 4: An agent that can\u2019t be talked into harm', 'Tools, a step budget and approval, against an injected document.'],
+          ['assistant-5', 'Sprint 5: Measure, limit, watch', 'Evaluations in CI, a token budget, traces and an output guard.']
         ]
       }
     ]

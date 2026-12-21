@@ -7,7 +7,7 @@ An installable, offline-ready web app that teaches design patterns with **intera
 - **Gang of Four**: all 23 classic patterns, plus an advanced "Patterns in combination" group: ten pages (MVC, undo, factories, pipelines, interpreters, event bus and more) where several patterns cooperate, with role-colored diagrams and compiled C#.
 - **Architectural**: MVC, MVP, MVVM, Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository.
 - **Microservices**: Saga (orchestration and choreography), API Gateway / BFF, Transactional Outbox, Inbox, Dead Letter Queue, Retry, Circuit Breaker, Timeout & Fallback, Bulkhead.
-- **Labs**: three projects in sprints (junior to advanced) with real .NET solutions and failing tests under [`labs/`](labs). Brew & Byte café (junior), Quill editor (intermediate) and Northwind e-shop to microservices (advanced).
+- **Labs**: four projects in sprints (junior to advanced) with real .NET solutions and failing tests under [`labs/`](labs). Brew & Byte café (junior), Quill editor (intermediate), Northwind e-shop to microservices (advanced) and Lumen, a support assistant with AI (advanced).
 - **Help** (`#/help`, with a context-sensitive **?** button in the top bar), a separate **About** page with the creator (`#/about`), and a cross-linked **Glossary** of about 120 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
 
 Each GoF, architectural and microservices pattern has four tabs:
