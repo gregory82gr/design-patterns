@@ -46,7 +46,7 @@
         'The QDK’s <b>resource estimator</b> answers the opposite question for real hardware: how many physical qubits and how much time a program would need (Level 4).'
       ],
       codes: [
-        { title: 'Q#: three qubits, eight equal amplitudes', code: `import Std.Diagnostics.*;
+        { title: 'Q#: three qubits, eight equal amplitudes', fig: DPS.q.miniCircuit(['q0 |0⟩', 'q1 |0⟩', 'q2 |0⟩'], [[{ q: 0, g: 'H' }, { q: 1, g: 'H' }, { q: 2, g: 'H' }]], 'H on each of three qubits'), code: `import Std.Diagnostics.*;
 
 operation Main() : Unit {
     use qs = Qubit[3];       // three qubits, all |0⟩

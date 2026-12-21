@@ -281,7 +281,7 @@ DPS.sections = [
     id: 'quantum',
     title: 'Quantum Patterns',
     subtitle: 'From one qubit to the patterns of quantum algorithms',
-    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Levels 1 to 4 teach the recognized pattern catalog of quantum software. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
+    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Levels 2 to 4 (coming) continue the pattern catalog. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
     color: 'cyan',
     groups: [
       {
@@ -316,16 +316,31 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Level 1 \u00B7 Algorithm patterns',
+        name: 'Level 1 \u00B7 Ring 1: Preparing states',
         patterns: [
           ['q-initialization', 'Initialization (state preparation)', 'Bring the register into the state an algorithm starts from.'],
           ['q-uniform', 'Uniform superposition', 'Put every possible input into play with equal amplitude.'],
-          ['q-entangle', 'Creating entanglement', 'Link qubits on purpose: Bell and GHZ states as building blocks.'],
+          ['q-entangle', 'Creating entanglement', 'Link qubits on purpose: Bell and GHZ states as building blocks.']
+        ]
+      },
+      {
+        name: 'Level 1 \u00B7 Ring 2: Asking the question',
+        patterns: [
           ['q-oracle', 'Oracle (black box)', 'Hide the problem inside a reversible operation the algorithm can query.'],
           ['q-function-table', 'Function table', 'Compute f(x) for every x in superposition at once.'],
-          ['q-uncompute', 'Uncompute', 'Clean up helper qubits so they don\u2019t spoil interference.'],
+          ['q-uncompute', 'Uncompute', 'Clean up helper qubits so they don\u2019t spoil interference.']
+        ]
+      },
+      {
+        name: 'Level 1 \u00B7 Ring 3: Steering amplitudes',
+        patterns: [
           ['q-phase-shift', 'Phase shift', 'Mark good answers with a phase instead of a value.'],
-          ['q-amplification', 'Amplitude amplification (Grover)', 'Grow the amplitude of the marked answers step by step.'],
+          ['q-amplification', 'Amplitude amplification (Grover)', 'Grow the amplitude of the marked answers step by step.']
+        ]
+      },
+      {
+        name: 'Level 1 \u00B7 Ring 4: Reading the answer',
+        patterns: [
           ['q-qft', 'Quantum Fourier transform', 'Turn hidden periods into readable answers: the heart of Shor.'],
           ['q-verify', 'Speedup via verifying', 'Guess quantumly, check classically.'],
           ['q-l1-checkpoint', 'Level 1 checkpoint', 'Deutsch\u2013Jozsa and Grover assembled from the patterns.']

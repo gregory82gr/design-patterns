@@ -601,7 +601,7 @@ DPS.theory.quantum = [
     title: 'The road map: five levels and a lab',
     html: `<ol class="elements">
 <li><strong>Level 0 \u00B7 How a qubit thinks</strong> (ready), in four circles: one qubit; many qubits; circuits and interference; limits and reality. No math beyond squaring a number.</li>
-<li><strong>Level 1 \u00B7 Algorithm patterns</strong> (coming): Leymann\u2019s ten patterns plus the quantum Fourier transform, assembled into Deutsch\u2013Jozsa and Grover\u2019s search.</li>
+<li><strong>Level 1 \u00B7 Algorithm patterns</strong> (ready), in four rings: preparing states (Initialization, Uniform superposition, Creating entanglement); asking the question (Oracle, Function table, Uncompute); steering amplitudes (Phase shift, Amplitude amplification); reading the answer (Quantum Fourier transform, Speedup via verifying). Nine of Leymann\u2019s ten patterns plus the QFT, assembled into Deutsch, Deutsch\u2013Jozsa, Grover and Shor. Each lesson opens with a pattern card: intent, a circuit with the pattern highlighted, where it works in a quantum program, problem, solution, consequences and known uses.</li>
 <li><strong>Level 2 \u00B7 Data encoding</strong> (coming): basis, angle and amplitude encoding, and the data-loading problem.</li>
 <li><strong>Level 3 \u00B7 Hybrid patterns</strong> (coming): quantum-classic split, variational algorithms, VQE, QAOA, warm start, quantum kernels.</li>
 <li><strong>Level 4 \u00B7 Engineering and operations</strong> (coming): error mitigation, circuit cutting, hardware selection, orchestrated execution, quantum and hybrid modules, resource estimation.</li>

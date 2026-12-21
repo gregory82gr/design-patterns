@@ -60,6 +60,14 @@
     for (let i = 0; i < st.length; i++) if ((i & mc) && !(i & mt)) { out[i] = st[i | mt].slice(); out[i | mt] = st[i].slice(); }
     return out;
   }
+  /* X on t wherever every control in cs is 1 (CNOT, Toffoli, ...). */
+  function mcx(st, n, cs, t) {
+    const mc = cs.reduce((m, c) => m | bit(n, c), 0), mt = bit(n, t), out = st.map(a => a.slice());
+    for (let i = 0; i < st.length; i++) if ((i & mc) === mc && !(i & mt)) { out[i] = st[i | mt].slice(); out[i | mt] = st[i].slice(); }
+    return out;
+  }
+  /* Multiply the amplitude of every basis state where pred(i) is true by a phase factor. */
+  const phaseWhere = (st, pred, f) => st.map((a, i) => (pred(i) ? C.mul(a, f || [-1, 0]) : a.slice()));
   const probs = st => st.map(C.abs2);
   const label = (n, i) => '|' + i.toString(2).padStart(n, '0') + '\u27E9';
   const sample = ps => { let r = Math.random(), i = 0; for (; i < ps.length - 1; i++) { r -= ps[i]; if (r < 0) break; } return i; };
@@ -72,27 +80,46 @@
     if (!re) return fmt(im) + 'i';
     return fmt(re) + ' ' + (im < 0 ? '\u2212' : '+') + ' ' + Math.abs(im).toFixed(2) + 'i';
   }
-  DPS.q = { C, GATES, zero, apply1, cnot, probs, label, sample, ampText };
+  DPS.q = { C, GATES, zero, apply1, cnot, mcx, phaseWhere, probs, label, sample, ampText, bit };
 
   /* A small static circuit drawing. steps: list of columns; each column is a list of
-     { q, g } (a gate box on wire q) or { c, t } (a CNOT from wire c to wire t). */
-  DPS.q.miniCircuit = function (wires, steps, aria) {
-    const X0 = 64, DX = 52, Y0 = 22, DY = 40, w = X0 + steps.length * DX + 16, hgt = Y0 + (wires.length - 1) * DY + 22;
-    let g = wires.map((l, i) => `<line class="mc-wire" x1="52" y1="${Y0 + i * DY}" x2="${w - 8}" y2="${Y0 + i * DY}"/><text class="mc-lab" x="4" y="${Y0 + i * DY + 5}">${l}</text>`).join('');
+     { q, g, cls } (a gate box on wire q), { c, t, g } (control wire(s) c, a number or a list,
+     on target t: \u2295 or, with g, a box) or { box, from, to, cls } (one box over several wires).
+     o.regions: [{ from, to, label, cls }] draws a labelled frame around columns from..to,
+     to show which part of the circuit is which pattern. */
+  DPS.q.miniCircuit = function (wires, steps, aria, o = {}) {
+    const reg = o.regions || [], top = reg.length ? 26 : 0;
+    const bwOf = l => (l.length > 4 ? 8 * l.length + 8 : l.length > 3 ? 46 : l.length > 1 ? 40 : 30);
+    const widest = Math.max(30, ...steps.flat().map(e => (e.box != null ? 42 : e.g ? bwOf(e.g) : 30)));
+    const DX = Math.max(52, widest + 12, ...reg.map(r => Math.ceil((r.label.length * 6.8 + 10) / (r.to - r.from + 1))));
+    const X0 = o.labelW || 64, Y0 = 22 + top, DY = 40, w = X0 + steps.length * DX + 16, hgt = Y0 + (wires.length - 1) * DY + 24;
+    const esc = DPS.fig.esc;
+    let g = '';
+    reg.forEach(r => {
+      const x1 = X0 + r.from * DX + 3, x2 = X0 + (r.to + 1) * DX - 3;
+      g += `<rect class="mc-reg ${r.cls || 'c-amber'}" x="${x1}" y="${top - 4}" width="${x2 - x1}" height="${hgt - top}" rx="8"/><text class="mc-reglab ${r.cls || 'c-amber'}" x="${(x1 + x2) / 2}" y="${top - 9}">${esc(r.label)}</text>`;
+    });
+    g += wires.map((l, i) => `<line class="mc-wire" x1="${X0 - 12}" y1="${Y0 + i * DY}" x2="${w - 8}" y2="${Y0 + i * DY}"/><text class="mc-lab" x="4" y="${Y0 + i * DY + 5}">${esc(l)}</text>`).join('');
+    const boxAt = (x, y, label, cls, bw) => `<rect class="mc-box${label === 'M' ? ' m' : ''}${cls ? ' ' + cls : ''}" x="${x - bw / 2}" y="${y - 13}" width="${bw}" height="26" rx="6"/><text class="mc-g" x="${x}" y="${y + 5}">${esc(label)}</text>`;
     steps.forEach((col, k) => {
       const x = X0 + k * DX + DX / 2;
       col.forEach(e => {
-        if (e.c != null) {
-          const yc = Y0 + e.c * DY, yt = Y0 + e.t * DY;
-          g += `<line class="mc-link" x1="${x}" y1="${yc}" x2="${x}" y2="${yt + (yt > yc ? 10 : -10)}"/><circle class="mc-dot" cx="${x}" cy="${yc}" r="5"/><circle class="mc-tgt" cx="${x}" cy="${yt}" r="10"/><line class="mc-link" x1="${x - 10}" y1="${yt}" x2="${x + 10}" y2="${yt}"/><line class="mc-link" x1="${x}" y1="${yt - 10}" x2="${x}" y2="${yt + 10}"/>`;
+        if (e.box != null) {
+          const y1 = Y0 + e.from * DY - 15, y2 = Y0 + e.to * DY + 15;
+          g += `<rect class="mc-box big ${e.cls || ''}" x="${x - 21}" y="${y1}" width="42" height="${y2 - y1}" rx="7"/><text class="mc-g" x="${x}" y="${(y1 + y2) / 2 + 5}">${esc(e.box)}</text>`;
+        } else if (e.c != null) {
+          const cs = [].concat(e.c), yt = Y0 + e.t * DY, ys = cs.map(c => Y0 + c * DY);
+          const lo = Math.min(yt, ...ys), hi = Math.max(yt, ...ys);
+          g += `<line class="mc-link" x1="${x}" y1="${lo}" x2="${x}" y2="${hi}"/>` + ys.map(y => `<circle class="mc-dot" cx="${x}" cy="${y}" r="5"/>`).join('');
+          g += e.g ? boxAt(x, yt, e.g, e.cls, bwOf(e.g)) : `<circle class="mc-tgt" cx="${x}" cy="${yt}" r="10"/><line class="mc-link" x1="${x - 10}" y1="${yt}" x2="${x + 10}" y2="${yt}"/><line class="mc-link" x1="${x}" y1="${yt - 10}" x2="${x}" y2="${yt + 10}"/>`;
         } else {
-          const y = Y0 + e.q * DY, bw = e.g.length > 2 ? 44 : 30;
-          g += `<rect class="mc-box${e.g === 'M' ? ' m' : ''}${e.cls ? ' ' + e.cls : ''}" x="${x - bw / 2}" y="${y - 13}" width="${bw}" height="26" rx="6"/><text class="mc-g" x="${x}" y="${y + 5}">${e.g}</text>`;
+          g += boxAt(x, Y0 + e.q * DY, e.g, e.cls, bwOf(e.g));
         }
       });
     });
-    return `<svg class="mc-svg" viewBox="0 0 ${w} ${hgt}" style="max-width:${w}px" role="img" aria-label="${aria || 'A quantum circuit'}">${g}</svg>`;
+    return `<svg class="mc-svg" viewBox="0 0 ${w} ${hgt}" style="max-width:${w}px" role="img" aria-label="${esc(aria || 'A quantum circuit')}">${g}</svg>`;
   };
+
 
   /* Probability bars with the amplitude written next to each one. Negative or complex
      amplitudes get their own color, because that "sign" is what interference uses. */

@@ -99,6 +99,7 @@ window.DPS = window.DPS || {};
         h('h3', null, 'In this lesson'),
         h('ol', { class: 'lesson-toc' }, ...L.concepts.map((c, i) => h('li', null, h('a', { href: '#', onclick: jump(`${p.id}-c${i + 1}`) }, c.title)))),
         L.before && L.before.length ? h('p', { class: 'muted small' }, 'Read first: ', ...L.before.flatMap((id, i) => [i ? ', ' : '', link(id)])) : null),
+      L.pattern && DPS.ai.patternCard ? DPS.ai.patternCard(p, ctx) : null,
       h('aside', { class: 'lesson-legend', 'aria-label': 'How each idea is taught' },
         h('span', { class: 'stage-tag t-picture' }, '1 Picture it'), h('span', null, 'an everyday comparison'),
         h('span', { class: 'stage-tag t-see' }, '2 See it'), h('span', null, 'something to look at or play with'),
@@ -113,6 +114,7 @@ window.DPS = window.DPS || {};
         h('ul', null, ...L.dev.map(x => h('li', { html: x }))),
         L.code ? h('pre', { class: 'code', html: L.code.split('\n').map(DPS.highlightLine).join('\n') }) : null,
         ...(L.codes || []).flatMap(c => [h('h3', { class: 'code-title' }, c.title), c.note ? h('p', { class: 'muted small', html: c.note }) : null,
+          c.fig ? h('div', { class: 'code-fig', html: c.fig }) : null,
           h('pre', { class: 'code', html: c.code.split('\n').map(DPS.highlightLine).join('\n') })]),
         L.codeNote ? h('p', { class: 'muted small', html: L.codeNote }) : null) : null,
       L.myths && L.myths.length ? h('section', { class: 'panel prose avoid' }, h('h2', null, 'Common misunderstandings'),
@@ -150,6 +152,7 @@ window.DPS = window.DPS || {};
 
   function visual(s) {
     if (!s) return null;
+    if (s.widget && s.html) return h('div', null, h('div', { class: 'ai-html', html: s.html }), W[s.widget](s.opts || {}));
     if (s.widget) return W[s.widget](s.opts || {});
     if (s.figure) return DPS.figureEl(s.figure);
     if (s.html || s.bars) return h('div', { class: 'ai-html' }, s.html ? h('div', { html: s.html }) : null,

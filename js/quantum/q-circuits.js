@@ -52,7 +52,7 @@
         'A C# state-vector simulator needs one central method: apply a 2 × 2 gate to qubit k of n, shown below. CNOT and measurement are added the same way.'
       ],
       codes: [
-        { title: 'Q#: a three-qubit circuit (GHZ state)', code: `operation Main() : Result[] {
+        { title: 'Q#: a three-qubit circuit (GHZ state)', fig: DPS.q.miniCircuit(['q0 |0⟩', 'q1 |0⟩', 'q2 |0⟩'], [[{ q: 0, g: 'H' }], [{ c: 0, t: 1 }], [{ c: 1, t: 2 }], [0, 1, 2].map(q => ({ q, g: 'M' }))], 'The GHZ circuit'), code: `operation Main() : Result[] {
     use qs = Qubit[3];
     H(qs[0]);
     CNOT(qs[0], qs[1]);

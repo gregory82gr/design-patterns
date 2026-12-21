@@ -53,7 +53,7 @@
         'Different gate sequences can do the same thing (H Z H = X). Compilers use such identities to make circuits shorter, which matters because every gate adds noise (Circle 3).'
       ],
       codes: [
-        { title: 'Q#: H, Z, H behaves like X', code: `operation Main() : Result {
+        { title: 'Q#: H, Z, H behaves like X', fig: DPS.q.miniCircuit(['q |0⟩'], [[{ q: 0, g: 'H' }], [{ q: 0, g: 'Z' }], [{ q: 0, g: 'H' }], [{ q: 0, g: 'M' }]], 'H, Z, H, then measure', { regions: [{ from: 0, to: 2, label: 'acts like X', cls: 'c-violet' }] }), code: `operation Main() : Result {
     use q = Qubit();
     H(q);
     Z(q);

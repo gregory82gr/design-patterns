@@ -33,7 +33,7 @@
         'The C# snippets in these lessons are the start of Lab 5, a small state-vector simulator that you will grow sprint by sprint with tests.'
       ],
       codes: [
-        { title: 'Q#: the GHZ program, with 1,000 shots counted', code: `operation Main() : Int {
+        { title: 'Q#: the GHZ program, with 1,000 shots counted', fig: DPS.q.miniCircuit(['q0 |0⟩', 'q1 |0⟩', 'q2 |0⟩'], [[{ q: 0, g: 'H' }], [{ c: 0, t: 1 }], [{ c: 1, t: 2 }], [0, 1, 2].map(q => ({ q, g: 'M' }))], 'The GHZ circuit, repeated 1,000 times', { regions: [{ from: 0, to: 0, label: 'superpose', cls: 'c-amber' }, { from: 1, to: 2, label: 'entangle', cls: 'c-green' }, { from: 3, to: 3, label: 'measure', cls: 'c-violet' }] }), code: `operation Main() : Int {
     mutable agree = 0;
     for _ in 1..1000 {
         use qs = Qubit[3];

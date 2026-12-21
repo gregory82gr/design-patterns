@@ -68,7 +68,7 @@ Complex[] qubit = [Math.Cos(angle), Math.Sin(angle)];
 double p0 = Math.Pow(qubit[0].Magnitude, 2);   // 0.75
 double p1 = Math.Pow(qubit[1].Magnitude, 2);   // 0.25
 Console.WriteLine($"P(0) = {p0:P0}, P(1) = {p1:P0}");` },
-        { title: 'Q#: ask for a qubit, change it, read it', note: 'Every new qubit starts as |0⟩. <code>H</code> turns it to the even split (the gates lesson explains it). <code>MResetZ</code> measures and resets it.', code: `import Std.Diagnostics.*;
+        { title: 'Q#: ask for a qubit, change it, read it', fig: DPS.q.miniCircuit(['q |0⟩'], [[{ q: 0, g: 'H' }], [{ q: 0, g: 'M' }]], 'H, then measure'), note: 'Every new qubit starts as |0⟩. <code>H</code> turns it to the even split (the gates lesson explains it). <code>MResetZ</code> measures and resets it.', code: `import Std.Diagnostics.*;
 
 operation Main() : Result {
     use q = Qubit();     // a new qubit always starts as |0⟩
