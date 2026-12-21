@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.22', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.23', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -28,6 +28,10 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.23 (December 2026): the Install button is always there</h3>
+<ul>
+  <li><b>Install app</b> now shows in the top bar and on Home in every browser, not only in those that offer an install prompt. Where there is no prompt, as on iPhone and iPad, it shows the steps for your device. See <a href="#/help/install">Install and use offline</a>.</li>
+</ul>
 <h3>Version 3.22 (December 2026): search and index</h3>
 <ul>
   <li><b>Search</b> everything from any page: the magnifying glass in the top bar, <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd>. It finds patterns, lessons, the ideas inside them, lab sprints, glossary terms and help, and works offline.</li>
@@ -253,7 +257,8 @@ DPS.help = [
   { id: 'install', icon: '\u21E9', title: 'Install and use offline', html: `
 <p>The app is a Progressive Web App: once installed, it opens in its own window and works without a connection.</p>
 <ul>
-  <li><b>Chrome or Edge on a computer or Android</b>: use the <b>Install app</b> button in the top bar, or the install icon in the address bar / the browser menu.</li>
+  <li>Press <b>Install app</b> in the top bar (<b>Install</b> on a phone) or <b>Install for offline use</b> on Home. It opens your browser\u2019s install prompt or shows the steps for your device. The buttons disappear inside the installed app.</li>
+  <li><b>Chrome or Edge on a computer or Android</b>: confirm the prompt, or use the install icon in the address bar / the browser menu.</li>
   <li><b>Safari on iPhone or iPad</b>: tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
   <li><b>Safari on Mac</b>: <b>File \u2192 Add to Dock</b>.</li>
   <li>Everything is cached on first visit, so it also works offline in the browser. An <b>Offline</b> badge appears in the top bar when you have no connection.</li>

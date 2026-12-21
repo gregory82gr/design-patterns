@@ -147,7 +147,17 @@ h1, h2, h3 { line-height: 1.2; }
   .toast { bottom: calc(var(--bnav) + 12px + env(safe-area-inset-bottom)); }
 }
 @media print { .bottom-nav { display: none !important; } }
-@media (max-width: 480px) { #installBtn { padding: 6px 10px; font-size: .8rem; } .brand span { display: none; } }
+#installBtn { white-space: nowrap; }
+.is-app [data-install] { display: none; }
+@media (max-width: 900px) { .install-long { display: none; } }
+@media (max-width: 480px) { #installBtn { padding: 6px 9px; gap: 4px; font-size: .8rem; } .brand span { display: none; } .offline-pill:not([hidden]) + #installBtn { display: none; } }
+@media (max-width: 370px) { #installBtn svg { display: none; } }
+.install-dlg { width: min(460px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; margin: auto; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); color: var(--text); box-shadow: 0 20px 60px rgba(10, 12, 30, .35); }
+.install-dlg::backdrop { background: rgba(10, 12, 30, .5); }
+.install-dlg h2 { margin: 0 0 10px; }
+.install-dlg h3 { margin: 0; }
+.install-dlg ol, .install-dlg ul { padding-left: 20px; margin: 10px 0 16px; }
+.install-dlg li { margin: 6px 0; }
 
 /* ---------- cards & home ---------- */
 .hero { padding: 30px 0 18px; max-width: 900px; }
