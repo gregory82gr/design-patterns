@@ -1329,3 +1329,29 @@ table.help-table td:first-child { min-width: 9em; }
 .q-costtab td.bad { color: #e11d48; font-weight: 800; } .q-costtab td.good { color: #16a34a; font-weight: 800; }
 .q-case { padding: 8px 0; border-bottom: 1px solid var(--line); } .q-case:last-of-type { border-bottom: 0; }
 .q-enc4 .mc-svg { max-height: 150px; }
+
+/* ---------- Quantum Level 3: hybrid patterns ---------- */
+.q-splitrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 8px; border-radius: 8px; margin: 4px 0; background: var(--bg-soft); }
+.q-splitrow.ok { background: rgba(22, 163, 74, .12); } .q-splitrow.bad { background: rgba(225, 29, 72, .1); }
+.q-splitstep { flex: 1 1 220px; } .q-splitmark { font-weight: 800; font-size: .85rem; }
+.q-land { max-width: 560px; }
+.q-curve { fill: none; stroke: #0891b2; stroke-width: 2.5; }
+.q-trail { fill: #7c3aed; opacity: .45; }
+.q-cur { fill: #7c3aed; stroke: #fff; stroke-width: 2; }
+.q-qaoa { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; align-items: center; }
+@media (max-width: 600px) { .q-qaoa { grid-template-columns: 1fr; } .q-graphwrap { max-width: 220px; margin: 0 auto; } }
+.q-graph text { font-size: 12px; font-weight: 700; fill: var(--text); }
+.q-gedge { stroke: var(--muted); stroke-width: 2; opacity: .6; } .q-gedge.cut { stroke: #16a34a; stroke-width: 4; opacity: 1; }
+.q-gnode { fill: var(--bg-card); stroke: var(--muted); stroke-width: 2; } .q-gnode.s0 { fill: #e0f2fe; stroke: #0284c7; } .q-gnode.s1 { fill: #fef3c7; stroke: #d97706; }
+[data-theme="dark"] .q-gnode.s0 { fill: #0b2d42; } [data-theme="dark"] .q-gnode.s1 { fill: #3d2e0a; }
+.q-heat rect { cursor: pointer; } .q-heat .q-heatsel { fill: none; stroke: #111; stroke-width: 2; pointer-events: none; }
+[data-theme="dark"] .q-heat .q-heatsel { stroke: #fff; }
+.q-terms td { white-space: nowrap; }
+.q-dec.a { fill: rgba(8, 145, 178, .22); } .q-dec.b { fill: rgba(245, 158, 11, .25); }
+.q-pt.a { fill: #0891b2; stroke: #fff; stroke-width: 1.5; } .q-pt.b { fill: #d97706; stroke: #fff; stroke-width: 1.5; }
+.q-sw.a { background: #0891b2; border-radius: 50%; } .q-sw.b { background: #d97706; }
+.q-kgrid { display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: 12px; align-items: center; }
+@media (max-width: 600px) { .q-kgrid { grid-template-columns: 1fr; } }
+.q-tree { max-width: 480px; margin: 0 auto; } .q-tree a { cursor: pointer; } .q-tree a:hover rect { stroke-width: 3; }
+.q-tlinks line { stroke: var(--muted); stroke-width: 2; } .q-tdash path { fill: none; stroke: #d97706; stroke-width: 2; stroke-dasharray: 5 4; }
+.q-tree .mc-box.c0 { fill: #cffafe; stroke: #0891b2; } [data-theme="dark"] .q-tree .mc-box.c0 { fill: #0b2d36; }
