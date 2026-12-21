@@ -578,3 +578,83 @@ DPS.theory.ai = [
     ]
   }
 ];
+
+DPS.theory.quantum = [
+  {
+    title: 'Start here',
+    html: `<p>Quantum computers are a new kind of machine, and quantum software has its own patterns, just like object-oriented code and distributed systems. This section is for engineers and students who have <strong>never studied quantum physics</strong>. If you can write a C# method and remember what a percentage is, you can follow it.</p>
+<p>It is built in five levels. <strong>Level 0</strong> gives you the intuition: what a qubit is, what measuring does, how gates turn qubits, why entanglement and interference matter, and what noise does to all of it. <strong>Levels 1 to 4</strong> teach the patterns: the named, reusable solutions that quantum software engineers use to build algorithms, load data, combine quantum and classical computers, and run programs on real hardware.</p>`
+  },
+  {
+    title: 'Level 0 in circles: start from the center',
+    html: `<p>Level 0 is built like an onion. At the center is <strong>one qubit</strong>: an arrow you can drag, measure and turn. Every circle around it uses only the ideas inside it, so nothing appears out of nowhere. The second circle adds more qubits and entanglement, the third shows circuits and the one trick behind every algorithm, interference, and the outer circle faces reality: noise, error correction and what quantum computers are really good for.</p>
+<p>The only background you need is two ideas from the core of the AI section, vectors as arrows and chances as percentages, and both are explained again where they are used. Each lesson shows a small \u201Cyou are here\u201D marker with its circle.</p>`,
+    figure: () => DPS.q.figs.circles
+  },
+  {
+    title: 'Are there really patterns for quantum software?',
+    html: `<p>Yes. In 2019 Frank Leymann (University of Stuttgart) published <em>Towards a Pattern Language for Quantum Algorithms</em>, ten patterns written in the classic format (problem, context, solution, known uses) for developers new to the field: Initialization, Uniform Superposition, Creating Entanglement, Function Table, Oracle, Uncompute, Phase Shift, Amplitude Amplification, Speedup via Verifying and Quantum-Classic Split.</p>
+<p>The catalog grew into the <strong>Quantum Computing Patterns Atlas</strong> (part of the PlanQK platform), today about sixty patterns in groups: data encoding, hybrid quantum-classical algorithms (VQE, QAOA, Warm Start, Quantum Kernel Estimator), error handling (readout and gate error mitigation), execution (Orchestrated Execution, Circuit Cutting) and software engineering (Quantum Module, Hybrid Module). A 2026 study searched open-source quantum projects for these patterns and refined the catalog to 61.</p>
+<p>An honest note: the catalog is younger and less settled than the Gang of Four, and it comes mostly from one research community. Several entries are closer to algorithmic building blocks than to design patterns in the GoF sense. Where that matters, the lessons say so.</p>`
+  },
+  {
+    title: 'The road map: five levels and a lab',
+    html: `<ol class="elements">
+<li><strong>Level 0 \u00B7 How a qubit thinks</strong> (ready), in four circles: one qubit; many qubits; circuits and interference; limits and reality. No math beyond squaring a number.</li>
+<li><strong>Level 1 \u00B7 Algorithm patterns</strong> (coming): Leymann\u2019s ten patterns plus the quantum Fourier transform, assembled into Deutsch\u2013Jozsa and Grover\u2019s search.</li>
+<li><strong>Level 2 \u00B7 Data encoding</strong> (coming): basis, angle and amplitude encoding, and the data-loading problem.</li>
+<li><strong>Level 3 \u00B7 Hybrid patterns</strong> (coming): quantum-classic split, variational algorithms, VQE, QAOA, warm start, quantum kernels.</li>
+<li><strong>Level 4 \u00B7 Engineering and operations</strong> (coming): error mitigation, circuit cutting, hardware selection, orchestrated execution, quantum and hybrid modules, resource estimation.</li>
+</ol>
+<p>A fifth Labs project, the <strong>Qubit lab</strong>, will have you build a small quantum simulator in C# with tests, sprint by sprint.</p>`,
+    figure: () => DPS.q.figs.levels
+  },
+  {
+    title: 'Which language? Q# and C#',
+    html: `<p>The quantum code in this section is written in <strong>Q#</strong>, Microsoft\u2019s quantum programming language, part of the open-source <em>Quantum Development Kit</em> (QDK). Its syntax will feel familiar to C# developers. It runs in VS Code or from Python (the <code>qdk</code> package), on a local simulator with no account, or on real hardware through Azure Quantum. The QDK also reads OpenQASM and works with Qiskit and Cirq, so the patterns carry over to other platforms.</p>
+<p>The current QDK no longer runs Q# from C# host programs, so the <strong>C#</strong> in these lessons does something else: it shows, in a few lines of <code>System.Numerics.Complex</code>, what a simulator does with the numbers. Those snippets grow into Lab 5. Every Q# snippet was run on the QDK simulator, and every C# snippet was compiled and run on .NET 8.</p>`
+  },
+  {
+    title: 'How every lesson teaches',
+    html: `<p>Lessons follow the same three steps as in AI Patterns:</p>
+<ol class="elements">
+<li><strong>Picture it.</strong> An everyday comparison: a clock hand, a scratch card, noise-cancelling headphones.</li>
+<li><strong>See it.</strong> Something you can drag, tap or step through: a qubit circle, a 3D Bloch sphere, a circuit builder, a two-path interferometer. Each one has a short guide: what you see, how to play, what to understand.</li>
+<li><strong>Name it.</strong> Only now the real term. Every new term is also in the <a href="#/glossary">glossary</a>.</li>
+</ol>
+<p>Formulas appear only in the optional <strong>Under the hood</strong> boxes. Each lesson ends with <strong>What to keep</strong> and a quiz; 80% marks it complete.</p>`
+  },
+  {
+    title: 'A short history',
+    timeline: [
+      ['1981', 'Richard Feynman argues that nature is quantum, so simulating it needs a quantum computer.'],
+      ['1985', 'David Deutsch describes a universal quantum computer.'],
+      ['1992', 'The Deutsch\u2013Jozsa algorithm: the first problem a quantum computer provably solves with fewer queries.'],
+      ['1994', 'Peter Shor\u2019s factoring algorithm shows that quantum computers could break RSA. The field takes off.'],
+      ['1995', 'Shor and Steane show that quantum errors can be corrected.'],
+      ['1996', 'Lov Grover\u2019s search algorithm: a square-root speedup for unstructured search.'],
+      ['1998', 'The first algorithms run on two- and three-qubit machines (nuclear magnetic resonance).'],
+      ['2014', 'Variational algorithms (VQE, QAOA) are designed for small, noisy machines.'],
+      ['2016', 'IBM puts a five-qubit machine on the cloud for anyone to use.'],
+      ['2017', 'Microsoft releases Q# and the Quantum Development Kit.'],
+      ['2018', 'John Preskill names the NISQ era: noisy, intermediate-scale quantum computers.'],
+      ['2019', 'Leymann\u2019s pattern language for quantum algorithms. Google reports a task its 53-qubit chip finishes faster than classical simulation; the claim is debated.'],
+      ['2024', 'Google\u2019s Willow chip shows error correction getting better as the code grows. NIST publishes the first post-quantum cryptography standards. Microsoft\u2019s new QDK reaches version 1.0.'],
+      ['2025\u2013today', 'The first logical qubits, new resource estimates for Shor (under a million noisy qubits for RSA-2048) and a fast-growing catalog of quantum software patterns.']
+    ]
+  },
+  {
+    title: 'Further reading',
+    reading: [
+      ['A. Matuschak and M. Nielsen, <em>Quantum Country</em> (online essay, 2019).', 'A free, gentle introduction with built-in review.'],
+      ['3Blue1Brown, <em>But what is quantum computing? (Grover\u2019s algorithm)</em> (video, 2025).', 'Superb animations of state vectors and interference.'],
+      ['Microsoft, <em>Quantum Katas</em> (quantum.microsoft.com).', 'Free interactive Q# exercises in the browser.'],
+      ['F. Leymann, <em>Towards a Pattern Language for Quantum Algorithms</em> (2019).', 'The first ten patterns, the basis of Level 1.'],
+      ['M. Weigold et al., <em>Patterns for Hybrid Quantum Algorithms</em> (2021).', 'VQA, VQE, QAOA, quantum kernels and warm start: Level 3.'],
+      ['Quantum Computing Patterns Atlas (PlanQK).', 'The living online catalog of quantum software patterns.'],
+      ['F. Leymann and J. Barzen, <em>The bitter truth about gate-based quantum algorithms in the NISQ era</em> (2020).', 'A clear, honest look at what today\u2019s machines can do.'],
+      ['M. Nielsen and I. Chuang, <em>Quantum Computation and Quantum Information</em> (Cambridge, 2000, 10th anniversary edition 2010).', 'The standard textbook, once Level 0 feels comfortable.'],
+      ['Microsoft Learn, <em>Azure Quantum and the Quantum Development Kit</em>.', 'Installing the QDK and writing Q#.']
+    ]
+  }
+];

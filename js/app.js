@@ -176,6 +176,11 @@
   }
   /* A learning path: each step links to its first page not yet completed. */
   function pathStep(n, title, sub, secId, ids) {
+    if (!ids.length) return h('li', { class: 'path-step soon' },
+      h('div', { class: 'path-link' },
+        h('span', { class: 'path-num', 'aria-hidden': 'true' }, String(n)),
+        h('span', { class: 'path-text' }, h('b', null, title), h('small', null, sub)),
+        h('span', { class: 'path-count soon-pill' }, 'Soon')));
     const done = ids.filter(isDone).length, next = ids.find(id => !isDone(id));
     const href = next ? `#/${DPS.patterns[next].section}/${next}` : `#/${secId}`;
     const pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
@@ -203,31 +208,40 @@
       ['Level 3 \u00B7 Agents', 'ReAct, memory, workflows, multi-agent, human in the loop', 'ai', groupIds('ai', lvl(3))],
       ['Level 4 \u00B7 In production', 'Evaluation, tracing, cost and security (LLMOps)', 'ai', groupIds('ai', lvl(4))],
       ['Lab 4 \u00B7 Lumen', 'Build a support assistant with AI, test-first', 'labs', groupIds('labs', proj(4))]];
+    const quantum = [
+      ['Level 0 \u00B7 How a qubit thinks', 'Qubits, measurement, gates, entanglement, interference', 'quantum', groupIds('quantum', lvl(0))],
+      ['Level 1 \u00B7 Algorithm patterns', 'Oracle, uncompute, amplitude amplification, QFT', 'quantum', groupIds('quantum', lvl(1))],
+      ['Level 2 \u00B7 Data encoding', 'Basis, angle and amplitude encoding', 'quantum', groupIds('quantum', lvl(2))],
+      ['Level 3 \u00B7 Hybrid patterns', 'Quantum-classic split, VQE, QAOA, warm start', 'quantum', groupIds('quantum', lvl(3))],
+      ['Level 4 \u00B7 Engineering', 'Error mitigation, circuit cutting, orchestration', 'quantum', groupIds('quantum', lvl(4))],
+      ['Lab 5 \u00B7 Qubit lab', 'Build a quantum simulator in C#, test-first', 'labs', groupIds('labs', proj(5))]];
     const card = (cls, title, lead, steps) => h('div', { class: 'panel path ' + cls },
       h('h2', null, title), h('p', { class: 'muted' }, lead),
       h('ol', { class: 'path-steps' }, ...steps.map((s, i) => pathStep(i + 1, ...s))));
     return h('section', { class: 'paths', 'aria-label': 'Learning paths' },
       card('c-indigo', 'Design patterns path', 'From the notation to distributed systems. Each step opens the next page you haven\u2019t completed.', design),
-      card('c-violet', 'AI path', 'Starts from zero and can be followed on its own. Every idea: picture it, see it, name it.', ai));
+      card('c-violet', 'AI path', 'Starts from zero and can be followed on its own. Every idea: picture it, see it, name it.', ai),
+      card('c-cyan', 'Quantum path', 'For engineers and students with no physics background. Level 0 is ready; the pattern levels follow.', quantum));
   }
 
   function viewHome() {
     const lastId = progress.last && DPS.patterns[progress.last] ? progress.last : null;
-    const aiCount = groupIds('ai').length;
+    const qCount = groupIds('quantum').length;
     main.append(
       h('section', { class: 'hero' },
-        h('p', { class: 'eyebrow' }, 'Interactive \u00B7 C# \u00B7 AI \u00B7 Works offline'),
+        h('p', { class: 'eyebrow' }, 'Interactive \u00B7 C# \u00B7 AI \u00B7 Quantum \u00B7 Works offline'),
         h('h1', null, 'Learn design patterns by ', h('span', { class: 'grad' }, 'watching them run')),
-        h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams. New to AI? The AI Patterns section starts from zero and goes all the way to agents in production.'),
+        h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams. New to AI? The AI Patterns section starts from zero and goes all the way to agents in production. Curious about quantum computers? Quantum Patterns starts with a single qubit you can turn with your finger.'),
         h('div', { class: 'hero-actions' },
           h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/uml' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with UML diagrams'),
           h('a', { class: 'btn btn-lg', href: '#/ai' }, 'AI from zero'),
+          h('a', { class: 'btn btn-lg', href: '#/quantum' }, 'Quantum from zero'),
           h('a', { class: 'btn btn-lg', href: '#/labs' }, 'Hands-on Labs'),
           h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?')),
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
-      h('a', { class: 'card news-card c-violet', href: '#/help/new' },
+      h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'AI Patterns is complete: '), `${aiCount} lessons in five levels, from how an LLM works to agents in production, plus Lab 4, an AI support assistant in .NET. `, h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Quantum Patterns: '), `a new section for engineers and students. Level 0 is ready: ${qCount} lessons in four circles, from one qubit to interference, noise and real-world limits, with a 3D Bloch sphere, a circuit builder and code in Q# and C#. `, h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -283,7 +297,7 @@
     }
   }
 
-  const listTitle = sec => (sec.id === 'solid' ? 'The principles' : sec.id === 'uml' ? 'The diagrams' : sec.id === 'ai' ? 'The lessons' : 'The patterns');
+  const listTitle = sec => (sec.id === 'solid' ? 'The principles' : sec.id === 'uml' ? 'The diagrams' : (sec.id === 'ai' || sec.id === 'quantum') ? 'The lessons' : 'The patterns');
 
   function theoryBlock(b, id, sec) {
     const body = h('div');
@@ -364,6 +378,7 @@
     if (r.view === 'pattern' && r.section === 'uml') return 'uml';
     if (r.section === 'labs') return 'labs';
     if (r.section === 'ai') return 'ai';
+    if (r.section === 'quantum') return 'quantum';
     if (r.view === 'pattern') return r.tab === 'lab' ? 'lab' : r.tab === 'without' ? 'without' : r.tab === 'quiz' ? 'quiz' : 'learn';
     if (r.view === 'section' || r.view === 'challenge') return 'organize';
     if (r.view === 'glossary') return 'glossary';

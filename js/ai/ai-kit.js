@@ -78,13 +78,21 @@ window.DPS = window.DPS || {};
     caption: 'Start in the center and move outward. Each circle uses only ideas from the circles inside it. Tap a circle to read what it holds.'
   };
 
+  /* Other sections that reuse the lesson page can draw their own "you are here" marker. */
+  DPS.ai.hereTracks = {};
+  DPS.ai.hereRings = function (R, c, title, sub) {
+    const rings = [44, 33, 22, 11].map((r, i) => { const k = 3 - i; return `<circle cx="48" cy="48" r="${r}" class="here-ring${k === c ? ' on ' + R[k].cls : ''}${k < c ? ' done' : ''}"/>`; }).join('');
+    return h('div', { class: 'here' },
+      h('span', { class: 'here-svg', html: `<svg viewBox="0 0 96 96" aria-hidden="true">${rings}</svg>` }),
+      h('div', null, h('div', { class: 'small-label muted' }, 'You are here'), h('b', null, title), h('div', { class: 'muted small' }, sub)));
+  };
   DPS.ai.renderLesson = function (root, p, ctx) {
     const L = p.lesson;
     const jump = id => e => { e.preventDefault(); const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     const link = id => { const c = DPS.findCatalogEntry(id); return c ? (ctx.available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : h('span', null, c.name)) : null; };
     root.append(h('div', { class: 'learn lesson' },
       h('section', { class: 'panel prose intro' },
-        p.circle != null ? hereMark(p.level, p.circle) : null,
+        p.circle != null ? (DPS.ai.hereTracks[p.section] ? DPS.ai.hereTracks[p.section](p) : hereMark(p.level, p.circle)) : null,
         h('div', { class: 'chips lesson-meta' }, h('span', { class: 'chip' }, `Level ${p.level}`), h('span', { class: 'chip' }, `About ${p.minutes} minutes`), h('span', { class: 'chip' }, `${L.concepts.length} ideas`)),
         h('h2', null, 'Why this matters'),
         h('div', { html: L.why }),
@@ -101,9 +109,11 @@ window.DPS = window.DPS || {};
         h('p', { class: 'muted small' }, 'A little math for the curious. You can skip these boxes: nothing later in the course needs them.'),
         ...L.hood.map(x => h('details', { class: 'hood' }, h('summary', null, x.title),
           h('div', { class: 'prose', html: x.html }), x.widget ? W[x.widget](x.opts || {}) : null, x.after ? h('div', { class: 'prose', html: x.after }) : null))) : null,
-      L.dev && L.dev.length ? h('section', { class: 'panel prose' }, h('h2', null, 'What it means for your code'),
+      (L.dev && L.dev.length) || L.codes ? h('section', { class: 'panel prose' }, h('h2', null, 'What it means for your code'),
         h('ul', null, ...L.dev.map(x => h('li', { html: x }))),
         L.code ? h('pre', { class: 'code', html: L.code.split('\n').map(DPS.highlightLine).join('\n') }) : null,
+        ...(L.codes || []).flatMap(c => [h('h3', { class: 'code-title' }, c.title), c.note ? h('p', { class: 'muted small', html: c.note }) : null,
+          h('pre', { class: 'code', html: c.code.split('\n').map(DPS.highlightLine).join('\n') })]),
         L.codeNote ? h('p', { class: 'muted small', html: L.codeNote }) : null) : null,
       L.myths && L.myths.length ? h('section', { class: 'panel prose avoid' }, h('h2', null, 'Common misunderstandings'),
         h('dl', { class: 'smells' }, ...L.myths.flatMap(([m, t]) => [h('dt', { html: m }), h('dd', { html: t })]))) : null,
