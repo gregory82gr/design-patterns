@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.19', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.20', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -27,6 +27,12 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.20 (December 2026): Quantum Level 4, engineering and operations</h3>
+<ul>
+  <li><a href="#/quantum"><b>Quantum Patterns, Level 4</b></a> is ready: 7 lessons in four rings on turning quantum algorithms into software that runs. Resource estimation, readout and gate error mitigation, quantum hardware selection, circuit cutting, the five execution patterns with orchestrated execution, and quantum and hybrid modules, ending with a checkpoint from a pattern to a running service.</li>
+  <li>New interactive tools: a resource estimator that turns logical qubits into a surface-code patch and physical qubits, readout mitigation on a Bell state, zero-noise extrapolation with gate folding, a hardware selector with routing costs, a wire cut you can check against the uncut circuit, a timeline of where a VQE’s time goes, and the layers of a quantum application.</li>
+  <li>Pattern cards for engineering patterns show where they work in the software stack. All Q# was run on the QDK simulator and resource estimator, and all C# compiled and run on .NET. New <a href="#/glossary">glossary</a> terms for Level 4.</li>
+</ul>
 <h3>Version 3.19 (December 2026): Quantum Level 3, hybrid patterns</h3>
 <ul>
   <li><a href="#/quantum"><b>Quantum Patterns, Level 3</b></a> is ready: 7 lessons in four rings on how today’s quantum computers are really used, as accelerators inside classical loops. Quantum-classic split, variational quantum algorithms, VQE, QAOA (and the alternating operator ansatz), warm start and the quantum kernel estimator, with a checkpoint that draws their family tree.</li>
@@ -117,7 +123,7 @@ DPS.help = [
     <tr><td><b>1</b> Algorithm patterns</td><td>Initialization, uniform superposition, creating entanglement, oracle, function table, uncompute, phase shift, amplitude amplification (Grover), the quantum Fourier transform and speedup via verifying (Shor).</td><td>Ready. Four <b>rings</b>: preparing states, asking the question, steering amplitudes, reading the answer.</td></tr>
     <tr><td><b>2</b> Data encoding</td><td>Basis, QuAM, angle (and dense angle), amplitude and QRAM encoding; the data-loading problem and how to check a speedup claim.</td><td>Ready. Four <b>rings</b>: bit strings, angles, amplitudes, getting data in.</td></tr>
     <tr><td><b>3</b> Hybrid patterns</td><td>Quantum-classic split, variational algorithms (VQA), VQE for hydrogen, QAOA for MaxCut, warm start, quantum kernel estimator.</td><td>Ready. Four <b>rings</b>: splitting the work, circuits that learn, optimizing, learning from data.</td></tr>
-    <tr><td><b>4</b> Engineering</td><td>Error mitigation, circuit cutting, hardware selection, orchestration, quantum modules, resource estimation.</td><td>Coming</td></tr>
+    <tr><td><b>4</b> Engineering</td><td>Resource estimation, readout and gate error mitigation, hardware selection, circuit cutting, execution patterns and orchestration, quantum and hybrid modules.</td><td>Ready. Four <b>rings</b>: counting the cost, living with noise, fitting the machine, shipping it.</td></tr>
   </tbody>
 </table></div>
 <p>Lessons work exactly like those of AI Patterns: <b>Picture it</b>, <b>See it</b>, <b>Name it</b>, optional <b>Under the hood</b> boxes, <b>What to keep</b> and a quiz. The “you are here” figure shows the circle.</p>

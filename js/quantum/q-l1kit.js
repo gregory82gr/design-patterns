@@ -45,6 +45,9 @@
   const STAGES = [['prepare', 'Prepare'], ['superpose', 'Superpose'], ['entangle', 'Entangle'], ['mark', 'Mark (oracle)'], ['interfere', 'Interfere'], ['measure', 'Measure'], ['check', 'Check classically']];
   Q.stageStrip = on => `<ol class="q-stages" aria-label="The steps of a quantum program; the highlighted ones are where this pattern works">${STAGES.map(([k, l]) => `<li class="${on.includes(k) ? 'on' : ''}">${l}</li>`).join('')}</ol>`;
 
+  const LAYERS = [['design', 'Design'], ['build', 'Build'], ['compile', 'Compile'], ['run', 'Run'], ['results', 'Results'], ['operate', 'Operate']];
+  Q.layerStrip = on => `<ol class="q-stages" aria-label="The stages of building and running quantum software; the highlighted ones are where this pattern works">${LAYERS.map(([k, l]) => `<li class="${on.includes(k) ? 'on' : ''}">${l}</li>`).join('')}</ol>`;
+
   /* ---------- the pattern card ---------- */
   DPS.ai.patternCard = function (p, ctx) {
     const P = p.lesson.pattern;
@@ -55,7 +58,8 @@
       h('p', { class: 'q-intent', html: '<b>Intent.</b> ' + P.intent }),
       P.figure ? h('div', { class: 'q-pcard-fig', html: P.figure }) : null,
       P.figureCaption ? h('p', { class: 'muted small', html: P.figureCaption }) : null,
-      h('div', { class: 'q-stage-wrap', html: '<div class="small-label muted">Where it works in a quantum program</div>' + Q.stageStrip(P.stages || []) }),
+      P.stages ? h('div', { class: 'q-stage-wrap', html: '<div class="small-label muted">Where it works in a quantum program</div>' + Q.stageStrip(P.stages) }) : null,
+      P.layer ? h('div', { class: 'q-stage-wrap', html: '<div class="small-label muted">Where it works in the software stack</div>' + Q.layerStrip(P.layer) }) : null,
       h('dl', { class: 'q-pdl' }, ...row('Problem', P.problem), ...row('Solution', P.solution), ...row('Use it when', P.when), ...row('Consequences', P.consequences), ...row('Known uses', P.known),
         ...row('Related', (P.related || []).map(link).join(', '))),
       h('p', { class: 'muted small' }, P.source || 'Source: F. Leymann, Towards a Pattern Language for Quantum Algorithms (2019), and the Quantum Computing Patterns Atlas.'));
