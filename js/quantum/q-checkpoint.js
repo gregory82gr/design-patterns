@@ -24,7 +24,7 @@
           title: 'The Level 0 map',
           picture: `<p>Before a long hike you look at the whole map once more. Here is the map of what you learned, circle by circle. Tap a circle to read what it held.</p>`,
           see: { figure: DPS.q.figs.circles },
-          name: `<p>Next comes <b>Level 1: algorithm patterns</b>. Each pattern will be taught the same way, picture, see, name, with the circuit, the Q# code and a C# simulation, and its place in the skeleton above.</p>`
+          name: `<p>Next comes <b>Level 1: algorithm patterns</b>. Each pattern is taught the same way, picture, see, name, with the circuit, the Q# code and a C# simulation, and its place in the skeleton above.</p>`
         }
       ],
       hood: [],
