@@ -78,9 +78,9 @@ public sealed class PushService : NotificationService
       pattern: { lines: ['deliver'], verdict: 'ok', result: 'Wrap one line in the base class. Every channel, present and future, gets retries.', metrics: { 'places edited': 1 } }
     },
     {
-      label: 'Test the workflow without sending e-mails',
+      label: 'Test the workflow without sending emails',
       text: 'You want to test validation and trimming without contacting a real mail server.',
-      naive: { lines: ['new-email'], verdict: 'err', result: '<code>new EmailNotification()</code> is hard-wired inside the method. There is no seam to substitute a fake: the test sends a real e-mail or is not written.', metrics: { 'test seams': 0 } },
+      naive: { lines: ['new-email'], verdict: 'err', result: '<code>new EmailNotification()</code> is hard-wired inside the method. There is no seam to substitute a fake: the test sends a real email or is not written.', metrics: { 'test seams': 0 } },
       pattern: { lines: ['factory'], verdict: 'ok', result: 'The factory method <em>is</em> the seam: a test subclass returns a fake.', added: `sealed class TestService(FakeNotification fake) : NotificationService
 {
     protected override INotification CreateNotification() => fake;

@@ -28,7 +28,7 @@
       ],
       whenUse: [
         'Server-rendered web applications with many pages and forms.',
-        'The same business logic must be exposed through several front-ends (HTML, JSON, admin).',
+        'The same business logic must be exposed through several front ends (HTML, JSON, admin).',
         'Several people work on UI and business logic in parallel.'
       ],
       whenNot: [
@@ -218,13 +218,13 @@ public sealed record ProductDetailsViewModel(string Name, double Rating, int Rev
             lines: json ? ['api-get', 'svc-get'] : ['details-svc', 'svc-get'], uml: { nodes: [json ? 'apictrl' : 'ctrl', 'svc'], edges: [json ? 'e-apisvc' : 'e-svc'] }, rt: { objects: ['controller', 'service'], links: ['l-svc'] }, msg: { from: 'controller', to: 'service', label: 'GetDetails(42)' } },
           { text: 'The model loads the product and its reviews through EF Core.',
             lines: ['svc-get'], uml: { nodes: ['svc', 'entity'], edges: ['e-entity'] }, rt: { objects: ['service', 'db'], links: ['l-db'] }, msg: [{ from: 'service', to: 'db', label: 'SELECT \u2026 Id = 42' }] },
-          { text: `The model returns a <code>Product</code>. Its <code>AverageRating</code> rule (\u2605 ${a.toFixed(2)}) lives in the model, so every front-end computes it the same way.`,
+          { text: `The model returns a <code>Product</code>. Its <code>AverageRating</code> rule (\u2605 ${a.toFixed(2)}) lives in the model, so every front end computes it the same way.`,
             lines: ['model', 'model-avg'], uml: { nodes: ['entity'] }, rt: { objects: ['service', 'controller'], links: ['l-svc'] }, msg: { kind: 'return', from: 'service', to: 'controller', label: 'Product' } },
           { text: 'The controller copies what the screen needs into a <code>ProductDetailsViewModel</code>. The view never sees the entity, so it cannot lazy-load or change it by accident.',
             lines: json ? ['api-get', 'vm'] : ['details-vm', 'vm'], uml: { nodes: [json ? 'apictrl' : 'ctrl', 'vm'], edges: ['e-vm'] }, rt: { objects: ['controller'] }, msg: { kind: 'create', from: 'controller', to: 'controller', label: 'new ViewModel' } },
           { text: json ? 'The controller returns the view model; the <b>JSON formatter</b> plays the role of the view and serializes it.' : 'The controller selects the <b>View</b>: <code>View(vm)</code> renders <code>Details.cshtml</code>, which only formats data.',
             lines: json ? ['api-get'] : ['details-view', 'view'], uml: { nodes: json ? ['apictrl', 'vm'] : ['ctrl', 'view', 'vm'], edges: json ? [] : ['e-view', 'e-render'] }, rt: { objects: ['controller', 'view'], links: ['l-view'] }, msg: { from: 'controller', to: 'view', label: json ? 'Ok(vm)' : 'View(vm)' } },
-          { text: `The response goes back: ${json ? `<code>200 application/json</code> with <code>{ "name": "Headphones", "rating": ${a.toFixed(2)}, "reviewCount": ${st.n} }</code>` : 'a <code>200 text/html</code> page'}.${json ? ' Same model as the HTML page, different controller and “view”.' : ' Switch to JSON (API) to see the same model serve a different front-end.'}`,
+          { text: `The response goes back: ${json ? `<code>200 application/json</code> with <code>{ "name": "Headphones", "rating": ${a.toFixed(2)}, "reviewCount": ${st.n} }</code>` : 'a <code>200 text/html</code> page'}.${json ? ' Same model as the HTML page, different controller and “view”.' : ' Switch to JSON (API) to see the same model serve a different front end.'}`,
             lines: json ? ['api-get'] : ['view'], uml: { nodes: json ? ['apictrl'] : ['view'] }, rt: { objects: ['view', 'browser'] }, msg: { kind: 'return', from: 'view', to: 'browser', label: json ? '200 JSON' : '200 HTML' },
             after: x => { x.resp = json ? '200 JSON' : '200 HTML page'; }, log: { text: `${url} \u2192 200 ${json ? 'application/json' : 'text/html'} (\u2605 ${a.toFixed(2)}, ${st.n} reviews)`, kind: 'ok' } }
         ];
@@ -264,7 +264,7 @@ public sealed record ProductDetailsViewModel(string Name, double Rating, int Rev
       { q: 'What is the controller\u2019s main job in ASP.NET Core MVC?', options: ['Render the HTML for the response from the model', 'Turn a request into model calls and pick a result', 'Store the data in the database', 'Validate the HTML markup'], answer: 1, explain: 'A thin controller binds input, calls the model and picks a view or result.' },
       { q: 'How does web MVC differ from Reenskaug\u2019s original Smalltalk MVC?', options: ['Web MVC has no model layer', 'Views don\'t observe the model; each request renders once', 'In web MVC the controller renders the HTML itself', 'Web MVC views update themselves by data binding'], answer: 1, explain: 'Classic MVC used Observer for live updates; web MVC follows a request/response cycle.' },
       { q: 'Why redirect after a successful POST (Post/Redirect/Get)?', options: ['Redirects make the POST request complete faster', 'Refreshing the result page won\u2019t resubmit the form', 'HTTP requires a redirect after POST', 'So the form data is cleared from memory'], answer: 1, explain: 'The browser ends on a GET, so refresh is safe.' },
-      { q: 'A mobile app needs the product data as JSON. What changes in a clean MVC design?', options: ['Rewrite the model for JSON', 'Add an API controller that returns JSON from the model', 'Copy the SQL into a new endpoint', 'Make the Razor view detect mobile and return JSON'], answer: 1, explain: 'The model is UI-independent, so a new front-end is just a new controller.' },
+      { q: 'A mobile app needs the product data as JSON. What changes in a clean MVC design?', options: ['Rewrite the model for JSON', 'Add an API controller that returns JSON from the model', 'Copy the SQL into a new endpoint', 'Make the Razor view detect mobile and return JSON'], answer: 1, explain: 'The model is UI-independent, so a new front end is just a new controller.' },
       { q: 'What is a \u201Cfat controller\u201D?', options: ['A controller that handles many routes', 'A controller holding business rules that belong elsewhere', 'A controller that returns very large views and models', 'A controller with many injected services and filters'], answer: 1, explain: 'It is the most common way MVC degrades.' }
     ]
   });

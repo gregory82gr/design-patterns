@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-caching-routing', section: 'ai', kind: 'lesson', category: 'Foundations', level: 2, circle: 2, minutes: 12,
+    id: 'ai-caching-routing', section: 'ai', kind: 'lesson', category: 'RAG pattern', level: 2, circle: 2, minutes: 12,
     name: 'Semantic caching and model routing',
     tagline: 'Reuse answers to questions you have already answered, and send each question to the cheapest model that can handle it.',
     lesson: {

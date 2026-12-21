@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-security', section: 'ai', kind: 'lesson', category: 'Foundations', level: 4, circle: 3, minutes: 14,
+    id: 'ai-security', section: 'ai', kind: 'lesson', category: 'LLMOps', level: 4, circle: 3, minutes: 14,
     name: 'Security and prompt injection',
     tagline: 'When a document tells your agent what to do: the attacks on AI features, and the layers that stop them.',
     lesson: {

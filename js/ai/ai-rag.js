@@ -29,7 +29,7 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-rag', section: 'ai', kind: 'lesson', category: 'Foundations', level: 2, circle: 0, minutes: 16,
+    id: 'ai-rag', section: 'ai', kind: 'lesson', category: 'RAG pattern', level: 2, circle: 0, minutes: 16,
     name: 'Retrieval-augmented generation',
     tagline: 'Look the facts up first, put them in the prompt, and let the model answer from them, with sources.',
     lesson: {
@@ -46,7 +46,7 @@
         },
         {
           title: 'Two pipelines: indexing and answering',
-          picture: `<p>A library is organized once: books are catalogued and shelved. After that, every visitor\u2019s question is answered by looking things up, not by reorganizing the library.</p>`,
+          picture: `<p>A library is organized once: books are cataloged and shelved. After that, every visitor\u2019s question is answered by looking things up, not by reorganizing the library.</p>`,
           see: { figure: two },
           name: `<p>The <dfn>indexing pipeline</dfn> (or ingestion) runs ahead of time: load documents, cut them into <dfn>chunks</dfn>, embed each chunk, store text and vector in a <dfn>vector store</dfn>. The <dfn>query pipeline</dfn> runs per question: embed the question with the <b>same</b> embedding model, retrieve the nearest chunks, build the prompt, generate. The next two lessons open the chunking and retrieval boxes.</p>`
         },

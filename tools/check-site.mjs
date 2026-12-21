@@ -6,18 +6,25 @@ import { chromium } from 'playwright';
 const BASE = process.env.SITE_URL || 'http://localhost:8080/';
 const problems = [];
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-page.on('pageerror', e => problems.push(`JS error on ${page.url()}: ${e.message}`));
-page.on('console', m => { if (m.type() === 'error') problems.push(`Console error on ${page.url()}: ${m.text()}`); });
-
-await page.goto(BASE);
-await page.waitForFunction(() => window.DPS && DPS.patterns && Object.keys(DPS.patterns).length > 0);
-const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary',
+const open = async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.on('pageerror', e => problems.push(`JS error on ${page.url()}: ${e.message}`));
+  page.on('console', m => { if (m.type() === 'error') problems.push(`Console error on ${page.url()}: ${m.text()}`); });
+  await page.goto(BASE);
+  await page.waitForFunction(() => window.DPS && DPS.patterns && Object.keys(DPS.patterns).length > 0);
+  return page;
+};
+const page = await open();
+const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary', '#/index', '#/gof/challenge', '#/solid/challenge',
   ...DPS.sections.map(s => '#/' + s.id),
   ...Object.values(DPS.patterns).map(p => `#/${p.section}/${p.id}`)]);
 
+// Four browser pages share the list of routes.
 let tabs = 0;
-for (const r of routes) {
+const queue = routes.slice();
+await Promise.all([page, ...await Promise.all([open(), open(), open()])].map(crawl));
+async function crawl(page) {
+ for (let r = queue.shift(); r; r = queue.shift()) {
   await page.evaluate(h => { location.hash = h; }, r);
   await page.waitForTimeout(100);
   const hrefs = await page.$$eval('.tab', ts => ts.map(t => t.getAttribute('href')));
@@ -29,7 +36,29 @@ for (const r of routes) {
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (over > 1) problems.push(`${t} overflows the 390px screen by ${over}px`);
   }
+ }
 }
+
+// Search: well-known words must lead to their page, Ctrl+K must work, and the index must be complete.
+problems.push(...await page.evaluate(() => {
+  const out = [];
+  const expect = { SRP: '#/solid/srp', 'pub/sub': '#/gof/observer', singelton: '#/gof/singleton', 'visitor pattern': '#/gof/visitor', retry: '#/microservices/retry', rag: '#/ai/ai-rag', grover: '#/quantum/q-amplification', cafe: '#/labs/lab-cafe' };
+  for (const [q, href] of Object.entries(expect)) {
+    const top = DPS.search.query(q).list.slice(0, 3).map(r => r.e.href);
+    if (!top.includes(href)) out.push(`searching "${q}" does not put ${href} in the first three results (${top.join(', ')})`);
+  }
+  for (const p of Object.values(DPS.patterns)) if (!DPS.search.query(DPS.findCatalogEntry(p.id).name).list.some(r => r.e.href === `#/${p.section}/${p.id}`)) out.push(`search does not find ${p.id} by its name`);
+  return out;
+}));
+await page.evaluate(() => { location.hash = '#/index'; });
+await page.waitForTimeout(150);
+const missing = await page.evaluate(() => Object.values(DPS.patterns).filter(p => !document.querySelector(`.index-list a[href="#/${p.section}/${p.id}"]`)).map(p => p.id));
+if (missing.length) problems.push(`the index does not list ${missing.join(', ')}`);
+await page.keyboard.press('Control+k');
+await page.keyboard.type('circuit breaker');
+await page.keyboard.press('Enter');
+await page.waitForTimeout(150);
+if (!page.url().endsWith('#/microservices/circuit-breaker')) problems.push(`Ctrl+K, "circuit breaker", Enter opened ${page.url()}`);
 
 const quiz = await page.evaluate(() => {
   const out = []; let n = 0;

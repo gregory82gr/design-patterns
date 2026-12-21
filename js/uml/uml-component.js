@@ -69,7 +69,7 @@ builder.Services.AddScoped<IStock, StockService>(); // @a3`;
   ];
 
   DPS.registerPattern({
-    id: 'uml-component', kind: 'diagram', name: 'Component Diagram', section: 'uml', category: 'Structural',
+    id: 'uml-component', kind: 'diagram', name: 'Component Diagram', section: 'uml', category: 'Structure',
     tagline: 'Replaceable parts of a system and the interfaces that connect them.',
     learn: {
       intro: {

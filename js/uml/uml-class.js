@@ -184,7 +184,7 @@ public sealed class PayPal : IPaymentMethod // @paypal,real
     kind: 'diagram',
     name: 'Class Diagram',
     section: 'uml',
-    category: 'Structural',
+    category: 'Structure',
     tagline: 'The types in a system, their members and how they are related.',
     learn: {
       intro: {

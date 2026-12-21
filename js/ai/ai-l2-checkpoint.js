@@ -26,7 +26,7 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-l2-checkpoint', section: 'ai', kind: 'lesson', category: 'Foundations', level: 2, circle: 3, minutes: 12,
+    id: 'ai-l2-checkpoint', section: 'ai', kind: 'lesson', category: 'RAG pattern', level: 2, circle: 3, minutes: 12,
     name: 'Level 2 checkpoint',
     tagline: 'Follow one question through a complete, production-style RAG pipeline, then test yourself on all of Level 2.',
     lesson: {

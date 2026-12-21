@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-memory', section: 'ai', kind: 'lesson', category: 'Foundations', level: 3, circle: 1, minutes: 13,
+    id: 'ai-memory', section: 'ai', kind: 'lesson', category: 'Agent pattern', level: 3, circle: 1, minutes: 13,
     name: 'Agent memory',
     tagline: 'What an agent remembers within a conversation, across conversations, and what it must never be allowed to remember.',
     lesson: {

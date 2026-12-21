@@ -28,7 +28,7 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-l3-checkpoint', section: 'ai', kind: 'lesson', category: 'Foundations', level: 3, circle: 3, minutes: 12,
+    id: 'ai-l3-checkpoint', section: 'ai', kind: 'lesson', category: 'Agent pattern', level: 3, circle: 3, minutes: 12,
     name: 'Level 3 checkpoint',
     tagline: 'Put every agent pattern into one support assistant, see what is still missing, then test yourself on all of Level 3.',
     lesson: {

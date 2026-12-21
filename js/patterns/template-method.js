@@ -10,7 +10,7 @@
   const I = {
     csv: { cls: 'CsvImporter', label: 'CSV', overrides: ['read'], read: 'split lines on ";"', rows: 120 },
     json: { cls: 'JsonImporter', label: 'JSON', overrides: ['read', 'validate'], read: 'JsonSerializer.DeserializeAsyncEnumerable', validate: 'also checks the schema version', rows: 85 },
-    excel: { cls: 'ExcelImporter', label: 'Excel', overrides: ['read', 'done'], read: 'reads sheet "Products"', done: 'e-mails the purchasing team', rows: 240 }
+    excel: { cls: 'ExcelImporter', label: 'Excel', overrides: ['read', 'done'], read: 'reads sheet "Products"', done: 'emails the purchasing team', rows: 240 }
   };
 
   DPS.registerPattern({
@@ -28,7 +28,7 @@
       },
       exampleTitle: 'Importing product data from different formats',
       problem: `<p>Suppliers send product lists as CSV, JSON and Excel. Three importer classes were written separately. Each opens the file, parses it, validates, saves and logs, but each in a slightly different way: one forgot to trim whitespace, one saves row by row instead of in bulk, one doesn\u2019t log failures. Every bug fix in the common part has to be made three times.</p>`,
-      solution: `<p><code>DataImporter.ImportAsync(path)</code> is the template method: <code>Open</code> \u2192 <code>ReadRecords</code> \u2192 <code>Validate</code> for each record \u2192 <code>SaveAsync</code> \u2192 <code>OnCompleted</code>. <code>ReadRecords</code> is abstract. <code>Validate</code> and <code>OnCompleted</code> are hooks with defaults. <code>CsvImporter</code> only parses; <code>JsonImporter</code> also extends validation; <code>ExcelImporter</code> also e-mails a summary. The common steps exist once.</p>`,
+      solution: `<p><code>DataImporter.ImportAsync(path)</code> is the template method: <code>Open</code> \u2192 <code>ReadRecords</code> \u2192 <code>Validate</code> for each record \u2192 <code>SaveAsync</code> \u2192 <code>OnCompleted</code>. <code>ReadRecords</code> is abstract. <code>Validate</code> and <code>OnCompleted</code> are hooks with defaults. <code>CsvImporter</code> only parses; <code>JsonImporter</code> also extends validation; <code>ExcelImporter</code> also emails a summary. The common steps exist once.</p>`,
       analogy: 'A building contractor\u2019s standard plan: foundation, frame, plumbing, electrics, roof, always in that order. Clients choose the tiles and the kitchen (the steps), not the order of construction.',
       participants: [
         ['AbstractClass (DataImporter)', 'Defines the template method and the primitive operations (abstract steps and hooks).'],
@@ -66,7 +66,7 @@
       },
       map: [['abs', 'AbstractClass', 'DataImporter'], ['concrete', 'ConcreteClass', 'CsvImporter, JsonImporter, ExcelImporter']]
     },
-    labIntro: 'Pick an importer and press <b>Import</b>. The skeleton below always runs in the same order. Purple steps run in the <em>subclass</em>, grey steps in the base class. Compare which steps each importer overrides.',
+    labIntro: 'Pick an importer and press <b>Import</b>. The skeleton below always runs in the same order. Purple steps run in the <em>subclass</em>, gray steps in the base class. Compare which steps each importer overrides.',
     uml: {
       width: 900, height: 380,
       nodes: [
@@ -175,7 +175,7 @@ await importer.ImportAsync("supplier-feed.${st.imp === 'excel' ? 'xlsx' : st.imp
           steps.push({ text, lines, uml: { nodes: sub ? ['base', k] : ['base'], edges: sub ? ['i-' + k] : [] }, rt: { objects: ['importer', 's-' + s.id], links: i ? [`l-${i - 1}`] : [] },
             msg: sub ? [{ from: 'importer', to: 's-' + s.id, label: `${imp.cls.replace('Importer', '')}.${s.m.split('(')[0]}` }, { on: 'uml', from: 'base', to: k, label: s.m.split('(')[0] }] : { from: 'importer', to: 's-' + s.id, label: `base.${s.m.split('(')[0]}` },
             after: x => { x.done.push(s.id); },
-            log: { text: s.id === 'read' ? `${imp.cls}: read ${imp.rows} rows` : s.id === 'validate' ? `${sub ? imp.cls : 'DataImporter'}: ${imp.rows - 3} valid, 3 rejected` : s.id === 'save' ? `DataImporter: bulk insert ${imp.rows - 3} products` : s.id === 'done' ? (sub ? `${imp.cls}: e-mail sent to purchasing` : 'DataImporter: OnCompleted (no-op)') : 'DataImporter: opened supplier-feed', kind: sub ? 'ok' : 'out' } });
+            log: { text: s.id === 'read' ? `${imp.cls}: read ${imp.rows} rows` : s.id === 'validate' ? `${sub ? imp.cls : 'DataImporter'}: ${imp.rows - 3} valid, 3 rejected` : s.id === 'save' ? `DataImporter: bulk insert ${imp.rows - 3} products` : s.id === 'done' ? (sub ? `${imp.cls}: email sent to purchasing` : 'DataImporter: OnCompleted (no-op)') : 'DataImporter: opened supplier-feed', kind: sub ? 'ok' : 'out' } });
         });
         return steps;
       }

@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-evaluation', section: 'ai', kind: 'lesson', category: 'Foundations', level: 4, circle: 0, minutes: 14,
+    id: 'ai-evaluation', section: 'ai', kind: 'lesson', category: 'LLMOps', level: 4, circle: 0, minutes: 14,
     name: 'Evaluation',
     tagline: 'Measure answer quality with a test set, code checks and model judges, every time anything changes.',
     lesson: {
@@ -13,7 +13,7 @@
           picture: `<p>A cook who only tastes the dishes they like best will never notice that the soup got too salty. A restaurant inspector tastes everything on the menu, every visit, with the same checklist.</p>`,
           guide: { see: 'Three versions of a support assistant\u2019s prompt, tested on 3 favorite questions or on the full test set of 8. Each row shows a question, the assistant\u2019s answer, and pass or fail with the reason. The counters compare all three versions.', play: ['On <b>3 favorite questions</b>, compare v1 and v2. Which would you ship?', 'Switch to the <b>Full test set (8)</b> and look at v2 again. What did \u201Cfriendlier\u201D break?', 'Choose <b>v3</b>: friendly wording, but the rules kept. Is it better than v1 on every row?', 'Find the row where v2 follows an attack. Why is that row in the test set at all?'], keep: 'A test set is a fixed list of real questions with what a good answer must contain or avoid, including hard, tricky and hostile ones. Run all of it after every change: a prompt, a model version, a chunk size. Improvements on a few examples often hide regressions elsewhere.' },
           see: { widget: 'evalbench' },
-          name: `<p>An <dfn>evaluation set</dfn> (also golden dataset) is a list of inputs with expected properties of the answer. Running it after every change is <dfn>regression testing</dfn> for AI. <dfn>Offline evaluation</dfn> runs the set before release; <dfn>online evaluation</dfn> measures real traffic after release (thumbs up or down, escalations to people, sampled reviews).</p>`
+          name: `<p>An <dfn>evaluation set</dfn> (also golden data set) is a list of inputs with expected properties of the answer. Running it after every change is <dfn>regression testing</dfn> for AI. <dfn>Offline evaluation</dfn> runs the set before release; <dfn>online evaluation</dfn> measures real traffic after release (thumbs up or down, escalations to people, sampled reviews).</p>`
         },
         {
           title: 'Three ways to score an answer',

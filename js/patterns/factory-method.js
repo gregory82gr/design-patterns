@@ -35,7 +35,7 @@
         principles: ['Dependency Inversion Principle', 'Open/Closed Principle', 'Framework hooks (inversion of control)']
       },
       exampleTitle: 'Sending notifications',
-      problem: `<p>A notification service validates the message, logs it, delivers it and records metrics. Delivery used to be e-mail only, so the code says <code>new EmailNotification()</code> right in the middle of that workflow. Now the business wants SMS and push too. Copy-pasting the workflow three times duplicates the shared logic; sprinkling <code>if (channel == ...)</code> around every <code>new</code> couples the workflow to every channel.</p>`,
+      problem: `<p>A notification service validates the message, logs it, delivers it and records metrics. Delivery used to be email only, so the code says <code>new EmailNotification()</code> right in the middle of that workflow. Now the business wants SMS and push too. Copy-pasting the workflow three times duplicates the shared logic; sprinkling <code>if (channel == ...)</code> around every <code>new</code> couples the workflow to every channel.</p>`,
       solution: `<p>Keep the shared workflow in a base class (the <strong>creator</strong>) and replace the direct <code>new</code> with a call to an abstract method, <code>CreateNotification()</code>: the <strong>factory method</strong>. Each subclass overrides it to return its own <strong>product</strong>. The workflow is written once, against the <code>INotification</code> interface, and never mentions a concrete class.</p>`,
       analogy: 'A logistics company plans deliveries the same way everywhere, but the road branch uses trucks and the sea branch uses ships. Head office writes the plan; each branch decides which vehicle to "create".',
       participants: [

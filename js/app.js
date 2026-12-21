@@ -74,9 +74,8 @@
       sidebar.append(d);
     }
     sidebar.append(h('div', { class: 'side-guide' },
-      h('a', { class: 'side-link' + (route.view === 'help' ? ' active' : ''), href: '#/help' }, 'Help'),
-      h('a', { class: 'side-link' + (route.view === 'about' ? ' active' : ''), href: '#/about' }, 'About'),
-      h('a', { class: 'side-link' + (route.view === 'glossary' ? ' active' : ''), href: '#/glossary' }, 'Glossary')));
+      ...[['index', 'Index'], ['glossary', 'Glossary'], ['help', 'Help'], ['about', 'About']].map(([v, label]) =>
+        h('a', { class: 'side-link' + (route.view === v ? ' active' : ''), href: '#/' + v }, label))));
   }
 
   /* ---------- phones: fit wide diagrams on demand, show that tab bars scroll ---------- */
@@ -127,14 +126,23 @@
     if (!parts.length) return { view: 'home' };
     if (parts[0] === 'help') return { view: 'help', anchor: parts[1] || null };
     if (parts[0] === 'about') return { view: 'about' };
+    if (parts[0] === 'index') return { view: 'index' };
     if (parts[0] === 'glossary') return { view: 'glossary', anchor: parts[1] ? decodeURIComponent(parts[1]) : null };
     const sec = DPS.sections.find(s => s.id === parts[0]);
     if (!sec) return { view: 'home' };
-    if (parts[1] === 'challenge') return { view: 'challenge', section: sec.id };
+    if (parts[1] === 'challenge' && challengeFor(sec.id)) return { view: 'challenge', section: sec.id };
     if (!parts[1]) return { view: 'section', section: sec.id };
     if (!available(parts[1])) return { view: 'section', section: sec.id };
     const tl = tabsFor(DPS.patterns[parts[1]]);
     return { view: 'pattern', section: sec.id, pattern: parts[1], tab: tl.some(t => t[0] === parts[2]) ? parts[2] : tl[0][0] };
+  }
+
+  /* The name of the page in the browser tab, the history and bookmarks. */
+  function pageTitle(r) {
+    const sec = DPS.sections.find(s => s.id === r.section);
+    const name = r.view === 'pattern' ? `${DPS.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'challenge' ? challengeFor(r.section).title
+      : { index: 'Index', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
+    return (name ? name + ' \u00B7 ' : '') + 'Design Patterns School';
   }
 
   let lastKey = '', lastRoute = { view: 'home' };
@@ -143,6 +151,7 @@
     const key = [r.view, r.section, r.pattern].join('/');
     renderSidebar(r);
     setNav(false);
+    document.title = pageTitle(r);
     const navKey = r.view === 'home' ? 'home' : r.section;
     document.querySelectorAll('#bottomNav a').forEach(a => { const on = a.dataset.nav === navKey; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     lastRoute = r;
@@ -158,6 +167,7 @@
     else if (r.view === 'challenge') viewChallenge(r.section);
     else if (r.view === 'help') viewHelp();
     else if (r.view === 'about') viewAbout();
+    else if (r.view === 'index') DPS.search.viewIndex(main, { isDone });
     else if (r.view === 'glossary') viewGlossary();
     else viewPattern(DPS.patterns[r.pattern], r.tab);
     main.focus({ preventScroll: true });
@@ -193,58 +203,59 @@
   }
   function learningPaths() {
     const lvl = n => name => name.startsWith(`Level ${n} `);
-    const proj = (...ns) => name => ns.some(n => name.startsWith(`Project ${n} `));
+    const lab = (...ns) => name => ns.some(n => name.startsWith(`Lab ${n} `));
     const design = [
       ['UML diagrams', 'The visual language: class and sequence first', 'uml', groupIds('uml')],
       ['SOLID principles', 'Why patterns look the way they do', 'solid', groupIds('solid')],
       ['Gang of Four', '23 classic patterns, then patterns in combination', 'gof', groupIds('gof')],
       ['Architectural', 'MVC, Clean, Hexagonal, CQRS ...', 'architectural', groupIds('architectural')],
       ['Microservices', 'Sagas, outbox, retries, circuit breakers', 'microservices', groupIds('microservices')],
-      ['Labs 1 to 3', 'Caf\u00E9, Quill editor, Northwind e-shop', 'labs', groupIds('labs', proj(1, 2, 3))]];
+      ['Labs 1 to 3', 'Caf\u00E9, Quill editor, Northwind e-shop', 'labs', groupIds('labs', lab(1, 2, 3))]];
     const ai = [
       ['Level 0 \u00B7 How an LLM works', 'No math needed: numbers, vectors, tokens, attention', 'ai', groupIds('ai', lvl(0))],
       ['Level 1 \u00B7 The LLM as a component', 'Calling a model from C#, prompts, structured output, tools', 'ai', groupIds('ai', lvl(1))],
       ['Level 2 \u00B7 Knowledge with RAG', 'Chunking, vector and hybrid search, caching, guardrails', 'ai', groupIds('ai', lvl(2))],
       ['Level 3 \u00B7 Agents', 'ReAct, memory, workflows, multi-agent, human in the loop', 'ai', groupIds('ai', lvl(3))],
       ['Level 4 \u00B7 In production', 'Evaluation, tracing, cost and security (LLMOps)', 'ai', groupIds('ai', lvl(4))],
-      ['Lab 4 \u00B7 Lumen', 'Build a support assistant with AI, test-first', 'labs', groupIds('labs', proj(4))]];
+      ['Lab 4 \u00B7 Lumen', 'Build a support assistant with AI, test-first', 'labs', groupIds('labs', lab(4))]];
     const quantum = [
       ['Level 0 \u00B7 How a qubit thinks', 'Qubits, measurement, gates, entanglement, interference', 'quantum', groupIds('quantum', lvl(0))],
       ['Level 1 \u00B7 Algorithm patterns', 'Oracle, uncompute, amplitude amplification, QFT', 'quantum', groupIds('quantum', lvl(1))],
       ['Level 2 \u00B7 Data encoding', 'Basis, angle and amplitude encoding', 'quantum', groupIds('quantum', lvl(2))],
       ['Level 3 \u00B7 Hybrid patterns', 'Quantum-classic split, VQE, QAOA, warm start', 'quantum', groupIds('quantum', lvl(3))],
       ['Level 4 \u00B7 Engineering', 'Error mitigation, circuit cutting, orchestration', 'quantum', groupIds('quantum', lvl(4))],
-      ['Lab 5 \u00B7 Qubit lab', 'Build a quantum simulator in C#, test-first', 'labs', groupIds('labs', proj(5))]];
+      ['Lab 5 \u00B7 Qubit lab', 'Build a quantum simulator in C#, test-first', 'labs', groupIds('labs', lab(5))]];
     const card = (cls, title, lead, steps) => h('div', { class: 'panel path ' + cls },
       h('h2', null, title), h('p', { class: 'muted' }, lead),
       h('ol', { class: 'path-steps' }, ...steps.map((s, i) => pathStep(i + 1, ...s))));
     return h('section', { class: 'paths', 'aria-label': 'Learning paths' },
       card('c-indigo', 'Design patterns path', 'From the notation to distributed systems. Each step opens the next page you haven\u2019t completed.', design),
       card('c-violet', 'AI path', 'Starts from zero and can be followed on its own. Every idea: picture it, see it, name it.', ai),
-      card('c-cyan', 'Quantum path', 'For engineers and students with no physics background. All five levels are ready: from one qubit to Grover, Shor, data encoding, hybrid algorithms and quantum software engineering.', quantum));
+      card('c-cyan', 'Quantum path', 'For engineers and students with no physics background. From one qubit to Grover, Shor, data encoding, hybrid algorithms and quantum software engineering.', quantum));
   }
 
+  const UNITS = { uml: 'diagrams', solid: 'principles', gof: 'pages', architectural: 'patterns', microservices: 'patterns', ai: 'lessons', quantum: 'lessons', labs: 'sprints' };
   function viewHome() {
     const lastId = progress.last && DPS.patterns[progress.last] ? progress.last : null;
     main.append(
       h('section', { class: 'hero' },
         h('p', { class: 'eyebrow' }, 'Interactive \u00B7 C# \u00B7 AI \u00B7 Quantum \u00B7 Works offline'),
         h('h1', null, 'Learn design patterns by ', h('span', { class: 'grad' }, 'watching them run')),
-        h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams. New to AI? The AI Patterns section starts from zero and goes all the way to agents in production. Curious about quantum computers? Quantum Patterns starts with a single qubit you can turn with your finger.'),
+        h('p', { class: 'lead' }, 'Every classic pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams. New to AI? The AI Patterns section starts from zero and goes all the way to agents in production. Curious about quantum computers? Quantum Patterns starts with a single qubit you can turn with your finger.'),
         h('div', { class: 'hero-actions' },
           h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/uml' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with UML diagrams'),
           h('a', { class: 'btn btn-lg', href: '#/ai' }, 'AI from zero'),
           h('a', { class: 'btn btn-lg', href: '#/quantum' }, 'Quantum from zero'),
           h('a', { class: 'btn btn-lg', href: '#/labs' }, 'Hands-on Labs'),
           h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?')),
-        h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
+        h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Lab 5, Qubit lab: '), 'build a quantum simulator in C# in five sprints, test-first: complex amplitudes, entanglement, circuits as data, Grover as a module, and a hybrid loop that survives noise. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Search and index: '), 'find any pattern, lesson, term or lab from every page with the magnifying glass or Ctrl+K, or browse the whole school from A to Z. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
-          h('div', { class: 'sec-card-top' }, h('h2', null, sec.title), h('span', { class: 'pill' }, st.available ? `${st.available} of ${st.total} ready` : 'Coming soon')),
+          h('div', { class: 'sec-card-top' }, h('h2', null, sec.title), h('span', { class: 'pill' }, st.available ? `${st.available} ${UNITS[sec.id] || 'pages'}` : 'Coming soon')),
           h('p', null, sec.subtitle),
           h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': st.total, 'aria-valuenow': st.done, 'aria-label': `${sec.title} progress` }, h('span', { style: `width:${(st.done / st.total) * 100}%` })),
           h('small', null, `${st.done} completed`));
@@ -254,16 +265,17 @@
         feature('\u25B6', 'Step-through animations', 'Press play and watch calls travel between objects. Step back and forth at your own pace.'),
         feature('{ }', 'Code that follows along', 'The C# line that runs is highlighted at every step, and the code updates as you change the scenario.'),
         feature('\u2726', 'AI you can play with', 'Turn a 3D space of word vectors, run a RAG pipeline or try to trick an agent. Everything is simulated: no API key needed.'),
-        feature('\u2697', 'Real projects', 'Four Labs with .NET solutions and failing tests: you fix the code until the spec turns green.'),
+        feature('\u2697', 'Real projects', 'Five Labs with .NET solutions and failing tests: you fix the code until the spec turns green.'),
         feature('\u2713', 'Quizzes and progress', 'Score 80% or more on a quiz to mark a page complete. Progress is saved on this device.'),
         feature('\u21E9', 'Install and go offline', 'Install the app from your browser and study anywhere, without a connection.')));
   }
   const feature = (icon, title, text) => h('div', { class: 'feature' }, h('div', { class: 'feature-icon', 'aria-hidden': 'true' }, icon), h('h3', null, title), h('p', null, text));
 
+  const badgeClass = p => 'badge-cat cat-' + p.category.toLowerCase().replace(/[^a-z]+/g, '-');
   function patternCard(p) {
     const done = isDone(p.id);
     return h('a', { class: 'card pat-card', href: `#/${p.section}/${p.id}` },
-      h('span', { class: 'badge-cat cat-' + p.category.toLowerCase() }, p.category),
+      h('span', { class: badgeClass(p) }, p.category),
       h('h3', null, p.name, done ? h('span', { class: 'tick' }, ' \u2713') : null),
       h('p', null, p.tagline));
   }
@@ -274,7 +286,7 @@
       h('p', { class: 'eyebrow' }, sec.subtitle),
       h('h1', null, sec.title),
       h('p', { class: 'lead' }, sec.blurb),
-      st.available ? null : h('p', { class: 'note' }, 'This section is planned. The list below shows what is coming; let me know which ones you want first.')));
+      st.available ? null : h('p', { class: 'note' }, 'This section is planned. The list below shows what is coming.')));
     const blocks = (DPS.theory && DPS.theory[sec.id]) || [];
     if (blocks.length) {
       const slug = t => 'th-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -296,7 +308,7 @@
     }
   }
 
-  const listTitle = sec => (sec.id === 'solid' ? 'The principles' : sec.id === 'uml' ? 'The diagrams' : (sec.id === 'ai' || sec.id === 'quantum') ? 'The lessons' : 'The patterns');
+  const listTitle = sec => (sec.id === 'solid' ? 'The principles' : sec.id === 'uml' ? 'The diagrams' : (sec.id === 'ai' || sec.id === 'quantum') ? 'The lessons' : sec.id === 'labs' ? 'The projects' : 'The patterns');
 
   function theoryBlock(b, id, sec) {
     const body = h('div');
@@ -322,7 +334,7 @@
     return h('div', { class: 'table-scroll' }, h('table', { class: 'cls-table' },
       h('thead', null, h('tr', null, h('th', null, 'Scope \\ Purpose'), ...groups.map(g => h('th', { class: 'cat-' + g.toLowerCase() }, g)))),
       h('tbody', null, ...['Class', 'Object'].map(scope => h('tr', null, h('th', null, scope, h('small', null, scope === 'Class' ? 'inheritance, fixed at compile time' : 'composition, can change at runtime')), ...groups.map(g => cell(g, scope)))))),
-      h('p', { class: 'muted small' }, 'Highlighted patterns are ready to study. Adapter appears twice: the book describes a class version (multiple inheritance) and an object version (composition).'));
+      h('p', { class: 'muted small' }, 'Select a pattern to open it. Adapter appears twice: the book describes a class version (multiple inheritance) and an object version (composition).'));
   }
 
   function tabsFor(p) {
@@ -381,7 +393,7 @@
     if (r.view === 'pattern') return r.tab === 'lab' ? 'lab' : r.tab === 'without' ? 'without' : r.tab === 'quiz' ? 'quiz' : 'learn';
     if (r.view === 'section' || r.view === 'challenge') return 'organize';
     if (r.view === 'glossary') return 'glossary';
-    if (r.view === 'about') return 'privacy';
+    if (r.view === 'index') return 'search';
     return 'start';
   }
   $('#helpBtn').addEventListener('click', () => {
@@ -393,7 +405,7 @@
     main.append(
       h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'Help')),
       h('header', { class: 'pattern-head' }, h('h1', null, 'Help'),
-        h('p', { class: 'lead' }, 'How to get the most out of the app and what every part of a pattern page does. Who made it and why is on the ', h('a', { href: '#/about' }, 'About'), ' page.')),
+        h('p', { class: 'lead' }, 'How to get the most out of the app and what every part of a page does. Who made it and why is on the ', h('a', { href: '#/about' }, 'About'), ' page.')),
       h('nav', { class: 'panel help-toc', 'aria-label': 'Help contents' },
         h('ol', null, ...DPS.help.map(s => h('li', null, h('a', { href: '#/help/' + s.id }, h('span', { class: 'toc-ico', 'aria-hidden': 'true' }, s.icon), s.title))))),
       ...DPS.help.map(s => {
@@ -423,9 +435,9 @@
     const body = h('section', { class: 'panel prose about-body', html: DPS.about });
     const st = body.querySelector('[data-stats]');
     if (st) {
-      const n = totals.reduce((a, [, c]) => a + c, 0);
-      st.append(...totals.map(([sec, c]) => h('li', null, h('a', { href: '#/' + sec.id }, h('b', null, String(c)), ' ' + sec.title))),
-        h('li', null, h('b', null, String(n)), ' pages, each with Learn, an interactive lab and a quiz'),
+      const n = Object.keys(DPS.patterns).length; // the same count as the index
+      st.append(...totals.map(([sec, c]) => h('li', null, h('a', { href: '#/' + sec.id }, h('b', null, String(c)), ` ${UNITS[sec.id]} in ${sec.title}`))),
+        h('li', null, h('b', null, String(n)), ' pages in total'),
         h('li', null, h('a', { href: '#/glossary' }, h('b', null, String(DPS.glossary.length)), ' glossary terms')));
     }
     body.querySelectorAll('[data-repo]').forEach(a => { a.href = I.repo; });
@@ -435,7 +447,7 @@
     main.append(
       h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'About')),
       h('header', { class: 'pattern-head' }, h('h1', null, 'About Design Patterns School'),
-        h('p', { class: 'lead' }, 'A free course in design patterns, from SOLID to microservices, with modern C# and diagrams you can run step by step.')),
+        h('p', { class: 'lead' }, 'A free course in software patterns, from UML and SOLID to microservices, AI and quantum computing, with modern C# and diagrams you can run step by step.')),
       h('section', { class: 'panel creator' },
         h('span', { class: 'creator-mark', 'aria-hidden': 'true' }, initials),
         h('div', null, h('p', { class: 'eyebrow' }, 'Created by'), h('p', { class: 'creator-name' }, I.author),
@@ -471,7 +483,7 @@
       h('div', { class: 'gloss-head' }, h('h3', null, h('a', { href: '#/glossary/' + t.id, class: 'gloss-anchor' }, t.term)), h('span', { class: 'gloss-cat' }, catName(t.cat))),
       h('p', { html: glossHtml(t.def) }),
       t.see.length ? h('div', { class: 'chips gloss-see' }, h('span', { class: 'muted small-label' }, 'See also:'), ...t.see.map(id => h('a', { class: 'chip', href: '#/glossary/' + id }, glossName(id)))) : null,
-      t.patterns.length ? h('div', { class: 'chips gloss-pats' }, h('span', { class: 'muted small-label' }, 'Patterns:'), ...t.patterns.map(id => { const c = DPS.findCatalogEntry(id); return c && available(id) ? h('a', { class: 'chip on', href: `#/${c.section.id}/${id}` }, c.name) : null; })) : null));
+      t.patterns.length ? h('div', { class: 'chips gloss-pats' }, h('span', { class: 'muted small-label' }, 'Where it matters:'), ...t.patterns.map(id => { const c = DPS.findCatalogEntry(id); return c && available(id) ? h('a', { class: 'chip on', href: `#/${c.section.id}/${id}` }, c.name) : null; })) : null));
     const groups = letters.map(L => h('section', { class: 'gloss-letter', 'data-letter': L }, h('h2', { class: 'gloss-L', id: 'gl-' + L }, L), ...entries.filter(e => letterOf(G[entries.indexOf(e)]) === L)));
     const az = h('nav', { class: 'gloss-az', 'aria-label': 'Jump to letter' }, ...letters.map(L => h('a', { href: '#gl-' + L, onclick: e => { e.preventDefault(); window.scrollTo({ top: document.getElementById('gl-' + L).getBoundingClientRect().top + window.scrollY - 76 }); } }, L)));
     const empty = h('p', { class: 'panel muted', hidden: true }, 'No terms match your search.');
@@ -488,16 +500,26 @@
     main.append(
       h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('span', null, 'Glossary')),
       h('header', { class: 'pattern-head' }, h('h1', null, 'Glossary'),
-        h('p', { class: 'lead' }, 'The vocabulary of design patterns, architecture and distributed systems. Every term links to related terms and to the patterns where it matters.')),
+        h('p', { class: 'lead' }, 'The vocabulary of the whole school: design patterns, architecture, distributed systems, AI and quantum computing. Every term links to related terms and to the pages where it matters.')),
       h('div', { class: 'panel gloss-tools' }, h('div', { class: 'gloss-search-row' }, input, count), h('div', { class: 'chips gloss-cats' }, ...catBtns), az),
       empty, ...groups);
     filter();
   }
 
+  /* After the last page of a section: its challenge, and the next step of the learning path. */
+  const NEXT_STEP = { uml: ['solid'], solid: ['gof'], gof: ['architectural'], architectural: ['microservices'], microservices: ['labs', 'lab-cafe'], ai: ['labs', 'lab-assistant'], quantum: ['labs', 'lab-qsim'] };
+  function sectionEnd(secId) {
+    const ch = challengeFor(secId), [sec, page] = NEXT_STEP[secId] || [];
+    const name = page ? DPS.patterns[page].name : sec && DPS.sections.find(x => x.id === sec).title;
+    return h('span', { class: 'pager-end' },
+      ch ? h('a', { class: 'btn', href: `#/${secId}/challenge` }, ch.title) : null,
+      sec ? h('a', { class: 'btn btn-primary', href: `#/${sec}${page ? '/' + page : ''}` }, `Next: ${name} \u2192`) : h('a', { class: 'btn', href: '#/' }, 'Back to Home'));
+  }
+
   function viewPattern(p, tab) {
     progress.visited[p.id] = true; progress.last = p.id; save();
     const cat = DPS.findCatalogEntry(p.id);
-    const list = Object.values(DPS.patterns).filter(x => x.section === p.section);
+    const list = cat.section.groups.flatMap(g => g.patterns).map(x => DPS.patterns[x[0]]).filter(Boolean); // the order of the menu
     const i = list.indexOf(p);
     const tabList = tabsFor(p);
     const tabs = h('div', { class: 'tabs', role: 'tablist' },
@@ -506,15 +528,15 @@
     main.append(
       h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Home'), ' / ', h('a', { href: `#/${p.section}` }, cat.section.title), ' / ', h('span', null, p.name)),
       h('header', { class: 'pattern-head' },
-        h('span', { class: 'badge-cat cat-' + p.category.toLowerCase() }, p.category),
+        h('span', { class: badgeClass(p) }, p.category),
         h('h1', null, p.name),
         h('p', { class: 'lead' }, p.tagline),
-        h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : p.kind === 'diagram' ? 'Shows: ' : p.kind === 'combo' ? 'Combines: ' : p.kind === 'sprint' ? 'Goal: ' : p.kind === 'labproject' ? 'You will: ' : p.kind === 'lesson' ? 'You will learn: ' : 'Intent: '), cat.intent)),
+        cat.intent.replace(/\.$/, '') === p.tagline.replace(/\.$/, '') ? null : h('p', { class: 'intent' }, h('b', null, p.kind === 'principle' ? 'Statement: ' : p.kind === 'diagram' ? 'Shows: ' : p.kind === 'combo' ? 'Combines: ' : p.kind === 'sprint' ? 'Goal: ' : p.kind === 'labproject' ? 'You will: ' : p.kind === 'lesson' ? 'You will learn: ' : 'Intent: '), cat.intent)),
       tabs,
       ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },
         i > 0 ? h('a', { class: 'btn', href: `#/${p.section}/${list[i - 1].id}` }, '\u2190 ' + list[i - 1].name) : h('span'),
-        i < list.length - 1 ? h('a', { class: 'btn', href: `#/${p.section}/${list[i + 1].id}` }, list[i + 1].name + ' \u2192') : (challengeFor(p.section) ? h('a', { class: 'btn', href: `#/${p.section}/challenge` }, challengeFor(p.section).title + ' \u2192') : h('span'))));
+        i < list.length - 1 ? h('a', { class: 'btn', href: `#/${p.section}/${list[i + 1].id}` }, list[i + 1].name + ' \u2192') : sectionEnd(p.section)));
     main._pattern = p;
     showTab(tab);
   }
@@ -760,41 +782,57 @@
       prev ? h('p', { class: 'muted' }, `Your best: ${Math.round(prev.best * 100)}%`) : null,
       h('button', { class: 'btn btn-primary', onclick: () => { intro.remove(); quizRunner(box, p.quiz, {
         best: () => (progress.quiz[p.id] ? progress.quiz[p.id].best : 0),
-        passText: p.kind === 'lesson' ? 'Great job! Lesson completed.' : undefined,
+        passText: `Great job! ${{ lesson: 'Lesson', diagram: 'Diagram', principle: 'Principle', combo: 'Combination' }[p.kind] || 'Pattern'} completed.`,
         onDone: pct => {
           const q = progress.quiz[p.id] || { best: 0 };
           q.best = Math.max(q.best, pct); q.last = pct; q.at = Date.now();
           progress.quiz[p.id] = q; save(); renderSidebar(parse());
         },
-        extra: p.uml ? h('a', { class: 'btn', href: `#/${p.section}/${p.id}/lab` }, 'Back to the lab') : h('a', { class: 'btn', href: `#/${p.section}/${p.id}` }, p.kind === 'lesson' ? 'Back to the lesson' : 'Back to Learn')
+        extra: tabsFor(p).some(t => t[0] === 'lab') ? h('a', { class: 'btn', href: `#/${p.section}/${p.id}/lab` }, 'Back to the lab') : h('a', { class: 'btn', href: `#/${p.section}/${p.id}` }, p.kind === 'lesson' ? 'Back to the lesson' : 'Back to Learn')
       }); } }, 'Start quiz'));
     const box = h('div');
     root.append(intro, box);
   }
 
   /* ---------- "Which pattern fits?" ---------- */
+  /* [scenario, right pattern, three patterns that look tempting but don't fit] */
   const SCENARIOS = [
-    ['Your checkout must support PayPal, card and bank transfer, and the user chooses one at payment time. The checkout flow is the same for all.', 'strategy'],
-    ['When an order is placed, the inventory view, the e-mail sender and the analytics tracker must all react, and plugins can register their own listeners.', 'observer'],
-    ['You need to add caching and metrics to an existing IProductRepository without changing its code, and switch caching off in development.', 'decorator'],
-    ['A document editor framework has an Open() workflow in a base class; each app (text, spreadsheet) should decide which Document type gets created.', 'factory-method'],
-    ['An HttpClient must log every request and retry transient failures, stacking these behaviors in a configurable order.', 'decorator'],
-    ['A route planner can compute the fastest, the shortest or the most scenic route, and you want to add new algorithms without editing the planner.', 'strategy'],
-    ['A WPF view model must tell the UI to refresh whenever a property changes.', 'observer'],
-    ['A reporting base class generates and exports a report; PdfReporter and ExcelReporter override one method to provide the right IExporter.', 'factory-method'],
-    ['A game character\u2019s AI can switch between aggressive, defensive and stealth behavior, chosen by the game director at runtime.', 'strategy'],
-    ['A GZip compression layer should be added on top of any Stream, and encryption on top of that.', 'decorator']
+    ['Your checkout must support PayPal, card and bank transfer, and the user chooses one at payment time. The checkout flow is the same for all.', 'strategy', ['state', 'template-method', 'command']],
+    ['A route planner can compute the fastest, the shortest or the most scenic route, and you want to add new algorithms without editing the planner.', 'strategy', ['visitor', 'factory-method', 'bridge']],
+    ['When an order is placed, the inventory view, the email sender and the analytics tracker must all react, and plugins can register their own listeners.', 'observer', ['chain-of-responsibility', 'command', 'facade']],
+    ['A WPF view model must tell the UI to refresh whenever a property changes.', 'observer', ['memento', 'proxy', 'state']],
+    ['You need to add caching and metrics to an existing IProductRepository without changing its code, and stack them in any order.', 'decorator', ['adapter', 'facade', 'template-method']],
+    ['A GZip compression layer should be added on top of any Stream, and encryption on top of that.', 'decorator', ['composite', 'bridge', 'adapter']],
+    ['A document editor framework has an Open() workflow in a base class; each app (text, spreadsheet) should decide which Document type gets created.', 'factory-method', ['prototype', 'builder', 'strategy']],
+    ['A UI toolkit must create matching buttons, menus and dialogs for Windows or for macOS, and never mix the two looks.', 'abstract-factory', ['builder', 'prototype', 'bridge']],
+    ['A report has a dozen optional parts. Constructors with many nullable parameters are unreadable, and an incomplete report must never exist.', 'builder', ['abstract-factory', 'composite', 'facade']],
+    ['Level designers configure a monster once, with dozens of settings, and the game then needs hundreds of independent copies with small differences.', 'prototype', ['singleton', 'builder', 'flyweight']],
+    ['A legacy printer driver keeps one spooler per process. Two spooler objects would corrupt the queue, so the class itself must guarantee there is only one.', 'singleton', ['flyweight', 'facade', 'prototype']],
+    ['Your code expects IPaymentGateway, but the new provider\u2019s SDK has different method names and amounts in cents. You can\u2019t change the SDK.', 'adapter', ['decorator', 'proxy', 'mediator']],
+    ['Reports can be daily or weekly, and are sent by email, SMS or Teams. Both lists keep growing, and you don\u2019t want a class for every combination.', 'bridge', ['adapter', 'decorator', 'abstract-factory']],
+    ['A file explorer shows the size of a file or of a whole folder, however deeply nested, and the calling code should not care which of the two it has.', 'composite', ['decorator', 'flyweight', 'iterator']],
+    ['Placing an order takes calls to stock, payment, shipping and email in the right sequence. Three controllers repeat it; they should make one simple call.', 'facade', ['mediator', 'proxy', 'chain-of-responsibility']],
+    ['A map draws a million trees. Species, texture and color repeat; only the position differs. The program runs out of memory.', 'flyweight', ['prototype', 'proxy', 'composite']],
+    ['Opening a high-resolution scan is slow. The gallery needs an object with the same interface that loads the image only when it is first displayed.', 'proxy', ['facade', 'adapter', 'memento']],
+    ['An expense goes to the team lead, then the manager, then the director. The first one with enough authority approves it, and the steps differ per company.', 'chain-of-responsibility', ['observer', 'mediator', 'command']],
+    ['Toolbar buttons, menu items and shortcuts trigger the same editor actions, which must also be queued, logged and undone.', 'command', ['strategy', 'observer', 'state']],
+    ['Marketing writes small discount rules such as \u201Ctotal > 100 and country = GR\u201D, and the shop must evaluate them at runtime.', 'interpreter', ['strategy', 'visitor', 'template-method']],
+    ['A playlist can be played in order, shuffled or by artist. Callers should loop over it the same way, without knowing how the songs are stored.', 'iterator', ['composite', 'visitor', 'memento']],
+    ['In a sign-up form, changing the country affects the VAT field, the phone prefix and the Save button. The controls now all reference each other.', 'mediator', ['facade', 'command', 'chain-of-responsibility']],
+    ['A drawing app must return to an earlier version of a picture, but the canvas should not expose its private fields to the code that keeps the history.', 'memento', ['prototype', 'proxy', 'iterator']],
+    ['An order allows Ship() only when it is paid and Cancel() only before it ships. Every method starts with the same switch on Status.', 'state', ['strategy', 'template-method', 'memento']],
+    ['CSV, Excel and XML imports all open, read, validate, save and close, in that order. Only the reading differs, and the order must not change.', 'template-method', ['builder', 'chain-of-responsibility', 'state']],
+    ['The node types of a syntax tree rarely change, but every month someone needs a new operation on them: print, count, check, optimize.', 'visitor', ['iterator', 'decorator', 'observer']]
   ];
 
   function viewChallenge(sectionId) {
     if (sectionId === 'solid') return viewSolidChallenge();
-    const ids = Object.keys(DPS.patterns).filter(id => DPS.patterns[id].section === 'gof' && !DPS.patterns[id].kind);
-    const names = ids.map(id => DPS.patterns[id].name);
-    const qs = shuffle(SCENARIOS.filter(s => available(s[1]))).slice(0, 8).map(([text, id]) => ({ q: text, options: names, answer: ids.indexOf(id), explain: `${DPS.patterns[id].name}: ${DPS.patterns[id].tagline}` }));
+    const nameOf = id => DPS.patterns[id].name;
+    const qs = shuffle(SCENARIOS).slice(0, 10).map(([text, id, others]) => ({ q: text, options: [id, ...others].map(nameOf), answer: 0, explain: `${nameOf(id)}: ${DPS.patterns[id].tagline}` }));
     main.append(h('header', { class: 'page-head c-indigo' },
       h('p', { class: 'eyebrow' }, 'Challenge'),
       h('h1', null, 'Which pattern fits?'),
-      h('p', { class: 'lead' }, 'Real-world scenarios. Pick the pattern that solves each one best. More patterns join the challenge as they are added.')));
+      h('p', { class: 'lead' }, 'Real-world scenarios. Pick the pattern that solves each one best. Each round draws 10 scenarios from all 23 Gang of Four patterns.')));
     const box = h('div');
     main.append(box);
     const best = () => progress.challenge || 0;

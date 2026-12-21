@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-react', section: 'ai', kind: 'lesson', category: 'Foundations', level: 3, circle: 0, minutes: 11,
+    id: 'ai-react', section: 'ai', kind: 'lesson', category: 'Agent pattern', level: 3, circle: 0, minutes: 11,
     name: 'ReAct',
     tagline: 'Reason, then act, then reason about what you saw: the pattern behind almost every agent.',
     lesson: {

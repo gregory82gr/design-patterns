@@ -641,7 +641,7 @@
           'The campus kiosk and my night-owl branch needed no change in Cafe.',
           'I can name each pattern in the final design and the ticket that justified it.'
         ],
-        next: '<p>Project complete. Project 2, the document editor, starts at intermediate level: less scaffolding, trees instead of lists, and undo.</p>'
+        next: '<p>Project complete. Lab 2, the document editor, starts at intermediate level: less scaffolding, trees instead of lists, and undo.</p>'
       }
     })
   }));

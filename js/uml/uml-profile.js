@@ -80,7 +80,7 @@ modelBuilder.Entity<Order>().OwnsOne(o => o.Total); // @applyx,money`;
   ];
 
   DPS.registerPattern({
-    id: 'uml-profile', kind: 'diagram', name: 'Profile Diagram', section: 'uml', category: 'Structural',
+    id: 'uml-profile', kind: 'diagram', name: 'Profile Diagram', section: 'uml', category: 'Structure',
     tagline: 'Your own stereotypes and tagged values, to adapt UML to a platform or domain.',
     learn: {
       intro: {

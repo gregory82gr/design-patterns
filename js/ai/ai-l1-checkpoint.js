@@ -27,7 +27,7 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-l1-checkpoint', section: 'ai', kind: 'lesson', category: 'Foundations', level: 1, circle: 3, minutes: 12,
+    id: 'ai-l1-checkpoint', section: 'ai', kind: 'lesson', category: 'LLM pattern', level: 1, circle: 3, minutes: 12,
     name: 'Level 1 checkpoint',
     tagline: 'Put the four patterns together on one real feature, see what is still missing, and test yourself on all of Level 1.',
     lesson: {

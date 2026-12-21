@@ -58,7 +58,7 @@ Console.WriteLine(root.SizeKb()); // 2170 // @size`;
   ];
 
   DPS.registerPattern({
-    id: 'uml-object', kind: 'diagram', name: 'Object Diagram', section: 'uml', category: 'Structural',
+    id: 'uml-object', kind: 'diagram', name: 'Object Diagram', section: 'uml', category: 'Structure',
     tagline: 'A snapshot of real objects and their links at one moment.',
     learn: {
       intro: {

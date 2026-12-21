@@ -200,7 +200,7 @@ var then = BankAccount.Rebuild((await store.Read(stream, ct)).Take(n)); // @trav
         return [
           { text: `Which balance did the customer have after event #${k}? Read the stream and replay only the first ${k} events.`, lines: ['travel', 'rebuild'], uml: { nodes: ['store', 'agg'] },
             rt: { objects: ['store', 'agg'], links: ['l-store'] }, msg: { kind: 'return', from: 'store', to: 'agg', label: `Take(${k})` }, after: x => { x.view = k; x.rejected = false; } },
-          { text: `The balance then was <b>\u20AC${fold(st.events, k)}</b>; today it is \u20AC${fold(st.events)}. With state-based storage this number would be gone. Later events are greyed out: they are not applied in this replay.`, lines: ['travel'],
+          { text: `The balance then was <b>\u20AC${fold(st.events, k)}</b>; today it is \u20AC${fold(st.events)}. With state-based storage this number would be gone. Later events are grayed out: they are not applied in this replay.`, lines: ['travel'],
             uml: { nodes: ['agg'] }, rt: { objects: ['agg'] }, log: { text: `Balance after #${k}: \u20AC${fold(st.events, k)} (now \u20AC${fold(st.events)})`, kind: 'info' } },
           { text: 'Back to the present: replaying the full stream gives the current state again.', lines: ['rebuild'], uml: { nodes: ['agg'] }, rt: { objects: ['agg'] }, after: x => { x.view = null; } }
         ];

@@ -24,7 +24,7 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-l4-checkpoint', section: 'ai', kind: 'lesson', category: 'Foundations', level: 4, circle: 3, minutes: 12,
+    id: 'ai-l4-checkpoint', section: 'ai', kind: 'lesson', category: 'LLMOps', level: 4, circle: 3, minutes: 12,
     name: 'Level 4 checkpoint',
     tagline: 'The production loop that keeps an AI feature good, affordable and safe, the whole journey from Level 0, and a final test.',
     lesson: {

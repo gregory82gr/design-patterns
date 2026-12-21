@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-rag-vs-finetune', section: 'ai', kind: 'lesson', category: 'Foundations', level: 2, circle: 2, minutes: 12,
+    id: 'ai-rag-vs-finetune', section: 'ai', kind: 'lesson', category: 'RAG pattern', level: 2, circle: 2, minutes: 12,
     name: 'RAG or fine-tuning?',
     tagline: 'Give the model facts at question time, or change the model itself? They solve different problems, and a better prompt comes first.',
     lesson: {

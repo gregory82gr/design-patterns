@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-vector-search', section: 'ai', kind: 'lesson', category: 'Foundations', level: 2, circle: 0, minutes: 14,
+    id: 'ai-vector-search', section: 'ai', kind: 'lesson', category: 'RAG pattern', level: 2, circle: 0, minutes: 14,
     name: 'Vector search',
     tagline: 'Retrieval is nearest-neighbor search from Circle 0, with two settings that matter: how many to take, and how close is close enough.',
     lesson: {

@@ -4,7 +4,7 @@
     name: 'Level 4 checkpoint',
     tagline: 'From a pattern to a running quantum service in six steps, five engineering decisions to make, and a test of all of Level 4.',
     lesson: {
-      why: `<p>Level 4 turned algorithms into engineering. You estimated what a program costs, cleaned noisy statistics, chose a machine, cut a circuit that didn’t fit, ran a long loop without drowning in queues, and packaged it all behind an interface. This page puts the six steps in order, asks you to pick the right pattern for five situations from real projects, and ends with a quiz on all of Level 4. It also closes the quantum road map from Level 0.</p>`,
+      why: `<p>Level 4 turned algorithms into engineering. You estimated what a program costs, cleaned noisy statistics, chose a machine, cut a circuit that didn’t fit, ran a long loop without drowning in queues, and packaged it all behind an interface. This page puts the six steps in order, asks you to pick the right pattern for five situations from real projects, and ends with a quiz on all of Level 4. It also closes the quantum roadmap from Level 0.</p>`,
       before: ['q-resources', 'q-mitigation', 'q-circuit-cutting', 'q-module'],
       concepts: [
         {
