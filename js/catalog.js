@@ -281,7 +281,7 @@ DPS.sections = [
     id: 'quantum',
     title: 'Quantum Patterns',
     subtitle: 'From one qubit to the patterns of quantum algorithms',
-    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Level 2 teaches the data encoding patterns (basis, QuAM, angle, amplitude and QRAM encoding) and the data-loading problem. Level 3 teaches the hybrid quantum-classical patterns (quantum-classic split, VQA, VQE, QAOA, warm start, quantum kernels) with real examples: the energy of hydrogen and MaxCut. Level 4 (coming) continues the pattern catalog. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
+    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Level 2 teaches the data encoding patterns (basis, QuAM, angle, amplitude and QRAM encoding) and the data-loading problem. Level 3 teaches the hybrid quantum-classical patterns (quantum-classic split, VQA, VQE, QAOA, warm start, quantum kernels) with real examples: the energy of hydrogen and MaxCut. Level 4 teaches the engineering and operations patterns that turn them into software: resource estimation, error mitigation, hardware selection, circuit cutting, execution and orchestration, quantum and hybrid modules. Lab 5 (coming) builds a small simulator in C#. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
     color: 'cyan',
     groups: [
       {
@@ -400,14 +400,29 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Level 4 \u00B7 Engineering and operations',
+        name: 'Level 4 \u00B7 Ring 1: Counting the cost',
         patterns: [
-          ['q-mitigation', 'Error mitigation', 'Correct readout and gate errors in the statistics.'],
-          ['q-circuit-cutting', 'Circuit cutting', 'Split a circuit that is too big for one QPU.'],
-          ['q-hardware-selection', 'Quantum hardware selection', 'Choose the machine that fits the circuit.'],
-          ['q-orchestration', 'Orchestrated execution', 'Run quantum and classical steps as one workflow.'],
+          ['q-resources', 'Resource estimation', 'Know the logical and physical qubits and the time a program needs before you run it.']
+        ]
+      },
+      {
+        name: 'Level 4 \u00B7 Ring 2: Living with noise',
+        patterns: [
+          ['q-mitigation', 'Error mitigation', 'Correct readout and gate errors in the statistics.']
+        ]
+      },
+      {
+        name: 'Level 4 \u00B7 Ring 3: Fitting the machine',
+        patterns: [
+          ['q-hardware-selection', 'Quantum hardware selection', 'Choose the machine that fits the circuit, from current device data.'],
+          ['q-circuit-cutting', 'Circuit cutting', 'Split a circuit that is too big for one QPU, and glue the results back together.']
+        ]
+      },
+      {
+        name: 'Level 4 \u00B7 Ring 4: Shipping it',
+        patterns: [
+          ['q-orchestration', 'Orchestrated execution', 'Five execution patterns, from one circuit to a whole workflow.'],
           ['q-module', 'Quantum module and hybrid module', 'Package quantum code behind a clean classical interface.'],
-          ['q-resources', 'Resource estimation', 'Know the qubits and time a program needs before you run it.'],
           ['q-l4-checkpoint', 'Level 4 checkpoint', 'From a pattern to a running quantum service.']
         ]
       }
