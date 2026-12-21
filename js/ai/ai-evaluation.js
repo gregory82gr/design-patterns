@@ -36,10 +36,11 @@
       hood: [
         {
           title: 'Scoring the search on its own: precision, recall and MRR',
-          html: `<p>In a RAG system a wrong answer has two possible causes: the search didn\u2019t find the right text, or the model misused it. So the search gets its own test set: questions, each with the chunks that <em>should</em> be found. Three small formulas score it.</p>
-<p class="formula">precision@k = relevant results in the top k \u00F7 k</p>
-<p class="formula">recall@k = relevant results in the top k \u00F7 all relevant chunks that exist</p>
-<p class="formula">MRR = average over all questions of 1 \u00F7 position of the first relevant result</p>
+          html: `<p>In a RAG system a wrong answer has two possible causes: the search didn\u2019t find the right text, or the model misused it. So the search gets its own test set: questions, each with the chunks that <em>should</em> be found. Three small formulas score it. Call a relevant result among the first k a <em>hit</em>.</p>
+<p class="formula">precision@k = hits \u00F7 k</p>
+<p class="formula">recall@k = hits \u00F7 all relevant</p>
+<p class="formula">MRR = average of 1 \u00F7 first hit</p>
+<p>\u201CAll relevant\u201D counts every chunk in the collection that answers the question. \u201CFirst hit\u201D is the position of the first relevant result, and the average is over all test questions.</p>
 <p>Example: 3 chunks in the collection answer \u201CCan I return a used lamp?\u201D. The search returns 5 results, and those at positions 2 and 5 are relevant.</p>
 <ul><li>precision@5 = 2 \u00F7 5 = <b>0.40</b>: more than half of what the model reads is noise.</li>
 <li>recall@5 = 2 \u00F7 3 \u2248 <b>0.67</b>: one useful chunk never reached the model.</li>
