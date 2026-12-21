@@ -56,7 +56,7 @@
         'A simulator lets you cheat and look at amplitudes. Use that while learning and testing, never in logic that should also run on hardware.'
       ],
       codes: [
-        { title: 'Q#: 1,000 shots in a loop', note: '<code>Ry</code> turns the arrow; <code>Ry(π/3)</code> puts it 30° from “up” (the Bloch sphere lesson explains why the angle is doubled).', code: `import Std.Math.*;
+        { title: 'Q#: 1,000 shots in a loop', fig: DPS.q.miniCircuit(['q |0⟩'], [[{ q: 0, g: 'Ry π/3' }], [{ q: 0, g: 'M' }]], 'Ry, then measure; repeated 1,000 times', { regions: [{ from: 0, to: 1, label: 'repeat 1,000 times', cls: 'c-blue' }] }), note: '<code>Ry</code> turns the arrow; <code>Ry(π/3)</code> puts it 30° from “up” (the Bloch sphere lesson explains why the angle is doubled).', code: `import Std.Math.*;
 
 operation Main() : Int {
     mutable ones = 0;

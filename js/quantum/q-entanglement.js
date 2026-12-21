@@ -51,7 +51,7 @@
         'In a C# simulator, CNOT is a swap of pairs of amplitudes: wherever the control bit is 1, exchange the amplitudes whose target bit differs.'
       ],
       codes: [
-        { title: 'Q#: a Bell pair', code: `operation Main() : (Result, Result) {
+        { title: 'Q#: a Bell pair', fig: DPS.q.miniCircuit(['a |0⟩', 'b |0⟩'], [[{ q: 0, g: 'H' }], [{ c: 0, t: 1 }], [{ q: 0, g: 'M' }, { q: 1, g: 'M' }]], 'H, CNOT, measure both'), code: `operation Main() : (Result, Result) {
     use (a, b) = (Qubit(), Qubit());
     H(a);
     CNOT(a, b);                        // a and b are now entangled

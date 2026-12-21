@@ -49,7 +49,7 @@
         'In C#, add amplitudes with ordinary <code>Complex</code> addition; <code>Complex.FromPolarCoordinates(1, φ)</code> is e<sup>iφ</sup>.'
       ],
       codes: [
-        { title: 'Q#: a phase of 180° turns the answer around', code: `import Std.Math.*;
+        { title: 'Q#: a phase of 180° turns the answer around', fig: DPS.q.miniCircuit(['q |0⟩'], [[{ q: 0, g: 'H' }], [{ q: 0, g: 'R1 π' }], [{ q: 0, g: 'H' }], [{ q: 0, g: 'M' }]], 'H, a phase of 180 degrees, H, measure', { regions: [{ from: 0, to: 0, label: 'split', cls: 'c-amber' }, { from: 1, to: 1, label: 'turn a path', cls: 'c-green' }, { from: 2, to: 2, label: 'recombine', cls: 'c-blue' }] }), code: `import Std.Math.*;
 
 operation Main() : Result {
     use q = Qubit();

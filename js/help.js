@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.16', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.17', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -27,6 +27,14 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.17 (December 2026): Quantum Level 1, algorithm patterns</h3>
+<ul>
+  <li><a href="#/quantum"><b>Quantum Patterns, Level 1</b></a> is ready: 11 lessons in four rings, from preparing states to reading the answer. Ten patterns (Initialization, Uniform superposition, Creating entanglement, Oracle, Function table, Uncompute, Phase shift, Amplitude amplification, Quantum Fourier transform, Speedup via verifying), assembled into Deutsch, Deutsch–Jozsa, Grover and Shor, with a checkpoint.</li>
+  <li>Every Level 1 lesson opens with a <b>pattern card</b>: the intent, a circuit diagram with the pattern highlighted, a strip that shows where it works in a quantum program, then problem, solution, consequences, known uses and related patterns.</li>
+  <li>New interactive tools: a state-preparation bench, an oracle with a “play the classical computer” game, a function-table builder, an uncompute switch, Deutsch’s algorithm with phase kickback, a Grover bench with bars and a rotating arrow, QFT dials, a period finder and Shor’s algorithm for 15 with its classical check.</li>
+  <li>More diagrams: every Q# snippet in Level 0 and Level 1 now comes with its circuit drawn above the code. All Q# was run on the QDK simulator and all C# compiled and run on .NET.</li>
+  <li>New <a href="#/glossary">glossary</a> terms: oracle, phase kickback, Toffoli gate, uncomputation, Grover’s algorithm, diffusion operator, QFT, period finding, Shor’s algorithm, Deutsch–Jozsa and more.</li>
+</ul>
 <h3>Version 3.16 (December 2026): Quantum Patterns</h3>
 <ul>
   <li><a href="#/quantum"><b>Quantum Patterns</b></a>, a new section for engineers and students with no physics background. <b>Level 0, How a qubit thinks</b>, is ready: 11 lessons in four circles, from one qubit to entanglement, circuits, interference, noise and what quantum computers are really good for, ending with a checkpoint.</li>
@@ -93,7 +101,7 @@ DPS.help = [
   <thead><tr><th>Level</th><th>What you learn</th><th>Status</th></tr></thead>
   <tbody>
     <tr><td><b>0</b> How a qubit thinks</td><td>Qubits, measurement, gates, the Bloch sphere, many qubits, entanglement, circuits, interference, noise, what quantum computers are good for. No physics or math background needed.</td><td>Ready. Four concentric <b>circles</b>: start with Circle 0, one qubit.</td></tr>
-    <tr><td><b>1</b> Algorithm patterns</td><td>Initialization, uniform superposition, oracle, uncompute, phase shift, amplitude amplification, QFT and more.</td><td>Coming</td></tr>
+    <tr><td><b>1</b> Algorithm patterns</td><td>Initialization, uniform superposition, creating entanglement, oracle, function table, uncompute, phase shift, amplitude amplification (Grover), the quantum Fourier transform and speedup via verifying (Shor).</td><td>Ready. Four <b>rings</b>: preparing states, asking the question, steering amplitudes, reading the answer.</td></tr>
     <tr><td><b>2</b> Data encoding</td><td>Basis, angle and amplitude encoding; the data-loading problem.</td><td>Coming</td></tr>
     <tr><td><b>3</b> Hybrid patterns</td><td>Quantum-classic split, VQE, QAOA, warm start, quantum kernels.</td><td>Coming</td></tr>
     <tr><td><b>4</b> Engineering</td><td>Error mitigation, circuit cutting, hardware selection, orchestration, quantum modules, resource estimation.</td><td>Coming</td></tr>

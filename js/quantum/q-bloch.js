@@ -50,7 +50,7 @@
         'In C#, <code>Complex.FromPolarCoordinates(length, phase)</code> builds an amplitude from a length and a direction, and <code>.Magnitude</code> and <code>.Phase</code> read them back.'
       ],
       codes: [
-        { title: 'Q#: same chances, new phase', code: `import Std.Diagnostics.*;
+        { title: 'Q#: same chances, new phase', fig: DPS.q.miniCircuit(['q |0⟩'], [[{ q: 0, g: 'H' }], [{ q: 0, g: 'S' }]], 'H, then S'), code: `import Std.Diagnostics.*;
 
 operation Main() : Unit {
     use q = Qubit();
