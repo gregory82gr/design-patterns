@@ -221,7 +221,7 @@
     return h('section', { class: 'paths', 'aria-label': 'Learning paths' },
       card('c-indigo', 'Design patterns path', 'From the notation to distributed systems. Each step opens the next page you haven\u2019t completed.', design),
       card('c-violet', 'AI path', 'Starts from zero and can be followed on its own. Every idea: picture it, see it, name it.', ai),
-      card('c-cyan', 'Quantum path', 'For engineers and students with no physics background. Levels 0 and 1 are ready: from one qubit to Grover and Shor.', quantum));
+      card('c-cyan', 'Quantum path', 'For engineers and students with no physics background. Levels 0 to 2 are ready: from one qubit to Grover, Shor and loading real data.', quantum));
   }
 
   function viewHome() {
@@ -241,7 +241,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Quantum Level 1: '), `the algorithm patterns are here. Oracle, uncompute, phase kickback, Grover, the quantum Fourier transform and Shor, each with a pattern card, circuit diagrams and something to play with (${qCount} quantum lessons in all). `, h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Quantum Level 2: '), `data encoding is here. Basis, angle, amplitude and QRAM encoding, and the question to ask about every speedup claim: how does the data get in? (${qCount} quantum lessons in all). `, h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
