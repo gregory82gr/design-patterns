@@ -79,7 +79,7 @@ public async Task FulfillAsync(Order order) // @start,place
   ];
 
   DPS.registerPattern({
-    id: 'uml-activity', kind: 'diagram', name: 'Activity Diagram', section: 'uml', category: 'Behavioral',
+    id: 'uml-activity', kind: 'diagram', name: 'Activity Diagram', section: 'uml', category: 'Behavior',
     tagline: 'A workflow or algorithm as actions, decisions and parallel branches.',
     learn: {
       intro: {

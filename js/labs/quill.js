@@ -30,7 +30,7 @@
       figure: { title: 'Where the project ends: a composite with four patterns around it', w: 910, h: 470, svg: overview, parts: {
         tree: ['The document tree', 'Composite: Section and Document contain Nodes; Paragraph and Image are leaves. Everything else in the project works on this tree.'],
         around: ['Around the tree', 'Visitor for operations, Iterator for traversal, Command and Memento for undo, Prototype for templates.'] } },
-      howto: `<p>Same rhythm as project 1 (Brief, Diagnose, Design, Refactor, Tests, Reflect), with less support:</p>
+      howto: `<p>Same rhythm as Lab 1 (Brief, Diagnose, Design, Refactor, Tests, Reflect), with less support:</p>
 <ul>
 <li>The Brief describes behavior; the public API appears only in the spec tests. Read the tests before designing.</li>
 <li>There are two hints per sprint instead of three.</li>
@@ -549,7 +549,7 @@
       },
       tests: {
         intro: '<p>The first five tests are about cloning in general and would catch every classic shallow-copy bug. The rest are about the library and its integration with undo.</p>',
-        run: '<p>When this sprint is green, project 2 has 55 tests guarding five sprints of change.</p>',
+        run: '<p>When this sprint is green, Lab 2 has 55 tests guarding five sprints of change.</p>',
         challenge: '<p>Make DeepClone iterative and write <code>A_100_000_level_section_can_be_cloned</code>. You will need to clone nodes without their children first and connect them afterwards, using a stack of (original, copy) pairs.</p>'
       },
       reflect: {
@@ -563,7 +563,7 @@
           { code: 'public Section Create(string name) => _prototypes[name];', comment: '<p>Hands out the prototype itself. The first user who edits their new section edits the template for everyone.</p>' }
         ],
         rubric: ['All 55 tests green.', 'No MemberwiseClone in my solution.', 'The library never returns or stores a section someone else holds.', 'I can name the ticket behind every pattern in Quill.'],
-        next: '<p>Project complete. Project 3, Northwind, leaves the single process: several projects, architecture rules as tests, messages that get lost and duplicated, and services that fail on purpose.</p>'
+        next: '<p>Project complete. Lab 3, Northwind, leaves the single process: several projects, architecture rules as tests, messages that get lost and duplicated, and services that fail on purpose.</p>'
       }
     })
   }));

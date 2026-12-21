@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-prompting', section: 'ai', kind: 'lesson', category: 'Foundations', level: 1, circle: 1, minutes: 16,
+    id: 'ai-prompting', section: 'ai', kind: 'lesson', category: 'LLM pattern', level: 1, circle: 1, minutes: 16,
     name: 'Prompt patterns',
     tagline: 'A prompt is code that runs on a model. Four patterns turn a prompt that works once into one that survives real inputs.',
     lesson: {

@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-tool-use', section: 'ai', kind: 'lesson', category: 'Foundations', level: 3, circle: 0, minutes: 14,
+    id: 'ai-tool-use', section: 'ai', kind: 'lesson', category: 'Agent pattern', level: 3, circle: 0, minutes: 14,
     name: 'Tool use and the agent loop',
     tagline: 'Give the model tools and let it keep going: act, look at the result, decide again, until the job is done.',
     lesson: {

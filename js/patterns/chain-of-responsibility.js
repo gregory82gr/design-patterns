@@ -23,7 +23,7 @@
         principles: ['Loose coupling of sender and receiver', 'Single Responsibility', 'Open/Closed Principle']
       },
       exampleTitle: 'Expense approval limits',
-      problem: `<p>Employees submit expense claims. A team lead may approve up to \u20AC500, a manager up to \u20AC5,000, a director up to \u20AC50,000, and anything above goes to the board. The first implementation was a method with four <code>if</code> branches that also sent the e-mails. Then finance asked for a fraud check that runs first, HR wanted a special rule for training costs, and every change reopened the same method.</p>`,
+      problem: `<p>Employees submit expense claims. A team lead may approve up to \u20AC500, a manager up to \u20AC5,000, a director up to \u20AC50,000, and anything above goes to the board. The first implementation was a method with four <code>if</code> branches that also sent the emails. Then finance asked for a fraud check that runs first, HR wanted a special rule for training costs, and every change reopened the same method.</p>`,
       solution: `<p>Each approval level becomes an <code>ApprovalHandler</code> with its own limit and a <code>Next</code> handler. The chain is assembled once: fraud check \u2192 team lead \u2192 manager \u2192 director \u2192 board. The expense service just calls <code>chain.Handle(claim)</code>. Adding the fraud check or a training rule means inserting a handler; reordering means changing the assembly, not the handlers.</p>`,
       analogy: 'Calling technical support. The first-line agent handles common problems; if they can\u2019t, they escalate to second line, then to engineering. You only ever dial one number.',
       participants: [

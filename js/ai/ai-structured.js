@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-structured', section: 'ai', kind: 'lesson', category: 'Foundations', level: 1, circle: 2, minutes: 15,
+    id: 'ai-structured', section: 'ai', kind: 'lesson', category: 'LLM pattern', level: 1, circle: 2, minutes: 15,
     name: 'Structured output',
     tagline: 'Make the model fill in a C# type instead of writing prose, then check what it filled in.',
     lesson: {

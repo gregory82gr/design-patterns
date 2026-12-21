@@ -1,6 +1,6 @@
 DPS.patterns.mvc.without = {
   title: 'Without the pattern',
-  intro: `<p>The naive alternative is often called <strong>Smart UI</strong>: each endpoint or page does everything itself. It runs the SQL, applies the business rule and builds the HTML. It is quick to write, and for a single screen it is fine. The cost appears when the same data needs a second front-end, the rules change, or the design changes, because all three concerns are woven together.</p>`,
+  intro: `<p>The naive alternative is often called <strong>Smart UI</strong>: each endpoint or page does everything itself. It runs the SQL, applies the business rule and builds the HTML. It is quick to write, and for a single screen it is fine. The cost appears when the same data needs a second front end, the rules change, or the design changes, because all three concerns are woven together.</p>`,
   naive: {
     label: 'Smart UI: SQL, rules and HTML in one endpoint',
     code: `
@@ -79,7 +79,7 @@ public sealed class ApiProductsController(ProductService products) : ControllerB
       label: 'Change a review rule',
       text: 'Reviews now need at least 10 characters of text, and verified buyers only.',
       naive: { lines: ['rule', 'post'], nodes: ['ep', 'mobile'], verdict: 'err', result: 'Find every endpoint that accepts reviews (HTML and API copies) and edit each, next to SQL and HTML strings.', metrics: { 'places to edit': 2 } },
-      pattern: { lines: ['input', 'svc'], nodes: ['svc', 'model'], verdict: 'ok', result: 'Change <code>ReviewInput</code> (shape) and the model\u2019s <code>AddReview</code> (verified buyer rule). Both front-ends get it for free.', metrics: { 'places to edit': 1 } }
+      pattern: { lines: ['input', 'svc'], nodes: ['svc', 'model'], verdict: 'ok', result: 'Change <code>ReviewInput</code> (shape) and the model\u2019s <code>AddReview</code> (verified buyer rule). Both front ends get it for free.', metrics: { 'places to edit': 1 } }
     },
     {
       label: 'Redesign the product page',
@@ -102,13 +102,13 @@ public void Average_is_mean_of_stars()
   ],
   smells: [
     ['Smart UI', 'Each screen contains its own data access and business rules.'],
-    ['Duplicated logic', 'A second front-end copies the SQL and the rules.'],
+    ['Duplicated logic', 'A second front end copies the SQL and the rules.'],
     ['Mixed languages in one place', 'SQL, C# rules and HTML strings in the same method.'],
     ['Fat controller', 'Even with MVC, rules that creep into actions bring the same problems back.']
   ],
   solid: [
     ['srp', 'restored', 'Model, View and Controller each have one reason to change: rules, presentation, input handling.'],
-    ['ocp', 'supports', 'New front-ends (API controller, new views) are added without modifying the model.'],
+    ['ocp', 'supports', 'New front ends (API controller, new views) are added without modifying the model.'],
     ['dip', 'supports', 'Controllers receive the model\u2019s services by injection and views get view models, not data access.']
   ],
   takeaway: '<p>MVC pays off as soon as you have more than one way to present the same data, or rules worth testing. Keep controllers thin: if an action contains an <code>if</code> about business policy, it probably belongs in the model.</p>'

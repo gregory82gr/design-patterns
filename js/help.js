@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.21', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.22', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -14,10 +14,11 @@ DPS.help = [
   <li><a href="#/architectural"><b>Architectural patterns</b></a>: how whole applications are structured (MVC, MVVM, Clean, Hexagonal, CQRS ...).</li>
   <li><a href="#/microservices"><b>Microservices</b></a>: keeping distributed systems consistent and resilient (sagas, outbox, retries, circuit breakers ...).</li>
   <li><a href="#/ai"><b>AI Patterns</b></a>: five levels, from how a language model works to RAG, agents and running them in production. It starts from zero and can be read on its own.</li>
+  <li><a href="#/quantum"><b>Quantum Patterns</b></a>: five levels, from a single qubit to the recognized patterns of quantum software. No physics background needed; it can also be read on its own.</li>
   <li><a href="#/labs"><b>Labs</b></a>: five real .NET projects in sprints. Do each one after the sections it uses; Lab 4 comes after the AI levels, Lab 5 after the quantum levels.</li>
 </ol>
-<p>The <a href="#/">Home</a> page shows these as two <b>learning paths</b>, design patterns and AI, with your progress on each step. A step opens the next page you haven\u2019t completed.</p>
-<p>You don\u2019t have to follow the order. Every page links to the related principles, patterns and <a href="#/glossary">glossary</a> terms, so you can jump to whatever you need.</p>
+<p>The <a href="#/">Home</a> page shows these as three <b>learning paths</b>, design patterns, AI and quantum, with your progress on each step. A step opens the next page you haven\u2019t completed.</p>
+<p>You don\u2019t have to follow the order. Every page links to the related principles, patterns and <a href="#/glossary">glossary</a> terms, so you can jump to whatever you need. To go straight to a topic, press <kbd>Ctrl</kbd> <kbd>K</kbd> and <a href="#/help/search">search</a>, or open the <a href="#/index">index</a>.</p>
 <h3>Studying one pattern (about 20 minutes)</h3>
 <ol>
   <li>Read the <b>Learn</b> tab: the general introduction first, then the principle diagram, then the real-world example.</li>
@@ -27,11 +28,18 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.22 (December 2026): search and index</h3>
+<ul>
+  <li><b>Search</b> everything from any page: the magnifying glass in the top bar, <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd>. It finds patterns, lessons, the ideas inside them, lab sprints, glossary terms and help, and works offline.</li>
+  <li>A new <a href="#/index"><b>Index</b></a> in the menu lists every page, by section or from A to Z.</li>
+  <li>The whole app was reviewed as one course: Previous and Next now follow the order of the menu and lead on to the next section, browser tabs show the name of the page, and names, counts and descriptions agree everywhere.</li>
+  <li><a href="#/gof/challenge"><b>Which pattern fits?</b></a> now covers all 23 Gang of Four patterns.</li>
+</ul>
 <h3>Version 3.21 (December 2026): Lab 5, a quantum simulator in C#</h3>
 <ul>
   <li><a href="#/labs/lab-qsim"><b>Lab 5, Qubit lab</b></a> is ready: five sprints that grow an intern’s notebook port into a tested state-vector simulator. One honest qubit (complex amplitudes, gates as matrices, randomness you can control), many qubits without a giant matrix, circuits as data with Command, Builder and Visitor, the algorithm patterns as modules (Grover, Deutsch–Jozsa), and readout noise as a decorator, readout error mitigation and a variational loop that finds its minimum through the noise.</li>
   <li>Every sprint has real .NET 8 solutions in <code>labs/05-qubit</code>: a starter with a green regression suite and a red spec, and a reference solution. About 75 tests, all exact, all offline, in under a second.</li>
-  <li>The quantum road map is complete: five levels and a lab.</li>
+  <li>The quantum roadmap is complete: five levels and a lab.</li>
 </ul>
 <h3>Version 3.20 (December 2026): Quantum Level 4, engineering and operations</h3>
 <ul>
@@ -109,7 +117,7 @@ DPS.help = [
     <tr><td><b>4</b> In production (LLMOps)</td><td>Evaluation, tracing, cost, security and prompt injection.</td><td>Four rings: measure, see, afford, defend.</td></tr>
   </tbody>
 </table></div>
-<p>A small \u201Cyou are here\u201D figure at the top of each lesson shows its level and its circle, step or ring. The last page of every level is a <b>checkpoint</b> that ties the level together. After Level 4, put it all into practice in <a href="#/labs/lab-assistant">Lab 4</a> (AI) or <a href="#/labs/lab-qsim">Lab 5</a> (quantum).</p>
+<p>A small \u201Cyou are here\u201D figure at the top of each lesson shows its level and its circle, step or ring. The last page of every level is a <b>checkpoint</b> that ties the level together. After Level 4, put it all into practice in <a href="#/labs/lab-assistant">Lab 4, Lumen</a>.</p>
 <h3>A lesson</h3>
 <p>Each lesson has two tabs, <b>Learn</b> and <b>Quiz</b>. The Learn tab is a short list of ideas, and every idea has the same three steps:</p>
 <ul>
@@ -123,16 +131,16 @@ DPS.help = [
   { id: 'quantum', icon: '\u269B', title: 'The Quantum Patterns section', html: `
 <p>The <a href="#/quantum">Quantum Patterns</a> section teaches quantum computing to software engineers and students, starting from zero, and then the recognized patterns of quantum software. It has five levels; the order matters.</p>
 <div class="table-scroll"><table class="help-table">
-  <thead><tr><th>Level</th><th>What you learn</th><th>Status</th></tr></thead>
+  <thead><tr><th>Level</th><th>What you learn</th><th>Inside a level</th></tr></thead>
   <tbody>
-    <tr><td><b>0</b> How a qubit thinks</td><td>Qubits, measurement, gates, the Bloch sphere, many qubits, entanglement, circuits, interference, noise, what quantum computers are good for. No physics or math background needed.</td><td>Ready. Four concentric <b>circles</b>: start with Circle 0, one qubit.</td></tr>
-    <tr><td><b>1</b> Algorithm patterns</td><td>Initialization, uniform superposition, creating entanglement, oracle, function table, uncompute, phase shift, amplitude amplification (Grover), the quantum Fourier transform and speedup via verifying (Shor).</td><td>Ready. Four <b>rings</b>: preparing states, asking the question, steering amplitudes, reading the answer.</td></tr>
-    <tr><td><b>2</b> Data encoding</td><td>Basis, QuAM, angle (and dense angle), amplitude and QRAM encoding; the data-loading problem and how to check a speedup claim.</td><td>Ready. Four <b>rings</b>: bit strings, angles, amplitudes, getting data in.</td></tr>
-    <tr><td><b>3</b> Hybrid patterns</td><td>Quantum-classic split, variational algorithms (VQA), VQE for hydrogen, QAOA for MaxCut, warm start, quantum kernel estimator.</td><td>Ready. Four <b>rings</b>: splitting the work, circuits that learn, optimizing, learning from data.</td></tr>
-    <tr><td><b>4</b> Engineering</td><td>Resource estimation, readout and gate error mitigation, hardware selection, circuit cutting, execution patterns and orchestration, quantum and hybrid modules.</td><td>Ready. Four <b>rings</b>: counting the cost, living with noise, fitting the machine, shipping it.</td></tr>
+    <tr><td><b>0</b> How a qubit thinks</td><td>Qubits, measurement, gates, the Bloch sphere, many qubits, entanglement, circuits, interference, noise, what quantum computers are good for. No physics or math background needed.</td><td>Four concentric <b>circles</b>: start with Circle 0, one qubit.</td></tr>
+    <tr><td><b>1</b> Algorithm patterns</td><td>Initialization, uniform superposition, creating entanglement, oracle, function table, uncompute, phase shift, amplitude amplification (Grover), the quantum Fourier transform and speedup via verifying (Shor).</td><td>Four <b>rings</b>: preparing states, asking the question, steering amplitudes, reading the answer.</td></tr>
+    <tr><td><b>2</b> Data encoding</td><td>Basis, QuAM, angle (and dense angle), amplitude and QRAM encoding; the data-loading problem and how to check a speedup claim.</td><td>Four <b>rings</b>: bit strings, angles, amplitudes, getting data in.</td></tr>
+    <tr><td><b>3</b> Hybrid patterns</td><td>Quantum-classic split, variational algorithms (VQA), VQE for hydrogen, QAOA for MaxCut, warm start, quantum kernel estimator.</td><td>Four <b>rings</b>: splitting the work, circuits that learn, optimizing, learning from data.</td></tr>
+    <tr><td><b>4</b> Engineering</td><td>Resource estimation, readout and gate error mitigation, hardware selection, circuit cutting, execution patterns and orchestration, quantum and hybrid modules.</td><td>Four <b>rings</b>: counting the cost, living with noise, fitting the machine, shipping it.</td></tr>
   </tbody>
 </table></div>
-<p>Lessons work exactly like those of AI Patterns: <b>Picture it</b>, <b>See it</b>, <b>Name it</b>, optional <b>Under the hood</b> boxes, <b>What to keep</b> and a quiz. The “you are here” figure shows the circle.</p>
+<p>Lessons work exactly like those of AI Patterns: <b>Picture it</b>, <b>See it</b>, <b>Name it</b>, optional <b>Under the hood</b> boxes, <b>What to keep</b> and a quiz. The “you are here” figure shows the level and its circle or ring, and the last page of every level is a <b>checkpoint</b>. From Level 1 on, lessons open with a <b>pattern card</b>. After Level 4, build the simulator yourself in <a href="#/labs/lab-qsim">Lab 5, Qubit lab</a>.</p>
 <h3>The interactive tools</h3>
 <ul>
   <li><b>Qubit circle</b>: drag the arrow; its two shadows, squared, are the chances of 0 and 1.</li>
@@ -146,14 +154,15 @@ DPS.help = [
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
   <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the seven sections or to the Labs.</li>
-  <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
-  <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and a classification table. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
+  <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many of its pages you have completed. A \u2713 marks a completed page. Below the sections are the <a href="#/index">Index</a>, the Glossary, Help and About.</li>
+  <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and further reading. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
   <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
-  <li><b>Pattern pages</b>: a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. At the bottom, buttons lead to the previous and next pattern of the section.</li>
-  <li><b>Home</b>: what\u2019s new, your progress per section, two learning paths (design patterns and AI) whose steps open the next page you haven\u2019t completed, and a \u201CContinue\u201D button that takes you back to the last page you opened.</li>
-  <li><b>Top bar</b>: <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>
+  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons have Learn and Quiz.</li>
+  <li><b>Previous and next</b>: buttons at the bottom of every page follow the order of the menu, and the last page of a section leads to the next one.</li>
+  <li><b>Home</b>: what\u2019s new, your progress per section, three learning paths (design patterns, AI and quantum) whose steps open the next page you haven\u2019t completed, and a \u201CContinue\u201D button that takes you back to the last page you opened.</li>
+  <li><b>Top bar</b>: the magnifying glass opens the <a href="#/help/search">search</a>, <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>
 </ul>` },
 
   { id: 'labs', icon: '\u2697', title: 'The Labs section', html: `
@@ -171,6 +180,19 @@ DPS.help = [
 <p><a href="#/labs/lab-assistant">Lumen</a> is a support assistant for a lamp shop, built in five sprints: a prompt you can test, structured output, RAG over the shop\u2019s documents, an agent with tools, and production (evaluation, tracing, cost, security). It uses Microsoft.Extensions.AI. The tests talk to a <b>fake model</b> (<code>FakeChatClient</code>), so they run offline, need no API key and always give the same result. Do the AI levels first: each sprint links to the lessons it builds on.</p>
 <h3>Lab 5: Qubit lab, a quantum simulator</h3>
 <p><a href="#/labs/lab-qsim">Qubit lab</a> grows a notebook port into a tested state-vector simulator in five sprints: one qubit with complex amplitudes, many qubits and entanglement, circuits as data (Command, Builder, Visitor), the algorithm patterns as modules (Grover, Deutsch–Jozsa), and readout noise, mitigation and a hybrid loop. Randomness comes in through an interface, so every test is exact. Do the quantum levels first: each sprint links to the lessons it builds on.</p>` },
+
+  { id: 'search', icon: '\u2315', title: 'Search and index', html: `
+<p>There are two ways to find a topic. Use the <b>search</b> when you know what you are looking for, and the <b>index</b> when you want to see what there is.</p>
+<h3>Search</h3>
+<ul>
+  <li>Open it with the magnifying glass in the top bar, <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>\u2318</kbd> <kbd>K</kbd> on a Mac) or <kbd>/</kbd>.</li>
+  <li>It covers every page (principles, patterns, diagrams, lessons, lab sprints), the ideas inside the lessons, the glossary, the section overviews and this help. The buttons under the box narrow the results.</li>
+  <li>Move with <kbd>\u2191</kbd> <kbd>\u2193</kbd>, open with <kbd>Enter</kbd>, close with <kbd>Esc</kbd>.</li>
+  <li>Abbreviations and everyday words work too: try <em>SRP</em>, <em>pub/sub</em>, <em>undo</em> or <em>wrapper</em>. Small typing mistakes are forgiven.</li>
+  <li>It runs entirely in your browser, so it works offline.</li>
+</ul>
+<h3>Index</h3>
+<p>The <a href="#/index">Index</a>, in the menu, lists every page: <b>By section</b>, or <b>A to Z</b> in one alphabetical list, where you can also include the glossary terms. A \u2713 marks the pages you have completed.</p>` },
 
   { id: 'learn', icon: '\u{1F4D6}', title: 'The Learn tab', html: `
 <p>The Learn tab goes from general to concrete:</p>
@@ -222,7 +244,7 @@ DPS.help = [
 
   { id: 'quiz', icon: '\u2713', title: 'Quizzes and progress', html: `
 <ul>
-  <li>Each pattern, diagram and AI lesson has a short quiz. Every answer comes with an explanation, right or wrong.</li>
+  <li>Every principle, pattern, diagram and lesson has a short quiz. Every answer comes with an explanation, right or wrong.</li>
   <li>Score <b>80% or more</b> to mark the page complete. Lab sprints are marked complete from their Reflect tab. Your best score is kept; you can retake a quiz at any time.</li>
   <li>Progress (completed patterns, best scores, last pattern opened) is stored only in this browser on this device. It doesn\u2019t sync between devices.</li>
 </ul>
@@ -241,21 +263,22 @@ DPS.help = [
   { id: 'keyboard', icon: '\u2328', title: 'Keyboard, dark mode and accessibility', html: `
 <ul>
   <li><kbd>Tab</kbd> moves through links and controls; the first <kbd>Tab</kbd> offers \u201CSkip to content\u201D.</li>
+  <li><kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>\u2318</kbd> <kbd>K</kbd> on a Mac) or <kbd>/</kbd> opens the search from any page.</li>
   <li>In the lab, <kbd>\u2190</kbd> and <kbd>\u2192</kbd> step backwards and forwards.</li>
-  <li><kbd>Esc</kbd> closes the navigation menu on small screens.</li>
+  <li><kbd>Esc</kbd> closes the search, and the navigation menu on small screens.</li>
   <li>The moon/sun button switches between light and dark mode; the first time, the app follows your system setting.</li>
   <li>If your system asks for <b>reduced motion</b>, animations are shortened and scrolling is instant.</li>
   <li>Diagrams have text descriptions for screen readers, and everything they show is also explained in the step text.</li>
 </ul>` },
 
   { id: 'glossary', icon: '\u{1F4D5}', title: 'The glossary', html: `
-<p>The <a href="#/glossary">glossary</a> explains about 240 terms used across the app, from <a href="#/glossary/polymorphism">polymorphism</a> and <a href="#/glossary/idempotency">idempotency</a> to tokens, embeddings and agents (the AI category). Each entry links to related terms and to the patterns where the term matters. You can search it or filter by topic.</p>
-<p>Every pattern\u2019s Learn tab ends with its <b>Key terms</b>, which open the glossary at the right entry.</p>` },
+<p>The <a href="#/glossary">glossary</a> explains more than 330 terms used across the app, from <a href="#/glossary/polymorphism">polymorphism</a> and <a href="#/glossary/idempotency">idempotency</a> to tokens and agents (the AI category) and qubits and interference (the quantum category). Each entry links to related terms and to the patterns where the term matters. You can search it or filter by topic.</p>
+<p>Every Learn tab lists its <b>Key terms</b>, which open the glossary at the right entry.</p>` },
 
   { id: 'privacy', icon: '\u{1F512}', title: 'Privacy', html: `
 <ul>
   <li>No accounts, no cookies, no analytics, no ads, no tracking.</li>
-  <li>The app stores three things in your browser\u2019s local storage, and they never leave your device: your progress (<code>dps.progress.v1</code>), your theme (<code>dps.theme</code>) and the lab speed (<code>dps.speed</code>).</li>
+  <li>The app stores five things in your browser\u2019s local storage, and they never leave your device: your progress (<code>dps.progress.v1</code>), your theme (<code>dps.theme</code>), the lab speed (<code>dps.speed</code>), whether diagrams fit the screen (<code>dps.fit</code>) and the view of the index (<code>dps.index</code>). Searches run in your browser and are not stored.</li>
   <li>You can erase your progress with the button under <a href="#/help/quiz">Quizzes and progress</a>, or remove everything by clearing this site\u2019s data in your browser settings.</li>
   <li>The site is hosted on GitHub Pages, which, like any web server, sees the technical details of each request (such as the IP address) to deliver the pages.</li>
 </ul>` }
@@ -297,13 +320,13 @@ DPS.about = `
 <h2>How it teaches</h2>
 <ul>
   <li><b>Principles first.</b> The SOLID section comes before the patterns, and every pattern page shows which principles it applies.</li>
-  <li><b>Problem before solution.</b> Each pattern has a \u201CWithout the pattern\u201D tab: the naive code, the change requests that break it, and an honest case where the simpler code wins.</li>
+  <li><b>Problem before solution.</b> Each classic, architectural and microservices pattern has a \u201CWithout the pattern\u201D tab: the naive code, the change requests that break it, and an honest case where the simpler code wins.</li>
   <li><b>Many diagrams.</b> The canonical UML, a real-world UML, big-picture figures for the architectures, and an animated lab where the diagram, the objects and the C# code move together step by step.</li>
   <li><b>Modern C#.</b> Every example targets .NET 8 or later and uses the libraries you meet at work (ASP.NET Core, EF Core, Polly, MediatR, YARP).</li>
-  <li><b>Check yourself.</b> A quiz on every page and a \u201CWhich pattern fits?\u201D challenge in each section.</li>
+  <li><b>Check yourself.</b> A quiz on every principle, pattern, diagram and lesson plus two challenges: \u201CWhich pattern fits?\u201D and \u201CSpot the violation\u201D.</li>
   <li><b>AI from zero.</b> The AI Patterns section explains every idea three times: an everyday picture, something you can see or play with, and only then the real term. Math stays in optional boxes.</li>
   <li><b>Quantum from one qubit.</b> Quantum Patterns starts from an arrow you can drag and builds, circle by circle, to circuits and interference, with Q# code that runs on Microsoft\u2019s simulator.</li>
-  <li><b>Learn by doing.</b> Four Labs give you real .NET code to fix, with failing tests that turn green when you are done.</li>
+  <li><b>Learn by doing.</b> Five Labs give you real .NET code to fix, with failing tests that turn green when you are done.</li>
 </ul>
 <h2>Sources and further reading</h2>
 <ul>

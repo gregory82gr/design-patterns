@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-multi-agent', section: 'ai', kind: 'lesson', category: 'Foundations', level: 3, circle: 2, minutes: 12,
+    id: 'ai-multi-agent', section: 'ai', kind: 'lesson', category: 'Agent pattern', level: 3, circle: 2, minutes: 12,
     name: 'Multi-agent systems',
     tagline: 'Several specialized agents, each with a short job description and a few tools, handing work to each other.',
     lesson: {

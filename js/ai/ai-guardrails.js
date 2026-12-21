@@ -16,7 +16,7 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-guardrails', section: 'ai', kind: 'lesson', category: 'Foundations', level: 2, circle: 3, minutes: 13,
+    id: 'ai-guardrails', section: 'ai', kind: 'lesson', category: 'RAG pattern', level: 2, circle: 3, minutes: 13,
     name: 'Guardrails',
     tagline: 'Check what goes into the model and what comes out, so a bad question or a bad answer never reaches a customer.',
     lesson: {

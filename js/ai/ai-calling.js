@@ -25,7 +25,7 @@
   };
 
   DPS.registerPattern({
-    id: 'ai-calling', section: 'ai', kind: 'lesson', category: 'Foundations', level: 1, circle: 0, minutes: 16,
+    id: 'ai-calling', section: 'ai', kind: 'lesson', category: 'LLM pattern', level: 1, circle: 0, minutes: 16,
     name: 'Calling a model from C#',
     tagline: 'A model call is a list of messages in, one message out. What to send, which options matter, what comes back, and how to show it as it is written.',
     lesson: {

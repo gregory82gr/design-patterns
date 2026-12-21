@@ -330,7 +330,7 @@
         decisions: [
           ['Why is ApplyTo on the instruction but drawing in a visitor?', '<p>Running is part of what an instruction <em>is</em>; there will only ever be one way to run a CNOT. Analyses are open-ended and belong to the people who need them. Command for the behavior, Visitor for the views.</p>'],
           ['Why records for instructions?', '<p>Value equality makes builder tests simple (<code>Assert.Equal(new GateOp(Gates.H, 0), c.Instructions[0])</code>), and <code>with</code> makes inverses one line.</p>'],
-          ['Why check qubits in the builder, not when running?', '<p>Fail at the line that is wrong. A bad index found at run time points at the simulator, ten frames away from the course example that made the mistake.</p>']
+          ['Why check qubits in the builder, not when running?', '<p>Fail at the line that is wrong. A bad index found at runtime points at the simulator, ten frames away from the course example that made the mistake.</p>']
         ],
         hints: ['<p>Start with <code>IInstruction</code>, <code>GateOp</code> and a builder with only <code>H</code> and <code>Build</code>. Get <code>Running_a_Bell_circuit_gives_a_Bell_state</code> green, then add the rest.</p>', '<p>Sampling: build a running total of the probabilities, then for each shot find the first index whose total is above the random number. Take care that outcomes with probability 0 are never picked.</p>', '<p>Depth: keep an array with the last layer of each qubit. A step lands one layer above the highest of its qubits, and moves all of them there.</p>']
       },
@@ -573,7 +573,7 @@
           { code: 'var mitigated = mitigator.Mitigate(counts);\nreturn mitigated.Sum(kv => kv.Key == "0" ? kv.Value : -kv.Value);', comment: '<p>Correct for one qubit, and hard-coded to it. <code>Expectation.Z(p, qubit)</code> works for any register and any qubit.</p>' }
         ],
         rubric: ['Both test projects are green.', 'The loop has no idea whether its backend is noisy or mitigated.', 'Every random source in the tests is seeded or fixed.', 'I wrote the depolarizing decorator, or at least its test.'],
-        next: '<p>You have finished the Labs and the quantum road map. Go back to the Level 4 checkpoint: most of its questions should now feel like things you have built.</p>'
+        next: '<p>You have finished the Labs and the quantum roadmap. Go back to the Level 4 checkpoint: most of its questions should now feel like things you have built.</p>'
       }
     })
   }));

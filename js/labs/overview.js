@@ -37,11 +37,11 @@ DPS.theory.labs = [
     title: 'The difficulty curve',
     html: `<p>The five projects are deliberately uneven, and the support you get shrinks as you go:</p>
 <ul>
-<li><b>Project 1, Brew & Byte (junior, difficulty 2\u20136).</b> One project, classes and interfaces, SOLID and five classic GoF patterns. The tickets name every behavior and the hints are generous.</li>
-<li><b>Project 2, Quill (intermediate, difficulty 5\u20138).</b> Recursive structures, double dispatch, undo. The spec names the public API but not the design; fewer hints.</li>
-<li><b>Project 3, Northwind (advanced, difficulty 7\u201310).</b> Several projects in one solution, architecture tests, messages that can be lost or duplicated, failures on purpose. The spec tests behavior at the boundary only. You design everything inside.</li>
-<li><b>Project 4, Lumen (advanced, difficulty 6\u201310).</b> A support assistant built on a language model: prompts, structured output, RAG, a tool-using agent, evaluations. The model is a fake you script, so every test is exact. It builds on the AI Patterns section the way the others build on the patterns.</li>
-<li><b>Project 5, Qubit lab (advanced, difficulty 6\u201310).</b> A quantum simulator in C#: complex amplitudes, registers, circuits as data, algorithm modules, noise and a hybrid loop. The tests state physics; randomness comes through an interface, so they are exact. It builds on the Quantum Patterns section.</li>
+<li><b>Lab 1, Brew & Byte (junior, difficulty 2\u20136).</b> One project, classes and interfaces, SOLID and five classic GoF patterns. The tickets name every behavior and the hints are generous.</li>
+<li><b>Lab 2, Quill (intermediate, difficulty 5\u20138).</b> Recursive structures, double dispatch, undo. The spec names the public API but not the design; fewer hints.</li>
+<li><b>Lab 3, Northwind (advanced, difficulty 7\u201310).</b> Several projects in one solution, architecture tests, messages that can be lost or duplicated, failures on purpose. The spec tests behavior at the boundary only. You design everything inside.</li>
+<li><b>Lab 4, Lumen (advanced, difficulty 6\u201310).</b> A support assistant built on a language model: prompts, structured output, RAG, a tool-using agent, evaluations. The model is a fake you script, so every test is exact. It builds on the AI Patterns section the way the others build on the patterns.</li>
+<li><b>Lab 5, Qubit lab (advanced, difficulty 6\u201310).</b> A quantum simulator in C#: complex amplitudes, registers, circuits as data, algorithm modules, noise and a hybrid loop. The tests state physics; randomness comes through an interface, so they are exact. It builds on the Quantum Patterns section.</li>
 </ul>
 <p>Expect the jump between projects to feel like a shock. That is intentional: it is the same jump as from a course to a first job, and from a first job to a system with several services. Take the hints when you need them; the time you spend stuck is part of the learning, up to a point.</p>`
   },

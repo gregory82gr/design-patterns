@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-hybrid-search', section: 'ai', kind: 'lesson', category: 'Foundations', level: 2, circle: 1, minutes: 14,
+    id: 'ai-hybrid-search', section: 'ai', kind: 'lesson', category: 'RAG pattern', level: 2, circle: 1, minutes: 14,
     name: 'Hybrid search and reranking',
     tagline: 'Keywords catch exact codes and names, vectors catch meaning. Use both, then let a reranker put the best result first.',
     lesson: {

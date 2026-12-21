@@ -50,7 +50,7 @@
         'An <code>Action</code> delegate is the lightest form of a command when undo and metadata aren\u2019t needed.'
       ],
       pros: ['Invokers are decoupled from operations.', 'Undo/redo, macros, logging and queuing become possible.', 'New commands are new classes (OCP).'],
-      cons: ['Many small classes.', 'Undo can be hard for operations with side effects outside the receiver (e-mails sent).'],
+      cons: ['Many small classes.', 'Undo can be hard for operations with side effects outside the receiver (emails sent).'],
       related: ['memento', 'chain-of-responsibility', 'composite', 'strategy', 'observer']
     },
     principle: {

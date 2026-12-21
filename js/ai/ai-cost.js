@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-cost', section: 'ai', kind: 'lesson', category: 'Foundations', level: 4, circle: 2, minutes: 12,
+    id: 'ai-cost', section: 'ai', kind: 'lesson', category: 'LLMOps', level: 4, circle: 2, minutes: 12,
     name: 'Cost and latency',
     tagline: 'Where the money and the waiting time go, and the levers that bring both down without losing quality.',
     lesson: {

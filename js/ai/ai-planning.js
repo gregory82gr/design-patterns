@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-planning', section: 'ai', kind: 'lesson', category: 'Foundations', level: 3, circle: 1, minutes: 12,
+    id: 'ai-planning', section: 'ai', kind: 'lesson', category: 'Agent pattern', level: 3, circle: 1, minutes: 12,
     name: 'Planning and reflection',
     tagline: 'Make a plan before acting, check the work after, and know when to stop improving.',
     lesson: {

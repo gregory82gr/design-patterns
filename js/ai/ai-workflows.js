@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-workflows', section: 'ai', kind: 'lesson', category: 'Foundations', level: 3, circle: 2, minutes: 14,
+    id: 'ai-workflows', section: 'ai', kind: 'lesson', category: 'Agent pattern', level: 3, circle: 2, minutes: 14,
     name: 'The five workflows',
     tagline: 'Prompt chaining, routing, parallelization, orchestrator\u2013workers and evaluator\u2013optimizer: the patterns to try before a free agent.',
     lesson: {
@@ -13,7 +13,7 @@
           picture: `<p>A restaurant kitchen: an assembly line for the starters (chaining), a head waiter who sends each order to the right station (routing), three cooks preparing parts of a dish at once (parallel), a head chef who decides what each cook does for a special order (orchestrator), and a taster who sends a plate back until it is right (evaluator).</p>`,
           guide: { see: 'One pattern at a time: its shape as a small diagram (boxes are model calls or code steps, arrows are the flow), an example from the lamp shop, when to use it and what it costs. The last tab, <b>Agent</b>, is there for contrast.', play: ['Open each of the five patterns and look at the shape: a line, a fork, a fan, a planner or a loop.', 'Compare <b>Orchestrator\u2013workers</b> with <b>Parallelization</b>: both fan out. Who decides the branches in each?', 'Compare <b>Evaluator\u2013optimizer</b> with the reflection widget from Planning and reflection.', 'Open <b>Agent</b> last and read its cost line. Why is it the last thing to try?'], keep: 'Every workflow fixes the shape in code and lets models fill in the boxes. Chaining is a line, routing a switch, parallelization a fan, orchestrator\u2013workers a fan whose branches a model chooses, evaluator\u2013optimizer a loop with a judge. A free agent is the only shape that the model draws itself.' },
           see: { widget: 'workflows' },
-          name: `<p><dfn>Prompt chaining</dfn>: fixed steps, each call working on the previous one\u2019s output, with code checks (\u201Cgates\u201D) between. <dfn>Routing</dfn>: classify, then send to a specialized path. <dfn>Parallelization</dfn>: independent calls at the same time, by splitting the work (sectioning) or repeating it to compare (voting). <dfn>Orchestrator\u2013workers</dfn>: a model breaks the task into subtasks at run time and combines the results. <dfn>Evaluator\u2013optimizer</dfn>: one call produces, another judges and gives feedback, in a loop.</p>`
+          name: `<p><dfn>Prompt chaining</dfn>: fixed steps, each call working on the previous one\u2019s output, with code checks (\u201Cgates\u201D) between. <dfn>Routing</dfn>: classify, then send to a specialized path. <dfn>Parallelization</dfn>: independent calls at the same time, by splitting the work (sectioning) or repeating it to compare (voting). <dfn>Orchestrator\u2013workers</dfn>: a model breaks the task into subtasks at runtime and combines the results. <dfn>Evaluator\u2013optimizer</dfn>: one call produces, another judges and gives feedback, in a loop.</p>`
         },
         {
           title: 'Which one fits?',
@@ -62,7 +62,7 @@ Console.WriteLine(r.Text);`,
     },
     quiz: [
       { q: 'Emails always need: extract facts, check them, write the reply. Which workflow?', options: ['Prompt chaining', 'Orchestrator\u2013workers', 'A free-running agent', 'Parallel voting'], answer: 0, explain: 'Fixed steps known in advance, with a gate between them.' },
-      { q: 'What separates orchestrator\u2013workers from parallelization?', options: ['A model chooses the subtasks', 'The workers run one at a time', 'It uses only one model call', 'It never combines the results'], answer: 0, explain: 'In parallelization your code fixes the branches; the orchestrator decides them at run time.' },
+      { q: 'What separates orchestrator\u2013workers from parallelization?', options: ['A model chooses the subtasks', 'The workers run one at a time', 'It uses only one model call', 'It never combines the results'], answer: 0, explain: 'In parallelization your code fixes the branches; the orchestrator decides them at runtime.' },
       { q: 'You ask three times and keep the majority answer. What is this?', options: ['Parallelization by voting', 'Prompt chaining in a line', 'Routing to specialists', 'Replanning after failure'], answer: 0, explain: 'Voting is the form of parallelization that repeats the same task.' },
       { q: 'What is a \u201Cgate\u201D in a prompt chain?', options: ['A code check between steps', 'A firewall for the model', 'A paid tier of the model API', 'The first prompt in the chain'], answer: 0, explain: 'A gate checks a step\u2019s output and stops the chain early if it is wrong.' },
       { q: 'Why try a workflow before a free agent?', options: ['It is cheaper and easier to test', 'It always gives better answers', 'Agents can\u2019t use tools', 'Workflows need no model'], answer: 0, explain: 'A fixed shape is predictable, testable and cheaper.' },

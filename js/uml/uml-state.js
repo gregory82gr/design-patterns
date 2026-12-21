@@ -83,7 +83,7 @@ public sealed class Order(IPayments payments)
   ];
 
   DPS.registerPattern({
-    id: 'uml-state', kind: 'diagram', name: 'State Machine Diagram', section: 'uml', category: 'Behavioral',
+    id: 'uml-state', kind: 'diagram', name: 'State Machine Diagram', section: 'uml', category: 'Behavior',
     tagline: 'The states an object can be in and the events that move it between them.',
     learn: {
       intro: {

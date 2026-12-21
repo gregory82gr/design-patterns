@@ -28,7 +28,7 @@ var orders = new OrderModule(bus); // @orders
 
 orders.Place("mug", 1); // @run
 orders.Place("mug", 1);   // stock drops to 1: InventoryModule publishes StockLow // @run
-email.Dispose();          // unsubscribe: no more e-mails // @unsub
+email.Dispose();          // unsubscribe: no more emails // @unsub
 orders.Place("mug", 1); // @run
 Console.WriteLine($"Analytics saw {analytics.Count} events"); // 5 // @analytics
 
@@ -113,7 +113,7 @@ public sealed class AnalyticsModule // @analytics
     ibus: ['IEventBus', 'The <b>Mediator</b> interface: the only thing modules depend on. Publish an event, or subscribe to a type of event.'],
     bus: ['EventBus', 'The concrete mediator. Inside, it is plain <b>Observer</b>: a list of subscribers per event type, notified one by one in <code>Publish</code>. The mediator decides <em>who gets what</em>; Observer is <em>how</em> they get it.'],
     real: ['Realization', 'Modules see only the interface, so tests can use a fake bus that records what was published.'],
-    orders: ['OrderModule', 'A colleague that only publishes. It has no idea that inventory, e-mail or analytics exist.'],
+    orders: ['OrderModule', 'A colleague that only publishes. It has no idea that inventory, email or analytics exist.'],
     inv: ['InventoryModule', 'An observer of OrderPlaced that publishes StockLow in turn. Events can cascade through the mediator without modules knowing each other.'],
     email: ['EmailModule', 'An observer that can leave: <code>Dispose</code> removes its handler from the bus.'],
     analytics: ['AnalyticsModule', 'Observes two event types. Adding it required no change to any other module.'],
@@ -136,7 +136,7 @@ public sealed class AnalyticsModule // @analytics
     ],
     learn: {
       intro: {
-        text: `<p>A modular monolith: orders, inventory, e-mail, analytics. Placing an order must update stock, send an e-mail and record a metric. If <code>OrderModule</code> calls the other three directly, it depends on all of them, and every new reaction means editing it. Plain <strong>Observer</strong> helps (inventory subscribes to an event on OrderModule), but then every subscriber must know every publisher, and with ten modules that is a web of references.</p>
+        text: `<p>A modular monolith: orders, inventory, email, analytics. Placing an order must update stock, send an email and record a metric. If <code>OrderModule</code> calls the other three directly, it depends on all of them, and every new reaction means editing it. Plain <strong>Observer</strong> helps (inventory subscribes to an event on OrderModule), but then every subscriber must know every publisher, and with ten modules that is a web of references.</p>
 <p><strong>Mediator</strong> cuts the web: everyone talks to one hub. The GoF book notes that a mediator is often implemented <em>with</em> Observer: colleagues are subjects and observers of the mediator. An <strong>event bus</strong> is that idea in its purest form, and the in-process version on this page is the same shape as MediatR notifications or a message broker inside one app.</p>`,
         idea: 'Mediator decides that everyone talks to one hub; Observer is how the hub fans each message out.',
         why: [
@@ -150,19 +150,19 @@ public sealed class AnalyticsModule // @analytics
         ['EventBus', [['mediator', 'Concrete mediator'], ['observer', 'Subject']], 'Keeps handler lists by event type; notifies on publish.'],
         ['OrderModule', [['mediator', 'Colleague']], 'Publishes OrderPlaced.'],
         ['InventoryModule', [['mediator', 'Colleague'], ['observer', 'Observer']], 'Reacts to OrderPlaced; publishes StockLow.'],
-        ['EmailModule, AnalyticsModule', [['mediator', 'Colleague'], ['observer', 'Observer']], 'React to events; e-mail can unsubscribe.'],
+        ['EmailModule, AnalyticsModule', [['mediator', 'Colleague'], ['observer', 'Observer']], 'React to events; email can unsubscribe.'],
         ['OrderPlaced, StockLow', [['observer', 'Event']], 'Immutable messages: the contract between modules.']
       ],
       interplay: `<p>The two patterns divide the work cleanly. <strong>Mediator</strong> is a decision about the <em>topology</em>: a star instead of a mesh. <strong>Observer</strong> is the <em>mechanism</em> inside the star: attach, detach, notify. Because the hub is generic (keyed by <code>Type</code>), it never needs to change when modules are added. That is what separates an event bus from the "god mediator" anti-pattern.</p>
-<p>The price is <strong>indirection</strong>. Reading OrderModule, you cannot see who reacts to OrderPlaced; you must search for <code>Subscribe&lt;OrderPlaced&gt;</code>. Errors are also indirect: if the e-mail handler throws, should the order fail? This tiny bus lets the exception escape; real buses catch, log and retry per handler.</p>
+<p>The price is <strong>indirection</strong>. Reading OrderModule, you cannot see who reacts to OrderPlaced; you must search for <code>Subscribe&lt;OrderPlaced&gt;</code>. Errors are also indirect: if the email handler throws, should the order fail? This tiny bus lets the exception escape; real buses catch, log and retry per handler.</p>
 <p>Notice the cascade: InventoryModule reacts to one event by publishing another. Cascades are powerful and dangerous: a handler that publishes the event it handles loops forever.</p>`,
       flowTitle: 'Placing the second mug',
       flow: [
         '<code>orders.Place("mug", 1)</code> publishes <code>OrderPlaced</code> on the bus.',
-        'The bus finds the handler list for <code>OrderPlaced</code> and calls each one: inventory, e-mail, analytics, in subscription order.',
+        'The bus finds the handler list for <code>OrderPlaced</code> and calls each one: inventory, email, analytics, in subscription order.',
         'Inventory drops to 1 and publishes <code>StockLow</code> <em>while</em> the first event is still being delivered.',
         'The bus calls the <code>StockLow</code> handlers: analytics prints a warning. Then delivery of OrderPlaced continues.',
-        'After <code>email.Dispose()</code>, the third order produces no e-mail: the handler was removed from the list.'
+        'After <code>email.Dispose()</code>, the third order produces no email: the handler was removed from the list.'
       ],
       whenUse: [
         'Several modules must react to things that happen in other modules, and the list of reactions grows.',
@@ -186,7 +186,7 @@ public sealed class AnalyticsModule // @analytics
         '<b>System.Threading.Channels</b> and <b>Reactive Extensions</b> (<code>IObservable&lt;T&gt;</code>, <code>Subject&lt;T&gt;</code>) are asynchronous versions of the same hub.',
         '<b>MassTransit</b> and <b>NServiceBus</b> take the idea across processes, with a broker as the mediator.'
       ],
-      senior: `<p>A senior developer uses an event bus where the business speaks in events ("order placed", "payment failed") and keeps direct calls where it speaks in requests ("get the price"). They insist on past-tense, immutable event types, they log every publish with a correlation id so the indirection can be debugged, and they decide explicitly what happens when one subscriber fails, because "the e-mail server was down, so the order was lost" is not acceptable.</p>`,
+      senior: `<p>A senior developer uses an event bus where the business speaks in events ("order placed", "payment failed") and keeps direct calls where it speaks in requests ("get the price"). They insist on past-tense, immutable event types, they log every publish with a correlation id so the indirection can be debugged, and they decide explicitly what happens when one subscriber fails, because "the email server was down, so the order was lost" is not acceptable.</p>`,
       related: ['mediator', 'observer', 'saga-choreography', 'outbox']
     },
     build: {
@@ -197,7 +197,7 @@ public sealed class AnalyticsModule // @analytics
         { t: '<p><b>Inside the hub: Observer.</b> A dictionary from event type to a list of handlers. Subscribe attaches and returns a token to detach; Publish notifies every handler in the list.</p>', tags: ['bus'], k: ['bus', 'real'] },
         { t: '<p><b>A publisher.</b> OrderModule publishes <code>OrderPlaced</code>. It knows the bus and the event, nothing else.</p>', tags: ['orders', 'evt1'], k: ['orders', 'evt1', 'pub', 'talk'] },
         { t: '<p><b>An observer that publishes.</b> Inventory reacts to OrderPlaced and raises StockLow when stock is low: a cascade through the mediator.</p>', tags: ['inv', 'evt2'], k: ['inv', 'evt2'] },
-        { t: '<p><b>More observers.</b> E-mail and analytics plug in without touching any other module. E-mail can unsubscribe with <code>Dispose</code>.</p>', tags: ['email', 'analytics', 'unsub'], k: ['email', 'analytics'] },
+        { t: '<p><b>More observers.</b> Email and analytics plug in without touching any other module. Email can unsubscribe with <code>Dispose</code>.</p>', tags: ['email', 'analytics', 'unsub'], k: ['email', 'analytics'] },
         { t: '<p><b>Run it.</b> Three orders, one low-stock warning, one module leaving halfway through.</p>', tags: ['run'], k: ['note'] }
       ]
     },

@@ -75,7 +75,7 @@ builder.Services.AddResiliencePipeline("payments", pipeline => pipeline // @brea
     { title: 'A circuit breaker over one minute', w: 790, h: 380, svg: cb.replace(/data-s="\d+"/g, ''),
       caption: 'The payment API fails, the breaker opens and fails fast for 30 seconds, then tests the water and closes again.',
       parts: {
-        breaker: ['Breaker', 'The circuit breaker\u2019s state.'], api: ['Payment API', 'The real health of the remote service.'], calls: ['Calls', 'Each dot is one call: green ok, red failed, grey rejected without calling.'],
+        breaker: ['Breaker', 'The circuit breaker\u2019s state.'], api: ['Payment API', 'The real health of the remote service.'], calls: ['Calls', 'Each dot is one call: green ok, red failed, gray rejected without calling.'],
         apiw: ['API health', 'The API is down from second 3 to 38.'], fails: ['Failures', 'Three calls fail in a row.'], closed: ['Closed', 'Calls go through normally.'],
         open: ['Open', 'After the failures the breaker opens.'], rejected: ['Rejected calls', 'While open, calls fail immediately without waiting for timeouts.'],
         dur: ['Duration constraint', 'The break lasts 30 seconds.'], half: ['Half-open', 'After the break, one trial call is allowed.'], trial: ['Trial call', 'It succeeds\u2026'],

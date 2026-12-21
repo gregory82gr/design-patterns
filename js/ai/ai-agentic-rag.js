@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-agentic-rag', section: 'ai', kind: 'lesson', category: 'Foundations', level: 3, circle: 3, minutes: 11,
+    id: 'ai-agentic-rag', section: 'ai', kind: 'lesson', category: 'Agent pattern', level: 3, circle: 3, minutes: 11,
     name: 'Agentic RAG',
     tagline: 'Make search a tool: the agent decides what to look up, checks whether it found enough, and searches again.',
     lesson: {

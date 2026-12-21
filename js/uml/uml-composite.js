@@ -74,7 +74,7 @@ internal sealed class EfOrderRepository(ShopDbContext db) // @repo,c3
   ];
 
   DPS.registerPattern({
-    id: 'uml-composite', kind: 'diagram', name: 'Composite Structure Diagram', section: 'uml', category: 'Structural',
+    id: 'uml-composite', kind: 'diagram', name: 'Composite Structure Diagram', section: 'uml', category: 'Structure',
     tagline: 'The internal parts of one class or component and how they are wired together.',
     learn: {
       intro: {

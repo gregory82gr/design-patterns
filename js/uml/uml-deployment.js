@@ -67,7 +67,7 @@ builder.Build().Run();`;
   ];
 
   DPS.registerPattern({
-    id: 'uml-deployment', kind: 'diagram', name: 'Deployment Diagram', section: 'uml', category: 'Structural',
+    id: 'uml-deployment', kind: 'diagram', name: 'Deployment Diagram', section: 'uml', category: 'Structure',
     tagline: 'Where the software runs and how the machines are connected.',
     learn: {
       intro: {

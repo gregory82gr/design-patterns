@@ -77,7 +77,7 @@ courier.MapPost("/deliveries/{id}/delivered", DeliverOrder.Handle); // @deliver
   ];
 
   DPS.registerPattern({
-    id: 'uml-usecase', kind: 'diagram', name: 'Use Case Diagram', section: 'uml', category: 'Behavioral',
+    id: 'uml-usecase', kind: 'diagram', name: 'Use Case Diagram', section: 'uml', category: 'Behavior',
     tagline: 'Who uses the system and which goals they reach with it.',
     learn: {
       intro: {

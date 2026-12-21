@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-tracing', section: 'ai', kind: 'lesson', category: 'Foundations', level: 4, circle: 1, minutes: 12,
+    id: 'ai-tracing', section: 'ai', kind: 'lesson', category: 'LLMOps', level: 4, circle: 1, minutes: 12,
     name: 'Tracing and observability',
     tagline: 'Record every step of every request, so that when an answer is slow, wrong or expensive, you can see exactly why.',
     lesson: {

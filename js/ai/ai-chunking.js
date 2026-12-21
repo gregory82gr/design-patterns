@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-chunking', section: 'ai', kind: 'lesson', category: 'Foundations', level: 2, circle: 0, minutes: 13,
+    id: 'ai-chunking', section: 'ai', kind: 'lesson', category: 'RAG pattern', level: 2, circle: 0, minutes: 13,
     name: 'Chunking and indexing',
     tagline: 'How you cut documents into pieces decides what retrieval can find. Too small loses meaning, too big drowns it.',
     lesson: {

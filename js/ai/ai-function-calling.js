@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-function-calling', section: 'ai', kind: 'lesson', category: 'Foundations', level: 1, circle: 3, minutes: 16,
+    id: 'ai-function-calling', section: 'ai', kind: 'lesson', category: 'LLM pattern', level: 1, circle: 3, minutes: 16,
     name: 'Function calling',
     tagline: 'The model can\u2019t look anything up or change anything. It can ask your code to run a function, and your code decides.',
     lesson: {

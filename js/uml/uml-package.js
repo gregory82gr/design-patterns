@@ -70,7 +70,7 @@ builder.Services.AddScoped<IOrderRepository, EfOrderRepository>(); // @d4
   ];
 
   DPS.registerPattern({
-    id: 'uml-package', kind: 'diagram', name: 'Package Diagram', section: 'uml', category: 'Structural',
+    id: 'uml-package', kind: 'diagram', name: 'Package Diagram', section: 'uml', category: 'Structure',
     tagline: 'How the model is grouped and how the groups depend on each other.',
     learn: {
       intro: {

@@ -168,7 +168,7 @@
     caption: 'Start in the center and move outward. Each circle uses only ideas from the circles inside it. Tap a circle to read what it holds.'
   };
   DPS.q.figs.levels = {
-    w: 560, h: 300, title: 'The quantum road map',
+    w: 560, h: 300, title: 'The quantum roadmap',
     svg: (() => {
       const L = [['l0', 'Level 0', 'How a qubit thinks', 'c-amber'], ['l1', 'Level 1', 'Algorithm patterns', 'c-green'], ['l2', 'Level 2', 'Data encoding', 'c-blue'], ['l3', 'Level 3', 'Hybrid patterns', 'c-violet'], ['l4', 'Level 4', 'Engineering', 'c-rose']];
       let s = '';

@@ -88,7 +88,7 @@
           title: 'Stage 2: learn to be an assistant (fine-tuning)',
           picture: `<p>After the library, an apprenticeship. A senior colleague shows thousands of examples: here is a request, here is a great reply. The apprentice already knows the facts; now they learn the manners and the format of the job.</p>`,
           see: { html: `<p class="nw-text"><b>Prompt:</b> What is the capital of France?</p><div class="two-col"><div class="think-col bad"><h4>Base model</h4><p>What is the capital of Germany? What is the capital of Italy? What is the capital of Spain?</p><p class="small">It continues the text the way a quiz web page would.</p></div><div class="think-col good"><h4>After fine-tuning</h4><p>The capital of France is Paris.</p><p class="small">Same knowledge, now used to answer.</p></div></div>` },
-          name: `<p><dfn>Fine-tuning</dfn> continues training on a smaller, targeted dataset. Training on instruction-and-answer pairs is called <dfn>supervised fine-tuning (SFT)</dfn> or instruction tuning. Companies also fine-tune models on their own examples to fix a style or a format; whether that beats RAG is a Level 2 question.</p>`
+          name: `<p><dfn>Fine-tuning</dfn> continues training on a smaller, targeted data set. Training on instruction-and-answer pairs is called <dfn>supervised fine-tuning (SFT)</dfn> or instruction tuning. Companies also fine-tune models on their own examples to fix a style or a format; whether that beats RAG is a Level 2 question.</p>`
         },
         {
           title: 'Stage 3: learn what people prefer (RLHF)',

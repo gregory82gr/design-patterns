@@ -334,7 +334,7 @@ DPS.sections = [
       {
         name: 'Level 1 \u00B7 Ring 3: Steering amplitudes',
         patterns: [
-          ['q-phase-shift', 'Phase shift', 'Mark good answers with a phase instead of a value.'],
+          ['q-phase-shift', 'Phase shift (phase kickback)', 'Mark good answers with a phase instead of a value.'],
           ['q-amplification', 'Amplitude amplification (Grover)', 'Grow the amplitude of the marked answers step by step.']
         ]
       },
@@ -436,7 +436,7 @@ DPS.sections = [
     color: 'lime',
     groups: [
       {
-        name: 'Project 1 \u00B7 Brew & Byte caf\u00E9 (junior)',
+        name: 'Lab 1 \u00B7 Brew & Byte caf\u00E9 (junior)',
         patterns: [
           ['lab-cafe', 'Brew & Byte: the project', 'Grow an untestable till into a design that welcomes change.'],
           ['cafe-1', 'Sprint 1: Make it testable', 'Pull the hidden clock and file system out of a god class.'],
@@ -447,7 +447,7 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Project 2 \u00B7 Quill document editor (intermediate)',
+        name: 'Lab 2 \u00B7 Quill document editor (intermediate)',
         patterns: [
           ['lab-quill', 'Quill: the project', 'Turn a list of marked-up lines into a document model with undo.'],
           ['quill-1', 'Sprint 1: From lines to a tree', 'Model sections, paragraphs and images as a composite.'],
@@ -458,7 +458,7 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Project 3 \u00B7 Northwind e-shop to microservices (advanced)',
+        name: 'Lab 3 \u00B7 Northwind e-shop to microservices (advanced)',
         patterns: [
           ['lab-shop', 'Northwind: the project', 'Take a monolith to services that survive failures.'],
           ['shop-1', 'Sprint 1: Draw the boundaries', 'Clean Architecture, with the dependency rule enforced by tests.'],
@@ -470,7 +470,7 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Project 4 \u00B7 Lumen support assistant with AI (advanced)',
+        name: 'Lab 4 \u00B7 Lumen support assistant with AI (advanced)',
         patterns: [
           ['lab-assistant', 'Lumen: the project', 'Grow a single prompt into RAG, then an agent, then a system you can measure and trust.'],
           ['assistant-1', 'Sprint 1: A prompt you can test', 'The model behind IChatClient, rules apart from customer text, a fake model.'],
@@ -481,7 +481,7 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Project 5 · Qubit lab: a quantum simulator in C# (advanced)',
+        name: 'Lab 5 · Qubit lab: a quantum simulator in C# (advanced)',
         patterns: [
           ['lab-qsim', 'Qubit lab: the project', 'Grow a state-vector simulator with tests: one qubit, gates, entanglement, Grover, a hybrid loop.'],
           ['qsim-1', 'Sprint 1: One honest qubit', 'Complex amplitudes, gates as matrices, randomness you can control.'],

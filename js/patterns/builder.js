@@ -36,7 +36,7 @@
         principles: ['Separation of concerns', 'Single Responsibility', 'Immutability of the result']
       },
       exampleTitle: 'One invoice, three formats',
-      problem: `<p>The shop must produce each invoice as an HTML page (e-mail), as Markdown (the customer portal) and as a short plain-text version (SMS). The <em>structure</em> is always the same: header, one line per item, an optional "DRAFT" watermark, the total. Writing three separate methods duplicates that structure, and when the legal team adds a mandatory VAT line, all three must change in exactly the same way.</p>`,
+      problem: `<p>The shop must produce each invoice as an HTML page (email), as Markdown (the customer portal) and as a short plain-text version (SMS). The <em>structure</em> is always the same: header, one line per item, an optional "DRAFT" watermark, the total. Writing three separate methods duplicates that structure, and when the legal team adds a mandatory VAT line, all three must change in exactly the same way.</p>`,
       solution: `<p><code>InvoiceDirector.Construct(builder, invoice)</code> holds the sequence once. <code>IInvoiceBuilder</code> declares the steps (<code>AddHeader</code>, <code>AddLine</code>, <code>AddWatermark</code>, <code>AddTotal</code>). <code>HtmlInvoiceBuilder</code>, <code>MarkdownInvoiceBuilder</code> and <code>PlainTextInvoiceBuilder</code> each translate the steps into their own format and return the result from <code>Build()</code>. A new step is added once, in the director; a new format is one new builder.</p>`,
       analogy: 'A recipe (director) says "base, sauce, toppings, bake". A pizzeria and a home kitchen (builders) follow the same recipe with different equipment, and each produces its own pizza.',
       participants: [

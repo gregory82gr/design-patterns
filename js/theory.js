@@ -100,7 +100,17 @@ DPS.theory = {
     },
     {
       title: 'How they are grouped here',
-      html: `<p><strong>Presentation patterns</strong> (MVC, MVP, MVVM) separate what the user sees from the logic and data behind it, so each can change and be tested independently. <strong>Application structure patterns</strong> (Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing) decide how the rest of the system is organized and which way dependencies point.</p>`
+      html: `<p><strong>Presentation patterns</strong> (MVC, MVP, MVVM) separate what the user sees from the logic and data behind it, so each can change and be tested independently. <strong>Application structure patterns</strong> (Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository) decide how the rest of the system is organized and which way dependencies point.</p>`
+    },
+    {
+      title: 'Further reading',
+      reading: [
+        ['Fowler. <em>Patterns of Enterprise Application Architecture</em>. Addison-Wesley, 2002.', 'Repository, Unit of Work and the layering vocabulary used here.'],
+        ['Evans. <em>Domain-Driven Design</em>. Addison-Wesley, 2003.', 'Why the domain model deserves the center of the design.'],
+        ['Martin. <em>Clean Architecture</em>. Prentice Hall, 2017.', 'The Dependency Rule in depth.'],
+        ['Buschmann et al. <em>Pattern-Oriented Software Architecture, Vol. 1</em>. Wiley, 1996.', 'The first catalog of architectural patterns.'],
+        ['Microsoft Learn. <em>.NET application architecture guides</em>.', 'Free guides with sample applications in ASP.NET Core.']
+      ]
     }
   ],
 
@@ -124,6 +134,16 @@ DPS.theory = {
     {
       title: 'How they are grouped here',
       html: `<p><strong>Coordination</strong>: how several services complete one business process without a distributed transaction. <strong>Reliable messaging</strong>: how to make sure a message is published exactly when the data changes and processed once, even if it arrives twice. <strong>Resilience</strong>: how to keep a failure in one service from spreading to the others.</p>`
+    },
+    {
+      title: 'Further reading',
+      reading: [
+        ['Richardson. <em>Microservices Patterns</em>. Manning, 2018.', 'Sagas, outbox and API gateway, with the reasoning behind them.'],
+        ['Nygard. <em>Release It!</em>, 2nd ed. Pragmatic Bookshelf, 2018.', 'Circuit breakers, bulkheads and timeouts, told through real outages.'],
+        ['Hohpe, Woolf. <em>Enterprise Integration Patterns</em>. Addison-Wesley, 2003.', 'The vocabulary of messaging.'],
+        ['Newman. <em>Building Microservices</em>, 2nd ed. O\u2019Reilly, 2021.', 'When to split a system, and when not to.'],
+        ['Microsoft Learn. <em>Cloud design patterns</em>.', 'Short, practical descriptions of the same patterns on Azure.']
+      ]
     }
   ]
 };
@@ -134,7 +154,7 @@ DPS.classScope = new Set(['factory-method', 'adapter', 'interpreter', 'template-
 DPS.theory.solid = [
   {
     title: 'Why principles come before patterns',
-    html: `<p>A <strong>principle</strong> is a goal or a heuristic: a statement about what good design looks like, with reasons. A <strong>pattern</strong> is a concrete, named arrangement of classes that achieves some of those goals in a recurring situation. Patterns are how principles turn into code. That is why this school starts here: once you understand <em>why</em> rigid, fragile code hurts, the shape of every GoF pattern stops looking arbitrary.</p>
+    html: `<p>A <strong>principle</strong> is a goal or a heuristic: a statement about what good design looks like, with reasons. A <strong>pattern</strong> is a concrete, named arrangement of classes that achieves some of those goals in a recurring situation. Patterns are how principles turn into code. That is why this section comes before the pattern sections: once you understand <em>why</em> rigid, fragile code hurts, the shape of every GoF pattern stops looking arbitrary.</p>
 <p>The five SOLID principles all address the same underlying problem: <strong>managing dependencies</strong> so that change stays cheap. Robert C. Martin described four symptoms of a rotting design:</p>
 <ul>
 <li><strong>Rigidity</strong>: a simple change forces a cascade of changes in dependent modules.</li>
@@ -377,7 +397,7 @@ DPS.challenges.solid = {
   lead: 'Each scenario describes real code. Which SOLID principle does it violate most directly?',
   options: ['srp', 'ocp', 'lsp', 'isp', 'dip'],
   items: [
-    ['A ReportManager class formats PDFs, sends e-mails and writes to the database. Accounting and IT both request changes to it every month.', 'srp', 'Two actors (accounting, IT) and several reasons to change in one class.'],
+    ['A ReportManager class formats PDFs, sends emails and writes to the database. Accounting and IT both request changes to it every month.', 'srp', 'Two actors (accounting, IT) and several reasons to change in one class.'],
     ['Every new payment provider means editing the same switch statement in PaymentProcessor, which is already in production.', 'ocp', 'The class is not closed: each extension requires modifying tested code.'],
     ['ReadOnlyRepository<T> inherits Repository<T> and throws InvalidOperationException from Save().', 'lsp', 'Code written against Repository<T> breaks when it receives the subtype.'],
     ['A test fake for IUserService must implement 23 methods, but the class under test calls only GetById.', 'isp', 'The client depends on a far wider interface than it uses.'],
@@ -523,16 +543,16 @@ DPS.theory.ai = [
     figure: () => DPS.ai.figs.nested
   },
   {
-    title: 'The road map: five levels',
+    title: 'The roadmap: five levels',
     html: `<p>Each level builds on the one before it, so the order matters more here than in the other sections.</p>
 <ol class="elements">
-<li><strong>Level 0 \u00B7 How an LLM works</strong> (ready), in four circles. Circle 0: numbers, vectors, similarity and probabilities in an interactive 3D space. Circle 1: tokens and embeddings. Circle 2: prediction, attention and sampling. Circle 3: training, the context window, hallucinations and the variations you will hear about. No code yet, just a clear picture.</li>
-<li><strong>Level 1 \u00B7 The LLM as a component</strong> (ready), four steps around Level 0 plus a checkpoint. Calling a model from C# with Microsoft.Extensions.AI, prompt patterns, structured output and function calling. Its \u201CWithout the pattern\u201D example is a prompt that breaks as soon as the input changes.</li>
-<li><strong>Level 2 \u00B7 Knowledge and context: RAG</strong> (ready), in four rings: basic RAG, better retrieval, choosing and running, safe answers. Naive RAG, chunking, vector and hybrid search, reranking, GraphRAG, RAG versus fine-tuning, semantic caching, model routing and guardrails.</li>
-<li><strong>Level 3 \u00B7 Agents</strong> (ready), in four rings: the agent loop, memory and planning, workflows and teams, safe autonomy. Tool use and the agent loop, ReAct, agent memory, planning and reflection, the five workflows (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), multi-agent systems, human in the loop and agentic RAG, with C# on Microsoft Agent Framework.</li>
-<li><strong>Level 4 \u00B7 In production (LLMOps)</strong> (ready), in four rings: measure, see, afford, defend. Evaluation with test sets and model judges, tracing with OpenTelemetry, cost and latency, and security against prompt injection, ending with the production loop and the whole journey.</li>
+<li><strong>Level 0 \u00B7 How an LLM works</strong>, in four circles. Circle 0: numbers, vectors, similarity and probabilities in an interactive 3D space. Circle 1: tokens and embeddings. Circle 2: prediction, attention and sampling. Circle 3: training, the context window, hallucinations and the variations you will hear about. No code yet, just a clear picture.</li>
+<li><strong>Level 1 \u00B7 The LLM as a component</strong>, four steps around Level 0 plus a checkpoint. Calling a model from C# with Microsoft.Extensions.AI, prompt patterns, structured output and function calling. Its \u201CWithout the pattern\u201D example is a prompt that breaks as soon as the input changes.</li>
+<li><strong>Level 2 \u00B7 Knowledge and context: RAG</strong>, in four rings: basic RAG, better retrieval, choosing and running, safe answers. Naive RAG, chunking, vector and hybrid search, reranking, GraphRAG, RAG versus fine-tuning, semantic caching, model routing and guardrails.</li>
+<li><strong>Level 3 \u00B7 Agents</strong>, in four rings: the agent loop, memory and planning, workflows and teams, safe autonomy. Tool use and the agent loop, ReAct, agent memory, planning and reflection, the five workflows (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), multi-agent systems, human in the loop and agentic RAG, with C# on Microsoft Agent Framework.</li>
+<li><strong>Level 4 \u00B7 In production (LLMOps)</strong>, in four rings: measure, see, afford, defend. Evaluation with test sets and model judges, tracing with OpenTelemetry, cost and latency, and security against prompt injection, ending with the production loop and the whole journey.</li>
 </ol>
-<p>A fourth Labs project, a <strong>support assistant in .NET</strong>, will tie it together: it starts as a single prompt and becomes a RAG system, then an agent, then a system you can measure. Its tests run against a fake model, so you will not need an API key.</p>`
+<p><a href="#/labs/lab-assistant"><strong>Lab 4, Lumen</strong></a>, a support assistant in .NET, ties it together: it starts as a single prompt and becomes a RAG system, then an agent, then a system you can measure. Its tests run against a fake model, so you don\u2019t need an API key.</p>`
   },
   {
     title: 'How every lesson teaches',
@@ -598,15 +618,15 @@ DPS.theory.quantum = [
 <p>An honest note: the catalog is younger and less settled than the Gang of Four, and it comes mostly from one research community. Several entries are closer to algorithmic building blocks than to design patterns in the GoF sense. Where that matters, the lessons say so.</p>`
   },
   {
-    title: 'The road map: five levels and a lab',
+    title: 'The roadmap: five levels and a lab',
     html: `<ol class="elements">
-<li><strong>Level 0 \u00B7 How a qubit thinks</strong> (ready), in four circles: one qubit; many qubits; circuits and interference; limits and reality. No math beyond squaring a number.</li>
-<li><strong>Level 1 \u00B7 Algorithm patterns</strong> (ready), in four rings: preparing states (Initialization, Uniform superposition, Creating entanglement); asking the question (Oracle, Function table, Uncompute); steering amplitudes (Phase shift, Amplitude amplification); reading the answer (Quantum Fourier transform, Speedup via verifying). Nine of Leymann\u2019s ten patterns plus the QFT, assembled into Deutsch, Deutsch\u2013Jozsa, Grover and Shor. Each lesson opens with a pattern card: intent, a circuit with the pattern highlighted, where it works in a quantum program, problem, solution, consequences and known uses.</li>
-<li><strong>Level 2 \u00B7 Data encoding</strong> (ready), in four rings: numbers as bit strings (Basis encoding, QuAM encoding); numbers as angles (Angle and dense angle encoding); numbers as amplitudes (Amplitude encoding); getting data in (QRAM encoding and the data-loading problem, checkpoint). The patterns come from Weigold, Barzen, Leymann and Salm (2020, 2021). The central lesson: compact storage in qubits is not the same as cheap loading, so every speedup claim must count the cost of getting data in and out.</li>
-<li><strong>Level 3 \u00B7 Hybrid patterns</strong> (ready), in four rings: splitting the work (Quantum-classic split); circuits that learn (Variational quantum algorithm, VQE); optimizing (QAOA and the alternating operator ansatz, Warm start); learning from data (Quantum kernel estimator, checkpoint). Based on Weigold, Barzen, Leymann and Vietz (2021). You compute the real ground-state energy of hydrogen from measurement counts, tune QAOA on a MaxCut landscape and see a quantum kernel separate data that a simple one can\u2019t.</li>
-<li><strong>Level 4 \u00B7 Engineering and operations</strong> (ready), in four rings: counting the cost (Resource estimation); living with noise (Readout and gate error mitigation); fitting the machine (Quantum hardware selection, Circuit cutting); shipping it (the execution patterns with Orchestrated execution, Quantum and hybrid modules, checkpoint). Based on the error-handling, circuit-cutting, execution, software-development and operations patterns of the Stuttgart group (2022 to 2025). You estimate physical qubits, mitigate a Bell state, cut a circuit and see where a VQE\u2019s time goes.</li>
+<li><strong>Level 0 \u00B7 How a qubit thinks</strong>, in four circles: one qubit; many qubits; circuits and interference; limits and reality. No math beyond squaring a number.</li>
+<li><strong>Level 1 \u00B7 Algorithm patterns</strong>, in four rings: preparing states (Initialization, Uniform superposition, Creating entanglement); asking the question (Oracle, Function table, Uncompute); steering amplitudes (Phase shift, Amplitude amplification); reading the answer (Quantum Fourier transform, Speedup via verifying). Nine of Leymann\u2019s ten patterns plus the QFT, assembled into Deutsch, Deutsch\u2013Jozsa, Grover and Shor. Each lesson opens with a pattern card: intent, a circuit with the pattern highlighted, where it works in a quantum program, problem, solution, consequences and known uses.</li>
+<li><strong>Level 2 \u00B7 Data encoding</strong>, in four rings: numbers as bit strings (Basis encoding, QuAM encoding); numbers as angles (Angle and dense angle encoding); numbers as amplitudes (Amplitude encoding); getting data in (QRAM encoding and the data-loading problem, checkpoint). The patterns come from Weigold, Barzen, Leymann and Salm (2020, 2021). The central lesson: compact storage in qubits is not the same as cheap loading, so every speedup claim must count the cost of getting data in and out.</li>
+<li><strong>Level 3 \u00B7 Hybrid patterns</strong>, in four rings: splitting the work (Quantum-classic split); circuits that learn (Variational quantum algorithm, VQE); optimizing (QAOA and the alternating operator ansatz, Warm start); learning from data (Quantum kernel estimator, checkpoint). Based on Weigold, Barzen, Leymann and Vietz (2021). You compute the real ground-state energy of hydrogen from measurement counts, tune QAOA on a MaxCut landscape and see a quantum kernel separate data that a simple one can\u2019t.</li>
+<li><strong>Level 4 \u00B7 Engineering and operations</strong>, in four rings: counting the cost (Resource estimation); living with noise (Readout and gate error mitigation); fitting the machine (Quantum hardware selection, Circuit cutting); shipping it (the execution patterns with Orchestrated execution, Quantum and hybrid modules, checkpoint). Based on the error-handling, circuit-cutting, execution, software-development and operations patterns of the Stuttgart group (2022 to 2025). You estimate physical qubits, mitigate a Bell state, cut a circuit and see where a VQE\u2019s time goes.</li>
 </ol>
-<p>The fifth Labs project, the <a href="#/labs/lab-qsim"><strong>Qubit lab</strong></a> (ready), has you build a small quantum simulator in C# with tests, sprint by sprint: one qubit, many qubits, circuits as data, Grover as a module, and noise with a hybrid loop.</p>`,
+<p><a href="#/labs/lab-qsim"><strong>Lab 5, Qubit lab</strong></a>, has you build a small quantum simulator in C# with tests, sprint by sprint: one qubit, many qubits, circuits as data, Grover as a module, and noise with a hybrid loop.</p>`,
     figure: () => DPS.q.figs.levels
   },
   {

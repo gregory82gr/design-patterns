@@ -1,6 +1,6 @@
 (function () {
   DPS.registerPattern({
-    id: 'ai-hitl', section: 'ai', kind: 'lesson', category: 'Foundations', level: 3, circle: 3, minutes: 13,
+    id: 'ai-hitl', section: 'ai', kind: 'lesson', category: 'Agent pattern', level: 3, circle: 3, minutes: 13,
     name: 'Human in the loop',
     tagline: 'Let the agent do the safe things alone, and ask a person before anything that moves money or can\u2019t be undone.',
     lesson: {
