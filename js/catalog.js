@@ -281,7 +281,7 @@ DPS.sections = [
     id: 'quantum',
     title: 'Quantum Patterns',
     subtitle: 'From one qubit to the patterns of quantum algorithms',
-    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Levels 2 to 4 (coming) continue the pattern catalog. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
+    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Level 2 teaches the data encoding patterns (basis, QuAM, angle, amplitude and QRAM encoding) and the data-loading problem. Levels 3 and 4 (coming) continue the pattern catalog. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
     color: 'cyan',
     groups: [
       {
@@ -347,12 +347,28 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Level 2 \u00B7 Data encoding',
+        name: 'Level 2 \u00B7 Ring 1: Numbers as bit strings',
         patterns: [
-          ['q-basis-encoding', 'Basis encoding', 'Numbers as bit strings of qubits.'],
-          ['q-angle-encoding', 'Angle encoding', 'Values as rotation angles, one qubit per feature.'],
-          ['q-amplitude-encoding', 'Amplitude encoding', '2\u207F values in the amplitudes of n qubits, at a price.'],
-          ['q-loading', 'The data-loading problem', 'Why getting data in can cancel the speedup.'],
+          ['q-basis-encoding', 'Basis encoding', 'Numbers as bit strings of qubits, one qubit per bit.'],
+          ['q-quam-encoding', 'QuAM encoding: a data set in superposition', 'Every record of a data set in one register at once.']
+        ]
+      },
+      {
+        name: 'Level 2 \u00B7 Ring 2: Numbers as angles',
+        patterns: [
+          ['q-angle-encoding', 'Angle encoding', 'Values as rotation angles, one qubit per feature (or two with dense encoding).']
+        ]
+      },
+      {
+        name: 'Level 2 \u00B7 Ring 3: Numbers as amplitudes',
+        patterns: [
+          ['q-amplitude-encoding', 'Amplitude encoding', '2\u207F values in the amplitudes of n qubits, at a price.']
+        ]
+      },
+      {
+        name: 'Level 2 \u00B7 Ring 4: Getting data in',
+        patterns: [
+          ['q-loading', 'QRAM encoding and the data-loading problem', 'Why getting data in can cancel the speedup, and what a QRAM would change.'],
           ['q-l2-checkpoint', 'Level 2 checkpoint', 'Choose an encoding for three real problems.']
         ]
       },

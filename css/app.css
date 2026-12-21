@@ -1311,3 +1311,21 @@ table.help-table td:first-child { min-width: 9em; }
 .q-pmap td.q-dot { text-align: center; color: #0891b2; font-size: 1.1rem; }
 .q-flowline { stroke: #7c3aed; stroke-width: 2.5; fill: none; }
 .q-legend > span { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; }
+
+/* ---------- Quantum Level 2: data encoding ---------- */
+.q-bitrow { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.q-bit { display: inline-flex; flex-direction: column; align-items: center; min-width: 54px; padding: 4px 8px; border: 2px solid var(--line); border-radius: 8px; font: 800 1.3rem ui-monospace, monospace; }
+.q-bit small { font: 600 .7rem inherit; color: var(--muted); }
+.q-bit.on { border-color: #d97706; background: rgba(245, 158, 11, .12); }
+.q-datalab { display: grid; gap: 4px; margin: 8px 0; }
+.q-datain { width: 100%; max-width: 420px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); color: var(--text); font: inherit; }
+.q-qram { max-width: 460px; margin: 0 auto; }
+.q-qnode { fill: var(--bg-soft); stroke: var(--line); stroke-width: 1.5; } .q-qnode.on { fill: #ede9fe; stroke: #7c3aed; }
+[data-theme="dark"] .q-qnode.on { fill: #251b45; }
+.q-qedge { stroke: var(--line); stroke-width: 1.5; } .q-qedge.on { stroke: #7c3aed; stroke-width: 3; }
+.q-qcell { fill: var(--bg-soft); stroke: var(--line); } .q-qcell.on { fill: #dcfce7; stroke: #16a34a; stroke-width: 2; }
+[data-theme="dark"] .q-qcell.on { fill: #0f2e1b; }
+.q-qram text { font-size: 12px; fill: var(--text); }
+.q-costtab td.bad { color: #e11d48; font-weight: 800; } .q-costtab td.good { color: #16a34a; font-weight: 800; }
+.q-case { padding: 8px 0; border-bottom: 1px solid var(--line); } .q-case:last-of-type { border-bottom: 0; }
+.q-enc4 .mc-svg { max-height: 150px; }

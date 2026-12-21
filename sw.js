@@ -2,7 +2,7 @@
    App files (HTML/JS/CSS/manifest) are network-first, so an online visit always gets the
    latest deploy; the cache is the offline fallback. Icons and other static files are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v3.17.0';
+const VERSION = 'v3.18.0';
 const CACHE = `dps-${VERSION}`;
 const ASSETS = [
   './',
@@ -169,6 +169,13 @@ const ASSETS = [
   './js/quantum/q-qft.js',
   './js/quantum/q-verify.js',
   './js/quantum/q-l1-checkpoint.js',
+  './js/quantum/q-l2kit.js',
+  './js/quantum/q-basis-encoding.js',
+  './js/quantum/q-quam-encoding.js',
+  './js/quantum/q-angle-encoding.js',
+  './js/quantum/q-amplitude-encoding.js',
+  './js/quantum/q-loading.js',
+  './js/quantum/q-l2-checkpoint.js',
   './js/principles/srp.js',
   './js/principles/ocp.js',
   './js/principles/lsp.js',
