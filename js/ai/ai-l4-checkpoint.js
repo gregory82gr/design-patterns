@@ -47,7 +47,7 @@
 <tr><td>3 \u00B7 Agents</td><td>Let the model choose steps in a loop, with memory, workflows, teams, approvals and search as a tool.</td></tr>
 <tr><td>4 \u00B7 In production</td><td>Measure it, see inside it, afford it, defend it.</td></tr>
 </tbody></table></div>
-<p class="small">Next comes Lab 4: a .NET support assistant that grows from a prompt to RAG to an agent, with evaluations and a fake model in the tests, so it runs without an API key.</p>` },
+<p class="small">Next comes <a href="#/labs/lab-assistant">Lab 4, Lumen</a>: a .NET support assistant that grows from a prompt to RAG to an agent, with evaluations and a fake model in the tests, so it runs without an API key.</p>` },
           name: `<p>Through every level, one rule held: <b>the model proposes, your code disposes</b>. Prompts guide; code validates, limits, checks permissions, asks people and measures. That rule is what makes AI features into ordinary, dependable software.</p>`
         }
       ],
