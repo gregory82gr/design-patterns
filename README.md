@@ -7,8 +7,9 @@ An installable, offline-ready web app that teaches design patterns with **intera
 - **Gang of Four**: all 23 classic patterns, plus an advanced "Patterns in combination" group: ten pages (MVC, undo, factories, pipelines, interpreters, event bus and more) where several patterns cooperate, with role-colored diagrams and compiled C#.
 - **Architectural**: MVC, MVP, MVVM, Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository.
 - **Microservices**: Saga (orchestration and choreography), API Gateway / BFF, Transactional Outbox, Inbox, Dead Letter Queue, Retry, Circuit Breaker, Timeout & Fallback, Bulkhead.
+- **AI Patterns**: large language models, RAG and agents taught from zero in five levels (How an LLM works, The LLM as a component, Knowledge and context with RAG, Agents, In production), 43 lessons with interactive 3D spaces and simulations that need no API key, C# with Microsoft.Extensions.AI and the Microsoft Agent Framework.
 - **Labs**: four projects in sprints (junior to advanced) with real .NET solutions and failing tests under [`labs/`](labs). Brew & Byte café (junior), Quill editor (intermediate), Northwind e-shop to microservices (advanced) and Lumen, a support assistant with AI (advanced).
-- **Help** (`#/help`, with a context-sensitive **?** button in the top bar), a separate **About** page with the creator (`#/about`), and a cross-linked **Glossary** of about 120 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
+- **Help** (`#/help`, with a context-sensitive **?** button in the top bar), a separate **About** page with the creator (`#/about`), and a cross-linked **Glossary** of about 240 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
 
 Each GoF, architectural and microservices pattern has four tabs:
 
@@ -67,6 +68,7 @@ js/figures.js           Clickable SVG figures ("The big picture" for architectur
 js/umlkit.js            DPS.uk: UML shape helpers (classes, lifelines, states, nodes...) used by the figures
 js/build.js             The "Step by step" diagram builder tab
 js/uml/*.js             One file per UML diagram page (kind: 'diagram')
+js/ai/*.js              AI Patterns lessons (kind: 'lesson') and their widget kits (ai-kit.js, ai-space.js, ai-l1kit.js ... ai-l4kit.js)
 js/glossary.js          Glossary terms: [[term]] and {{pattern}} links inside definitions
 js/labs.js, js/labs/     Labs renderer and sprint content; js/labs/code-*.js are generated from labs/ and loaded on first use
 labs/                   The .NET solutions of the Labs (starter + solution per sprint)

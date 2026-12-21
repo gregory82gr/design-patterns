@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.14', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.15', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -13,8 +13,10 @@ DPS.help = [
   <li><a href="#/gof"><b>Gang of Four</b></a>: the 23 classic object-oriented patterns, grouped into creational, structural and behavioral.</li>
   <li><a href="#/architectural"><b>Architectural patterns</b></a>: how whole applications are structured (MVC, MVVM, Clean, Hexagonal, CQRS ...).</li>
   <li><a href="#/microservices"><b>Microservices</b></a>: keeping distributed systems consistent and resilient (sagas, outbox, retries, circuit breakers ...).</li>
-  <li><a href="#/ai"><b>AI Patterns</b></a>: how language models work, then RAG and agents. It starts from zero and can be read on its own.</li>
+  <li><a href="#/ai"><b>AI Patterns</b></a>: five levels, from how a language model works to RAG, agents and running them in production. It starts from zero and can be read on its own.</li>
+  <li><a href="#/labs"><b>Labs</b></a>: four real .NET projects in sprints. Do each one after the sections it uses; Lab 4 comes after the AI levels.</li>
 </ol>
+<p>The <a href="#/">Home</a> page shows these as two <b>learning paths</b>, design patterns and AI, with your progress on each step. A step opens the next page you haven\u2019t completed.</p>
 <p>You don\u2019t have to follow the order. Every page links to the related principles, patterns and <a href="#/glossary">glossary</a> terms, so you can jump to whatever you need.</p>
 <h3>Studying one pattern (about 20 minutes)</h3>
 <ol>
@@ -23,6 +25,26 @@ DPS.help = [
   <li>Run the <b>Interactive lab</b>. Change the scenario and run it again until you can predict each step.</li>
   <li>Take the <b>Quiz</b>. With 80% or more the pattern is marked complete with a \u2713.</li>
 </ol>` },
+
+  { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.15 (December 2026)</h3>
+<ul>
+  <li>A new <b>Home</b> page with two learning paths (design patterns and AI) that remember where you stopped, and a refreshed app icon and link preview.</li>
+  <li>This help now covers all of AI Patterns and Lab 4.</li>
+</ul>
+<h3>Versions 3.8 to 3.14: AI Patterns</h3>
+<ul>
+  <li><a href="#/ai"><b>AI Patterns</b></a>, a new section in five levels: <b>0</b> How an LLM works, <b>1</b> The LLM as a component, <b>2</b> Knowledge and context with RAG, <b>3</b> Agents, <b>4</b> In production (LLMOps). Each level ends with a checkpoint.</li>
+  <li>Interactive 3D spaces for vectors and embeddings, and simulations of chat calls, prompts, tool calls, RAG pipelines, agent loops, evaluation, tracing, cost and prompt-injection attacks. They are all simulated in the browser: no account or API key is needed.</li>
+  <li><a href="#/labs/lab-assistant"><b>Lab 4, Lumen</b></a>: build a support assistant for a lamp shop in five sprints, from a testable prompt to an evaluated agent. The tests use a fake model, so they run offline and always give the same answer.</li>
+  <li>About 130 new <a href="#/glossary">glossary</a> terms in the new AI category.</li>
+</ul>
+<h3>Earlier</h3>
+<ul>
+  <li>3.7: fairer quizzes, Fit to screen for diagrams on phones, automatic checks of every page.</li>
+  <li>3.4 to 3.6: the Labs section with its first three projects.</li>
+  <li>3.3: Patterns in combination. 3.2: the UML diagrams section.</li>
+</ul>` },
 
   { id: 'uml', icon: '\u25AD', title: 'The UML diagrams section', html: `
 <p>The first section teaches the language the rest of the app is drawn in. Its <a href="#/uml">overview</a> covers the history of UML (Booch, Rumbaugh, Jacobson, the OMG, UML 2.x), the family tree of the 14 diagrams and a table of which diagram answers which question.</p>
@@ -35,14 +57,27 @@ DPS.help = [
 <p>Start with the <b>class</b> and <b>sequence</b> diagrams: they are the two you will meet most in the pattern pages.</p>` },
 
   { id: 'ai', icon: '\u25C9', title: 'The AI Patterns section', html: `
-<p>The <a href="#/ai">AI Patterns</a> section is organized in levels, and the order matters: each level builds on the one before. Level 0, <em>How an LLM works</em>, needs no background in AI or math. It is taught in four concentric circles: start with Circle 0, the core (numbers, vectors and similarity in a 3D space you can turn), then move outward. A small \u201Cyou are here\u201D marker at the top of each lesson shows its circle.</p>
+<p>The <a href="#/ai">AI Patterns</a> section teaches how to build software with large language models (LLMs), starting from zero. It is organized in five levels, and the order matters: each level builds on the one before.</p>
+<div class="table-scroll"><table class="help-table">
+  <thead><tr><th>Level</th><th>What you learn</th><th>Inside a level</th></tr></thead>
+  <tbody>
+    <tr><td><b>0</b> How an LLM works</td><td>Numbers and vectors, similarity, tokens, embeddings, attention, sampling, training, context windows, hallucinations. No AI or math background needed.</td><td>Four concentric <b>circles</b>: start with Circle 0, the core, then move outward.</td></tr>
+    <tr><td><b>1</b> The LLM as a component</td><td>Calling a model from C#, prompting, structured output, function calling.</td><td>Four <b>steps</b>.</td></tr>
+    <tr><td><b>2</b> Knowledge and context (RAG)</td><td>Retrieval-augmented generation, chunking, vector and hybrid search, GraphRAG, RAG or fine-tuning, caching and routing, guardrails.</td><td>Four <b>rings</b>.</td></tr>
+    <tr><td><b>3</b> Agents</td><td>Tool use, ReAct, memory, planning, workflows, multi-agent systems, human in the loop, agentic RAG.</td><td>Four rings.</td></tr>
+    <tr><td><b>4</b> In production (LLMOps)</td><td>Evaluation, tracing, cost, security and prompt injection.</td><td>Four rings: measure, see, afford, defend.</td></tr>
+  </tbody>
+</table></div>
+<p>A small \u201Cyou are here\u201D figure at the top of each lesson shows its level and its circle, step or ring. The last page of every level is a <b>checkpoint</b> that ties the level together. After Level 4, put it all into practice in <a href="#/labs/lab-assistant">Lab 4</a>.</p>
+<h3>A lesson</h3>
 <p>Each lesson has two tabs, <b>Learn</b> and <b>Quiz</b>. The Learn tab is a short list of ideas, and every idea has the same three steps:</p>
 <ul>
   <li><b>Picture it</b>: an everyday comparison.</li>
   <li><b>See it</b>: a figure you can tap, or a small simulation with buttons and sliders. Play with it: nothing can break. Each one has a short guide above it: what you see, how to play, what to understand. 3D spaces turn when you drag their empty part; Front, Side and Top give fixed views.</li>
   <li><b>Name it</b>: the real term, which is also in the <a href="#/glossary">glossary</a>.</li>
 </ul>
-<p>Boxes called <b>Under the hood</b> hold the little math there is (cosine similarity, the attention formula, softmax, gradient descent). They are closed by default and optional. Every lesson ends with <b>What to keep</b>; the quiz marks the lesson complete at 80%. The last page of a level is a checkpoint that ties the level together.</p>` },
+<p>From Level 1 on, lessons also show the <b>C#</b> that does the same thing with current .NET libraries (Microsoft.Extensions.AI, the Microsoft Agent Framework, OpenTelemetry). The simulations never call a real model: everything runs in your browser, offline, with no API key.</p>
+<p>Boxes called <b>Under the hood</b> hold the little math there is (cosine similarity, the attention formula, softmax, gradient descent). They are closed by default and optional. Every lesson ends with <b>What to keep</b>; the quiz marks the lesson complete at 80%.</p>` },
 
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
@@ -50,10 +85,10 @@ DPS.help = [
   <li><b>Sidebar</b> (the \u2630 button on phones): the six sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and a classification table. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
-  <li><b>Labs</b>: four projects in sprints (junior, intermediate, advanced, and an AI support assistant) with real .NET solutions and tests in the repository.</li>
+  <li><b>Labs</b>: four projects in sprints (junior, intermediate, advanced, and Lumen, an AI support assistant) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
   <li><b>Pattern pages</b>: a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. At the bottom, buttons lead to the previous and next pattern of the section.</li>
-  <li><b>Home</b>: your progress per section and a \u201CContinue\u201D button that takes you back to the last pattern you opened.</li>
+  <li><b>Home</b>: what\u2019s new, your progress per section, two learning paths (design patterns and AI) whose steps open the next page you haven\u2019t completed, and a \u201CContinue\u201D button that takes you back to the last page you opened.</li>
   <li><b>Top bar</b>: <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>
 </ul>` },
 
@@ -67,7 +102,9 @@ DPS.help = [
   <li><b>Tests</b>: the spec test by test; click a test name to jump to it.</li>
   <li><b>Reflect</b>: questions, a senior\u2019s review and a self-check. Ticking every box lets you mark the sprint complete.</li>
 </ul>
-<p>Run <code>dotnet test X.Tests</code> (must stay green) and <code>dotnet test X.Spec</code> (red until you finish) in the starter folder. The <a href="#/labs">Labs overview</a> explains the rules.</p>` },
+<p>Run <code>dotnet test X.Tests</code> (must stay green) and <code>dotnet test X.Spec</code> (red until you finish) in the starter folder. The <a href="#/labs">Labs overview</a> explains the rules.</p>
+<h3>Lab 4: Lumen, an assistant with AI</h3>
+<p><a href="#/labs/lab-assistant">Lumen</a> is a support assistant for a lamp shop, built in five sprints: a prompt you can test, structured output, RAG over the shop\u2019s documents, an agent with tools, and production (evaluation, tracing, cost, security). It uses Microsoft.Extensions.AI. The tests talk to a <b>fake model</b> (<code>FakeChatClient</code>), so they run offline, need no API key and always give the same result. Do the AI levels first: each sprint links to the lessons it builds on.</p>` },
 
   { id: 'learn', icon: '\u{1F4D6}', title: 'The Learn tab', html: `
 <p>The Learn tab goes from general to concrete:</p>
@@ -119,8 +156,8 @@ DPS.help = [
 
   { id: 'quiz', icon: '\u2713', title: 'Quizzes and progress', html: `
 <ul>
-  <li>Each pattern has a short quiz. Every answer comes with an explanation, right or wrong.</li>
-  <li>Score <b>80% or more</b> to mark the pattern complete. Your best score is kept; you can retake a quiz at any time.</li>
+  <li>Each pattern, diagram and AI lesson has a short quiz. Every answer comes with an explanation, right or wrong.</li>
+  <li>Score <b>80% or more</b> to mark the page complete. Lab sprints are marked complete from their Reflect tab. Your best score is kept; you can retake a quiz at any time.</li>
   <li>Progress (completed patterns, best scores, last pattern opened) is stored only in this browser on this device. It doesn\u2019t sync between devices.</li>
 </ul>
 <div data-reset></div>` },
@@ -146,7 +183,7 @@ DPS.help = [
 </ul>` },
 
   { id: 'glossary', icon: '\u{1F4D5}', title: 'The glossary', html: `
-<p>The <a href="#/glossary">glossary</a> explains about 100 terms used across the app, from <a href="#/glossary/polymorphism">polymorphism</a> to <a href="#/glossary/idempotency">idempotency</a>. Each entry links to related terms and to the patterns where the term matters. You can search it or filter by topic.</p>
+<p>The <a href="#/glossary">glossary</a> explains about 240 terms used across the app, from <a href="#/glossary/polymorphism">polymorphism</a> and <a href="#/glossary/idempotency">idempotency</a> to tokens, embeddings and agents (the AI category). Each entry links to related terms and to the patterns where the term matters. You can search it or filter by topic.</p>
 <p>Every pattern\u2019s Learn tab ends with its <b>Key terms</b>, which open the glossary at the right entry.</p>` },
 
   { id: 'privacy', icon: '\u{1F512}', title: 'Privacy', html: `
@@ -188,7 +225,7 @@ DPS.authorBooks = [
 DPS.about = `
 <p><b>Design Patterns School</b> is a free, open-source learning app. Its goal is to teach patterns in depth: not only what the code looks like, but the problem behind it, the principles it applies, when it is the wrong choice, and how it behaves when you run it.</p>
 <h2>Who it is for</h2>
-<p>For developers who know C# (or another object-oriented language) and want to understand design properly: why a pattern exists, which principle it applies and when it is the wrong choice. You need only a browser; nothing to install.</p>
+<p>For developers who know C# (or another object-oriented language) and want to understand design properly: why a pattern exists, which principle it applies and when it is the wrong choice. And for developers who want to add AI to their applications without a background in machine learning. You need only a browser; nothing to install.</p>
 <h2>What\u2019s inside</h2>
 <ul class="about-stats" data-stats></ul>
 <h2>How it teaches</h2>
@@ -198,6 +235,8 @@ DPS.about = `
   <li><b>Many diagrams.</b> The canonical UML, a real-world UML, big-picture figures for the architectures, and an animated lab where the diagram, the objects and the C# code move together step by step.</li>
   <li><b>Modern C#.</b> Every example targets .NET 8 or later and uses the libraries you meet at work (ASP.NET Core, EF Core, Polly, MediatR, YARP).</li>
   <li><b>Check yourself.</b> A quiz on every page and a \u201CWhich pattern fits?\u201D challenge in each section.</li>
+  <li><b>AI from zero.</b> The AI Patterns section explains every idea three times: an everyday picture, something you can see or play with, and only then the real term. Math stays in optional boxes.</li>
+  <li><b>Learn by doing.</b> Four Labs give you real .NET code to fix, with failing tests that turn green when you are done.</li>
 </ul>
 <h2>Sources and further reading</h2>
 <ul>
@@ -205,12 +244,14 @@ DPS.about = `
   <li>R. C. Martin, <em>Agile Software Development: Principles, Patterns, and Practices</em> (2002) and <em>Clean Architecture</em> (2017).</li>
   <li>M. Fowler, <em>Patterns of Enterprise Application Architecture</em> (2002); E. Evans, <em>Domain-Driven Design</em> (2003).</li>
   <li>M. T. Nygard, <em>Release It!</em> (2007, 2nd ed. 2018); C. Richardson, <em>Microservices Patterns</em> (2018).</li>
-  <li>Microsoft Learn: .NET architecture guides and the documentation of ASP.NET Core, EF Core, Polly and YARP.</li>
+  <li>A. Vaswani et al., <em>Attention Is All You Need</em> (2017); P. Lewis et al., <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em> (2020); S. Yao et al., <em>ReAct: Synergizing Reasoning and Acting in Language Models</em> (2022).</li>
+  <li>Anthropic, <em>Building effective agents</em> (2024); OWASP, <em>Top 10 for LLM Applications</em>.</li>
+  <li>Microsoft Learn: .NET architecture guides and the documentation of ASP.NET Core, EF Core, Polly, YARP, Microsoft.Extensions.AI and the Microsoft Agent Framework.</li>
 </ul>
 <h2>Technical details</h2>
 <ul>
   <li>A static web app in plain JavaScript, HTML and CSS, with no frameworks, no build step and no external services. Diagrams are drawn as SVG in the browser.</li>
-  <li>The C# examples target .NET 8 or later and use current APIs (records, primary constructors, minimal APIs, Polly v8).</li>
+  <li>The C# examples target .NET 8 or later and use current APIs (records, primary constructors, minimal APIs, Polly v8, Microsoft.Extensions.AI).</li>
   <li>Installable and offline-capable (service worker), hosted on GitHub Pages.</li>
   <li>Released under the MIT license. <a data-repo target="_blank" rel="noopener">Source code on GitHub \u2192</a></li>
 </ul>
