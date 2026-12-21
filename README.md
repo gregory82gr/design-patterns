@@ -8,8 +8,9 @@ An installable, offline-ready web app that teaches design patterns with **intera
 - **Architectural**: MVC, MVP, MVVM, Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository.
 - **Microservices**: Saga (orchestration and choreography), API Gateway / BFF, Transactional Outbox, Inbox, Dead Letter Queue, Retry, Circuit Breaker, Timeout & Fallback, Bulkhead.
 - **AI Patterns**: large language models, RAG and agents taught from zero in five levels (How an LLM works, The LLM as a component, Knowledge and context with RAG, Agents, In production), 43 lessons with interactive 3D spaces and simulations that need no API key, C# with Microsoft.Extensions.AI and the Microsoft Agent Framework.
+- **Quantum Patterns**: quantum computing for engineers and students with no physics background, then the recognized patterns of quantum software (Leymann's pattern language and the Quantum Computing Patterns Atlas). Level 0, *How a qubit thinks*, is ready: 11 lessons in four concentric circles (one qubit; many qubits; circuits and interference; limits and reality) with a draggable qubit, a 3D Bloch sphere, a circuit builder and an interferometer, Q# code checked on the Microsoft QDK simulator and small C# simulations. Levels 1 to 4 (algorithm patterns, data encoding, hybrid patterns, engineering) and Lab 5 are planned.
 - **Labs**: four projects in sprints (junior to advanced) with real .NET solutions and failing tests under [`labs/`](labs). Brew & Byte café (junior), Quill editor (intermediate), Northwind e-shop to microservices (advanced) and Lumen, a support assistant with AI (advanced).
-- **Help** (`#/help`, with a context-sensitive **?** button in the top bar), a separate **About** page with the creator (`#/about`), and a cross-linked **Glossary** of about 240 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
+- **Help** (`#/help`, with a context-sensitive **?** button in the top bar), a separate **About** page with the creator (`#/about`), and a cross-linked **Glossary** of about 280 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
 
 Each GoF, architectural and microservices pattern has four tabs:
 
@@ -69,6 +70,7 @@ js/umlkit.js            DPS.uk: UML shape helpers (classes, lifelines, states, n
 js/build.js             The "Step by step" diagram builder tab
 js/uml/*.js             One file per UML diagram page (kind: 'diagram')
 js/ai/*.js              AI Patterns lessons (kind: 'lesson') and their widget kits (ai-kit.js, ai-space.js, ai-l1kit.js ... ai-l4kit.js)
+js/quantum/*.js         Quantum Patterns lessons (kind: 'lesson', rendered by the AI lesson page) and q-kit.js: a tiny state-vector simulator and the widgets
 js/glossary.js          Glossary terms: [[term]] and {{pattern}} links inside definitions
 js/labs.js, js/labs/     Labs renderer and sprint content; js/labs/code-*.js are generated from labs/ and loaded on first use
 labs/                   The .NET solutions of the Labs (starter + solution per sprint)

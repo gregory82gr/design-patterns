@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.15', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.16', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -27,6 +27,14 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.16 (December 2026): Quantum Patterns</h3>
+<ul>
+  <li><a href="#/quantum"><b>Quantum Patterns</b></a>, a new section for engineers and students with no physics background. <b>Level 0, How a qubit thinks</b>, is ready: 11 lessons in four circles, from one qubit to entanglement, circuits, interference, noise and what quantum computers are really good for, ending with a checkpoint.</li>
+  <li>New interactive tools: a qubit arrow you can drag, a measurement bench with shots, mirror gates, a 3D Bloch sphere you can turn, a Bell-pair bench, a circuit builder you can step through, a two-path interferometer and a noise simulator. All run in the browser, offline.</li>
+  <li>Code in <b>Q#</b> (Microsoft Quantum Development Kit; every snippet was run on its simulator) and small <b>C#</b> simulations with <code>System.Numerics.Complex</code>.</li>
+  <li>The overview explains where quantum software patterns come from (Leymann’s pattern language and the Quantum Computing Patterns Atlas) and lists the coming levels: algorithm patterns, data encoding, hybrid patterns, engineering, and Lab 5.</li>
+  <li>About 35 new <a href="#/glossary">glossary</a> terms in the new Quantum category, a third learning path on Home and a Quantum button in the bottom bar.</li>
+</ul>
 <h3>Version 3.15 (December 2026)</h3>
 <ul>
   <li>A new <b>Home</b> page with two learning paths (design patterns and AI) that remember where you stopped, and a refreshed app icon and link preview.</li>
@@ -79,10 +87,33 @@ DPS.help = [
 <p>From Level 1 on, lessons also show the <b>C#</b> that does the same thing with current .NET libraries (Microsoft.Extensions.AI, the Microsoft Agent Framework, OpenTelemetry). The simulations never call a real model: everything runs in your browser, offline, with no API key.</p>
 <p>Boxes called <b>Under the hood</b> hold the little math there is (cosine similarity, the attention formula, softmax, gradient descent). They are closed by default and optional. Every lesson ends with <b>What to keep</b>; the quiz marks the lesson complete at 80%.</p>` },
 
+  { id: 'quantum', icon: '\u269B', title: 'The Quantum Patterns section', html: `
+<p>The <a href="#/quantum">Quantum Patterns</a> section teaches quantum computing to software engineers and students, starting from zero, and then the recognized patterns of quantum software. It has five levels; the order matters.</p>
+<div class="table-scroll"><table class="help-table">
+  <thead><tr><th>Level</th><th>What you learn</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><b>0</b> How a qubit thinks</td><td>Qubits, measurement, gates, the Bloch sphere, many qubits, entanglement, circuits, interference, noise, what quantum computers are good for. No physics or math background needed.</td><td>Ready. Four concentric <b>circles</b>: start with Circle 0, one qubit.</td></tr>
+    <tr><td><b>1</b> Algorithm patterns</td><td>Initialization, uniform superposition, oracle, uncompute, phase shift, amplitude amplification, QFT and more.</td><td>Coming</td></tr>
+    <tr><td><b>2</b> Data encoding</td><td>Basis, angle and amplitude encoding; the data-loading problem.</td><td>Coming</td></tr>
+    <tr><td><b>3</b> Hybrid patterns</td><td>Quantum-classic split, VQE, QAOA, warm start, quantum kernels.</td><td>Coming</td></tr>
+    <tr><td><b>4</b> Engineering</td><td>Error mitigation, circuit cutting, hardware selection, orchestration, quantum modules, resource estimation.</td><td>Coming</td></tr>
+  </tbody>
+</table></div>
+<p>Lessons work exactly like those of AI Patterns: <b>Picture it</b>, <b>See it</b>, <b>Name it</b>, optional <b>Under the hood</b> boxes, <b>What to keep</b> and a quiz. The “you are here” figure shows the circle.</p>
+<h3>The interactive tools</h3>
+<ul>
+  <li><b>Qubit circle</b>: drag the arrow; its two shadows, squared, are the chances of 0 and 1.</li>
+  <li><b>Bloch sphere</b>: a 3D ball you turn by dragging its empty part; gate buttons rotate the state with an animation.</li>
+  <li><b>Circuit builder</b>: tap a box to cycle through H, X, Z, S and ● (a control; the qubit below gets ⊕). The slider shows the state after any step; red bars are negative amplitudes, cyan bars complex ones.</li>
+  <li>Everything is simulated in your browser. No quantum computer, account or network is used.</li>
+</ul>
+<h3>Code</h3>
+<p>Quantum code is in <b>Q#</b>. To run it yourself, install the <em>Microsoft Quantum Development Kit</em> extension in VS Code and press Run above <code>operation Main()</code>, or use the <code>qdk</code> Python package. The <b>C#</b> snippets show what a simulator does with the numbers and run on .NET 8 with no extra packages.</p>` },
+
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
-  <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the six sections or to the Labs.</li>
-  <li><b>Sidebar</b> (the \u2630 button on phones): the six sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
+  <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the seven sections or to the Labs.</li>
+  <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and a classification table. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
   <li><b>Labs</b>: four projects in sprints (junior, intermediate, advanced, and Lumen, an AI support assistant) with real .NET solutions and tests in the repository.</li>
@@ -225,7 +256,7 @@ DPS.authorBooks = [
 DPS.about = `
 <p><b>Design Patterns School</b> is a free, open-source learning app. Its goal is to teach patterns in depth: not only what the code looks like, but the problem behind it, the principles it applies, when it is the wrong choice, and how it behaves when you run it.</p>
 <h2>Who it is for</h2>
-<p>For developers who know C# (or another object-oriented language) and want to understand design properly: why a pattern exists, which principle it applies and when it is the wrong choice. And for developers who want to add AI to their applications without a background in machine learning. You need only a browser; nothing to install.</p>
+<p>For developers who know C# (or another object-oriented language) and want to understand design properly: why a pattern exists, which principle it applies and when it is the wrong choice. And for developers who want to add AI to their applications without a background in machine learning, or who want to understand quantum computing and its patterns without a background in physics. You need only a browser; nothing to install.</p>
 <h2>What\u2019s inside</h2>
 <ul class="about-stats" data-stats></ul>
 <h2>How it teaches</h2>
@@ -236,6 +267,7 @@ DPS.about = `
   <li><b>Modern C#.</b> Every example targets .NET 8 or later and uses the libraries you meet at work (ASP.NET Core, EF Core, Polly, MediatR, YARP).</li>
   <li><b>Check yourself.</b> A quiz on every page and a \u201CWhich pattern fits?\u201D challenge in each section.</li>
   <li><b>AI from zero.</b> The AI Patterns section explains every idea three times: an everyday picture, something you can see or play with, and only then the real term. Math stays in optional boxes.</li>
+  <li><b>Quantum from one qubit.</b> Quantum Patterns starts from an arrow you can drag and builds, circle by circle, to circuits and interference, with Q# code that runs on Microsoft\u2019s simulator.</li>
   <li><b>Learn by doing.</b> Four Labs give you real .NET code to fix, with failing tests that turn green when you are done.</li>
 </ul>
 <h2>Sources and further reading</h2>
@@ -246,7 +278,8 @@ DPS.about = `
   <li>M. T. Nygard, <em>Release It!</em> (2007, 2nd ed. 2018); C. Richardson, <em>Microservices Patterns</em> (2018).</li>
   <li>A. Vaswani et al., <em>Attention Is All You Need</em> (2017); P. Lewis et al., <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em> (2020); S. Yao et al., <em>ReAct: Synergizing Reasoning and Acting in Language Models</em> (2022).</li>
   <li>Anthropic, <em>Building effective agents</em> (2024); OWASP, <em>Top 10 for LLM Applications</em>.</li>
-  <li>Microsoft Learn: .NET architecture guides and the documentation of ASP.NET Core, EF Core, Polly, YARP, Microsoft.Extensions.AI and the Microsoft Agent Framework.</li>
+  <li>F. Leymann, <em>Towards a Pattern Language for Quantum Algorithms</em> (2019); M. Weigold et al., <em>Patterns for Hybrid Quantum Algorithms</em> (2021); the Quantum Computing Patterns Atlas (PlanQK); M. Nielsen and I. Chuang, <em>Quantum Computation and Quantum Information</em> (2010).</li>
+  <li>Microsoft Learn: .NET architecture guides and the documentation of ASP.NET Core, EF Core, Polly, YARP, Microsoft.Extensions.AI, the Microsoft Agent Framework and the Quantum Development Kit (Q#).</li>
 </ul>
 <h2>Technical details</h2>
 <ul>

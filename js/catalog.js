@@ -278,10 +278,100 @@ DPS.sections = [
     ]
   },
   {
+    id: 'quantum',
+    title: 'Quantum Patterns',
+    subtitle: 'From one qubit to the patterns of quantum algorithms',
+    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Levels 1 to 4 teach the recognized pattern catalog of quantum software. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
+    color: 'cyan',
+    groups: [
+      {
+        name: 'Level 0 \u00B7 Circle 0: The core, one qubit (start here)',
+        patterns: [
+          ['q-bits', 'Bits and qubits', 'A qubit is an arrow whose two shadows give the chances of 0 and 1.'],
+          ['q-measurement', 'Measurement: looking changes it', 'One look gives one answer and destroys the arrow; many shots reveal the chances.'],
+          ['q-gates', 'Gates: turning the arrow', 'X, Z and H as mirrors, and why every gate can be undone.'],
+          ['q-bloch', 'The Bloch sphere: one qubit in 3D', 'Turn a 3D ball: height gives the chances, the equator holds the phase.']
+        ]
+      },
+      {
+        name: 'Level 0 \u00B7 Circle 1: Many qubits',
+        patterns: [
+          ['q-registers', 'Many qubits: 2\u207F possibilities', 'Why n qubits need 2\u207F numbers, and why you still read only n bits.'],
+          ['q-entanglement', 'Entanglement: linked answers', 'H plus CNOT makes a Bell pair: answers that always agree, with no hidden values.']
+        ]
+      },
+      {
+        name: 'Level 0 \u00B7 Circle 2: Circuits and interference',
+        patterns: [
+          ['q-circuits', 'Reading and building circuits', 'The sheet music of quantum programs, with a builder you can step through.'],
+          ['q-interference', 'Interference: the real trick', 'Amplitudes add as arrows and can cancel: the engine of every algorithm.']
+        ]
+      },
+      {
+        name: 'Level 0 \u00B7 Circle 3: Limits and reality',
+        patterns: [
+          ['q-noise', 'Noise and error correction', 'Why small errors compound, and how many weak qubits make one strong one.'],
+          ['q-speedup', 'What quantum computers are good for', 'Where speedups are proven, hoped for, or absent, and the myths.'],
+          ['q-checkpoint', 'Level 0 checkpoint', 'One program from the first qubit to the last measurement, and a test on all of Level 0.']
+        ]
+      },
+      {
+        name: 'Level 1 \u00B7 Algorithm patterns',
+        patterns: [
+          ['q-initialization', 'Initialization (state preparation)', 'Bring the register into the state an algorithm starts from.'],
+          ['q-uniform', 'Uniform superposition', 'Put every possible input into play with equal amplitude.'],
+          ['q-entangle', 'Creating entanglement', 'Link qubits on purpose: Bell and GHZ states as building blocks.'],
+          ['q-oracle', 'Oracle (black box)', 'Hide the problem inside a reversible operation the algorithm can query.'],
+          ['q-function-table', 'Function table', 'Compute f(x) for every x in superposition at once.'],
+          ['q-uncompute', 'Uncompute', 'Clean up helper qubits so they don\u2019t spoil interference.'],
+          ['q-phase-shift', 'Phase shift', 'Mark good answers with a phase instead of a value.'],
+          ['q-amplification', 'Amplitude amplification (Grover)', 'Grow the amplitude of the marked answers step by step.'],
+          ['q-qft', 'Quantum Fourier transform', 'Turn hidden periods into readable answers: the heart of Shor.'],
+          ['q-verify', 'Speedup via verifying', 'Guess quantumly, check classically.'],
+          ['q-l1-checkpoint', 'Level 1 checkpoint', 'Deutsch\u2013Jozsa and Grover assembled from the patterns.']
+        ]
+      },
+      {
+        name: 'Level 2 \u00B7 Data encoding',
+        patterns: [
+          ['q-basis-encoding', 'Basis encoding', 'Numbers as bit strings of qubits.'],
+          ['q-angle-encoding', 'Angle encoding', 'Values as rotation angles, one qubit per feature.'],
+          ['q-amplitude-encoding', 'Amplitude encoding', '2\u207F values in the amplitudes of n qubits, at a price.'],
+          ['q-loading', 'The data-loading problem', 'Why getting data in can cancel the speedup.'],
+          ['q-l2-checkpoint', 'Level 2 checkpoint', 'Choose an encoding for three real problems.']
+        ]
+      },
+      {
+        name: 'Level 3 \u00B7 Hybrid quantum-classical patterns',
+        patterns: [
+          ['q-split', 'Quantum-classic split', 'Divide the work between a CPU and a QPU.'],
+          ['q-vqa', 'Variational quantum algorithm', 'A classical optimizer tunes the angles of a short circuit.'],
+          ['q-vqe', 'Variational quantum eigensolver (VQE)', 'Find the lowest energy of a molecule.'],
+          ['q-qaoa', 'QAOA', 'Approximate answers to optimization problems.'],
+          ['q-warm-start', 'Warm start', 'Begin from a good classical guess.'],
+          ['q-kernel', 'Quantum kernel estimator', 'Let a QPU measure similarity for a classical classifier.'],
+          ['q-l3-checkpoint', 'Level 3 checkpoint', 'A hybrid loop end to end.']
+        ]
+      },
+      {
+        name: 'Level 4 \u00B7 Engineering and operations',
+        patterns: [
+          ['q-mitigation', 'Error mitigation', 'Correct readout and gate errors in the statistics.'],
+          ['q-circuit-cutting', 'Circuit cutting', 'Split a circuit that is too big for one QPU.'],
+          ['q-hardware-selection', 'Quantum hardware selection', 'Choose the machine that fits the circuit.'],
+          ['q-orchestration', 'Orchestrated execution', 'Run quantum and classical steps as one workflow.'],
+          ['q-module', 'Quantum module and hybrid module', 'Package quantum code behind a clean classical interface.'],
+          ['q-resources', 'Resource estimation', 'Know the qubits and time a program needs before you run it.'],
+          ['q-l4-checkpoint', 'Level 4 checkpoint', 'From a pattern to a running quantum service.']
+        ]
+      }
+    ]
+  },
+  {
     id: 'labs',
     title: 'Labs',
     subtitle: 'Real projects that combine every section',
-    blurb: 'Four projects of growing difficulty, each in sprints: a ticket, smelly code you inherit, a design to reach, real .NET solutions with failing tests, and a senior\u2019s review. You write the code.',
+    blurb: 'Four projects of growing difficulty (a fifth, on quantum computing, is coming), each in sprints: a ticket, smelly code you inherit, a design to reach, real .NET solutions with failing tests, and a senior\u2019s review. You write the code.',
     color: 'lime',
     groups: [
       {
@@ -327,6 +417,12 @@ DPS.sections = [
           ['assistant-3', 'Sprint 3: Answer from our policies', 'RAG with embeddings, numbered sources and a citation check.'],
           ['assistant-4', 'Sprint 4: An agent that can\u2019t be talked into harm', 'Tools, a step budget and approval, against an injected document.'],
           ['assistant-5', 'Sprint 5: Measure, limit, watch', 'Evaluations in CI, a token budget, traces and an output guard.']
+        ]
+      },
+      {
+        name: 'Project 5 · Qubit lab: a quantum simulator in C# (advanced)',
+        patterns: [
+          ['lab-qsim', 'Qubit lab: the project', 'Grow a state-vector simulator with tests: one qubit, gates, entanglement, Grover, a hybrid loop.']
         ]
       }
     ]
