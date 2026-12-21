@@ -606,7 +606,7 @@ DPS.theory.quantum = [
 <li><strong>Level 3 \u00B7 Hybrid patterns</strong> (ready), in four rings: splitting the work (Quantum-classic split); circuits that learn (Variational quantum algorithm, VQE); optimizing (QAOA and the alternating operator ansatz, Warm start); learning from data (Quantum kernel estimator, checkpoint). Based on Weigold, Barzen, Leymann and Vietz (2021). You compute the real ground-state energy of hydrogen from measurement counts, tune QAOA on a MaxCut landscape and see a quantum kernel separate data that a simple one can\u2019t.</li>
 <li><strong>Level 4 \u00B7 Engineering and operations</strong> (ready), in four rings: counting the cost (Resource estimation); living with noise (Readout and gate error mitigation); fitting the machine (Quantum hardware selection, Circuit cutting); shipping it (the execution patterns with Orchestrated execution, Quantum and hybrid modules, checkpoint). Based on the error-handling, circuit-cutting, execution, software-development and operations patterns of the Stuttgart group (2022 to 2025). You estimate physical qubits, mitigate a Bell state, cut a circuit and see where a VQE\u2019s time goes.</li>
 </ol>
-<p>A fifth Labs project, the <strong>Qubit lab</strong>, will have you build a small quantum simulator in C# with tests, sprint by sprint.</p>`,
+<p>The fifth Labs project, the <a href="#/labs/lab-qsim"><strong>Qubit lab</strong></a> (ready), has you build a small quantum simulator in C# with tests, sprint by sprint: one qubit, many qubits, circuits as data, Grover as a module, and noise with a hybrid loop.</p>`,
     figure: () => DPS.q.figs.levels
   },
   {

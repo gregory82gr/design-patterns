@@ -22,7 +22,7 @@ const lazy = f => /^js\/labs\/code-[a-z]+\.js$/.test(f);
 for (const f of appFiles.filter(f => f.endsWith('.js'))) if (!referenced.includes(f) && !lazy(f)) fail(`${f} is not loaded by index.html`);
 
 // 2. The C# shown in the Labs tabs is the C# in labs/ (js/labs/code-*.js is generated from it).
-const projects = { cafe: 'labs/01-cafe', quill: 'labs/02-quill', shop: 'labs/03-shop', assistant: 'labs/04-assistant' };
+const projects = { cafe: 'labs/01-cafe', quill: 'labs/02-quill', shop: 'labs/03-shop', assistant: 'labs/04-assistant', qubit: 'labs/05-qubit' };
 for (const [proj, dir] of Object.entries(projects)) {
   const DPS = {};
   new Function('DPS', readFileSync(`js/labs/code-${proj}.js`, 'utf8'))(DPS);

@@ -29,5 +29,6 @@ dotnet test Cafe.Spec    # red until you finish the sprint
 | [02-quill](02-quill) Quill editor | Intermediate | 5 | Composite, Visitor, Iterator, Command, Memento, Prototype |
 | [03-shop](03-shop) Northwind e-shop | Advanced | 6 | Clean Architecture, aggregates, CQRS, Outbox, Saga, Circuit Breaker |
 | [04-assistant](04-assistant) Lumen support assistant | Advanced (AI) | 5 | IChatClient, structured output, RAG, tool calling with approval, evaluation, token budget, tracing |
+| [05-qubit](05-qubit) Qubit lab, a quantum simulator | Advanced (quantum) | 5 | Complex amplitudes, state vectors, Command, Builder, Visitor, Composite, quantum modules, Decorator, readout mitigation, a hybrid loop |
 
 Requirements: .NET 8 SDK or later. `Directory.Build.props` in this folder sets the target framework and nullable reference types for every lab.
