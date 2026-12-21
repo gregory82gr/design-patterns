@@ -1,7 +1,7 @@
 {
   "name": "Design Patterns School",
   "short_name": "Patterns",
-  "description": "Learn GoF, architectural and microservices design patterns with interactive diagrams and modern C#.",
+  "description": "Learn UML, SOLID, GoF, architectural, microservices and AI patterns with interactive diagrams, modern C# and hands-on labs.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

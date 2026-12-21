@@ -167,19 +167,67 @@
   window.addEventListener('hashchange', route);
 
   /* ---------- views ---------- */
+  /* Ids of the pages in some groups of a section (lab project landing pages are not counted). */
+  function groupIds(secId, pick) {
+    const sec = DPS.sections.find(x => x.id === secId);
+    if (!sec) return [];
+    return sec.groups.filter(g => !pick || pick(g.name)).flatMap(g => g.patterns.map(p => p[0]))
+      .filter(id => available(id) && DPS.patterns[id].kind !== 'labproject');
+  }
+  /* A learning path: each step links to its first page not yet completed. */
+  function pathStep(n, title, sub, secId, ids) {
+    const done = ids.filter(isDone).length, next = ids.find(id => !isDone(id));
+    const href = next ? `#/${DPS.patterns[next].section}/${next}` : `#/${secId}`;
+    const pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+    return h('li', { class: 'path-step' + (done && done === ids.length ? ' done' : '') },
+      h('a', { href },
+        h('span', { class: 'path-num', 'aria-hidden': 'true' }, done && done === ids.length ? '\u2713' : String(n)),
+        h('span', { class: 'path-text' }, h('b', null, title), h('small', null, sub)),
+        h('span', { class: 'path-count', title: `${done} of ${ids.length} completed` }, `${done}/${ids.length}`),
+        h('span', { class: 'path-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${pct}%` }))));
+  }
+  function learningPaths() {
+    const lvl = n => name => name.startsWith(`Level ${n} `);
+    const proj = (...ns) => name => ns.some(n => name.startsWith(`Project ${n} `));
+    const design = [
+      ['UML diagrams', 'The visual language: class and sequence first', 'uml', groupIds('uml')],
+      ['SOLID principles', 'Why patterns look the way they do', 'solid', groupIds('solid')],
+      ['Gang of Four', '23 classic patterns, then patterns in combination', 'gof', groupIds('gof')],
+      ['Architectural', 'MVC, Clean, Hexagonal, CQRS ...', 'architectural', groupIds('architectural')],
+      ['Microservices', 'Sagas, outbox, retries, circuit breakers', 'microservices', groupIds('microservices')],
+      ['Labs 1 to 3', 'Caf\u00E9, Quill editor, Northwind e-shop', 'labs', groupIds('labs', proj(1, 2, 3))]];
+    const ai = [
+      ['Level 0 \u00B7 How an LLM works', 'No math needed: numbers, vectors, tokens, attention', 'ai', groupIds('ai', lvl(0))],
+      ['Level 1 \u00B7 The LLM as a component', 'Calling a model from C#, prompts, structured output, tools', 'ai', groupIds('ai', lvl(1))],
+      ['Level 2 \u00B7 Knowledge with RAG', 'Chunking, vector and hybrid search, caching, guardrails', 'ai', groupIds('ai', lvl(2))],
+      ['Level 3 \u00B7 Agents', 'ReAct, memory, workflows, multi-agent, human in the loop', 'ai', groupIds('ai', lvl(3))],
+      ['Level 4 \u00B7 In production', 'Evaluation, tracing, cost and security (LLMOps)', 'ai', groupIds('ai', lvl(4))],
+      ['Lab 4 \u00B7 Lumen', 'Build a support assistant with AI, test-first', 'labs', groupIds('labs', proj(4))]];
+    const card = (cls, title, lead, steps) => h('div', { class: 'panel path ' + cls },
+      h('h2', null, title), h('p', { class: 'muted' }, lead),
+      h('ol', { class: 'path-steps' }, ...steps.map((s, i) => pathStep(i + 1, ...s))));
+    return h('section', { class: 'paths', 'aria-label': 'Learning paths' },
+      card('c-indigo', 'Design patterns path', 'From the notation to distributed systems. Each step opens the next page you haven\u2019t completed.', design),
+      card('c-violet', 'AI path', 'Starts from zero and can be followed on its own. Every idea: picture it, see it, name it.', ai));
+  }
+
   function viewHome() {
-    const av = Object.keys(DPS.patterns);
     const lastId = progress.last && DPS.patterns[progress.last] ? progress.last : null;
+    const aiCount = groupIds('ai').length;
     main.append(
       h('section', { class: 'hero' },
-        h('p', { class: 'eyebrow' }, 'Interactive \u00B7 C# \u00B7 Works offline'),
+        h('p', { class: 'eyebrow' }, 'Interactive \u00B7 C# \u00B7 AI \u00B7 Works offline'),
         h('h1', null, 'Learn design patterns by ', h('span', { class: 'grad' }, 'watching them run')),
-        h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams, each built step by step. New to AI? The AI Patterns section starts from zero.'),
+        h('p', { class: 'lead' }, 'Every pattern comes with a clear problem and solution, an animated UML diagram you can step through, modern C# (.NET 8+) that lights up line by line, and a quiz to lock it in. New to the notation? Start with the 14 UML diagrams. New to AI? The AI Patterns section starts from zero and goes all the way to agents in production.'),
         h('div', { class: 'hero-actions' },
           h('a', { class: 'btn btn-primary btn-lg', href: lastId ? `#/${DPS.patterns[lastId].section}/${lastId}` : '#/uml' }, lastId ? `Continue: ${DPS.patterns[lastId].name}` : 'Start with UML diagrams'),
-          h('a', { class: 'btn btn-lg', href: '#/solid' }, 'SOLID foundations'),
+          h('a', { class: 'btn btn-lg', href: '#/ai' }, 'AI from zero'),
+          h('a', { class: 'btn btn-lg', href: '#/labs' }, 'Hands-on Labs'),
           h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?')),
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
+      h('a', { class: 'card news-card c-violet', href: '#/help/new' },
+        h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
+        h('span', null, h('b', null, 'AI Patterns is complete: '), `${aiCount} lessons in five levels, from how an LLM works to agents in production, plus Lab 4, an AI support assistant in .NET. `, h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -188,14 +236,14 @@
           h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': st.total, 'aria-valuenow': st.done, 'aria-label': `${sec.title} progress` }, h('span', { style: `width:${(st.done / st.total) * 100}%` })),
           h('small', null, `${st.done} completed`));
       })),
+      learningPaths(),
       h('section', { class: 'features' },
         feature('\u25B6', 'Step-through animations', 'Press play and watch calls travel between objects. Step back and forth at your own pace.'),
         feature('{ }', 'Code that follows along', 'The C# line that runs is highlighted at every step, and the code updates as you change the scenario.'),
-        feature('\u2713', 'Quizzes and progress', 'Score 80% or more on a quiz to mark a pattern complete. Progress is saved on this device.'),
-        feature('\u21E9', 'Install and go offline', 'Install the app from your browser and study anywhere, without a connection.')),
-      h('section', { class: 'panel available-list' },
-        h('h2', null, 'Ready now'),
-        h('div', { class: 'cards mini' }, ...av.map(id => patternCard(DPS.patterns[id])))));
+        feature('\u2726', 'AI you can play with', 'Turn a 3D space of word vectors, run a RAG pipeline or try to trick an agent. Everything is simulated: no API key needed.'),
+        feature('\u2697', 'Real projects', 'Four Labs with .NET solutions and failing tests: you fix the code until the spec turns green.'),
+        feature('\u2713', 'Quizzes and progress', 'Score 80% or more on a quiz to mark a page complete. Progress is saved on this device.'),
+        feature('\u21E9', 'Install and go offline', 'Install the app from your browser and study anywhere, without a connection.')));
   }
   const feature = (icon, title, text) => h('div', { class: 'feature' }, h('div', { class: 'feature-icon', 'aria-hidden': 'true' }, icon), h('h3', null, title), h('p', null, text));
 

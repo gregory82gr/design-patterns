@@ -1123,3 +1123,36 @@ pre.prompt-pre { margin-top: 6px; padding: 8px; border-radius: 8px; background: 
 .tr-info { margin-top: 10px; }
 .tr-attrs code { font-size: .78rem; overflow-wrap: anywhere; white-space: normal; }
 .tr-attrs dd { overflow-wrap: anywhere; }
+
+/* Home: "new" banner and the two learning paths */
+.news-card { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0 0; border-left: 4px solid var(--sec); }
+.news-card > span:last-child { flex: 1 1 260px; color: var(--muted); }
+.news-card b { color: var(--text); }
+.news-pill { background: var(--sec); color: #fff; }
+.news-more { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 22px 0; }
+.path { border-top: 4px solid var(--sec); }
+.path > p { margin: 0 0 12px; font-size: .92rem; }
+.path-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: none; }
+.path-step a { display: grid; grid-template-columns: 30px 1fr auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; color: var(--text); text-decoration: none; background: var(--bg-soft); }
+.path-step a:hover, .path-step a:focus-visible { outline: 2px solid var(--sec); outline-offset: -2px; }
+.path-num { grid-row: 1 / 3; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; border: 2px solid var(--sec); color: var(--sec); }
+.path-step.done .path-num { background: var(--sec); color: #fff; }
+.path-text { display: flex; flex-direction: column; min-width: 0; }
+.path-text b { font-size: .95rem; }
+.path-text small { color: var(--muted); font-size: .8rem; }
+.path-count { font-size: .78rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.path-bar { grid-column: 2 / 4; height: 4px; border-radius: 99px; background: rgba(127,127,127,.2); overflow: hidden; margin-top: 6px; }
+.path-bar i { display: block; height: 100%; background: var(--sec); }
+table.help-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0 10px; }
+table.help-table th, table.help-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+table.help-table td:first-child { min-width: 9em; }
+@media (max-width: 600px) {
+  table.help-table thead { display: none; }
+  table.help-table tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.help-table td { display: block; border: 0; padding: 2px 0; }
+  table.help-table td:first-child { font-weight: 600; }
+  table.help-table td:last-child { color: var(--muted); font-size: .85rem; }
+}
+.sec-card .meter { display: block; }
+.features { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
