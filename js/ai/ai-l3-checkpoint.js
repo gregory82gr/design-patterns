@@ -59,7 +59,7 @@
         'Prefer the five workflows; use agent teams when one agent clearly fails.',
         'People approve risky actions, agents have only the tools they need, and search is a tool.'
       ],
-      next: null
+      next: 'ai-evaluation'
     },
     quiz: [
       { q: 'What makes a system an agent rather than a workflow?', options: ['The model chooses the next step', 'It uses two or more prompts', 'It runs on a large model', 'It returns structured output'], answer: 0, explain: 'In a workflow your code chooses the path; an agent decides in a loop.' },

@@ -530,7 +530,7 @@ DPS.theory.ai = [
 <li><strong>Level 1 \u00B7 The LLM as a component</strong> (ready), four steps around Level 0 plus a checkpoint. Calling a model from C# with Microsoft.Extensions.AI, prompt patterns, structured output and function calling. Its \u201CWithout the pattern\u201D example is a prompt that breaks as soon as the input changes.</li>
 <li><strong>Level 2 \u00B7 Knowledge and context: RAG</strong> (ready), in four rings: basic RAG, better retrieval, choosing and running, safe answers. Naive RAG, chunking, vector and hybrid search, reranking, GraphRAG, RAG versus fine-tuning, semantic caching, model routing and guardrails.</li>
 <li><strong>Level 3 \u00B7 Agents</strong> (ready), in four rings: the agent loop, memory and planning, workflows and teams, safe autonomy. Tool use and the agent loop, ReAct, agent memory, planning and reflection, the five workflows (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), multi-agent systems, human in the loop and agentic RAG, with C# on Microsoft Agent Framework.</li>
-<li><strong>Level 4 \u00B7 In production</strong> (coming). Evaluation, tracing, cost and security, including prompt injection.</li>
+<li><strong>Level 4 \u00B7 In production (LLMOps)</strong> (ready), in four rings: measure, see, afford, defend. Evaluation with test sets and model judges, tracing with OpenTelemetry, cost and latency, and security against prompt injection, ending with the production loop and the whole journey.</li>
 </ol>
 <p>A fourth Labs project, a <strong>support assistant in .NET</strong>, will tie it together: it starts as a single prompt and becomes a RAG system, then an agent, then a system you can measure. Its tests run against a fake model, so you will not need an API key.</p>`
   },
