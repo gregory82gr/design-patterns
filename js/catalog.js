@@ -281,7 +281,7 @@ DPS.sections = [
     id: 'quantum',
     title: 'Quantum Patterns',
     subtitle: 'From one qubit to the patterns of quantum algorithms',
-    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Level 2 teaches the data encoding patterns (basis, QuAM, angle, amplitude and QRAM encoding) and the data-loading problem. Level 3 teaches the hybrid quantum-classical patterns (quantum-classic split, VQA, VQE, QAOA, warm start, quantum kernels) with real examples: the energy of hydrogen and MaxCut. Level 4 teaches the engineering and operations patterns that turn them into software: resource estimation, error mitigation, hardware selection, circuit cutting, execution and orchestration, quantum and hybrid modules. Lab 5 (coming) builds a small simulator in C#. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
+    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Level 2 teaches the data encoding patterns (basis, QuAM, angle, amplitude and QRAM encoding) and the data-loading problem. Level 3 teaches the hybrid quantum-classical patterns (quantum-classic split, VQA, VQE, QAOA, warm start, quantum kernels) with real examples: the energy of hydrogen and MaxCut. Level 4 teaches the engineering and operations patterns that turn them into software: resource estimation, error mitigation, hardware selection, circuit cutting, execution and orchestration, quantum and hybrid modules. Lab 5 builds a small simulator in C# with tests. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
     color: 'cyan',
     groups: [
       {
@@ -432,7 +432,7 @@ DPS.sections = [
     id: 'labs',
     title: 'Labs',
     subtitle: 'Real projects that combine every section',
-    blurb: 'Four projects of growing difficulty (a fifth, on quantum computing, is coming), each in sprints: a ticket, smelly code you inherit, a design to reach, real .NET solutions with failing tests, and a senior\u2019s review. You write the code.',
+    blurb: 'Five projects of growing difficulty, each in sprints: a ticket, smelly code you inherit, a design to reach, real .NET solutions with failing tests, and a senior\u2019s review. You write the code.',
     color: 'lime',
     groups: [
       {
@@ -483,7 +483,12 @@ DPS.sections = [
       {
         name: 'Project 5 · Qubit lab: a quantum simulator in C# (advanced)',
         patterns: [
-          ['lab-qsim', 'Qubit lab: the project', 'Grow a state-vector simulator with tests: one qubit, gates, entanglement, Grover, a hybrid loop.']
+          ['lab-qsim', 'Qubit lab: the project', 'Grow a state-vector simulator with tests: one qubit, gates, entanglement, Grover, a hybrid loop.'],
+          ['qsim-1', 'Sprint 1: One honest qubit', 'Complex amplitudes, gates as matrices, randomness you can control.'],
+          ['qsim-2', 'Sprint 2: Many qubits', 'A state vector, CNOT and entanglement, twenty qubits without a giant matrix.'],
+          ['qsim-3', 'Sprint 3: Circuits as data', 'Command, Builder and Visitor: build, run, invert, count and draw circuits.'],
+          ['qsim-4', 'Sprint 4: Algorithm patterns as modules', 'Oracles, diffusion, Grover and Deutsch\u2013Jozsa built from their inputs.'],
+          ['qsim-5', 'Sprint 5: Noise, mitigation and a hybrid loop', 'Readout noise as a decorator, mitigation, and a variational loop.']
         ]
       }
     ]

@@ -18,7 +18,7 @@
           picture: `<p>Five messages from colleagues, each describing a problem. Which pattern from this level answers it?</p>`,
           guide: { title: 'How to use this checkpoint (start here)', see: 'Five short situations with three options each. Every answer comes with the reason.', play: ['Ask what is actually wrong: too big, too noisy, too slow, too uncertain, or too hard to use?', 'Pick an option, then read the explanation, even when you were right.'], keep: 'Too big → cut it. Too noisy → mitigate. Too slow → sessions or runtimes. Too uncertain → estimate. Too hard to use → modules and interfaces.' },
           see: { widget: 'qopspick' },
-          name: `<p>Next comes <b>Lab 5</b> (in preparation): you build your own small state-vector simulator in C# in sprints, and use it to test the patterns of all five levels, from a single qubit to a hybrid module.</p>`
+          name: `<p>Next comes <a href="#/labs/lab-qsim"><b>Lab 5</b></a>: you build your own small state-vector simulator in C# in sprints, and use it to test the patterns of all five levels, from a single qubit to a hybrid module.</p>`
         },
         {
           title: 'The whole journey',

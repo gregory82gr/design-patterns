@@ -226,7 +226,6 @@
 
   function viewHome() {
     const lastId = progress.last && DPS.patterns[progress.last] ? progress.last : null;
-    const qCount = groupIds('quantum').length;
     main.append(
       h('section', { class: 'hero' },
         h('p', { class: 'eyebrow' }, 'Interactive \u00B7 C# \u00B7 AI \u00B7 Quantum \u00B7 Works offline'),
@@ -241,7 +240,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Quantum Level 4: '), `engineering patterns are here. Estimate physical qubits, mitigate errors, choose hardware, cut a circuit and orchestrate a VQE (${qCount} quantum lessons in all). `, h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Lab 5, Qubit lab: '), 'build a quantum simulator in C# in five sprints, test-first: complex amplitudes, entanglement, circuits as data, Grover as a module, and a hybrid loop that survives noise. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },

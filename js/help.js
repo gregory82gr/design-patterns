@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.20', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.21', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -14,7 +14,7 @@ DPS.help = [
   <li><a href="#/architectural"><b>Architectural patterns</b></a>: how whole applications are structured (MVC, MVVM, Clean, Hexagonal, CQRS ...).</li>
   <li><a href="#/microservices"><b>Microservices</b></a>: keeping distributed systems consistent and resilient (sagas, outbox, retries, circuit breakers ...).</li>
   <li><a href="#/ai"><b>AI Patterns</b></a>: five levels, from how a language model works to RAG, agents and running them in production. It starts from zero and can be read on its own.</li>
-  <li><a href="#/labs"><b>Labs</b></a>: four real .NET projects in sprints. Do each one after the sections it uses; Lab 4 comes after the AI levels.</li>
+  <li><a href="#/labs"><b>Labs</b></a>: five real .NET projects in sprints. Do each one after the sections it uses; Lab 4 comes after the AI levels, Lab 5 after the quantum levels.</li>
 </ol>
 <p>The <a href="#/">Home</a> page shows these as two <b>learning paths</b>, design patterns and AI, with your progress on each step. A step opens the next page you haven\u2019t completed.</p>
 <p>You don\u2019t have to follow the order. Every page links to the related principles, patterns and <a href="#/glossary">glossary</a> terms, so you can jump to whatever you need.</p>
@@ -27,6 +27,12 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.21 (December 2026): Lab 5, a quantum simulator in C#</h3>
+<ul>
+  <li><a href="#/labs/lab-qsim"><b>Lab 5, Qubit lab</b></a> is ready: five sprints that grow an intern’s notebook port into a tested state-vector simulator. One honest qubit (complex amplitudes, gates as matrices, randomness you can control), many qubits without a giant matrix, circuits as data with Command, Builder and Visitor, the algorithm patterns as modules (Grover, Deutsch–Jozsa), and readout noise as a decorator, readout error mitigation and a variational loop that finds its minimum through the noise.</li>
+  <li>Every sprint has real .NET 8 solutions in <code>labs/05-qubit</code>: a starter with a green regression suite and a red spec, and a reference solution. About 75 tests, all exact, all offline, in under a second.</li>
+  <li>The quantum road map is complete: five levels and a lab.</li>
+</ul>
 <h3>Version 3.20 (December 2026): Quantum Level 4, engineering and operations</h3>
 <ul>
   <li><a href="#/quantum"><b>Quantum Patterns, Level 4</b></a> is ready: 7 lessons in four rings on turning quantum algorithms into software that runs. Resource estimation, readout and gate error mitigation, quantum hardware selection, circuit cutting, the five execution patterns with orchestrated execution, and quantum and hybrid modules, ending with a checkpoint from a pattern to a running service.</li>
@@ -103,7 +109,7 @@ DPS.help = [
     <tr><td><b>4</b> In production (LLMOps)</td><td>Evaluation, tracing, cost, security and prompt injection.</td><td>Four rings: measure, see, afford, defend.</td></tr>
   </tbody>
 </table></div>
-<p>A small \u201Cyou are here\u201D figure at the top of each lesson shows its level and its circle, step or ring. The last page of every level is a <b>checkpoint</b> that ties the level together. After Level 4, put it all into practice in <a href="#/labs/lab-assistant">Lab 4</a>.</p>
+<p>A small \u201Cyou are here\u201D figure at the top of each lesson shows its level and its circle, step or ring. The last page of every level is a <b>checkpoint</b> that ties the level together. After Level 4, put it all into practice in <a href="#/labs/lab-assistant">Lab 4</a> (AI) or <a href="#/labs/lab-qsim">Lab 5</a> (quantum).</p>
 <h3>A lesson</h3>
 <p>Each lesson has two tabs, <b>Learn</b> and <b>Quiz</b>. The Learn tab is a short list of ideas, and every idea has the same three steps:</p>
 <ul>
@@ -143,7 +149,7 @@ DPS.help = [
   <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many patterns you have completed. A \u2713 marks a completed pattern.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and a classification table. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
-  <li><b>Labs</b>: four projects in sprints (junior, intermediate, advanced, and Lumen, an AI support assistant) with real .NET solutions and tests in the repository.</li>
+  <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
   <li><b>Pattern pages</b>: a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. At the bottom, buttons lead to the previous and next pattern of the section.</li>
   <li><b>Home</b>: what\u2019s new, your progress per section, two learning paths (design patterns and AI) whose steps open the next page you haven\u2019t completed, and a \u201CContinue\u201D button that takes you back to the last page you opened.</li>
@@ -162,7 +168,9 @@ DPS.help = [
 </ul>
 <p>Run <code>dotnet test X.Tests</code> (must stay green) and <code>dotnet test X.Spec</code> (red until you finish) in the starter folder. The <a href="#/labs">Labs overview</a> explains the rules.</p>
 <h3>Lab 4: Lumen, an assistant with AI</h3>
-<p><a href="#/labs/lab-assistant">Lumen</a> is a support assistant for a lamp shop, built in five sprints: a prompt you can test, structured output, RAG over the shop\u2019s documents, an agent with tools, and production (evaluation, tracing, cost, security). It uses Microsoft.Extensions.AI. The tests talk to a <b>fake model</b> (<code>FakeChatClient</code>), so they run offline, need no API key and always give the same result. Do the AI levels first: each sprint links to the lessons it builds on.</p>` },
+<p><a href="#/labs/lab-assistant">Lumen</a> is a support assistant for a lamp shop, built in five sprints: a prompt you can test, structured output, RAG over the shop\u2019s documents, an agent with tools, and production (evaluation, tracing, cost, security). It uses Microsoft.Extensions.AI. The tests talk to a <b>fake model</b> (<code>FakeChatClient</code>), so they run offline, need no API key and always give the same result. Do the AI levels first: each sprint links to the lessons it builds on.</p>
+<h3>Lab 5: Qubit lab, a quantum simulator</h3>
+<p><a href="#/labs/lab-qsim">Qubit lab</a> grows a notebook port into a tested state-vector simulator in five sprints: one qubit with complex amplitudes, many qubits and entanglement, circuits as data (Command, Builder, Visitor), the algorithm patterns as modules (Grover, Deutsch–Jozsa), and readout noise, mitigation and a hybrid loop. Randomness comes in through an interface, so every test is exact. Do the quantum levels first: each sprint links to the lessons it builds on.</p>` },
 
   { id: 'learn', icon: '\u{1F4D6}', title: 'The Learn tab', html: `
 <p>The Learn tab goes from general to concrete:</p>
