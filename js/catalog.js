@@ -281,7 +281,7 @@ DPS.sections = [
     id: 'quantum',
     title: 'Quantum Patterns',
     subtitle: 'From one qubit to the patterns of quantum algorithms',
-    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Level 2 teaches the data encoding patterns (basis, QuAM, angle, amplitude and QRAM encoding) and the data-loading problem. Levels 3 and 4 (coming) continue the pattern catalog. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
+    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Level 2 teaches the data encoding patterns (basis, QuAM, angle, amplitude and QRAM encoding) and the data-loading problem. Level 3 teaches the hybrid quantum-classical patterns (quantum-classic split, VQA, VQE, QAOA, warm start, quantum kernels) with real examples: the energy of hydrogen and MaxCut. Level 4 (coming) continues the pattern catalog. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
     color: 'cyan',
     groups: [
       {
@@ -373,15 +373,30 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Level 3 \u00B7 Hybrid quantum-classical patterns',
+        name: 'Level 3 \u00B7 Ring 1: Splitting the work',
         patterns: [
-          ['q-split', 'Quantum-classic split', 'Divide the work between a CPU and a QPU.'],
-          ['q-vqa', 'Variational quantum algorithm', 'A classical optimizer tunes the angles of a short circuit.'],
-          ['q-vqe', 'Variational quantum eigensolver (VQE)', 'Find the lowest energy of a molecule.'],
-          ['q-qaoa', 'QAOA', 'Approximate answers to optimization problems.'],
-          ['q-warm-start', 'Warm start', 'Begin from a good classical guess.'],
+          ['q-split', 'Quantum-classic split', 'Run only what needs a QPU on the QPU; everything else stays classical.']
+        ]
+      },
+      {
+        name: 'Level 3 \u00B7 Ring 2: Circuits that learn',
+        patterns: [
+          ['q-vqa', 'Variational quantum algorithm (VQA)', 'A classical optimizer tunes the angles of a short circuit.'],
+          ['q-vqe', 'Variational quantum eigensolver (VQE)', 'Find the lowest energy of a molecule: hydrogen, from counts alone.']
+        ]
+      },
+      {
+        name: 'Level 3 \u00B7 Ring 3: Optimizing',
+        patterns: [
+          ['q-qaoa', 'QAOA (alternating operator ansatz)', 'Approximate answers to optimization problems such as MaxCut.'],
+          ['q-warm-start', 'Warm start', 'Begin from a good classical guess.']
+        ]
+      },
+      {
+        name: 'Level 3 \u00B7 Ring 4: Learning from data',
+        patterns: [
           ['q-kernel', 'Quantum kernel estimator', 'Let a QPU measure similarity for a classical classifier.'],
-          ['q-l3-checkpoint', 'Level 3 checkpoint', 'A hybrid loop end to end.']
+          ['q-l3-checkpoint', 'Level 3 checkpoint', 'The family tree of hybrid patterns, and choosing one for three projects.']
         ]
       },
       {

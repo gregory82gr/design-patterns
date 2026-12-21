@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.18', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.19', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -27,6 +27,12 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.19 (December 2026): Quantum Level 3, hybrid patterns</h3>
+<ul>
+  <li><a href="#/quantum"><b>Quantum Patterns, Level 3</b></a> is ready: 7 lessons in four rings on how today’s quantum computers are really used, as accelerators inside classical loops. Quantum-classic split, variational quantum algorithms, VQE, QAOA (and the alternating operator ansatz), warm start and the quantum kernel estimator, with a checkpoint that draws their family tree.</li>
+  <li>New interactive tools: a CPU-or-QPU sorting game, a variational loop you can step with real shot noise, VQE that recovers the ground-state energy of hydrogen (−1.137 hartree) from measured Pauli terms, a QAOA landscape for MaxCut you can climb, a warm-start comparison and a quantum kernel classifier with its kernel matrix.</li>
+  <li>All Q# was run on the QDK simulator and all C# compiled and run on .NET. New <a href="#/glossary">glossary</a> terms: hybrid algorithm, ansatz, parameter-shift rule, barren plateau, Hamiltonian, Pauli string, VQE, QAOA, MaxCut, warm start, quantum kernel.</li>
+</ul>
 <h3>Version 3.18 (December 2026): Quantum Level 2, data encoding</h3>
 <ul>
   <li><a href="#/quantum"><b>Quantum Patterns, Level 2</b></a> is ready: 6 lessons in four rings on how data gets into qubits. Basis encoding, QuAM encoding (a data set in superposition), angle and dense angle encoding, amplitude encoding, and QRAM encoding with the data-loading problem, ending with a checkpoint where you choose the encoding for three real problems.</li>
@@ -110,7 +116,7 @@ DPS.help = [
     <tr><td><b>0</b> How a qubit thinks</td><td>Qubits, measurement, gates, the Bloch sphere, many qubits, entanglement, circuits, interference, noise, what quantum computers are good for. No physics or math background needed.</td><td>Ready. Four concentric <b>circles</b>: start with Circle 0, one qubit.</td></tr>
     <tr><td><b>1</b> Algorithm patterns</td><td>Initialization, uniform superposition, creating entanglement, oracle, function table, uncompute, phase shift, amplitude amplification (Grover), the quantum Fourier transform and speedup via verifying (Shor).</td><td>Ready. Four <b>rings</b>: preparing states, asking the question, steering amplitudes, reading the answer.</td></tr>
     <tr><td><b>2</b> Data encoding</td><td>Basis, QuAM, angle (and dense angle), amplitude and QRAM encoding; the data-loading problem and how to check a speedup claim.</td><td>Ready. Four <b>rings</b>: bit strings, angles, amplitudes, getting data in.</td></tr>
-    <tr><td><b>3</b> Hybrid patterns</td><td>Quantum-classic split, VQE, QAOA, warm start, quantum kernels.</td><td>Coming</td></tr>
+    <tr><td><b>3</b> Hybrid patterns</td><td>Quantum-classic split, variational algorithms (VQA), VQE for hydrogen, QAOA for MaxCut, warm start, quantum kernel estimator.</td><td>Ready. Four <b>rings</b>: splitting the work, circuits that learn, optimizing, learning from data.</td></tr>
     <tr><td><b>4</b> Engineering</td><td>Error mitigation, circuit cutting, hardware selection, orchestration, quantum modules, resource estimation.</td><td>Coming</td></tr>
   </tbody>
 </table></div>
