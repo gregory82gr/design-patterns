@@ -33,7 +33,7 @@ python3 -m http.server 8080
 # or: npx serve .
 ```
 
-Open http://localhost:8080. To install, use the browser's **Install app** button (Chrome/Edge) or **Share → Add to Home Screen** (iOS Safari).
+Open http://localhost:8080. To install, press **Install app** in the top bar: it opens the browser's prompt (Chrome/Edge) or shows the steps for the device (for example **Share → Add to Home Screen** on iOS).
 
 ## Checks (CI)
 

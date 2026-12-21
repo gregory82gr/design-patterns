@@ -60,6 +60,25 @@ await page.keyboard.press('Enter');
 await page.waitForTimeout(150);
 if (!page.url().endsWith('#/microservices/circuit-breaker')) problems.push(`Ctrl+K, "circuit breaker", Enter opened ${page.url()}`);
 
+// Install: the button is visible without a browser prompt and explains the steps; with a prompt it opens it.
+await page.evaluate(() => { location.hash = '#/'; window.dpsInstallPrompt = null; });
+await page.waitForTimeout(150);
+if (!await page.isVisible('#installBtn')) problems.push('the Install button is not visible in the top bar');
+else {
+  await page.click('#installBtn');
+  if (!await page.isVisible('.install-dlg')) problems.push('Install shows no steps when the browser has no prompt');
+  await page.keyboard.press('Escape');
+  const prompted = await page.evaluate(() => {
+    let n = 0;
+    const e = new Event('beforeinstallprompt', { cancelable: true });
+    e.prompt = async () => { n++; };
+    dispatchEvent(e);
+    document.querySelector('#installBtn').click();
+    return n === 1 && !document.querySelector('.install-dlg').open;
+  });
+  if (!prompted) problems.push('Install does not open the prompt of the browser');
+}
+
 const quiz = await page.evaluate(() => {
   const out = []; let n = 0;
   for (const p of Object.values(DPS.patterns)) (p.quiz || []).forEach((q, i) => {

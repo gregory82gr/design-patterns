@@ -247,11 +247,12 @@
           h('a', { class: 'btn btn-lg', href: '#/ai' }, 'AI from zero'),
           h('a', { class: 'btn btn-lg', href: '#/quantum' }, 'Quantum from zero'),
           h('a', { class: 'btn btn-lg', href: '#/labs' }, 'Hands-on Labs'),
-          h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?')),
+          h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?'),
+          h('button', { type: 'button', class: 'btn btn-lg', 'data-install': '', 'aria-haspopup': 'dialog' }, '\u21E9 Install for offline use')),
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Search and index: '), 'find any pattern, lesson, term or lab from every page with the magnifying glass or Ctrl+K, or browse the whole school from A to Z. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Install from any browser: '), 'the Install button is always in the top bar and shows the steps for your device. Also new: search everything with the magnifying glass or Ctrl+K. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -267,7 +268,7 @@
         feature('\u2726', 'AI you can play with', 'Turn a 3D space of word vectors, run a RAG pipeline or try to trick an agent. Everything is simulated: no API key needed.'),
         feature('\u2697', 'Real projects', 'Five Labs with .NET solutions and failing tests: you fix the code until the spec turns green.'),
         feature('\u2713', 'Quizzes and progress', 'Score 80% or more on a quiz to mark a page complete. Progress is saved on this device.'),
-        feature('\u21E9', 'Install and go offline', 'Install the app from your browser and study anywhere, without a connection.')));
+        feature('\u21E9', 'Install and go offline', 'Press Install app in the top bar and study anywhere, without a connection.')));
   }
   const feature = (icon, title, text) => h('div', { class: 'feature' }, h('div', { class: 'feature-icon', 'aria-hidden': 'true' }, icon), h('h3', null, title), h('p', null, text));
 
@@ -858,17 +859,51 @@
   const updateOnline = () => { pill.hidden = navigator.onLine; };
   addEventListener('online', updateOnline); addEventListener('offline', updateOnline); updateOnline();
 
-  /* ---------- install prompt ---------- */
-  let deferred = null;
-  const installBtn = $('#installBtn');
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; installBtn.hidden = false; });
-  installBtn.addEventListener('click', async () => {
-    if (!deferred) return;
-    deferred.prompt();
-    await deferred.userChoice;
-    deferred = null; installBtn.hidden = true;
+  /* ---------- install ---------- */
+  // The Install buttons ([data-install]) are always there in a browser. Where the browser offers its own
+  // prompt (Chrome, Edge) they open it; everywhere else they explain the steps for this device.
+  // Inside the installed app they are hidden.
+  const runsAsApp = () => navigator.standalone === true || ['standalone', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches);
+  const markInstalled = () => document.documentElement.classList.add('is-app');
+  if (runsAsApp()) markInstalled();
+  addEventListener('appinstalled', () => { window.dpsInstallPrompt = null; markInstalled(); DPS.toast('Installed. You can now study offline.'); });
+
+  function installSteps() {
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPads report themselves as Macs
+    if (ios) return ['On iPhone and iPad', ['Tap <b>Share</b> (a square with an arrow pointing up). In newer versions of Safari it is under the <b>\u22EF</b> button next to the address.', 'Scroll down and tap <b>Add to Home Screen</b>.', 'If you see <b>Open as Web App</b>, leave it on. Tap <b>Add</b>, then open the app from its new icon.'], 'No such option? Open this page in <b>Safari</b>.'];
+    if (/Android/.test(ua)) return /Firefox/.test(ua)
+      ? ['In Firefox on Android', ['Open the browser menu <b>\u22EE</b>.', 'Tap <b>Add to Home screen</b> or <b>Install</b>.', 'Confirm. Open the app from its new icon.'], '']
+      : ['On Android', ['Open the browser menu <b>\u22EE</b>.', 'Tap <b>Install app</b> or <b>Add to Home screen</b>.', 'Confirm. Open the app from its new icon.'], 'No such option? Open this page in <b>Chrome</b>.'];
+    if (/Edg\//.test(ua)) return ['In Edge', ['Open the browser menu <b>\u22EF</b>.', 'Choose <b>More tools</b>, <b>Apps</b>, then <b>Install this site as an app</b>.', 'Confirm with <b>Install</b>.'], ''];
+    if (/Chrome\//.test(ua)) return ['In Chrome', ['Click the install icon at the right end of the address bar, or open the menu <b>\u22EE</b>.', 'In the menu, choose <b>Cast, save, and share</b>, then <b>Install page as app</b>.', 'Confirm with <b>Install</b>.'], ''];
+    if (/Macintosh/.test(ua) && /Safari\//.test(ua) && !/Firefox/.test(ua)) return ['In Safari on Mac', ['Open the <b>File</b> menu.', 'Choose <b>Add to Dock</b>.', 'Click <b>Add</b>.'], ''];
+    return ['On this computer', ['Open this page in <b>Chrome</b> or <b>Edge</b>.', 'Click <b>Install app</b> in the top bar.', 'Confirm with <b>Install</b>.'], ''];
+  }
+  let installDlg;
+  function showInstallSteps() {
+    if (!installDlg) {
+      const [where, steps, note] = installSteps();
+      const notes = [note, 'Opened the link inside another app, such as Viber or Messenger? Open it in your normal browser first.',
+        'Already installed? Open it from its icon; your browser may not offer to install it twice.',
+        'You can also study offline without installing: after the first complete visit, this page opens in the same browser with no connection.'].filter(Boolean);
+      installDlg = h('dialog', { class: 'install-dlg', 'aria-labelledby': 'installTitle' });
+      installDlg.innerHTML = `<h2 id="installTitle">Install for offline use</h2><h3>${where}</h3>
+        <ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol>
+        <ul class="muted small">${notes.map(x => `<li>${x}</li>`).join('')}</ul>`;
+      installDlg.append(h('div', { class: 'btn-row' }, h('button', { type: 'button', class: 'btn btn-primary', onclick: () => installDlg.close() }, 'Got it')));
+      installDlg.addEventListener('click', e => { if (e.target === installDlg) installDlg.close(); });
+      window.addEventListener('hashchange', () => { if (installDlg.open) installDlg.close(); });
+      document.body.append(installDlg);
+    }
+    installDlg.showModal();
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-install]')) return;
+    const prompt = window.dpsInstallPrompt;
+    window.dpsInstallPrompt = null; // a prompt can be shown only once
+    if (prompt) prompt.prompt().catch(showInstallSteps); else showInstallSteps();
   });
-  addEventListener('appinstalled', () => { installBtn.hidden = true; DPS.toast('Installed. You can now study offline.'); });
 
   /* ---------- service worker ---------- */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
