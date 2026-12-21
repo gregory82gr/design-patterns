@@ -43,8 +43,15 @@ window.DPS = window.DPS || {};
     { name: 'Safe autonomy', cls: 'c-violet', short: 'people approve, agents look things up' }
   ];
   DPS.ai.L3 = L3;
+  const L4 = [
+    { name: 'Measure', cls: 'c-amber', short: 'test sets, metrics and model judges' },
+    { name: 'See', cls: 'c-green', short: 'traces of every step' },
+    { name: 'Afford', cls: 'c-blue', short: 'cost and waiting time' },
+    { name: 'Defend', cls: 'c-violet', short: 'attacks, and layers against them' }
+  ];
+  DPS.ai.L4 = L4;
   function hereMark(level, c) {
-    const R = level === 1 ? L1 : level === 2 ? L2 : level === 3 ? L3 : CIRCLES, C = R[c];
+    const R = level === 1 ? L1 : level === 2 ? L2 : level === 3 ? L3 : level === 4 ? L4 : CIRCLES, C = R[c];
     const rings = [44, 33, 22, 11].map((r, i) => { const k = 3 - i; return `<circle cx="48" cy="48" r="${r}" class="here-ring${k === c ? ' on ' + R[k].cls : ''}${k < c ? ' done' : ''}"/>`; }).join('');
     const title = level === 1 ? `Level 1 \u00B7 Step ${c + 1} of 4 \u00B7 ${C.name}` : level >= 2 ? `Level ${level} \u00B7 Ring ${c + 1} of 4 \u00B7 ${C.name}` : `Circle ${c} \u00B7 ${C.name}`;
     const sub = level >= 1

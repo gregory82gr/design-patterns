@@ -271,7 +271,8 @@ DPS.sections = [
           ['ai-evaluation', 'Evaluation', 'Measure answer quality with test sets, metrics and model judges.'],
           ['ai-tracing', 'Tracing and observability', 'See every prompt, tool call and token of a request.'],
           ['ai-cost', 'Cost and latency', 'Budgets, caching and smaller models where they are enough.'],
-          ['ai-security', 'Security and prompt injection', 'When a document tells your agent what to do.']
+          ['ai-security', 'Security and prompt injection', 'When a document tells your agent what to do.'],
+          ['ai-l4-checkpoint', 'Level 4 checkpoint', 'The production loop, the whole journey from Level 0, and a final test.']
         ]
       }
     ]
