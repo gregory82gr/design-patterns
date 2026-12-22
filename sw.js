@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v3.36.0';
+const VERSION = 'v3.37.0';
 const CACHE = `dps-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -322,6 +322,12 @@ const ASSETS = [
   './js/practice/uml-sequence.js',
   './js/practice/uml-state.js',
   './js/practice/uml-usecase.js',
+  './js/practice/uml-component.js',
+  './js/practice/uml-composite.js',
+  './js/practice/uml-deployment.js',
+  './js/practice/uml-interaction-overview.js',
+  './js/practice/uml-profile.js',
+  './js/practice/uml-timing.js',
   './js/practice/vertical-slice.js',
   './js/practice/visitor.js',
   './js/practice/ai-agentic-rag.js',

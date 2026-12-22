@@ -26,6 +26,11 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.37 (December 2026): practice for every UML diagram</h3>
+<ul>
+  <li>The last six UML diagrams now have a <a href="#/help/practice">Practice</a> tab: <a href="#/uml/uml-composite/practice">composite structure</a>, <a href="#/uml/uml-component/practice">component</a>, <a href="#/uml/uml-deployment/practice">deployment</a>, <a href="#/uml/uml-profile/practice">profile</a>, <a href="#/uml/uml-timing/practice">timing</a> and <a href="#/uml/uml-interaction-overview/practice">interaction overview</a>.</li>
+  <li>They are easy and need only taps. In the timing diagram you draw the line yourself, one stretch of time after the other.</li>
+</ul>
 <h3>Version 3.36 (December 2026): easy practice for AI and Quantum</h3>
 <ul>
   <li>Every lesson of <b>AI Patterns</b> and <b>Quantum Patterns</b>, except the checkpoints, now has a <a href="#/help/practice">Practice</a> tab. Start with <a href="#/quantum/q-gates/practice">Gates</a> or with <a href="#/ai/ai-llm/practice">What is a language model?</a></li>
@@ -229,7 +234,7 @@ DPS.help = [
   <li><b>Mixed test</b>: every section except the Labs has one, under its Overview in the sidebar. It draws ten random questions from all the quizzes of the section.</li>
   <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
-  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and the tabs Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and the introductory lessons (<b>Dependency injection</b> in SOLID, <b>Aggregates</b> in Architectural, <b>Messaging basics</b> in Microservices), have Learn and Quiz. All the pages of SOLID, Architectural and Microservices, the 23 Gang of Four patterns, eight UML diagrams and all the AI and quantum lessons except the checkpoints also have <a href="#/help/practice">Practice</a>, just before the quiz.</li>
+  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and the tabs Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and the introductory lessons (<b>Dependency injection</b> in SOLID, <b>Aggregates</b> in Architectural, <b>Messaging basics</b> in Microservices), have Learn and Quiz. All the pages of SOLID, Architectural and Microservices, the 23 Gang of Four patterns, the UML diagrams and all the AI and quantum lessons except the checkpoints also have <a href="#/help/practice">Practice</a>, just before the quiz.</li>
   <li><b>Previous and next</b>: buttons at the bottom of every page follow the order of the menu, and the last page of a section leads to the next one.</li>
   <li><b>Home</b>: what\u2019s new, your progress per section, three learning paths (design patterns, AI and quantum) whose steps open the next page you haven\u2019t completed, and a \u201CContinue\u201D button that takes you back to the last page you opened.</li>
   <li><b>Top bar</b>: the magnifying glass opens the <a href="#/help/search">search</a>, <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>
@@ -315,10 +320,10 @@ DPS.help = [
   { id: 'practice', icon: '\u270E', title: 'The Practice tab', html: `
 <p>Short exercises between reading a page and its quiz, so that you have drawn and written something yourself before you reach the Labs. Each page has one to three steps, from easy to harder.</p>
 <ul>
-  <li><b>Draw it</b>: choose an arrow, tap the box where it starts, then the box where it points. In a sequence diagram you choose a message, who sends it and who receives it. If a move is wrong, you read why and try again. With a keyboard, use <kbd>Tab</kbd> and <kbd>Enter</kbd>.</li>
+  <li><b>Draw it</b>: choose an arrow, tap the box where it starts, then the box where it points. In a sequence diagram you choose a message, who sends it and who receives it. In a timing diagram you tap the state for each stretch of time. If a move is wrong, you read why and try again. With a keyboard, use <kbd>Tab</kbd> and <kbd>Enter</kbd>.</li>
   <li><b>Sort them</b> and <b>Put them in order</b>: tap the group a sentence belongs to, or the step that comes next. A wrong tap tells you why.</li>
   <li><b>Build the circuit</b> (Quantum): tap a gate, then the qubit it works on, until your circuit gives the goal. You can undo every gate.</li>
-  <li><b>Fill the gaps</b>: type the missing words of a small C# example. In AI and Quantum you tap them from a list instead. <b>Check</b> gives a hint for every gap that is still open.</li>
+  <li><b>Fill the gaps</b>: type the missing words of a small C# example. In AI, Quantum and some UML diagrams you tap them from a list instead. <b>Check</b> gives a hint for every gap that is still open.</li>
   <li><b>Write it yourself</b>: write one small class. <b>Check</b> marks the parts it finds and tells you the next one to work on.</li>
 </ul>
 <p>The app has no C# compiler and works offline, so the last kind of step only <b>looks for the parts</b> of the answer in your text. It can miss a correct answer that is written in another way. Open <b>Show a solution</b>, compare, and mark the step as done yourself. To compile your code, paste it into a .NET project.</p>

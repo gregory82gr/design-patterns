@@ -181,7 +181,7 @@ for (const sec of ['architectural', 'microservices']) {
           for (const name of names) await target(name).dispatchEvent('click');
           if (!await box.locator('.feedback.ok').count()) { problems.push(`${id}, step ${i + 1}: arrow ${k + 1} is not accepted (${names.join(' to ')})`); break; }
         }
-      } else if (['sort', 'order', 'circuit'].includes(s.kind)) {
+      } else if (['sort', 'order', 'timeline', 'circuit'].includes(s.kind)) {
         for (let k = 0; k < s.n; k++) {
           await box.locator('button', { hasText: 'Show me the next' }).click();
           for (let taps = 0; taps < 4 && await box.locator('.tip').count(); taps++) await box.locator('.tip').first().click();

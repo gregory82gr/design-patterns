@@ -55,8 +55,8 @@
 
   function defs(svg, uid) {
     const d = el('defs', null, svg);
-    const mk = (id, path, refX, w, filled, cls) => {
-      const m = el('marker', { id: uid + id, viewBox: `0 0 ${w} 12`, refX, refY: 6, markerWidth: w, markerHeight: 12, markerUnits: 'userSpaceOnUse', orient: 'auto' }, d);
+    const mk = (id, path, refX, w, filled, cls, high = 12) => {
+      const m = el('marker', { id: uid + id, viewBox: `0 0 ${w} ${high}`, refX, refY: high / 2, markerWidth: w, markerHeight: high, markerUnits: 'userSpaceOnUse', orient: 'auto' }, d);
       el('path', { d: path, class: cls + (filled ? ' filled' : '') }, m);
     };
     for (const v of ['', '-hl']) {
@@ -65,6 +65,9 @@
       mk('arrow' + v, 'M1,1 L11,6 L1,11', 11, 12, false, cls + ' open');
       mk('diamond' + v, 'M1,6 L8,1 L15,6 L8,11 z', 1, 16, false, cls);
       mk('fdiamond' + v, 'M1,6 L8,1 L15,6 L8,11 z', 1, 16, true, cls);
+      mk('ftri' + v, 'M1,1 L13,6 L1,11 z', 13, 14, true, cls);
+      mk('ball' + v, 'M0,20 h5 a11,11 0 1 1 22,0 a11,11 0 1 1 -22,0', 0, 30, false, cls, 40);
+      mk('socket' + v, 'M16,4 a16,16 0 0 0 0,32', 0, 20, false, cls + ' open', 40);
     }
   }
 
@@ -75,7 +78,10 @@
     dep: { end: 'arrow', dashed: true },
     aggregate: { start: 'diamond', end: 'arrow' },
     compose: { start: 'fdiamond', end: 'arrow' },
-    line: {}
+    line: {},
+    extension: { end: 'ftri' }, // from a stereotype to the metaclass it extends
+    ball: { end: 'ball' },      // to a box with the shape 'ball': the interface is offered...
+    socket: { end: 'socket' }   // ...or needed
   };
 
   function drawEdge(g, uid, geom, e, hl) {
@@ -136,6 +142,30 @@
       el('path', { d: `M${b.x},${b.y + 16} v-16 h${b.w * 0.4} v16`, class: 'box' }, g);
       el('rect', { x: b.x, y: b.y + 16, width: b.w, height: b.h - 16, class: 'box' }, g);
       text(cy + 13);
+    } else if (n.shape === 'component') {
+      el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 3, class: 'box' }, g);
+      el('path', { d: `M${b.x + b.w - 24},${b.y + 8} h14 v17 h-14 z M${b.x + b.w - 28},${b.y + 11} h8 v4 h-8 z M${b.x + b.w - 28},${b.y + 18} h8 v4 h-8 z`, class: 'box' }, g);
+      text(cy + 8);
+    } else if (n.shape === 'node') { // a 3D box
+      const d = 12;
+      el('path', { d: `M${b.x},${b.y + d} l${d},${-d} h${b.w - d} v${b.h - d} l${-d},${d} h${d - b.w} z M${b.x},${b.y + d} h${b.w - d} v${b.h - d} M${b.x + b.w - d},${b.y + d} l${d},${-d}`, class: 'box' }, g);
+      el('text', { x: cx - d / 2, y: b.y + d + 18, class: 'stereo', 'text-anchor': 'middle' }, g).textContent = n.stereo ? `\u00AB${n.stereo}\u00BB` : '';
+      el('text', { x: cx - d / 2, y: b.y + d + (n.stereo ? 37 : 28), class: 'title', 'text-anchor': 'middle' }, g).textContent = n.title;
+    } else if (n.shape === 'ref') { // a whole interaction, drawn elsewhere
+      el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, class: 'box' }, g);
+      el('path', { d: `M${b.x},${b.y} h34 v10 l-7,8 h-27 z`, class: 'box' }, g);
+      el('text', { x: b.x + 6, y: b.y + 13, class: 'stereo' }, g).textContent = 'ref';
+      text(cy + 13);
+    } else if (n.shape === 'part') {
+      el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 2, class: 'box' }, g);
+      text(cy + 5);
+    } else if (n.shape === 'port') {
+      el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, class: 'box' }, g);
+      el('text', { x: b.x - 8, y: cy + 5, class: 'title', 'text-anchor': 'end' }, g).textContent = n.title;
+    } else if (n.shape === 'ball') {
+      el('rect', { x: b.x, y: b.y - 22, width: b.w, height: b.h + 22, fill: 'transparent' }, g);
+      el('circle', { cx, cy, r: b.w / 2 - 5, class: 'box' }, g);
+      text(b.y - 8);
     } else {
       el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: n.shape === 'oval' ? b.h / 2 : 14, class: 'box' }, g);
       text(cy + 5);
