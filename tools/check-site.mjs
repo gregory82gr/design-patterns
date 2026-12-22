@@ -296,6 +296,22 @@ for (const sec of ['architectural', 'microservices']) {
   if (!skipped) problems.push('a tap does not skip the opening animation');
   await s.context().close();
 
+  // A slow press outlives the animation: it must not open the link of Home that lies below the finger.
+  const h = await visit('no-preference', 'load');
+  const at = await h.evaluate(() => {
+    document.querySelector('#intro').getAnimations().forEach(a => { a.currentTime = 300; });
+    const q = document.querySelector('.hero-actions a').getBoundingClientRect();
+    return [q.x + q.width / 2, q.y + q.height / 2];
+  });
+  const cdp = await h.context().newCDPSession(h);
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: at[0], y: at[1] }] });
+  await h.waitForTimeout(350);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await h.waitForTimeout(300);
+  if (new URL(h.url()).hash) problems.push(`a slow tap on the opening animation opens ${new URL(h.url()).hash}`);
+  await h.context().close();
+
   const r = await visit('reduce', 'domcontentloaded');
   if (await playing(r) || await r.$('#intro')) problems.push('the opening animation plays when animations are turned off');
   await r.context().close();
