@@ -4,7 +4,8 @@
      draw      connect boxes with the right arrows: { task, missing: [edge ids], why?: { edge id: text }, code? }.
                The diagram is `uml`, or the structure of the page (principle.uml) when `uml` is left out.
                Other diagrams than class diagrams bring a palette of [key, label, edge type]; an edge names its
-               key in `pick`, and `both` when it has no direction.
+               key in `pick`, and `both` when it has no direction. For the structure of the page, `picks`
+               gives the keys instead: { edge id: [key, hint] }.
      sequence  send the messages in the right order: { task, lifelines: [[id, name]], messages: [[from, to, text, 'reply'?]], hint }
      gaps      complete C#: { task, code with [[answer|other answer]], hints: [one per gap] }; notation: true when it is UML, not C#
      write     write C#: { task, given?, start, checks: [[what, regex, hint]], solution }
@@ -30,10 +31,16 @@ DPS.practice = DPS.practice || {};
     keep: ['keeps (a field)', ['assoc', 'aggregate', 'compose'], 'One of the two stores the other in a field.'],
     dep: ['uses or creates', ['dep'], 'It is used for a moment and not stored in a field.']
   };
+  /* The diagram of a draw step. */
+  function diagram(step, p) {
+    const uml = step.uml || (p.principle && p.principle.uml);
+    if (!uml || !step.picks) return uml;
+    return { ...uml, edges: uml.edges.map(e => (step.picks[e.id] ? { ...e, pick: step.picks[e.id][0], hint: step.picks[e.id][1] } : e)) };
+  }
   const SAMPLE = { inherit: 'inherit', realize: 'realize', keep: 'assoc', dep: 'dep' };
 
   function drawing(step, p, done) {
-    const uml = step.uml || p.principle.uml;
+    const uml = diagram(step, p);
     const palette = step.palette || Object.entries(ARROWS).map(([k, [label]]) => [k, label, SAMPLE[k]]);
     const keyOf = e => e.pick || Object.keys(ARROWS).find(k => ARROWS[k][1].includes(e.type || 'assoc'));
     const nameOf = id => { const n = uml.nodes.find(x => x.id === id); return n.say || n.title; };
@@ -294,6 +301,6 @@ DPS.practice = DPS.practice || {};
   /* For the content files: "class X has B after the colon", with or without modifiers and a primary constructor. */
   DPS.practiceKit = {
     is: (name, base) => new RegExp(`\\b(?:class|record|struct|interface) ${name}\\b[^{;]*:[^{;]*\\b${base}\\b`),
-    clean, brackets, passes, filled, gapCount: step => (step.code.match(GAP) || []).length
+    diagram, clean, brackets, passes, filled, gapCount: step => (step.code.match(GAP) || []).length
   };
 })();

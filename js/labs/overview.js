@@ -32,7 +32,7 @@ DPS.theory.labs = [
 <li><code>*.Spec</code> is <b>this sprint\u2019s specification</b>. On the starter it is red: usually it does not even compile, because it uses types you have not created yet. The compiler errors are your to-do list.</li>
 </ul>
 <p>You need the .NET 8 SDK (or later) and any editor: Visual Studio, Rider or VS Code with the C# Dev Kit. Clone the repository, open a sprint\u2019s <code>starter/</code> folder and run <code>dotnet test</code>.</p>
-<p>Not sure you are ready? The <b>Practice</b> tab of the SOLID and Gang of Four pages, for example <a href="#/gof/strategy/practice">Strategy</a>, lets you write one small class at a time, right here in the browser.</p>`
+<p>Not sure you are ready? The <b>Practice</b> tab of the pattern pages, for example <a href="#/gof/strategy/practice">Strategy</a> for Lab 1 or <a href="#/microservices/outbox/practice">Outbox</a> for Lab 3, lets you write one small class at a time, right here in the browser.</p>`
   },
   {
     title: 'The difficulty curve',

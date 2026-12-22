@@ -22,7 +22,7 @@ Each GoF, architectural and microservices pattern has four tabs:
 | **Interactive lab** | Controls that change the scenario, a step player (play / pause / step back / speed), an animated UML class diagram, a runtime object diagram, C# code whose running lines light up at each step, and a console |
 | **Quiz** | 5 to 7 questions with explanations; 80%+ marks the pattern complete |
 
-The SOLID pages, the 23 GoF patterns and eight UML diagrams also have a **Practice** tab, just before the quiz: draw the arrows of a diagram, fill the gaps in a small piece of C#, then write a small class. There is no score. The app has no compiler, so it looks for the parts of the answer in the text and can always show a solution.
+All the SOLID, architectural and microservices pages, the 23 GoF patterns and eight UML diagrams also have a **Practice** tab, just before the quiz: draw the arrows of a diagram, fill the gaps in a small piece of C#, then write a small class. There is no score. The app has no compiler, so it looks for the parts of the answer in the text and can always show a solution.
 
 There is also a **"Which pattern fits?"** challenge with real-world scenarios for all 23 GoF patterns. Architectural and Microservices have their own, in three rounds from easy to hard, with hints and an explanation for every wrong choice. AI and quantum lessons have a Learn and a Quiz tab. Every section with quizzes has a **Mixed test** (`#/<section>/test`): ten random questions from all its pages, with a list of pages to read again. Progress and theme are stored in `localStorage`; progress can be exported to a file and merged on another device (`#/help/transfer`).
 
