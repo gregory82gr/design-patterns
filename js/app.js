@@ -139,6 +139,7 @@
     if (parts[1] === 'test' && hasTest(sec)) return { view: 'test', section: sec.id };
     if (!parts[1]) return { view: 'section', section: sec.id };
     if (!available(parts[1])) return { view: 'section', section: sec.id };
+    if (DPS.patterns[parts[1]].stub) return { view: 'pattern', section: sec.id, pattern: parts[1], tab: null }; // its tabs are known once it is loaded
     const tl = tabsFor(DPS.patterns[parts[1]]);
     return { view: 'pattern', section: sec.id, pattern: parts[1], tab: tl.some(t => t[0] === parts[2]) ? parts[2] : tl[0][0] };
   }
@@ -152,22 +153,51 @@
   }
 
   let lastKey = '', lastRoute = { view: 'home' };
+  function clearMain() {
+    if (currentLab) { currentLab.destroy(); currentLab = null; }
+    main.innerHTML = '';
+    main._pattern = null;
+    lastKey = '';
+    document.body.classList.remove('lab-mode');
+  }
+
+  /* Loads the files a page needs and then shows it, unless the reader has moved on. The previous page
+     stays until then; a message appears only when it takes long enough to notice. */
+  let visit = 0, failed = false;
+  function loadThenRoute(files, mine) {
+    const slow = setTimeout(() => {
+      clearMain();
+      main.append(h('p', { class: 'page-loading muted', role: 'status' }, 'Loading\u2026'));
+    }, 200);
+    const done = then => () => { clearTimeout(slow); if (mine === visit) then(); };
+    DPS.loader.load(files).then(done(route), done(() => {
+      failed = true;
+      clearMain();
+      main.append(h('section', { class: 'panel', role: 'alert' },
+        h('h1', null, 'This page could not be loaded'),
+        h('p', null, 'It is not saved on this device yet, and there is no connection. After one complete visit online, every page opens offline.'),
+        h('button', { type: 'button', class: 'btn btn-primary', onclick: route }, 'Try again')));
+    }));
+  }
+  addEventListener('online', () => { if (failed) route(); });
+
   function route() {
     const r = parse();
     const key = [r.view, r.section, r.pattern].join('/');
+    const mine = ++visit;
+    failed = false;
     renderSidebar(r);
     setNav(false);
     document.title = pageTitle(r);
     const navKey = r.view === 'home' ? 'home' : r.section;
     document.querySelectorAll('#bottomNav a').forEach(a => { const on = a.dataset.nav === navKey; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     lastRoute = r;
+    const files = DPS.loader.missing(DPS.loader.filesFor(r));
+    if (files.length) { loadThenRoute(files, mine); return; }
     if (key === lastKey && (r.view === 'help' || r.view === 'glossary')) { jumpTo(r.anchor); return; }
     if (key === lastKey && r.view === 'pattern') { showTab(r.tab); return; }
+    clearMain();
     lastKey = key;
-    if (currentLab) { currentLab.destroy(); currentLab = null; }
-    main.innerHTML = '';
-    main._pattern = null;
-    document.body.classList.remove('lab-mode');
     if (r.view === 'home') viewHome();
     else if (r.view === 'section') viewSection(DPS.sections.find(s => s.id === r.section));
     else if (r.view === 'challenge') viewChallenge(r.section);
@@ -180,6 +210,7 @@
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     if (r.anchor) jumpTo(r.anchor);
+    document.dispatchEvent(new Event('dps:shown'));
   }
   window.addEventListener('hashchange', route);
 
@@ -259,7 +290,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Mixed tests and progress transfer: '), 'ten random questions from a whole section, and a file that carries your progress to another device. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'A faster start: '), 'the app now opens with only the page you need and saves the rest in the background for offline use. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -360,7 +391,7 @@
 
   function challengeFor(sectionId) {
     if (sectionId === 'gof') return { title: 'Which pattern fits?', lead: 'Read a real-world scenario and pick the right pattern.' };
-    if (sectionId === 'solid' && DPS.challenges && DPS.challenges.solid) return DPS.challenges.solid;
+    if (sectionId === 'solid') return DPS.challenges.solid;
     return null;
   }
 
@@ -849,8 +880,9 @@
 
   /* ---------- mixed test of a section ---------- */
   const TEST_SIZE = 10;
-  const quizPages = sec => sec.groups.flatMap(g => g.patterns.map(x => DPS.patterns[x[0]])).filter(p => p && p.quiz);
-  const hasTest = sec => quizPages(sec).reduce((n, p) => n + p.quiz.length, 0) >= TEST_SIZE; // Labs have no quizzes
+  const quizPages = sec => sec.groups.flatMap(g => g.patterns.map(x => DPS.patterns[x[0]])).filter(p => p && (p.quiz || p.quizCount));
+  const quizSize = sec => quizPages(sec).reduce((n, p) => n + (p.quiz ? p.quiz.length : p.quizCount), 0);
+  const hasTest = sec => quizSize(sec) >= TEST_SIZE; // Labs have no quizzes
   const asked = {}; // questions of each section already drawn since the app was opened
 
   /* Draws from as many different pages as possible, and repeats a question only when the section has run out of new ones. */
@@ -881,7 +913,7 @@
 
   function viewTest(sec) {
     const best = () => (progress.tests[sec.id] ? progress.tests[sec.id].best : 0);
-    const total = quizPages(sec).reduce((n, p) => n + p.quiz.length, 0);
+    const total = quizSize(sec);
     const box = h('div');
     const intro = h('div', { class: 'panel quiz-intro' },
       h('h2', null, `${TEST_SIZE} questions from the whole section`),

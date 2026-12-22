@@ -46,7 +46,14 @@ window.DPS = window.DPS || {};
   const place = c => c.section.title + ' \u00B7 ' + c.group.name.replace(/ \((?:start here|junior|intermediate|advanced)\)$/, '');
   const pages = () => DPS.sections.flatMap(s => s.groups.flatMap(g => g.patterns.map(p => p[0]))).filter(id => DPS.patterns[id]).map(id => ({ id, p: DPS.patterns[id], c: DPS.findCatalogEntry(id) }));
 
-  let index = null;
+  /* Titles can be searched at once. The glossary, the help and the text of the pages join when all files
+     have been loaded, which the first search asks for. */
+  let index = null, state = 'titles'; // then 'loading', 'full' or 'failed'
+  function loadAll() {
+    if (state === 'loading' || state === 'full') return;
+    state = 'loading';
+    DPS.loader.load(DPS.loader.everything()).then(() => { state = 'full'; }, () => { state = 'failed'; }).then(() => { index = null; if (dlg && dlg.open) render(); });
+  }
   function build() {
     if (index) return index;
     index = [];
@@ -56,16 +63,16 @@ window.DPS = window.DPS || {};
       add({ type: lab ? 'lab' : 'page', title: c.name, alias: `${p.name !== c.name ? p.name : ''} ${p.short || ''} ${(p.lesson && p.lesson.pattern && p.lesson.pattern.aka) || ''} ${ALIASES[id] || ''}`, desc: p.tagline, extra: c.intent, where: place(c), color: c.section.color, href: `#/${p.section}/${id}`, src: p });
       if (p.lesson) p.lesson.concepts.forEach((k, i) => add({ type: 'idea', title: k.title, desc: strip(k.name || ''), where: 'In: ' + c.name, color: c.section.color, href: `#/${p.section}/${id}/learn`, anchor: `${id}-c${i + 1}` }));
     }
-    const cats = Object.fromEntries(DPS.glossaryCategories);
-    for (const g of DPS.glossary) add({ type: 'term', title: g.term, alias: g.id.replace(/-/g, ' '), desc: glossPlain(g.def), where: 'Glossary \u00B7 ' + cats[g.cat], href: '#/glossary/' + g.id });
+    const cats = Object.fromEntries(DPS.glossaryCategories || []);
+    for (const g of DPS.glossary || []) add({ type: 'term', title: g.term, alias: g.id.replace(/-/g, ' '), desc: glossPlain(g.def), where: 'Glossary \u00B7 ' + cats[g.cat], href: '#/glossary/' + g.id });
     for (const s of DPS.sections) {
       add({ type: 'guide', title: s.title + ' overview', desc: s.subtitle, where: 'Section', color: s.color, href: '#/' + s.id });
       for (const b of (DPS.theory && DPS.theory[s.id]) || []) add({ type: 'guide', title: b.title, desc: b.html ? strip(b.html).slice(0, 400) : '', where: s.title + ' overview', color: s.color, href: '#/' + s.id, anchor: slug(b.title) });
     }
     add({ type: 'guide', title: 'Which pattern fits?', desc: 'Read a real-world scenario and pick the right Gang of Four pattern.', alias: 'challenge quiz exercise', where: 'Challenge', color: 'indigo', href: '#/gof/challenge' });
-    if (DPS.challenges && DPS.challenges.solid) add({ type: 'guide', title: DPS.challenges.solid.title, desc: DPS.challenges.solid.lead, alias: 'challenge quiz exercise solid', where: 'Challenge', color: 'rose', href: '#/solid/challenge' });
+    add({ type: 'guide', title: DPS.challenges.solid.title, desc: DPS.challenges.solid.lead, alias: 'challenge quiz exercise solid', where: 'Challenge', color: 'rose', href: '#/solid/challenge' });
     for (const s of DPS.sections) if (s.id !== 'labs') add({ type: 'guide', title: s.title + ' mixed test', desc: 'Ten random questions from all the quizzes of the section.', alias: 'exam quiz exercise random questions', where: s.title, color: s.color, href: `#/${s.id}/test` });
-    for (const x of DPS.help) add({ type: 'guide', title: x.title, alias: x.id === 'transfer' ? 'export import sync backup phone' : '', desc: strip(x.html).slice(0, 400), where: 'Help', href: '#/help/' + x.id });
+    for (const x of DPS.help || []) add({ type: 'guide', title: x.title, alias: x.id === 'transfer' ? 'export import sync backup phone' : '', desc: strip(x.html).slice(0, 400), where: 'Help', href: '#/help/' + x.id });
     add({ type: 'guide', title: 'Index', desc: 'Every page, by section or from A to Z.', where: 'Menu', alias: 'contents list all pages', href: '#/index' });
     add({ type: 'guide', title: 'About', desc: 'Who made the app, its sources and its license.', where: 'Menu', alias: 'author creator books license version', href: '#/about' });
     return index;
@@ -158,7 +165,7 @@ window.DPS = window.DPS || {};
       el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
     };
     if (location.hash === e.href) { if (e.anchor) jump(); else window.dispatchEvent(new HashChangeEvent('hashchange')); return; }
-    if (e.anchor) window.addEventListener('hashchange', () => setTimeout(jump, 60), { once: true });
+    if (e.anchor) document.addEventListener('dps:shown', () => setTimeout(jump, 60), { once: true });
     location.hash = e.href;
   }
 
@@ -206,7 +213,9 @@ window.DPS = window.DPS || {};
     if (type !== 'all' && !by[type].length) type = 'all';
     if (list.length) [['all', 'All', list.length], ...TYPES.filter(([t]) => by[t].length).map(([t, n]) => [t, n, by[t].length])].forEach(([t, n, c]) =>
       chips.append(h('button', { type: 'button', class: 'chip' + (t === type ? ' on' : ''), 'aria-pressed': String(t === type), onclick: () => { type = t; active = 0; render(); input.focus(); } }, `${n} (${c})`)));
-    countEl.textContent = !list.length ? '' : fuzzy ? `No exact match for \u201C${q.trim()}\u201D. Closest results:` : '';
+    const partial = state === 'loading' ? 'Loading the text of all pages: more results in a moment.' : state === 'failed' ? 'No connection: only titles are searched.' : '';
+    countEl.textContent = !list.length ? partial : [fuzzy ? `No exact match for \u201C${q.trim()}\u201D. Closest results:` : '', partial].filter(Boolean).join(' ');
+    if (!list.length && state === 'loading') { setActive(-1); return; }
     if (!list.length) {
       listEl.append(h('p', { class: 'search-empty muted' }, `Nothing found for \u201C${q.trim()}\u201D. Try fewer or simpler words, or browse the index.`));
       setActive(-1); return;
@@ -230,6 +239,7 @@ window.DPS = window.DPS || {};
   function open() {
     if (!dlg) create();
     if (dlg.open) return;
+    loadAll();
     active = 0; dlg.showModal(); render(); input.focus(); input.select();
   }
 
