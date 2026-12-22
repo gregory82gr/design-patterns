@@ -290,7 +290,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'A faster start: '), 'the app now opens with only the page you need and saves the rest in the background for offline use. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'How often is each pattern used? '), 'The Gang of Four overview now has a table with a percentage for all 23, from a survey of developers. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -357,8 +357,24 @@
     if (b.reading) body.append(h('ul', { class: 'reading' }, ...b.reading.map(([r, n]) => h('li', null, h('span', { html: r }), h('span', { class: 'muted' }, ' ' + n)))));
     if (b.classification) body.append(classificationTable(sec));
     if (b.matrix) body.append(solidMatrix());
+    if (b.usage) body.append(usageTable(b.usage));
+    if (b.after) body.append(h('div', { html: b.after }));
     if (b.figure && DPS.figureEl) body.append(DPS.figureEl(b.figure()));
     return h('section', { class: 'panel prose theory-block', id }, h('h2', null, b.title), body);
+  }
+
+  /* Share of the developers in a survey who have used each pattern, most used first. */
+  function usageTable({ of, counts }) {
+    return h('table', { class: 'usage-table' },
+      h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Pattern'), h('th', { scope: 'col' }, 'Have used it'), h('th', { scope: 'col' }, 'Developers'))),
+      h('tbody', null, ...counts.map(([id, n]) => {
+        const p = DPS.patterns[id];
+        const pct = Math.round((n / of) * 100) + '%';
+        return h('tr', null,
+          h('th', { scope: 'row' }, h('a', { href: `#/gof/${id}` }, p.name), h('small', null, p.category)),
+          h('td', null, h('div', { class: 'usage' }, h('b', null, pct), h('span', { class: 'usage-bar', 'aria-hidden': 'true' }, h('span', { style: `width:${pct}` })))),
+          h('td', null, `${n} of ${of}`));
+      })));
   }
 
   function classificationTable(sec) {

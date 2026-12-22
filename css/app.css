@@ -266,6 +266,17 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .purpose h4 { margin: 0 0 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; }
 .purpose p { margin: 0 0 8px; color: var(--text); }
 .table-scroll { overflow-x: auto; }
+.usage-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; }
+.usage-table th, .usage-table td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); }
+.usage-table thead th { color: var(--muted); font-size: .8rem; }
+.usage-table tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: .75rem; }
+.usage-table th:nth-child(2) { width: 50%; }
+.usage-table th:last-child, .usage-table td:last-child { text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.usage { display: flex; align-items: center; gap: 10px; }
+.usage b { min-width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.usage-bar { flex: 1; height: 10px; border-radius: 99px; background: var(--bg-soft); overflow: hidden; }
+.usage-bar span { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+@media (max-width: 600px) { .usage-table th:nth-child(2) { width: 38%; } .usage { gap: 6px; } }
 .cls-table { width: 100%; border-collapse: separate; border-spacing: 6px; min-width: 560px; }
 .cls-table th { text-align: left; font-size: .85rem; padding: 8px 10px; border-radius: 8px; }
 .cls-table thead th:first-child { background: none; color: var(--muted); font-size: .75rem; }

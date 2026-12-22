@@ -26,6 +26,10 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.28 (December 2026): how often each pattern is used</h3>
+<ul>
+  <li>The <a href="#/gof"><b>Gang of Four overview</b></a> has a new table: the percentage of developers who have used each of the 23 patterns, from a published survey, with notes on how far to trust the numbers.</li>
+</ul>
 <h3>Version 3.27 (December 2026): a faster start</h3>
 <ul>
   <li>The app opens much faster, above all the first time and on a slow connection. It used to download every page before it showed anything; now it downloads the page you open.</li>
