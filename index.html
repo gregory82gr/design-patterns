@@ -39,12 +39,54 @@
       if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
     })();
+    // Opening animation: the full one once per visit (tab or app window), a short fade on a refresh. Styles: "opening" in app.css.
+    (function () {
+      var seen = true; // without session storage it would play on every load, so then it never plays
+      try { seen = sessionStorage.getItem('dps.intro'); sessionStorage.setItem('dps.intro', '1'); } catch (e) { /* storage is blocked */ }
+      document.documentElement.classList.add(seen ? 'intro-fade' : 'intro-play');
+    })();
     // Chrome and Edge can offer the install prompt before app.js has loaded: keep it for the Install button.
     addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.dpsInstallPrompt = e; });
   </script>
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+  <!-- Opening animation. The boxes and arrows end up as icons/icon.svg; the page loads behind it. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <svg viewBox="0 0 512 512">
+      <defs>
+        <linearGradient id="introBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+        <radialGradient id="introShine" cx=".25" cy=".15" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="intro-tile"><rect width="512" height="512" rx="112" fill="url(#introBg)"/><rect width="512" height="512" rx="112" fill="url(#introShine)"/></g>
+      <g class="intro-lines"><path pathLength="1" d="M156 300V256H256V230"/><path pathLength="1" d="M356 300V256H256V230"/></g>
+      <path class="intro-head" d="M256 206L233 236H279Z"/>
+      <g class="intro-box" style="--x:0px;--y:-150px;--d:0s"><rect x="186" y="96" width="140" height="112" rx="22"/><path fill="#6d28d9" opacity=".55" d="M186 134h140v8H186z"/><g fill="#6d28d9" opacity=".35"><rect x="208" y="160" width="76" height="10" rx="5"/><rect x="208" y="180" width="52" height="10" rx="5"/></g></g>
+      <g class="intro-box" style="--x:-170px;--y:90px;--d:.1s"><rect x="86" y="300" width="140" height="112" rx="22"/><path fill="#4f46e5" opacity=".55" d="M86 338h140v8H86z"/><g fill="#6d28d9" opacity=".35"><rect x="108" y="364" width="70" height="10" rx="5"/><rect x="108" y="384" width="46" height="10" rx="5"/></g></g>
+      <g class="intro-box" style="--x:170px;--y:90px;--d:.2s"><rect x="286" y="300" width="140" height="112" rx="22"/><path fill="#6d28d9" opacity=".55" d="M286 338h140v8H286z"/><g fill="#6d28d9" opacity=".35"><rect x="308" y="364" width="70" height="10" rx="5"/><rect x="308" y="384" width="46" height="10" rx="5"/></g></g>
+      <path class="intro-star" d="M404 66C418 104 418 104 456 118C418 132 418 132 404 170C390 132 390 132 352 118C390 104 390 104 404 66Z"/>
+      <g opacity=".85"><path class="intro-star" style="--d:.08s" d="M452 174C457.95 190.05 457.95 190.05 474 196C457.95 201.95 457.95 201.95 452 218C446.05 201.95 446.05 201.95 430 196C446.05 190.05 446.05 190.05 452 174Z"/></g>
+    </svg>
+    <p>Design Patterns <b>School</b></p>
+  </div>
+  <script>
+    // A tap, a click, a scroll or a key skips the opening animation. It leaves by itself in CSS, even if this script fails.
+    (function () {
+      var root = document.documentElement, intro = document.getElementById('intro');
+      if (!root.classList.contains('intro-play')) { intro.remove(); return; }
+      var skipOn = ['pointerdown', 'wheel', 'keydown'];
+      function skip() { intro.classList.add('skipped'); }
+      function done(e) {
+        if (e && e.target !== intro) return;
+        skipOn.forEach(function (t) { removeEventListener(t, skip); });
+        root.classList.remove('intro-play');
+        intro.remove();
+      }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+      skipOn.forEach(function (t) { addEventListener(t, skip, { passive: true }); });
+      intro.addEventListener('animationend', done);
+    })();
+  </script>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="topbar">

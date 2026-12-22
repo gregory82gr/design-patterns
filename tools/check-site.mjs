@@ -267,6 +267,40 @@ for (const sec of ['architectural', 'microservices']) {
   await ctx.close();
 }
 
+// Opening animation: once per visit, only a fade on a refresh, a tap skips it, and nothing moves when animations are off.
+{
+  const playing = p => p.evaluate(() => document.documentElement.classList.contains('intro-play'));
+  const visit = async (motion, wait = 'commit') => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: motion });
+    const p = await ctx.newPage();
+    p.on('pageerror', e => problems.push(`JS error in the opening animation: ${e.message}`));
+    await p.goto(BASE, { waitUntil: wait });
+    return p;
+  };
+  const p = await visit('no-preference');
+  await p.waitForSelector('#intro', { timeout: 5000 }).catch(() => problems.push('the opening animation does not play on a visit'));
+  await p.waitForFunction(() => !document.querySelector('#intro'), null, { timeout: 5000 }).catch(() => problems.push('the opening animation does not leave'));
+  await p.reload();
+  if (await playing(p) || await p.$('#intro')) problems.push('the opening animation plays again on a refresh');
+  await p.context().close();
+
+  const s = await visit('no-preference');
+  await s.waitForSelector('#intro');
+  // Hold the animation still, so that only the tap can end it.
+  const skipped = await s.evaluate(() => {
+    const intro = document.querySelector('#intro');
+    intro.getAnimations().forEach(a => a.pause());
+    intro.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    return new Promise(r => setTimeout(() => r(!document.querySelector('#intro')), 1000));
+  });
+  if (!skipped) problems.push('a tap does not skip the opening animation');
+  await s.context().close();
+
+  const r = await visit('reduce', 'domcontentloaded');
+  if (await playing(r) || await r.$('#intro')) problems.push('the opening animation plays when animations are turned off');
+  await r.context().close();
+}
+
 await loadAll(); // the page was reloaded above
 const quiz = await page.evaluate(() => {
   const out = []; let n = 0;
