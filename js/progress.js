@@ -56,6 +56,13 @@ window.DPS = window.DPS || {};
       if (best > had) gained[kind === 'quiz' && best >= PASS && had < PASS ? 'completed' : 'better']++;
     }
 
+    // Practice: the steps done on each page, { step number: true }.
+    for (const [id, steps] of entries(from.practice)) for (const [n, on] of entries(steps)) {
+      if (on !== true || (own(progress.practice, id) || {})[n]) continue;
+      progress.practice[id] = { ...own(progress.practice, id), [n]: true };
+      gained.other++;
+    }
+
     for (const key of ['challenge', 'solidChallenge']) {
       const best = score(from[key]);
       if (best !== null && best > (progress[key] || 0)) { progress[key] = best; gained.better++; }

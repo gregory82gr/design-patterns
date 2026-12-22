@@ -162,19 +162,62 @@ for (const sec of ['architectural', 'microservices']) {
   if (await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) > 1) problems.push(`the result of the ${sec} challenge overflows the 390px screen`);
 }
 
+// Practice: every step can be finished, is saved, and a wrong move is explained.
+{
+  const store = id => page.evaluate(k => (JSON.parse(localStorage.getItem('dps.progress.v1')).practice || {})[k] || {}, id);
+  const ids = await page.evaluate(() => Object.keys(DPS.pageFiles).filter(id => DPS.pageFiles[id].practice));
+  for (const id of ids) {
+    await page.evaluate(i => { location.hash = `#/${DPS.pageFiles[i].section}/${i}/practice`; }, id);
+    await page.waitForSelector(`.tab.active[href$="/${id}/practice"]`);
+    const steps = await page.evaluate(i => DPS.practice[i].map(s => ({ kind: s.kind, n: (s.missing || s.messages || []).length, solution: s.solution })), id);
+    for (const [i, s] of steps.entries()) {
+      const box = page.locator('.tab-panel:not([hidden]) .pr-step').nth(i);
+      if (!await box.evaluate(d => d.open)) await box.locator('summary').click();
+      if (s.kind === 'draw' || s.kind === 'sequence') {
+        const target = name => box.locator('.uml-node, .pr-life').and(page.locator(`[aria-label=${JSON.stringify(name)}]`));
+        for (let k = 0; k < s.n; k++) {
+          await box.locator('button', { hasText: 'Show me the next' }).click();
+          const names = (await box.locator('.feedback b').allTextContents()).slice(-2);
+          for (const name of names) await target(name).dispatchEvent('click');
+          if (!await box.locator('.feedback.ok').count()) { problems.push(`${id}, step ${i + 1}: arrow ${k + 1} is not accepted (${names.join(' to ')})`); break; }
+        }
+      } else if (s.kind === 'gaps') await box.locator('button', { hasText: 'Show the answers' }).click();
+      else { await box.locator('textarea').fill(s.solution); await box.locator('button', { hasText: 'Check' }).click(); }
+      if (!(await store(id))[i]) problems.push(`${id}, step ${i + 1} can't be finished`);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (over > 1) problems.push(`${id}, practice step ${i + 1} overflows the 390px screen by ${over}px`);
+    }
+  }
+  await page.evaluate(() => { location.hash = '#/gof/adapter/practice'; });
+  const step = n => page.locator('.tab-panel:not([hidden]) .pr-step').nth(n);
+  await page.waitForSelector('.tab.active[href$="/adapter/practice"]');
+  await page.reload();
+  await page.waitForSelector('.pr-step');
+  if (await page.locator('.pr-step.done').count() !== 3) problems.push('finished practice steps are not remembered');
+  await step(0).locator('.pr-arrow', { hasText: 'implements' }).click();
+  await step(0).locator('.uml-node').nth(1).dispatchEvent('click');
+  await step(0).locator('.uml-node').nth(2).dispatchEvent('click');
+  if (!/other way/.test(await step(0).locator('.feedback').innerText())) problems.push('an arrow in the wrong direction is not explained');
+  await step(2).locator('summary').click();
+  await step(2).locator('textarea').fill('public class LogAdapter : ILog\n{');
+  await step(2).locator('button', { hasText: 'Check' }).click();
+  const said = await step(2).locator('.feedback').innerText();
+  if (!/never closed/.test(said) || !/constructor/.test(said) || await step(2).locator('.pr-checks .ok').count() !== 1) problems.push(`an unfinished class is answered with "${said}"`);
+}
+
 // Progress transfer: export here, import on a second device that has its own progress, and keep the best of both.
 {
   const PKEY = 'dps.progress.v1';
   const store = (p, progress, lab) => p.evaluate(([k, v, l]) => { localStorage.clear(); localStorage.setItem(k, JSON.stringify(v)); localStorage.setItem('dps-lab-cafe-1', JSON.stringify(l)); }, [PKEY, progress, lab]);
   const openTools = async p => { await p.goto(BASE + '#/help/transfer'); await p.reload(); await p.waitForSelector('button:text("Export progress")'); };
-  await store(page, { visited: { srp: true, ocp: true }, quiz: { srp: { best: 1, last: 0.6, at: 200 }, ocp: { best: 0.4, last: 0.4, at: 100 }, dip: { best: 1 } }, tests: { solid: { best: 0.9, last: 0.9, at: 5 } }, rounds: { 'architectural-1': { best: 0.6, last: 0.6, at: 5 } }, challenge: 0.5, last: 'ocp' }, { 0: true, 1: false });
+  await store(page, { visited: { srp: true, ocp: true }, quiz: { srp: { best: 1, last: 0.6, at: 200 }, ocp: { best: 0.4, last: 0.4, at: 100 }, dip: { best: 1 } }, tests: { solid: { best: 0.9, last: 0.9, at: 5 } }, rounds: { 'architectural-1': { best: 0.6, last: 0.6, at: 5 } }, practice: { srp: { 0: true, 1: true } }, challenge: 0.5, last: 'ocp' }, { 0: true, 1: false });
   await openTools(page);
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('button:text("Export progress")')]);
   const file = await dl.path();
   const other = await (await browser.newContext()).newPage();
   other.on('pageerror', e => problems.push(`JS error on the second device: ${e.message}`));
   await other.goto(BASE);
-  await store(other, { visited: { lsp: true }, quiz: { srp: { best: 0.8, last: 0.8, at: 100 }, ocp: { best: 0.8, last: 0.8, at: 300 } }, rounds: { 'architectural-1': { best: 1, last: 1, at: 9 } }, challenge: 0.7, last: 'lsp' }, { 1: true });
+  await store(other, { visited: { lsp: true }, quiz: { srp: { best: 0.8, last: 0.8, at: 100 }, ocp: { best: 0.8, last: 0.8, at: 300 } }, rounds: { 'architectural-1': { best: 1, last: 1, at: 9 } }, practice: { srp: { 1: true, 2: true } }, challenge: 0.7, last: 'lsp' }, { 1: true });
   await openTools(other);
   const load = async payload => { await other.setInputFiles('input[type=file]', payload); await other.waitForFunction(() => document.querySelector('.transfer-status').textContent); const t = await other.textContent('.transfer-status'); await other.evaluate(() => { document.querySelector('.transfer-status').textContent = ''; }); return t; };
   const state = () => other.evaluate(k => JSON.stringify([JSON.parse(localStorage.getItem(k)), JSON.parse(localStorage.getItem('dps-lab-cafe-1'))]), PKEY);
@@ -182,8 +225,8 @@ for (const sec of ['architectural', 'microservices']) {
   if (!bad.startsWith('This is not a progress file')) problems.push(`importing a wrong file says "${bad}"`);
   const said = await load(file);
   const [p, lab] = JSON.parse(await state());
-  const want = { visited: 'lsp,ocp,srp', srp: '1/0.6', ocp: '0.8/0.8', dip: 1, solid: 0.9, round: 1, challenge: 0.7, last: 'lsp', lab: 'true,true' };
-  const got = { visited: Object.keys(p.visited).filter(x => p.visited[x]).sort().join(), srp: `${p.quiz.srp.best}/${p.quiz.srp.last}`, ocp: `${p.quiz.ocp.best}/${p.quiz.ocp.last}`, dip: p.quiz.dip && p.quiz.dip.best, solid: p.tests.solid && p.tests.solid.best, round: p.rounds && p.rounds['architectural-1'].best, challenge: p.challenge, last: p.last, lab: `${lab[0]},${lab[1]}` };
+  const want = { practice: '0,1,2', visited: 'lsp,ocp,srp', srp: '1/0.6', ocp: '0.8/0.8', dip: 1, solid: 0.9, round: 1, challenge: 0.7, last: 'lsp', lab: 'true,true' };
+  const got = { practice: Object.keys((p.practice || {}).srp || {}).join(), visited: Object.keys(p.visited).filter(x => p.visited[x]).sort().join(), srp: `${p.quiz.srp.best}/${p.quiz.srp.last}`, ocp: `${p.quiz.ocp.best}/${p.quiz.ocp.last}`, dip: p.quiz.dip && p.quiz.dip.best, solid: p.tests.solid && p.tests.solid.best, round: p.rounds && p.rounds['architectural-1'].best, challenge: p.challenge, last: p.last, lab: `${lab[0]},${lab[1]}` };
   if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`importing progress gave ${JSON.stringify(got)} instead of ${JSON.stringify(want)}`);
   if (said !== 'Imported: 1 more page completed and 2 better scores.') problems.push(`importing progress says "${said}"`);
   const before = await state();

@@ -16,6 +16,8 @@ jobs:
           node-version: 20
       - name: Static checks (offline precache, lab code)
         run: node tools/check-static.mjs
+      - name: Practice steps can be solved
+        run: node tools/check-exercises.mjs
       - name: Install Playwright
         run: |
           npm install --no-save playwright@1.49.1
@@ -25,6 +27,19 @@ jobs:
           python3 -m http.server 8080 >/dev/null 2>&1 &
           sleep 1
           node tools/check-site.mjs
+
+  practice:
+    name: Practice (the C# compiles)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build all the C# of the Practice tab
+        run: |
+          node tools/check-exercises.mjs --emit "$RUNNER_TEMP/practice"
+          dotnet build "$RUNNER_TEMP/practice"
 
   labs:
     name: Labs (${{ matrix.project }})

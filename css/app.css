@@ -1505,3 +1505,52 @@ table.help-table td:first-child { min-width: 9em; }
 .index-secs a { padding: 2px 8px; }
 .link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .pager-end { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+
+/* ---------- Practice tab ---------- */
+.practice { display: grid; gap: 14px; }
+.practice .prose p:last-child { margin-bottom: 0; }
+.pr-step { scroll-margin-top: calc(var(--top) + 12px); }
+.pr-step > summary { display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 700; font-size: 1.08rem; list-style: none; }
+.pr-step > summary::-webkit-details-marker { display: none; }
+.pr-step > summary::after { content: "\25BE"; margin-left: auto; color: var(--muted); }
+.pr-step[open] > summary::after { content: "\25B4"; }
+.pr-mark { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: .92rem; }
+.pr-step.done .pr-mark { background: var(--ok-soft); color: var(--ok); }
+.pr-body { padding-top: 14px; }
+.pr-body h4 { margin: 16px 0 6px; font-size: .95rem; }
+.pr-task { margin: 0 0 12px; max-width: 70ch; line-height: 1.6; }
+.pr-body .btn-row { margin-top: 12px; }
+.pr-body .code { min-height: 0; }
+.pr-given { margin-bottom: 12px; }
+.pr-arrows { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.pr-arrow { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; max-width: 100%; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-card); color: var(--text); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; text-align: left; }
+.pr-arrow code { background: none; padding: 0; overflow-wrap: anywhere; }
+.pr-arrow:hover { border-color: var(--accent); }
+.pr-arrow.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.pr-draw .uml-node, .pr-life { cursor: pointer; }
+.pr-draw .uml-node:hover .box, .pr-draw .uml-node:focus-visible .box { stroke: var(--accent); stroke-width: 2.4; }
+.pr-draw .uml-node:focus, .pr-life:focus { outline: none; }
+.pr-life:hover .fs, .pr-life:focus-visible .fs { stroke-width: 3; }
+.uml-node .dot { fill: var(--text); }
+.edge.is-wrong { stroke: var(--warn); stroke-width: 2; }
+.pr-body .feedback { margin: 12px 0 0; }
+.pr-body .feedback:not(.ok):not(.bad):not(:empty) { padding: 12px 14px; background: var(--accent-soft); border-radius: 10px; }
+/* A wrong move is a hint, not an alarm: amber, never red. */
+.pr-body .feedback.bad { background: var(--warn-soft); }
+.pr-body .feedback:empty { display: none; }
+.pr-gaps .ln { line-height: 2.1; }
+.pr-gap { font: inherit; padding: 2px 6px; border-radius: 6px; border: 1px solid #7c86b3; background: #fff; color: #14172b; max-width: 60vw; }
+.pr-gap.good { border-color: var(--ok); background: #dcf5e7; }
+.pr-gap.bad { border-color: var(--warn); background: #fff3d6; }
+.pr-code { display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--code-bg); color: var(--code-text); caret-color: var(--code-text); font-family: var(--mono); font-size: 13px; line-height: 1.6; resize: vertical; tab-size: 4; }
+.pr-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pr-checks li { display: flex; gap: 10px; }
+.pr-checks li.ok > span:first-child { color: var(--ok); font-weight: 800; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  .pr-gap, .pr-code { font-size: 16px; } /* smaller text makes phones zoom in when the field gets the focus */
+  .pr-body .diagram.uml.pr-draw { min-width: 560px; }
+  .pr-arrows { display: grid; grid-template-columns: 1fr 1fr; }
+  .pr-arrow { padding: 6px 8px; font-size: .84rem; }
+  .pr-arrow svg { flex: none; width: 34px; }
+}

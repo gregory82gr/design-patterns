@@ -13,6 +13,7 @@
   progress.quiz = progress.quiz || {};
   progress.tests = progress.tests || {};
   progress.rounds = progress.rounds || {}; // "Which pattern fits?": '<section>-<round>' -> { best, last, at }
+  progress.practice = progress.practice || {}; // Practice tab: page id -> { step number: true }
   const save = () => localStorage.setItem(KEY, JSON.stringify(progress));
   const isDone = id => (progress.quiz[id] && progress.quiz[id].best >= 0.8);
   const available = id => !!DPS.patterns[id];
@@ -291,7 +292,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Which pattern fits? '), 'New exercises for Architectural and Microservices: three short rounds each, from easy to hard, with hints. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Practice: draw it and write it yourself. '), 'Short exercises in UML, SOLID and Gang of Four, from easy to hard, with a hint at every step. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -402,6 +403,7 @@
     if (p.build) t.push(['build', 'Step by step']);
     if (p.without) t.push(['without', p.kind === 'principle' ? 'Violation vs fix' : 'Without the pattern']);
     if (p.uml) t.push(['lab', 'Interactive lab']);
+    if (DPS.pageFiles[p.id].practice) t.push(['practice', 'Practice']);
     if (p.quiz) t.push(['quiz', 'Quiz']);
     return t;
   }
@@ -439,6 +441,7 @@
   }
 
   function helpAnchorFor(r) {
+    if (r.view === 'pattern' && r.tab === 'practice') return 'practice';
     if (r.view === 'pattern' && r.section === 'uml') return 'uml';
     if (r.view === 'test') return 'quiz';
     if (r.section === 'labs') return 'labs';
@@ -473,7 +476,7 @@
           let armed = false;
           const b = h('button', { class: 'btn', onclick: () => {
             if (!armed) { armed = true; b.textContent = 'Click again to erase all progress'; b.classList.add('btn-danger'); setTimeout(() => { armed = false; b.textContent = 'Reset my progress'; b.classList.remove('btn-danger'); }, 4000); return; }
-            progress.visited = {}; progress.quiz = {}; progress.tests = {}; progress.rounds = {}; delete progress.last; delete progress.challenge; delete progress.solidChallenge;
+            progress.visited = {}; progress.quiz = {}; progress.tests = {}; progress.rounds = {}; progress.practice = {}; delete progress.last; delete progress.challenge; delete progress.solidChallenge;
             save(); DPS.transfer.clearLabs(); renderSidebar(lastRoute);
             b.textContent = 'Progress erased'; b.disabled = true; DPS.toast('Your progress has been reset.');
           } }, 'Reset my progress');
@@ -649,6 +652,11 @@
         else if (tab === 'learn') renderLearn(panel, p);
         if (tab === 'lab') currentLab = DPS.mountLab(panel, p);
         if (tab === 'build') currentLab = DPS.mountBuild(panel, p);
+        if (tab === 'practice') DPS.mountPractice(panel, p, {
+          saved: () => progress.practice[p.id] || {},
+          onDone: n => { progress.practice[p.id] = { ...progress.practice[p.id], [n]: true }; save(); },
+          next: { href: `#/${p.section}/${p.id}/quiz`, label: 'Next: the quiz \u2192' }
+        });
         if (tab === 'quiz') renderQuiz(panel, p);
         if (tab === 'without') DPS.mountCompare(panel, p.without, p.kind === 'principle'
           ? { badBadge: `Violates ${p.short}`, goodBadge: `Follows ${p.short}`, solidTitle: 'Related principles' }

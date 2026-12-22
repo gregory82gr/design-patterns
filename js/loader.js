@@ -8,14 +8,14 @@ window.DPS = window.DPS || {};
   const AI_KITS = ['ai/ai-kit', 'ai/ai-space', 'ai/ai-l1kit', 'ai/ai-l2kit', 'ai/ai-l3kit', 'ai/ai-l4kit'];
   const Q_KITS = ['quantum/q-kit', 'quantum/q-l1kit', 'quantum/q-l2kit', 'quantum/q-l3kit', 'quantum/q-l4kit'];
   const PAGE = ['glossary', 'figures', 'umlkit', 'build', 'compare']; // used by every kind of page
-  const SHARED = ['theory', 'challenges', 'help', ...PAGE, 'figures-micro', 'labs', 'labs/overview', ...AI_KITS, 'lesson-kit', ...Q_KITS, 'without/diagrams'];
+  const SHARED = ['theory', 'challenges', 'help', ...PAGE, 'figures-micro', 'labs', 'labs/overview', ...AI_KITS, 'lesson-kit', ...Q_KITS, 'without/diagrams', 'practice'];
 
   /* Kits build on the ones of the levels below: Level 2 needs kits 0, 1 and 2. */
   const kits = (section, level) => section === 'ai' ? AI_KITS.slice(0, level + 2)
     : section === 'quantum' ? [...AI_KITS.slice(0, 2), ...Q_KITS.slice(0, level + 1)] : [];
 
   function pageFiles(id) {
-    const { section, src, without } = DPS.pageFiles[id];
+    const { section, src, without, practice } = DPS.pageFiles[id];
     const level = /^Level (\d)/.exec(DPS.findCatalogEntry(id).group.name);
     return [...PAGE,
       ...(section === 'microservices' ? ['figures-micro'] : []),
@@ -24,7 +24,8 @@ window.DPS = window.DPS || {};
       ...(!['ai', 'quantum'].includes(section) && DPS.patterns[id].kind === 'lesson' ? ['ai/ai-kit', 'lesson-kit'] : []), // the lesson page and its tools
       src,
       ...(without ? ['without/' + id] : []),
-      ...(without || section === 'solid' ? ['without/diagrams'] : [])];
+      ...(without || section === 'solid' ? ['without/diagrams'] : []),
+      ...(practice ? ['practice', 'practice/' + id] : [])];
   }
   const pagesOf = secId => Object.keys(DPS.pageFiles).filter(id => DPS.pageFiles[id].section === secId);
 
@@ -32,7 +33,7 @@ window.DPS = window.DPS || {};
   function filesFor(r) {
     switch (r.view) {
       case 'pattern': return pageFiles(r.pattern);
-      case 'test': return pagesOf(r.section).flatMap(pageFiles);
+      case 'test': return pagesOf(r.section).flatMap(pageFiles).filter(f => !f.startsWith('practice'));
       case 'section': return ['theory', 'figures', 'umlkit', ...kits(r.section, 0), ...(r.section === 'ai' ? ['ai/ai-llm'] : []), ...(r.section === 'labs' ? ['labs/overview'] : [])];
       case 'challenge': return { solid: ['theory'], architectural: ['challenges'], microservices: ['challenges'] }[r.section] || [];
       case 'help': return ['help'];
