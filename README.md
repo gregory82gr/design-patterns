@@ -22,7 +22,7 @@ Each GoF, architectural and microservices pattern has four tabs:
 | **Interactive lab** | Controls that change the scenario, a step player (play / pause / step back / speed), an animated UML class diagram, a runtime object diagram, C# code whose running lines light up at each step, and a console |
 | **Quiz** | 5 to 7 questions with explanations; 80%+ marks the pattern complete |
 
-There is also a **"Which pattern fits?"** challenge with real-world scenarios for all 23 GoF patterns. AI and quantum lessons have a Learn and a Quiz tab. Progress and theme are stored in `localStorage`.
+There is also a **"Which pattern fits?"** challenge with real-world scenarios for all 23 GoF patterns. AI and quantum lessons have a Learn and a Quiz tab. Every section with quizzes has a **Mixed test** (`#/<section>/test`): ten random questions from all its pages, with a list of pages to read again. Progress and theme are stored in `localStorage`; progress can be exported to a file and merged on another device (`#/help/transfer`).
 
 ## Run locally
 
@@ -59,11 +59,12 @@ sw.js                   Service worker (precache + offline). Bump VERSION on eve
 css/app.css             All styles, light/dark themes, responsive layout
 js/catalog.js           Sections and the full list of patterns (available + planned)
 js/engine.js            Diagram renderer, animated messages, C# highlighter, step player ("lab")
-js/app.js               Routing, views, quizzes, progress, theme, install, fit-to-screen for diagrams on phones
+js/app.js               Routing, views, quizzes, mixed tests, progress, theme, install, fit-to-screen for diagrams on phones
 js/patterns/*.js        One file per pattern
 js/principles/*.js      One file per SOLID principle
 js/without/*.js         "Without the pattern" comparisons (+ diagrams.js for their class diagrams)
 js/compare.js           Side-by-side change-request component
+js/progress.js          Export and import of progress: file format, validation and merge rules
 js/theory.js            Overview texts, timelines, SOLID matrix, SOLID challenge
 js/help.js              Help sections (#/help/<id>), About page and app version
 js/figures.js           Clickable SVG figures ("The big picture" for architecture, notation and examples for UML)

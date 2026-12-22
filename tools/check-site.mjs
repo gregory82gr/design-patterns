@@ -17,6 +17,7 @@ const open = async () => {
 const page = await open();
 const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary', '#/index', '#/gof/challenge', '#/solid/challenge',
   ...DPS.sections.map(s => '#/' + s.id),
+  ...DPS.sections.filter(s => s.id !== 'labs').map(s => `#/${s.id}/test`),
   ...Object.values(DPS.patterns).map(p => `#/${p.section}/${p.id}`)]);
 
 // Four browser pages share the list of routes.
@@ -87,6 +88,58 @@ else {
     return n === 1 && !document.querySelector('.install-dlg').open;
   });
   if (!prompted) problems.push('Install does not open the prompt of the browser');
+}
+
+// Mixed test: ten different questions, a list of pages to read again, a saved score, and new questions the next time.
+async function takeTest(sec) {
+  const seen = [];
+  for (let i = 0; i < 10; i++) {
+    seen.push(await page.$$eval('.quiz .q, .quiz .q-code', xs => xs.map(x => x.textContent).join('\n'))); // some questions differ only in their code
+    await page.click('.quiz .option');
+    await page.click('.quiz-actions .btn');
+  }
+  const shown = parseInt(await page.textContent('.result .score'), 10);
+  const saved = await page.evaluate(s => JSON.parse(localStorage.getItem('dps.progress.v1')).tests[s], sec);
+  if (Math.round(saved.last * 100) !== shown || saved.best < saved.last) problems.push(`the ${sec} mixed test shows ${shown}% but saved ${JSON.stringify(saved)}`);
+  if (shown < 100 && !await page.$('.test-review li a')) problems.push(`the ${sec} mixed test does not say what to read again`);
+  return seen;
+}
+for (const sec of ['solid', 'gof']) {
+  await page.evaluate(s => { location.hash = `#/${s}/test`; }, sec);
+  await page.click('text=Start test');
+  const first = await takeTest(sec);
+  await page.click('text=New test');
+  const second = await takeTest(sec);
+  if (new Set([...first, ...second]).size !== 20) problems.push(`two ${sec} mixed tests in a row repeat a question`);
+}
+
+// Progress transfer: export here, import on a second device that has its own progress, and keep the best of both.
+{
+  const PKEY = 'dps.progress.v1';
+  const store = (p, progress, lab) => p.evaluate(([k, v, l]) => { localStorage.clear(); localStorage.setItem(k, JSON.stringify(v)); localStorage.setItem('dps-lab-cafe-1', JSON.stringify(l)); }, [PKEY, progress, lab]);
+  const openTools = async p => { await p.goto(BASE + '#/help/transfer'); await p.reload(); await p.waitForSelector('button:text("Export progress")'); };
+  await store(page, { visited: { srp: true, ocp: true }, quiz: { srp: { best: 1, last: 0.6, at: 200 }, ocp: { best: 0.4, last: 0.4, at: 100 }, dip: { best: 1 } }, tests: { solid: { best: 0.9, last: 0.9, at: 5 } }, challenge: 0.5, last: 'ocp' }, { 0: true, 1: false });
+  await openTools(page);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('button:text("Export progress")')]);
+  const file = await dl.path();
+  const other = await (await browser.newContext()).newPage();
+  other.on('pageerror', e => problems.push(`JS error on the second device: ${e.message}`));
+  await other.goto(BASE);
+  await store(other, { visited: { lsp: true }, quiz: { srp: { best: 0.8, last: 0.8, at: 100 }, ocp: { best: 0.8, last: 0.8, at: 300 } }, challenge: 0.7, last: 'lsp' }, { 1: true });
+  await openTools(other);
+  const load = async payload => { await other.setInputFiles('input[type=file]', payload); await other.waitForFunction(() => document.querySelector('.transfer-status').textContent); const t = await other.textContent('.transfer-status'); await other.evaluate(() => { document.querySelector('.transfer-status').textContent = ''; }); return t; };
+  const state = () => other.evaluate(k => JSON.stringify([JSON.parse(localStorage.getItem(k)), JSON.parse(localStorage.getItem('dps-lab-cafe-1'))]), PKEY);
+  const bad = await load({ name: 'other.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
+  if (!bad.startsWith('This is not a progress file')) problems.push(`importing a wrong file says "${bad}"`);
+  const said = await load(file);
+  const [p, lab] = JSON.parse(await state());
+  const want = { visited: 'lsp,ocp,srp', srp: '1/0.6', ocp: '0.8/0.8', dip: 1, solid: 0.9, challenge: 0.7, last: 'lsp', lab: 'true,true' };
+  const got = { visited: Object.keys(p.visited).filter(x => p.visited[x]).sort().join(), srp: `${p.quiz.srp.best}/${p.quiz.srp.last}`, ocp: `${p.quiz.ocp.best}/${p.quiz.ocp.last}`, dip: p.quiz.dip && p.quiz.dip.best, solid: p.tests.solid && p.tests.solid.best, challenge: p.challenge, last: p.last, lab: `${lab[0]},${lab[1]}` };
+  if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`importing progress gave ${JSON.stringify(got)} instead of ${JSON.stringify(want)}`);
+  if (said !== 'Imported: 1 more page completed and 2 better scores.') problems.push(`importing progress says "${said}"`);
+  const before = await state();
+  const again = await load(file);
+  if (!again.startsWith('Nothing to add') || await state() !== before) problems.push(`importing the same file twice changes something ("${again}")`);
 }
 
 const quiz = await page.evaluate(() => {

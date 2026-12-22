@@ -221,6 +221,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .note { background: var(--warn-soft); color: var(--warn); padding: 10px 14px; border-radius: 10px; display: inline-block; }
 .group-title { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 28px 0 12px; }
 .callout-card { display: flex; flex-wrap: wrap; gap: 4px; border-left: 4px solid var(--accent); }
+.callout-card + .callout-card { margin-top: 10px; }
 .callout-card span { color: var(--muted); }
 
 /* ---------- pattern page ---------- */
@@ -463,6 +464,15 @@ input.input { width: 260px; max-width: 100%; }
 .result { text-align: center; }
 .score { font-size: 3rem; font-weight: 800; }
 .score.ok { color: var(--ok); } .score.bad { color: var(--warn); }
+.q-from { margin: 0 0 6px; }
+.test-review { max-width: 760px; margin-top: 16px; }
+.test-review ul { list-style: none; padding: 0; margin: 0; }
+.test-review li { padding: 10px 0; border-top: 1px solid var(--line); }
+.test-review li a { font-weight: 700; }
+.test-review li small { display: block; margin-top: 2px; }
+.transfer-status:empty { display: none; }
+.transfer-status { overflow-wrap: anywhere; } .btn-row + .transfer-status.note { margin: 12px 0; color: var(--text); }
+.transfer-status.ok { background: var(--ok-soft); } .transfer-status.bad { background: var(--err-soft); }
 .muted { color: var(--muted); }
 
 /* toast */
