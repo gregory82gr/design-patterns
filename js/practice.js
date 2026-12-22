@@ -9,6 +9,8 @@
      sequence  send the messages in the right order: { task, lifelines: [[id, name]], messages: [[from, to, text, 'reply'?]], hint }
      sort      put every item in its group: { task, groups: [[key, label]], items: [[html, key, why]] }
      order     tap what comes next: { task, items: [[html, hint that leads to it]] }
+     timeline  draw the line of a timing diagram, one stretch of time after the other: { task, name, states: [top, ..., bottom],
+               unit, items: [[from, to, state, hint]] }
      circuit   build a quantum circuit until its state is the goal: { task, qubits, start?: [gate, ...], palette: ['H', 'CNOT', ...],
                solution: [gate, ...] }. A gate is [name, qubit] or [name, control, ..., target]; see GATE_SIZE.
      gaps      complete C#: { task, code with [[answer|other answer]], hints: [one per gap] }; notation: true when it is
@@ -25,7 +27,7 @@ DPS.practice = DPS.practice || {};
   const h = (...a) => DPS.h(...a);
   const btn = (label, onclick, cls) => h('button', { type: 'button', class: 'btn' + (cls ? ' ' + cls : ''), onclick }, label);
 
-  const TITLES = { draw: 'Draw it', sequence: 'Draw it', sort: 'Sort them', order: 'Put them in order', circuit: 'Build the circuit', gaps: 'Fill the gaps', write: 'Write it yourself' };
+  const TITLES = { draw: 'Draw it', sequence: 'Draw it', sort: 'Sort them', order: 'Put them in order', timeline: 'Draw it', circuit: 'Build the circuit', gaps: 'Fill the gaps', write: 'Write it yourself' };
   const titleOf = s => s.title || TITLES[s.kind];
 
   /* ---------- drawing: arrows between boxes ---------- */
@@ -125,8 +127,9 @@ DPS.practice = DPS.practice || {};
   }
   function sample(type) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('width', '46'); svg.setAttribute('height', '14'); svg.setAttribute('aria-hidden', 'true');
-    DPS.renderUml(svg, { width: 46, height: 14, nodes: [{ id: 'a', x: -9, y: 2, w: 10, h: 10, title: '' }, { id: 'b', x: 45, y: 2, w: 10, h: 10, title: '' }], edges: [{ id: 'e', from: 'a', to: 'b', type }] }, {});
+    const big = type === 'ball' || type === 'socket', H = big ? 34 : 14, y = H / 2 - 5; // these two are drawn past the end of the line
+    svg.setAttribute('width', '46'); svg.setAttribute('height', H); svg.setAttribute('aria-hidden', 'true');
+    DPS.renderUml(svg, { width: 46, height: H, nodes: [{ id: 'a', x: -9, y, w: 10, h: 10, title: '' }, { id: 'b', x: big ? 17 : 45, y, w: 10, h: 10, title: '' }], edges: [{ id: 'e', from: 'a', to: 'b', type }] }, {});
     svg.querySelector('.nodes').remove();
     return svg;
   }
@@ -245,6 +248,46 @@ DPS.practice = DPS.practice || {};
       buttons[at].classList.add('tip');
       buttons[at].focus();
       tell(`${step.items[at][1]} The right one is marked: tap it.`);
+    }), count));
+  }
+
+  /* ---------- drawing: the line of a timing diagram ---------- */
+  function timeline(step, p, done) {
+    const { say, tell } = feedback(), count = h('span', { class: 'muted small' }), box = h('div', { class: 'pr-time' });
+    const T = DPS.uk.T, W = 360, left = 106, rowH = 40, top = 34, end = step.items[step.items.length - 1][1];
+    const x = t => left + (t - step.items[0][0]) * (W - left - 18) / (end - step.items[0][0]);
+    const y = s => top + (step.states.indexOf(s) + 0.5) * rowH, base = top + step.states.length * rowH;
+    let at = 0, tip = false;
+    const range = i => `${step.items[i][0]} to ${step.items[i][1]} ${step.unit}`;
+    const picks = h('div', { class: 'pr-taps', role: 'group', 'aria-label': 'States' }, ...step.states.map(s => h('button', { type: 'button', class: 'pr-arrow', 'data-k': s, onclick: e => {
+      if (at === step.items.length) return;
+      const [, , state, hint] = step.items[at];
+      if (s !== state) { e.currentTarget.classList.add('no'); return tell(`<b>Not this one.</b> ${hint}`, 'bad'); }
+      at++; tip = false;
+      show();
+      if (at === step.items.length) { tell(`<b>Yes, the line is complete.</b> ${step.after || ''}`, 'ok'); done(); } else tell(`<b>Yes.</b> Which state from ${range(at)}?`, 'ok');
+    } }, s)));
+    function show() {
+      const drawn = step.items.slice(0, at), ticks = [...new Set(step.items.flatMap(i => [i[0], i[1]]))];
+      const points = drawn.flatMap(([a, b, s]) => [`${x(a)},${y(s)}`, `${x(b)},${y(s)}`]).join(' ');
+      let s = `<rect class="flane" x="1" y="${top}" width="${W - 2}" height="${base - top}"/>` + T(8, 20, step.name, { cls: 'fbold', a: 'start' });
+      step.states.forEach(n => { s += T(8, y(n) + 5, n, { a: 'start' }) + `<line class="pr-level" x1="${left}" y1="${y(n)}" x2="${x(end)}" y2="${y(n)}"/>`; });
+      if (at < step.items.length) { const [a, b] = step.items[at]; s += `<rect class="pr-now" x="${x(a)}" y="${top}" width="${x(b) - x(a)}" height="${base - top}"/>` + T((x(a) + x(b)) / 2, top - 8, '?', { cls: 'fbold' }); }
+      s += `<polyline class="fwave" points="${points}"/>`;
+      ticks.forEach(t => { s += `<line class="fu" x1="${x(t)}" y1="${base}" x2="${x(t)}" y2="${base + 6}"/>` + T(x(t), base + 22, String(t)); });
+      s += T(W - 4, base + 42, step.unit, { cls: 'fmuted', a: 'end' });
+      const told = drawn.map((d, i) => `${range(i)}: ${d[2]}`).join('; ') || 'nothing drawn yet';
+      box.innerHTML = DPS.figSvg({ w: W, h: base + 50, svg: s, title: DPS.esc(`Timing diagram of ${step.name}. ${told}`) });
+      picks.querySelectorAll('button').forEach(b => { b.classList.remove('no'); b.classList.toggle('tip', tip && b.dataset.k === step.items[at][2]); });
+      count.textContent = `${at} of ${step.items.length} drawn`;
+    }
+    show();
+    tell(`The marked stretch is ${range(0)}. Tap the state it is in.`);
+    return h('div', null, box, picks, say, h('div', { class: 'btn-row' }, btn('Show me the next one', () => {
+      if (at === step.items.length) return;
+      tip = true;
+      show();
+      tell(`${step.items[at][3]} The right state is marked: tap it.`);
     }), count));
   }
 
@@ -425,7 +468,7 @@ DPS.practice = DPS.practice || {};
   }
 
   /* ---------- the tab ---------- */
-  const KINDS = { draw: drawing, sequence, sort, order, circuit, gaps, write };
+  const KINDS = { draw: drawing, sequence, sort, order, timeline, circuit, gaps, write };
 
   /* saved: { step number: true }; onDone(step number) stores a finished step. */
   DPS.mountPractice = function (root, p, { saved, onDone, next }) {

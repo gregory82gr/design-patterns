@@ -1605,6 +1605,10 @@ table.help-table td:first-child { min-width: 9em; }
 .pr-arrow.tip { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: 2px solid var(--accent); }
 .pr-gap[readonly] { cursor: pointer; }
 .pr-gap.cur { outline: 3px solid var(--accent); }
+.pr-time { max-width: 480px; }
+.pr-time .fig-svg { min-width: 0; }
+.pr-now { fill: var(--accent-soft); stroke: var(--accent); stroke-dasharray: 4 4; }
+.pr-level { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
 .pr-states { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 700px) {

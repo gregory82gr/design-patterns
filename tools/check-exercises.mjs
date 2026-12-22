@@ -51,6 +51,15 @@ for (const id of readdirSync('js/practice').map(n => n.replace(/\.js$/, ''))) {
     } else if (s.kind === 'order') {
       if (s.items.length < 3 || s.items.some(x => x.length !== 2)) fail('needs three items or more, each with a hint');
       if (new Set(s.items.map(x => x[0])).size !== s.items.length) fail('two items have the same text');
+    } else if (s.kind === 'timeline') {
+      if (!s.name || !s.unit) fail('needs a name and a unit');
+      s.items.forEach(([from, to, state, hint], k) => {
+        if (!(from < to) || (k && from !== s.items[k - 1][1])) fail(`${from} to ${to} does not follow the stretch before it`);
+        if (!s.states.includes(state)) fail(`the state ${state} is not in the list`);
+        if (!hint) fail(`${from} to ${to} has no hint`);
+        if (k && state === s.items[k - 1][2]) fail(`nothing changes at ${from}`);
+      });
+      for (const n of s.states) if (!s.items.some(x => x[2] === n)) fail(`the state ${n} is never used`);
     } else if (s.kind === 'circuit') {
       const start = s.start || [], n = s.qubits;
       for (const [g, ...qs] of [...start, ...s.solution]) if (qs.length !== kit.sizeOf(g) || new Set(qs).size !== qs.length || qs.some(q => !(q >= 0 && q < n))) fail(`${g} is on the wrong qubits`);
