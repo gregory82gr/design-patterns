@@ -45,8 +45,8 @@ window.DPS = window.DPS || {};
 
     for (const [id, seen] of entries(from.visited)) if (seen && !own(progress.visited, id)) { progress.visited[id] = true; gained.other++; }
 
-    // Quizzes and mixed tests: { best, last, at }. The best is the higher one; last and at describe the latest attempt.
-    for (const kind of ['quiz', 'tests']) for (const [id, theirs] of entries(from[kind])) {
+    // Quizzes, mixed tests and the rounds of "Which pattern fits?": { best, last, at }. The best is the higher one; last and at describe the latest attempt.
+    for (const kind of ['quiz', 'tests', 'rounds']) for (const [id, theirs] of entries(from[kind])) {
       const best = isObj(theirs) ? score(theirs.best) : null;
       if (best === null) continue;
       const mine = own(progress[kind], id), had = mine ? mine.best : -1;

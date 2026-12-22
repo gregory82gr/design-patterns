@@ -69,8 +69,7 @@ window.DPS = window.DPS || {};
       add({ type: 'guide', title: s.title + ' overview', desc: s.subtitle, where: 'Section', color: s.color, href: '#/' + s.id });
       for (const b of (DPS.theory && DPS.theory[s.id]) || []) add({ type: 'guide', title: b.title, desc: b.html ? strip(b.html).slice(0, 400) : '', where: s.title + ' overview', color: s.color, href: '#/' + s.id, anchor: slug(b.title) });
     }
-    add({ type: 'guide', title: 'Which pattern fits?', desc: 'Read a real-world scenario and pick the right Gang of Four pattern.', alias: 'challenge quiz exercise', where: 'Challenge', color: 'indigo', href: '#/gof/challenge' });
-    add({ type: 'guide', title: DPS.challenges.solid.title, desc: DPS.challenges.solid.lead, alias: 'challenge quiz exercise solid', where: 'Challenge', color: 'rose', href: '#/solid/challenge' });
+    for (const s of DPS.sections) if (DPS.challenges[s.id]) add({ type: 'guide', title: DPS.challenges[s.id].title, desc: DPS.challenges[s.id].lead, alias: `challenge quiz exercise scenarios ${s.title}`, where: s.title + ' challenge', color: s.color, href: `#/${s.id}/challenge` });
     for (const s of DPS.sections) if (s.id !== 'labs') add({ type: 'guide', title: s.title + ' mixed test', desc: 'Ten random questions from all the quizzes of the section.', alias: 'exam quiz exercise random questions', where: s.title, color: s.color, href: `#/${s.id}/test` });
     for (const x of DPS.help || []) add({ type: 'guide', title: x.title, alias: x.id === 'transfer' ? 'export import sync backup phone' : '', desc: strip(x.html).slice(0, 400), where: 'Help', href: '#/help/' + x.id });
     add({ type: 'guide', title: 'Index', desc: 'Every page, by section or from A to Z.', where: 'Menu', alias: 'contents list all pages', href: '#/index' });

@@ -471,6 +471,15 @@ input.input { width: 260px; max-width: 100%; }
 .feedback.ok, .feedback.bad { padding: 12px 14px; }
 .feedback.ok { background: var(--ok-soft); }
 .feedback.bad { background: var(--err-soft); }
+.q-hint { margin-top: 12px; }
+.q-hint p { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); outline: none; }
+.feedback p { margin: 0; }
+.feedback p + p { margin-top: 8px; }
+.rounds { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.round-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.round-card h2, .round-card p { margin: 0; }
+.round-card h2 { font-size: 1.2rem; }
+.round-card .btn { margin-top: auto; }
 .quiz-actions { margin-top: 14px; display: flex; justify-content: flex-end; }
 .result { text-align: center; }
 .score { font-size: 3rem; font-weight: 800; }

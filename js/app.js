@@ -12,6 +12,7 @@
   progress.visited = progress.visited || {};
   progress.quiz = progress.quiz || {};
   progress.tests = progress.tests || {};
+  progress.rounds = progress.rounds || {}; // "Which pattern fits?": '<section>-<round>' -> { best, last, at }
   const save = () => localStorage.setItem(KEY, JSON.stringify(progress));
   const isDone = id => (progress.quiz[id] && progress.quiz[id].best >= 0.8);
   const available = id => !!DPS.patterns[id];
@@ -67,7 +68,7 @@
       d.append(h('summary', null, h('span', null, sec.title), h('span', { class: 'side-count' }, st.available ? `${st.done}/${st.steps}` : 'soon')));
       d.append(h('a', { class: 'side-link overview' + (route.view === 'section' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}` }, 'Overview'));
       const ch = challengeFor(sec.id);
-      if (ch) d.append(h('a', { class: 'side-link overview' + (route.view === 'challenge' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}/challenge` }, ch.title));
+      if (ch) d.append(h('a', { class: 'side-link overview' + (route.view === 'challenge' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}/challenge` }, ch.title, allRoundsPassed(sec.id) ? h('span', { class: 'tick', 'aria-label': 'passed' }, '\u2713') : null));
       if (hasTest(sec)) d.append(h('a', { class: 'side-link overview' + (route.view === 'test' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}/test` }, 'Mixed test', testPassed(sec.id) ? h('span', { class: 'tick', 'aria-label': 'passed' }, '\u2713') : null));
       for (const g of sec.groups) {
         d.append(h('div', { class: 'side-group' }, g.name));
@@ -147,7 +148,7 @@
   /* The name of the page in the browser tab, the history and bookmarks. */
   function pageTitle(r) {
     const sec = DPS.sections.find(s => s.id === r.section);
-    const name = r.view === 'pattern' ? `${DPS.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'challenge' ? challengeFor(r.section).title : r.view === 'test' ? `${sec.title} mixed test`
+    const name = r.view === 'pattern' ? `${DPS.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'challenge' ? `${challengeFor(r.section).title} \u00B7 ${sec.title}` : r.view === 'test' ? `${sec.title} mixed test`
       : { index: 'Index', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
     return (name ? name + ' \u00B7 ' : '') + 'Design Patterns School';
   }
@@ -290,7 +291,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Two gentle lessons. '), 'Dependency injection and lifetimes after the SOLID principles, and aggregates before Clean Architecture. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Which pattern fits? '), 'New exercises for Architectural and Microservices: three short rounds each, from easy to hard, with hints. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -405,11 +406,7 @@
     return t;
   }
 
-  function challengeFor(sectionId) {
-    if (sectionId === 'gof') return { title: 'Which pattern fits?', lead: 'Read a real-world scenario and pick the right pattern.' };
-    if (sectionId === 'solid') return DPS.challenges.solid;
-    return null;
-  }
+  const challengeFor = sectionId => DPS.challenges[sectionId] || null;
 
   function solidMatrix() {
     const cols = ['srp', 'ocp', 'lsp', 'isp', 'dip'];
@@ -476,7 +473,7 @@
           let armed = false;
           const b = h('button', { class: 'btn', onclick: () => {
             if (!armed) { armed = true; b.textContent = 'Click again to erase all progress'; b.classList.add('btn-danger'); setTimeout(() => { armed = false; b.textContent = 'Reset my progress'; b.classList.remove('btn-danger'); }, 4000); return; }
-            progress.visited = {}; progress.quiz = {}; progress.tests = {}; delete progress.last; delete progress.challenge; delete progress.solidChallenge;
+            progress.visited = {}; progress.quiz = {}; progress.tests = {}; progress.rounds = {}; delete progress.last; delete progress.challenge; delete progress.solidChallenge;
             save(); DPS.transfer.clearLabs(); renderSidebar(lastRoute);
             b.textContent = 'Progress erased'; b.disabled = true; DPS.toast('Your progress has been reset.');
           } }, 'Reset my progress');
@@ -826,7 +823,8 @@
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   /* `questions` is a list, or a function that draws a new list for every attempt.
-     A question can name the page it comes from (from); hideFrom keeps the name back until it is answered. */
+     A question can name the page it comes from (from); hideFrom keeps the name back until it is answered.
+     It can also have a hint, and for each wrong option the reason it doesn't fit (whyNot, in the order of options). */
   function quizRunner(root, questions, opts) {
     let i = 0, score = 0;
     const qs = (typeof questions === 'function' ? questions() : questions).map(q => ({ ...q, order: shuffle(q.options.map((_, k) => k)) }));
@@ -837,6 +835,7 @@
       const q = qs[i];
       const fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
       const from = q.from ? h('p', { class: 'eyebrow q-from' }, q.hideFrom ? 'Which page is this from? You\u2019ll see after you answer' : q.from) : null;
+      const hint = q.hint ? h('div', { class: 'q-hint' }, h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { hint.replaceChildren(h('p', { tabindex: '-1' }, h('b', null, 'Hint: '), q.hint)); hint.firstChild.focus(); } }, 'Show a hint')) : null;
       const nextBtn = h('button', { class: 'btn btn-primary', hidden: true, onclick: () => { i++; show(); } }, i === qs.length - 1 ? 'See results' : 'Next question');
       const opts2 = h('div', { class: 'options' }, ...q.order.map(k => h('button', { class: 'option', onclick: e => pick(k, e.currentTarget) }, q.options[k])));
       function pick(k, btn) {
@@ -851,13 +850,15 @@
         });
         if (!ok) btn.classList.add('wrong');
         fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
-        fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${DPS.esc(q.explain)}`;
+        if (hint) hint.hidden = true;
+        fb.innerHTML = !ok && q.whyNot ? `<p><b>Not quite.</b> ${DPS.esc(q.whyNot[k])}</p><p><b>${DPS.esc(q.options[q.answer])}</b> fits better. ${DPS.esc(q.explain)}</p>`
+          : `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${DPS.esc(q.explain)}`;
         nextBtn.hidden = false; nextBtn.focus();
       }
       root.append(h('div', { class: 'panel quiz' },
         h('div', { class: 'quiz-top' }, h('span', null, `Question ${i + 1} of ${qs.length}`), h('div', { class: 'meter thin' }, h('span', { style: `width:${(i / qs.length) * 100}%` }))),
         from,
-        h('h3', { class: 'q' }, q.q), q.code ? h('pre', { class: 'code q-code', html: q.code.split('\n').map(DPS.highlightLine).join('\n') }) : null, opts2, fb, h('div', { class: 'quiz-actions' }, nextBtn)));
+        h('h3', { class: 'q' }, q.q), q.code ? h('pre', { class: 'code q-code', html: q.code.split('\n').map(DPS.highlightLine).join('\n') }) : null, opts2, hint, fb, h('div', { class: 'quiz-actions' }, nextBtn)));
     }
     function finish() {
       const pct = score / qs.length;
@@ -919,8 +920,8 @@
     return shuffle(drawn).map(({ src, p }) => ({ ...src, page: p, from: p.name, hideFrom: givesAway(p, src) }));
   }
 
-  function toReview(missed) {
-    if (!missed.length) return h('div', { class: 'panel test-review' }, h('h2', null, 'Nothing to read again'), h('p', null, 'Every answer was right. The next test draws other questions.'));
+  function toReview(missed, allRight = 'Every answer was right. The next test draws other questions.') {
+    if (!missed.length) return h('div', { class: 'panel test-review' }, h('h2', null, 'Nothing to read again'), h('p', null, allRight));
     const pages = [...new Set(missed.map(q => q.page))];
     return h('div', { class: 'panel test-review' }, h('h2', null, 'Read these pages again'),
       h('ul', null, ...pages.map(p => h('li', null, h('a', { href: `#/${p.section}/${p.id}` }, p.name),
@@ -983,6 +984,7 @@
 
   function viewChallenge(sectionId) {
     if (sectionId === 'solid') return viewSolidChallenge();
+    if (sectionId !== 'gof') return viewRounds(DPS.sections.find(s => s.id === sectionId));
     const nameOf = id => DPS.patterns[id].name;
     const qs = shuffle(SCENARIOS).slice(0, 10).map(([text, id, others]) => ({ q: text, options: [id, ...others].map(nameOf), answer: 0, explain: `${nameOf(id)}: ${DPS.patterns[id].tagline}` }));
     main.append(h('header', { class: 'page-head c-indigo' },
@@ -993,6 +995,58 @@
     main.append(box);
     const best = () => progress.challenge || 0;
     quizRunner(box, qs, { best, passText: 'You can tell these patterns apart!', onDone: pct => { progress.challenge = Math.max(best(), pct); save(); } });
+  }
+
+  /* The same challenge for Architectural and Microservices, in three rounds from easy to hard (js/challenges.js).
+     The scenarios keep their order, so each round climbs slowly too. All rounds are open: the order is advice, not a lock. */
+  const ROUNDS = [
+    ['One clear clue', 'Three choices. Each situation has one clue that points to the answer.'],
+    ['Close neighbors', 'Four choices, and some of them look alike. Read what makes this situation different.'],
+    ['Weigh it up', 'Several choices would help a little. Pick the one that solves the problem without extra weight.']
+  ];
+  const roundScore = (secId, n) => progress.rounds[`${secId}-${n + 1}`];
+  const roundPassed = (secId, n) => !!roundScore(secId, n) && roundScore(secId, n).best >= 0.8;
+  const allRoundsPassed = secId => ROUNDS.every((_, n) => roundPassed(secId, n));
+
+  function viewRounds(sec) {
+    const rounds = DPS.challenges[sec.id].rounds;
+    const nameOf = id => (id === 'aggregates' ? 'Aggregate' : DPS.patterns[id].name); // the lesson has a longer title
+    const box = h('div');
+    const question = s => {
+      const ids = [s.answer, ...Object.keys(s.not)];
+      return { q: s.q, hint: s.hint, options: ids.map(nameOf), answer: 0, explain: s.why, whyNot: ids.map(id => s.not[id]), page: DPS.patterns[s.answer] };
+    };
+    function choose() {
+      const next = ROUNDS.findIndex((_, n) => !roundPassed(sec.id, n));
+      box.replaceChildren(h('ol', { class: 'rounds' }, ...ROUNDS.map(([title, lead], n) => {
+        const got = roundScore(sec.id, n);
+        return h('li', { class: 'card round-card' },
+          h('p', { class: 'eyebrow' }, `Round ${n + 1}`),
+          h('h2', null, title, roundPassed(sec.id, n) ? h('span', { class: 'tick', 'aria-label': 'passed' }, ' \u2713') : null),
+          h('p', null, lead),
+          h('p', { class: 'muted small' }, `${rounds[n].length} situations` + (got ? ` \u00B7 your best: ${Math.round(got.best * 100)}%` : '')),
+          h('button', { class: 'btn' + (n === next ? ' btn-primary' : ''), onclick: () => play(n) }, `Start round ${n + 1}`));
+      })));
+    }
+    function play(n) {
+      const best = () => (roundScore(sec.id, n) ? roundScore(sec.id, n).best : 0);
+      quizRunner(box, rounds[n].map(question), {
+        best,
+        passText: n < ROUNDS.length - 1 ? 'Well done! You are ready for the next round.' : 'Well done! You can tell these patterns apart.',
+        failText: 'Good practice. Read the pages below, then try again whenever you like.',
+        onDone: pct => { progress.rounds[`${sec.id}-${n + 1}`] = { best: Math.max(best(), pct), last: pct, at: Date.now() }; save(); renderSidebar(parse()); },
+        extra: h('span', { class: 'btn-row center' },
+          n < ROUNDS.length - 1 ? h('button', { class: 'btn', onclick: () => play(n + 1) }, `Go to round ${n + 2}`) : null,
+          h('button', { class: 'btn', onclick: choose }, 'All rounds')),
+        after: missed => toReview(missed, 'Every answer was right.')
+      });
+      box.scrollIntoView({ block: 'nearest' });
+    }
+    main.append(h('header', { class: 'page-head c-' + sec.color },
+      h('p', { class: 'eyebrow' }, sec.title + ' challenge'),
+      h('h1', null, 'Which pattern fits?'),
+      h('p', { class: 'lead' }, 'Read a real situation and pick the pattern that fits best. Start with round 1 after you have read the section. You can ask for a hint at any time; it doesn\u2019t lower your score.')), box);
+    choose();
   }
 
   function viewSolidChallenge() {

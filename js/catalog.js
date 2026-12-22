@@ -2,7 +2,7 @@
    A pattern becomes "available" when a module in js/patterns/ registers it. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.31', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.32', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.sections = [
   {
@@ -523,9 +523,12 @@ DPS.sections = [
   }
 ];
 
-/* The scenarios are in js/theory.js. */
+/* The scenarios are in js/theory.js (SOLID), js/challenges.js (Architectural, Microservices) and js/app.js (Gang of Four). */
 DPS.challenges = {
-  solid: { title: 'Spot the violation', lead: 'Each scenario describes real code. Which SOLID principle does it violate most directly?' }
+  solid: { title: 'Spot the violation', lead: 'Each scenario describes real code. Which SOLID principle does it violate most directly?' },
+  gof: { title: 'Which pattern fits?', lead: 'Read a real-world scenario and pick the right pattern.' },
+  architectural: { title: 'Which pattern fits?', lead: 'Three short rounds of real situations, from easy to hard, with hints.' },
+  microservices: { title: 'Which pattern fits?', lead: 'Three short rounds of real situations, from easy to hard, with hints.' }
 };
 
 /* Registry: js/pages.js fills it with a stub for every page; the page's own file replaces the stub. */
