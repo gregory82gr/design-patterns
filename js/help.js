@@ -366,7 +366,7 @@ DPS.help = [
   { id: 'privacy', icon: '\u{1F512}', title: 'Privacy', html: `
 <ul>
   <li>No accounts, no cookies, no analytics, no ads, no tracking.</li>
-  <li>The app stores six things in your browser\u2019s local storage, and they leave your device only if you <a href="#/help/transfer">export your progress</a> yourself: your progress (<code>dps.progress.v1</code>), the boxes you tick in the Labs (<code>dps-lab-\u2026</code>), your theme (<code>dps.theme</code>), the lab speed (<code>dps.speed</code>), whether diagrams fit the screen (<code>dps.fit</code>) and the view of the index (<code>dps.index</code>). Searches run in your browser and are not stored.</li>
+  <li>The app stores six things in your browser\u2019s local storage, and they leave your device only if you <a href="#/help/transfer">export your progress</a> yourself: your progress (<code>dps.progress.v1</code>), the boxes you tick in the Labs (<code>dps-lab-\u2026</code>), your theme (<code>dps.theme</code>), the lab speed (<code>dps.speed</code>), whether diagrams fit the screen (<code>dps.fit</code>) and the view of the index (<code>dps.index</code>). Until you close the tab, it also remembers that the opening animation has played (<code>dps.intro</code>). Searches run in your browser and are not stored.</li>
   <li>You can erase your progress with the button under <a href="#/help/quiz">Quizzes and progress</a>, or remove everything by clearing this site\u2019s data in your browser settings.</li>
   <li>The site is hosted on GitHub Pages, which, like any web server, sees the technical details of each request (such as the IP address) to deliver the pages.</li>
 </ul>` }
