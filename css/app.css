@@ -202,6 +202,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .cat-messaging { background: #e0e7ff; color: #4338ca; }
 .cat-interaction { background: #e0f2fe; color: #0369a1; }
 .cat-coordination { background: #fef3c7; color: #b45309; }
+.cat-deployment, .cat-migration { background: #ccfbf1; color: #0f766e; }
 [data-theme="dark"] .cat-principle { background: #4a1020; color: #fda4af; }
 [data-theme="dark"] .cat-creational { background: #0c2f45; color: #7dd3fc; }
 [data-theme="dark"] :is(.cat-structural, .cat-structure) { background: #3a2a07; color: #fcd34d; }
@@ -213,6 +214,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 [data-theme="dark"] .cat-messaging { background: #1e1b4b; color: #a5b4fc; }
 [data-theme="dark"] .cat-interaction { background: #0c2f45; color: #7dd3fc; }
 [data-theme="dark"] .cat-coordination { background: #3a2306; color: #fcd34d; }
+[data-theme="dark"] :is(.cat-deployment, .cat-migration) { background: #073b36; color: #5eead4; }
 .available-list h2 { margin-top: 0; }
 .page-head { padding: 10px 0 6px; border-left: 4px solid var(--sec, var(--accent)); padding-left: 16px; margin-bottom: 18px; }
 .page-head h1 { margin: .15em 0 .3em; font-size: clamp(1.7rem, 4vw, 2.4rem); }

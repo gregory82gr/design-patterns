@@ -155,7 +155,7 @@ DPS.sections = [
     id: 'microservices',
     title: 'Microservices',
     subtitle: 'Patterns for distributed systems that keep working',
-    blurb: 'Coordinating services, keeping data consistent and surviving failures: sagas, outbox, inbox, retries and more.',
+    blurb: 'Coordinating services, keeping data consistent and surviving failures: sagas, outbox, retries, caching, sidecars and more.',
     color: 'amber',
     groups: [
       {
@@ -181,6 +181,19 @@ DPS.sections = [
           ['circuit-breaker', 'Circuit Breaker', 'Stop calling a failing dependency until it recovers.'],
           ['bulkhead', 'Bulkhead', 'Isolate resources so one failure can\u2019t sink everything.'],
           ['timeout', 'Timeout & Fallback', 'Bound waiting time and degrade gracefully.']
+        ]
+      },
+      {
+        name: 'Data access',
+        patterns: [
+          ['cache-aside', 'Cache-Aside', 'Look in the cache first, load from the database on a miss.']
+        ]
+      },
+      {
+        name: 'Deployment and migration',
+        patterns: [
+          ['sidecar', 'Sidecar', 'Run supporting features in a helper process beside each service.'],
+          ['strangler-fig', 'Strangler Fig', 'Replace a legacy system piece by piece behind a fa\u00E7ade.']
         ]
       }
     ]

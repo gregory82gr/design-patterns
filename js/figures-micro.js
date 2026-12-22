@@ -272,6 +272,98 @@
       arrow(30, 178, 764, 178) + [0, 500, 1000, 1500, 2000].map(m => sm(X(m), 196, m ? m / 1000 + ' s' : '0', { cls: 'fmuted' })).join('');
   })();
 
+  /* ---------- Strangler Fig ---------- */
+  const strangler = (() => {
+    const feats = ['Catalog', 'Orders', 'Invoices'];
+    const stage = (key, x, title, sub, moved, gone) => {
+      let s = G(key, lane(x, 12, 248, 330) + bold(x + 124, 36, title) + sm(x + 124, 54, sub, { cls: 'fmuted' })) +
+        arrow(x + 124, 62, x + 124, 84) + box('proxy', x + 54, 84, 140, 38, 'c-green', 'Fa\u00E7ade') +
+        G('old', lane(x + 12, 158, 106, 172, { dash: gone }) + sm(x + 65, 176, gone ? 'switched off' : 'Monolith')) +
+        G('new', sm(x + 183, 176, moved ? 'New services' : 'nothing yet', { cls: moved ? '' : 'fmuted' }));
+      if (moved < 3) s += arrow(x + 96, 122, x + 66, 156);
+      if (moved) s += arrow(x + 152, 122, x + 182, 156);
+      feats.forEach((f, i) => {
+        const y = 186 + i * 46, m = i < moved;
+        s += gone ? '' : box(m ? 'unused' : 'old', x + 20, y, 90, 36, m ? 'c-neutral' : 'c-blue', m ? 'unused' : f, null, { rx: 8, dash: m });
+        if (m) s += box('new', x + 138, y, 90, 36, 'c-green', f, null, { rx: 8 });
+      });
+      return s;
+    };
+    return stage('s1', 8, '1 \u00B7 Put it in front', 'nothing changes for the users', 0) +
+      stage('s2', 266, '2 \u00B7 Move one by one', 'both systems are running', 2) +
+      stage('s3', 524, '3 \u00B7 Switch off', 'nothing points to the old one', 3, true);
+  })();
+  const stranglerMove = (() => {
+    const X = [150, 306, 462, 618], W = 146;
+    const row = (y, items) => items.map(([k, c, t, s], i) => box(k, X[i], y, W, 48, c, t, s)).join('');
+    return row(24, [['build', 'c-neutral', '1 Build', 'next to the old code'], ['copy', 'c-neutral', '2 Copy the data', 'and keep it in sync'], ['switch', 'c-green', '3 Switch the route', 'one line changes'], ['del', 'c-neutral', '4 Delete the old', 'code and its tables']]) +
+      arrow(296, 48, 305, 48) + arrow(452, 48, 461, 48) + arrow(608, 48, 617, 48) +
+      bold(16, 122, 'Users reach', { a: 'start' }) + row(92, [['who', 'c-blue', 'Monolith'], ['who', 'c-blue', 'Monolith'], ['who', 'c-green', 'New service'], ['who', 'c-green', 'New service']]) +
+      bold(16, 178, 'Orders data', { a: 'start' }) + sm(16, 195, 'owned by', { a: 'start' }) +
+      row(152, [['own', 'c-blue', 'Monolith'], ['own', 'c-blue', 'Monolith', 'copy \u2192 new'], ['own', 'c-green', 'New service', 'copy \u2192 old'], ['own', 'c-green', 'New service', 'no copies']]) +
+      G('back', err(path('M535,200 C535,250 379,250 379,204')) + sm(457, 258, 'something wrong? switch back', { cls: 'flab' })) +
+      G('noback', sm(691, 224, 'no way back from here:', { cls: 'fmuted' }) + sm(691, 241, 'wait until you are sure', { cls: 'fmuted' }));
+  })();
+
+  /* ---------- Sidecar ---------- */
+  const sidecarPods = (() => {
+    const pod = (x, name, lang) => G('pod', lane(x, 84, 220, 216, { dash: true }) + bold(x + 110, 106, name + ' pod')) +
+      box('svc', x + 25, 120, 170, 56, 'c-blue', name, lang + ', business code') +
+      box('side', x + 25, 226, 170, 56, 'c-green', 'Sidecar', 'encrypts, retries, counts');
+    return pod(16, 'Orders', '.NET') + pod(544, 'Pricing', 'Python') +
+      G('local', arrow(126, 176, 126, 225) + sm(134, 206, 'localhost', { cls: 'flab', a: 'start' }) + arrow(654, 226, 654, 178) + sm(662, 206, 'localhost', { cls: 'flab', a: 'start' })) +
+      G('net', arrow(211, 254, 568, 254) + sm(390, 244, 'encrypted call (mTLS)', { cls: 'flab' }) + sm(390, 274, 'the network between machines', { cls: 'fmuted' })) +
+      box('cp', 290, 14, 200, 56, 'c-neutral', 'Control plane', 'policies and certificates') +
+      G('cp', path('M330,70 C330,150 280,226 213,236', { dash: true }) + path('M450,70 C450,150 500,226 567,236', { dash: true })) +
+      foot(326, 'The two services speak plain HTTP and know nothing about certificates or retries.');
+  })();
+  const sidecarLib = (() => {
+    const langs = ['.NET', 'Python', 'Java'], names = ['Orders', 'Pricing', 'Tax'];
+    let s = bold(16, 24, 'A library in every service', { a: 'start' }) + bold(412, 24, 'A sidecar beside every service', { a: 'start' });
+    names.forEach((n, i) => {
+      const x = 16 + i * 120, x2 = 412 + i * 120;
+      s += G('whole', lane(x, 38, 110, 156, { rx: 10 })) + box('biz', x + 8, 46, 94, 48, 'c-blue', n, langs[i]) +
+        ['certificates', 'retries', 'metrics'].map((t, j) => G('lib', bar(x + 8, 100 + j * 30, 94, 26, 'c-rose') + sm(x + 55, 117 + j * 30, t))).join('') +
+        box('biz', x2 + 8, 46, 94, 48, 'c-blue', n, langs[i]) + arrow(x2 + 55, 94, x2 + 55, 116) + box('one', x2 + 8, 118, 94, 68, 'c-green', 'Sidecar', 'the same');
+    });
+    return s + G('cost1', bold(191, 222, 'Change a rule: 3 services to rebuild') + sm(191, 241, 'and three versions to keep equal')) +
+      G('cost2', bold(587, 222, 'Change a rule: 1 file') + sm(587, 241, 'but every instance runs one more process'));
+  })();
+
+  /* ---------- Cache-Aside ---------- */
+  const cachePaths = (() => {
+    const frame = (x, w, t) => lane(x, 12, w, 290) + bold(x + w / 2, 36, t);
+    return G('read', frame(8, 470, 'Reading')) +
+      box('who', 20, 130, 96, 54, 'c-neutral', 'Reader') + box('app', 156, 130, 120, 54, 'c-blue', 'Service') +
+      box('cache', 356, 54, 110, 64, 'c-green', 'Cache', 'fast, forgets') + box('db', 356, 222, 110, 64, 'c-amber', 'Database', 'the truth') +
+      arrow(116, 157, 154, 157) +
+      G('look', arrow(236, 130, 354, 72, { both: true }) + sm(276, 84, '1 look: ~1 ms', { cls: 'flab' })) +
+      G('miss', arrow(236, 184, 354, 256, { both: true }) + sm(262, 238, '2 on a miss', { cls: 'flab' }) + sm(262, 254, 'read: ~40 ms', { cls: 'flab' })) +
+      G('keep', arrow(276, 148, 382, 120) + sm(366, 160, '3 keep a copy', { cls: 'flab' }) + sm(366, 176, 'for 10 minutes', { cls: 'flab' })) +
+      G('write', frame(490, 282, 'Writing')) + box('app', 504, 130, 100, 54, 'c-blue', 'Service') +
+      box('cache', 652, 54, 108, 64, 'c-green', 'Cache') + box('db', 652, 222, 108, 64, 'c-amber', 'Database') +
+      G('save', arrow(572, 184, 650, 246) + sm(588, 232, '1 save', { cls: 'flab' })) +
+      G('del', err(arrow(572, 130, 650, 92)) + sm(584, 100, '2 remove', { cls: 'flab' })) +
+      foot(328, 'There is no arrow between the cache and the database: they do not know each other.');
+  })();
+  const cacheOrder = (() => {
+    const row = (y, ev, res) => ev.map(([k, c, t, s], i) => box(k, 16 + i * 142, y, 130, 52, c, t, s) + arrow(146 + i * 142, y + 26, 157 + i * 142, y + 26)).join('') + res;
+    return bold(16, 24, 'Wrong: remove the key first', { a: 'start' }) +
+      row(38, [['ed', 'c-neutral', 'Editor', 'removes the key'], ['rd', 'c-blue', 'Reader', 'miss, reads \u20AC49'], ['put', 'c-rose', 'Reader', 'stores \u20AC49'], ['ed', 'c-neutral', 'Editor', 'saves \u20AC39']], box('bad', 584, 38, 180, 52, 'c-rose', 'Cache: \u20AC49', 'wrong for 10 minutes')) +
+      bold(16, 128, 'Right: save first', { a: 'start' }) +
+      row(142, [['ed', 'c-neutral', 'Editor', 'saves \u20AC39'], ['late', 'c-blue', 'Reader', 'hit, still \u20AC49'], ['ed', 'c-neutral', 'Editor', 'removes the key'], ['rd2', 'c-blue', 'Reader', 'miss, reads \u20AC39']], box('good', 584, 142, 180, 52, 'c-green', 'Cache: \u20AC39', 'correct again')) +
+      arrow(16, 214, 572, 214) + sm(572, 232, 'time', { cls: 'fmuted', a: 'end' });
+  })();
+  const stampede = (() => {
+    const crowd = x => { let s = ''; for (let i = 0; i < 9; i++) s += dot(x, 60 + i * 17, 6, 'frej'); return s; };
+    const ys = Array.from({ length: 9 }, (_, i) => 60 + i * 17);
+    return bold(16, 24, 'Everyone loads it', { a: 'start' }) + G('crowd', crowd(30)) + G('all', ys.map(y => err(arrow(40, y, 254, 100 + (y - 60) * .4))).join('')) +
+      box('db1', 256, 88, 110, 78, 'c-rose', 'Database', '100 equal queries') +
+      bold(414, 24, 'One loads it, the others wait', { a: 'start' }) + G('crowd', crowd(428)) + G('wait', ys.map(y => line(438, y, 520, 100 + (y - 60) * .4)).join('')) +
+      box('gate', 520, 88, 90, 78, 'c-green', 'One', 'at a time') + arrow(610, 127, 652, 127) + box('db2', 654, 88, 110, 78, 'c-amber', 'Database', '1 query') +
+      foot(234, 'The popular key has just expired. Each gray dot stands for about eleven of the 100 requests.');
+  })();
+
   Object.assign(DPS.figures, {
     'saga-orchestration': [
       { title: 'One conductor, three local transactions', w: 780, h: 408, svg: sagaMap,
@@ -461,6 +553,78 @@
           page: 'The outer limit: what the visitor accepts for the whole page.', total: 'The limit for one dependency, with all its retries and pauses.',
           att: ['One attempt', 'The limit for one attempt: a little more than the normal slow answer (p99).'], pause: ['Pause', 'The backoff before the retry also uses the budget.'],
           left: ['The reserve', 'Keep some time for the fallback and for rendering the page.']
+        } }
+    ],
+    'strangler-fig': [
+      { title: 'The new system grows around the old one', w: 780, h: 354, svg: strangler,
+        caption: 'The same shop at three moments. The users always knock on the same door.',
+        parts: {
+          proxy: ['Fa\u00E7ade', 'Fa\u00E7ade: a reverse proxy with a routing table. It decides for every request who answers, and contains no business rules.'],
+          s1: ['Stage 1', 'The proxy forwards everything. It is a small step, but from now on every feature can be moved separately.'],
+          s2: ['Stage 2', 'Two features have moved and one has not. This stage can last for months, and the shop works all the time.'],
+          s3: ['Stage 3', 'The last route has moved, so the monolith can be switched off. The fa\u00E7ade may stay as an API gateway or be removed.'],
+          old: ['Monolith', 'The monolith serves whatever has not moved yet, exactly as before.'],
+          unused: ['Unused code', 'Old code that no longer gets requests. Keep it for a while as the way back, then delete it.'],
+          new: ['New services', 'Each new service takes over one feature, with its own database.']
+        } },
+      { title: 'Moving one feature', w: 780, h: 272, svg: stranglerMove,
+        caption: 'The four steps for Orders. In every step exactly one side owns the data, and the other side only gets copies.',
+        parts: {
+          build: 'Build the new service. It is running, but no user reaches it, so it can be tested in production.',
+          copy: 'Copy the existing orders and keep the copy up to date, for example with change data capture. Compare both sides until they agree.',
+          switch: 'Switch the route. The new service now answers and owns the data, and copies flow in the other direction.',
+          del: 'Delete the old code and stop the copying. Teams often forget this step, and then the monolith never gets smaller.',
+          who: ['Who answers', 'The system that the fa\u00E7ade sends the users to.'], own: ['Who owns the data', 'Only the owner may change the data. Two owners would soon disagree.'],
+          back: ['The way back', 'As long as the old side still receives copies, one route change brings the users back without losing orders.'],
+          noback: ['The point of no return', 'After deleting, going back means restoring a backup. Do it late and on purpose.']
+        } }
+    ],
+    sidecar: [
+      { title: 'A helper beside every service', w: 780, h: 342, svg: sidecarPods,
+        caption: 'Orders asks Pricing for a price. Follow the call: down, across and up.',
+        parts: {
+          svc: ['A service', 'The service contains business code only and can be written in any language.'],
+          side: ['A sidecar', 'A separate process, one for every running copy of the service. The same program everywhere.'],
+          pod: ['A pod', 'In Kubernetes, a pod holds containers that share one network address and live and die together.'],
+          local: ['Localhost', 'The call between a service and its sidecar never leaves the machine, so plain HTTP is enough.'],
+          net: ['Across the network', 'Only sidecars talk across the network. Both show a certificate (mutual TLS), so each knows who the other one is.'],
+          cp: 'Control plane: gives every sidecar its policies and renews its certificates. The calls themselves do not pass through it.'
+        } },
+      { title: 'Library or sidecar?', w: 780, h: 254, svg: sidecarLib,
+        caption: 'The work is the same in both halves. The question is where it lives and who has to change it.',
+        parts: {
+          whole: ['One deployment', 'Library and business code are built and released together.'], biz: ['Business code', 'The part that makes this service different from the others.'],
+          lib: ['Library code', 'The same features, written with a different library in each language.'], one: ['Sidecar', 'One program, tested once, beside every service.'],
+          cost1: ['The price of libraries', 'With one language this is one package update. With three languages it is three projects.'],
+          cost2: ['The price of sidecars', 'More memory, two more local steps for each call, and one more thing that can fail.']
+        } }
+    ],
+    'cache-aside': [
+      { title: 'Two paths, one in each direction', w: 780, h: 342, svg: cachePaths,
+        caption: 'The service does all the work. Reading fills the cache, writing empties it.',
+        parts: {
+          who: 'Reader: for example the product page.', app: ['The service', 'The only one that knows both the cache and the database.'],
+          cache: ['The cache', 'Holds copies in memory. It may lose them at any time, and nothing is lost.'], db: ['The database', 'The source of truth. Every change goes here first.'],
+          read: ['Reading', 'Most requests end after step 1.'], write: ['Writing', 'Save, then remove. The next reader brings the new value into the cache.'],
+          look: ['Step 1: look', 'If the value is there (a hit), the answer is ready.'], miss: ['Step 2: miss', 'Only when the cache has nothing is the database asked.'],
+          keep: ['Step 3: keep a copy', 'The copy gets an expiry time, so a mistake can never live forever.'],
+          save: ['Save', 'The database is updated first.'], del: ['Remove', 'The old copy is thrown away, not overwritten.']
+        } },
+      { title: 'Why the order matters', w: 780, h: 244, svg: cacheOrder,
+        caption: 'An editor lowers the price from \u20AC49 to \u20AC39 while a visitor opens the page at the worst moment.',
+        parts: {
+          ed: ['The editor', 'Two steps, and somebody can always come in between them.'], rd: ['The unlucky reader', 'The key is gone and the database still has the old price.'],
+          put: ['The mistake', 'The old price goes back into the cache just before it becomes wrong. Nobody will remove it.'], bad: 'The cache is wrong until the entry expires.',
+          late: ['A moment of delay', 'This visitor still sees the old price, but only until the key is removed a moment later.'], rd2: ['The next reader', 'Finds nothing and loads the new price.'],
+          good: 'The cache is correct. A rare race is still possible (a slow reader that loaded the old price earlier), and for that there is the expiry time.'
+        } },
+      { title: 'When a popular key expires', w: 780, h: 250, svg: stampede,
+        caption: 'A cache stampede, and the cure that HybridCache has built in.',
+        parts: {
+          crowd: ['The crowd', '100 requests for the same product arrive in the same moment and all find nothing.'],
+          all: ['The stampede', 'Every request runs the same query.'], db1: 'The database gets its heaviest load exactly when the site is busiest.',
+          wait: ['Waiting', 'The other requests wait a few milliseconds for the result of the first.'], gate: 'One request per key and server loads the value, and shares it with those who wait.',
+          db2: 'One query for 100 visitors. With five servers, five queries at most.'
         } }
     ]
   });

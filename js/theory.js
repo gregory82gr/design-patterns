@@ -118,13 +118,14 @@ DPS.theory = {
     {
       title: 'Why distributed systems need their own patterns',
       html: `<p>Inside one process a method call either returns or throws, and a database transaction is all-or-nothing. Once a system is split into services that talk over a network, both guarantees disappear. Messages can be lost, duplicated or delayed; a service can be slow rather than down; and there is no single transaction across several databases. L. Peter Deutsch\u2019s <em>Fallacies of Distributed Computing</em> (1994) list the assumptions that fail: the network is reliable, latency is zero, bandwidth is infinite, and so on.</p>
-<p>The patterns in this section are the accumulated answers: how to <strong>coordinate</strong> a business process across services, how to <strong>deliver messages reliably</strong> despite crashes, and how to <strong>stay resilient</strong> when a dependency misbehaves.</p>`
+<p>The patterns in this section are the accumulated answers: how to <strong>coordinate</strong> a business process across services, how to <strong>deliver messages reliably</strong> despite crashes, how to <strong>stay resilient</strong> when a dependency misbehaves, how to <strong>read data fast</strong> without wearing out the database, and how to <strong>deploy and migrate</strong> systems that must not stop.</p>`
     },
     {
       title: 'A short history',
       timeline: [
         ['1987', 'Hector Garcia-Molina and Kenneth Salem publish <em>Sagas</em>: a long transaction split into steps, each with a compensating action.'],
         ['2003', 'Gregor Hohpe and Bobby Woolf, <em>Enterprise Integration Patterns</em>: Idempotent Receiver, Dead Letter Channel, Message Router and 60+ messaging patterns.'],
+        ['2004', 'Martin Fowler describes the <em>Strangler Application</em>, later renamed <strong>Strangler Fig</strong>: replacing a legacy system gradually.'],
         ['2007', 'Michael Nygard\u2019s <em>Release It!</em> introduces Circuit Breaker and Bulkhead to software stability.'],
         ['2014', 'James Lewis and Martin Fowler\u2019s article <em>Microservices</em> defines the architectural style.'],
         ['2018', 'Chris Richardson\u2019s <em>Microservices Patterns</em> documents Saga orchestration and choreography, Transactional Outbox and more.'],
@@ -133,7 +134,7 @@ DPS.theory = {
     },
     {
       title: 'How they are grouped here',
-      html: `<p><strong>Coordination</strong>: how several services complete one business process without a distributed transaction. <strong>Reliable messaging</strong>: how to make sure a message is published exactly when the data changes and processed once, even if it arrives twice. <strong>Resilience</strong>: how to keep a failure in one service from spreading to the others.</p>`
+      html: `<p><strong>Coordination</strong>: how several services complete one business process without a distributed transaction. <strong>Reliable messaging</strong>: how to make sure a message is published exactly when the data changes and processed once, even if it arrives twice. <strong>Resilience</strong>: how to keep a failure in one service from spreading to the others. <strong>Data access</strong>: how to answer frequent reads from a cache without serving old data for long. <strong>Deployment and migration</strong>: how to add features beside a service instead of inside it, and how to replace an old system while it is running.</p>`
     },
     {
       title: 'Further reading',
@@ -142,6 +143,7 @@ DPS.theory = {
         ['Nygard. <em>Release It!</em>, 2nd ed. Pragmatic Bookshelf, 2018.', 'Circuit breakers, bulkheads and timeouts, told through real outages.'],
         ['Hohpe, Woolf. <em>Enterprise Integration Patterns</em>. Addison-Wesley, 2003.', 'The vocabulary of messaging.'],
         ['Newman. <em>Building Microservices</em>, 2nd ed. O\u2019Reilly, 2021.', 'When to split a system, and when not to.'],
+        ['Newman. <em>Monolith to Microservices</em>. O\u2019Reilly, 2019.', 'The Strangler Fig and other ways to split a running system, including its data.'],
         ['Microsoft Learn. <em>Cloud design patterns</em>.', 'Short, practical descriptions of the same patterns on Azure.']
       ]
     }

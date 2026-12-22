@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.24', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.25', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -12,7 +12,7 @@ DPS.help = [
   <li><a href="#/solid"><b>SOLID principles</b></a>: the five ideas that explain <em>why</em> patterns look the way they do. Start here if patterns feel like magic.</li>
   <li><a href="#/gof"><b>Gang of Four</b></a>: the 23 classic object-oriented patterns, grouped into creational, structural and behavioral.</li>
   <li><a href="#/architectural"><b>Architectural patterns</b></a>: how whole applications are structured (MVC, MVVM, Clean, Hexagonal, CQRS ...).</li>
-  <li><a href="#/microservices"><b>Microservices</b></a>: keeping distributed systems consistent and resilient (sagas, outbox, retries, circuit breakers ...).</li>
+  <li><a href="#/microservices"><b>Microservices</b></a>: keeping distributed systems consistent and resilient (sagas, outbox, retries, circuit breakers, caching ...).</li>
   <li><a href="#/ai"><b>AI Patterns</b></a>: five levels, from how a language model works to RAG, agents and running them in production. It starts from zero and can be read on its own.</li>
   <li><a href="#/quantum"><b>Quantum Patterns</b></a>: five levels, from a single qubit to the recognized patterns of quantum software. No physics background needed; it can also be read on its own.</li>
   <li><a href="#/labs"><b>Labs</b></a>: five real .NET projects in sprints. Do each one after the sections it uses; Lab 4 comes after the AI levels, Lab 5 after the quantum levels.</li>
@@ -28,9 +28,16 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.25 (December 2026): three new microservices patterns</h3>
+<ul>
+  <li><a href="#/microservices/cache-aside"><b>Cache-Aside</b></a>: read from the cache first, keep prices correct after a change, and survive a cache stampede.</li>
+  <li><a href="#/microservices/sidecar"><b>Sidecar</b></a>: encryption, retries and metrics in a helper process beside each service, compared with a library inside it.</li>
+  <li><a href="#/microservices/strangler-fig"><b>Strangler Fig</b></a>: move a shop out of its monolith one route at a time, and switch back when something goes wrong.</li>
+  <li>Each has all four tabs, figures you can click and new <a href="#/glossary">glossary</a> terms. The section now has 13 patterns.</li>
+</ul>
 <h3>Version 3.24 (December 2026): the big picture for microservices</h3>
 <ul>
-  <li>All ten microservices patterns now have <b>The big picture</b> on their Learn tab: 19 new figures you can click, such as the way back through a failed <a href="#/microservices/saga-orchestration">saga</a>, the switch inside a <a href="#/microservices/circuit-breaker">circuit breaker</a> and the ship behind the <a href="#/microservices/bulkhead">bulkhead</a>.</li>
+  <li>The first ten microservices patterns now have <b>The big picture</b> on their Learn tab: 19 new figures you can click, such as the way back through a failed <a href="#/microservices/saga-orchestration">saga</a>, the switch inside a <a href="#/microservices/circuit-breaker">circuit breaker</a> and the ship behind the <a href="#/microservices/bulkhead">bulkhead</a>.</li>
 </ul>
 <h3>Version 3.23 (December 2026): the Install button is always there</h3>
 <ul>

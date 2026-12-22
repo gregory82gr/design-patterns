@@ -52,7 +52,7 @@
       ],
       pros: ['Fewer round trips and smaller payloads for clients.', 'Cross-cutting concerns in one place.', 'Internal service changes hidden from clients.'],
       cons: ['Another component to run, scale and secure.', 'Can become a bottleneck or a single point of failure.', 'Risk of business logic creeping in; BFFs multiply code.'],
-      related: ['facade', 'proxy', 'timeout', 'circuit-breaker', 'bulkhead']
+      related: ['facade', 'proxy', 'timeout', 'circuit-breaker', 'bulkhead', 'sidecar', 'strangler-fig']
     },
     principle: {
       uml: {
