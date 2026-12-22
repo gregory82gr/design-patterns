@@ -1,15 +1,19 @@
 /* Offline support: precache the whole app.
-   App files (HTML/JS/CSS/manifest) are network-first, so an online visit always gets the
-   latest deploy; the cache is the offline fallback. Icons and other static files are cache-first.
+   The app shell (HTML/CSS/manifest and the scripts in index.html) is network-first, so an online
+   visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
+   of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v3.26.0';
+const VERSION = 'v3.27.0';
 const CACHE = `dps-${VERSION}`;
+const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/app.css',
   './js/catalog.js',
+  './js/pages.js',
+  './js/loader.js',
   './js/theory.js',
   './js/glossary.js',
   './js/help.js',
@@ -290,7 +294,16 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
-  // App code: network-first so new deploys show up immediately.
+  // Content of the pages: from the cache at once, refreshed for the next time.
+  if (url.pathname.endsWith('.js') && !SHELL.includes(url.pathname)) {
+    event.respondWith(caches.match(req).then(cached => {
+      const latest = fresh(req);
+      if (cached) event.waitUntil(latest.catch(() => {}));
+      return cached || latest;
+    }));
+    return;
+  }
+  // App shell: network-first so new deploys show up immediately.
   if (/\.(js|css|html|webmanifest)$/.test(url.pathname)) {
     event.respondWith(fresh(req).catch(() => caches.match(req)));
     return;

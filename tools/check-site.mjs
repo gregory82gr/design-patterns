@@ -1,5 +1,6 @@
 // Browser checks: opens every page and every tab on a phone-sized screen and fails on
-// JavaScript errors, horizontal overflow or malformed quizzes.
+// JavaScript errors, horizontal overflow or malformed quizzes. Every page is opened in a fresh tab state,
+// as from a link, so a file that js/loader.js forgets to load shows up as an error.
 // Serve the repository root first (python3 -m http.server 8080), then: node tools/check-site.mjs
 import { chromium } from 'playwright';
 
@@ -15,6 +16,9 @@ const open = async () => {
   return page;
 };
 const page = await open();
+// The first visit loads the app shell only: no content of any page.
+const early = await page.evaluate(() => performance.getEntriesByType('resource').map(e => new URL(e.name).pathname).filter(p => p.endsWith('.js') && !/\/sw\.js$/.test(p)));
+if (early.length > 8) problems.push(`Home loads ${early.length} scripts: ${early.join(', ')}`);
 const routes = await page.evaluate(() => ['#/', '#/help', '#/about', '#/glossary', '#/index', '#/gof/challenge', '#/solid/challenge',
   ...DPS.sections.map(s => '#/' + s.id),
   ...DPS.sections.filter(s => s.id !== 'labs').map(s => `#/${s.id}/test`),
@@ -26,8 +30,10 @@ const queue = routes.slice();
 await Promise.all([page, ...await Promise.all([open(), open(), open()])].map(crawl));
 async function crawl(page) {
  for (let r = queue.shift(); r; r = queue.shift()) {
-  await page.evaluate(h => { location.hash = h; }, r);
-  await page.waitForTimeout(100);
+  await page.evaluate(h => { history.replaceState(null, '', h); }, r);
+  await page.reload();
+  await page.waitForSelector('main h1', { timeout: 15000 }).catch(() => problems.push(`${r} did not open`));
+  if (await page.$('main > [role=alert]')) problems.push(`${r} could not load its files`);
   const hrefs = await page.$$eval('.tab', ts => ts.map(t => t.getAttribute('href')));
   for (const t of hrefs.length ? hrefs : [r]) {
     await page.evaluate(h => { location.hash = h; }, t);
@@ -39,6 +45,12 @@ async function crawl(page) {
   }
  }
 }
+
+// The checks below look at the content of all pages at once.
+const loadAll = () => page.evaluate(() => DPS.loader.load(DPS.loader.everything()));
+await loadAll();
+const stubs = await page.evaluate(() => Object.values(DPS.patterns).filter(p => p.stub).map(p => p.id));
+if (stubs.length) problems.push(`no file registers ${stubs.join(', ')}`);
 
 // Search: well-known words must lead to their page, Ctrl+K must work, and the index must be complete.
 problems.push(...await page.evaluate(() => {
@@ -142,6 +154,40 @@ for (const sec of ['solid', 'gof']) {
   if (!again.startsWith('Nothing to add') || await state() !== before) problems.push(`importing the same file twice changes something ("${again}")`);
 }
 
+// A page that is not saved yet and cannot be loaded says so, and opens when the connection is back.
+{
+  const ctx = await browser.newContext({ serviceWorkers: 'block' });
+  const p = await ctx.newPage();
+  await p.goto(BASE);
+  await ctx.setOffline(true);
+  await p.evaluate(() => { location.hash = '#/gof/observer/quiz'; });
+  await p.waitForSelector('main > [role=alert]', { timeout: 5000 }).catch(() => problems.push('a page that cannot be loaded shows no message'));
+  await ctx.setOffline(false);
+  await p.waitForSelector('text=Start quiz', { timeout: 5000 }).catch(() => problems.push('a page that could not be loaded does not open when the connection is back'));
+  await ctx.close();
+}
+
+// After one visit the whole app works offline, also the pages that were never opened.
+{
+  const ctx = await browser.newContext();
+  const p = await ctx.newPage();
+  p.on('pageerror', e => problems.push(`JS error offline: ${e.message}`));
+  await p.goto(BASE);
+  await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 }).catch(() => problems.push('the service worker did not save the app'));
+  await ctx.setOffline(true);
+  await p.reload();
+  for (const [hash, text] of [['#/quantum/q-circuit-cutting', 'Under the hood'], ['#/gof/observer/without', 'Change requests'], ['#/labs/cafe-1/refactor', 'Refactor']]) {
+    await p.evaluate(h => { location.hash = h; }, hash);
+    await p.waitForSelector(`main >> text=${text}`, { timeout: 5000 }).catch(() => problems.push(`${hash} does not open offline`));
+  }
+  await p.evaluate(() => { location.hash = '#/'; });
+  await p.keyboard.press('Control+k');
+  await p.keyboard.type('barren plateau');
+  await p.waitForSelector('.search-hit[href="#/glossary/barren-plateau"]', { timeout: 10000 }).catch(() => problems.push('search does not find a glossary term offline'));
+  await ctx.close();
+}
+
+await loadAll(); // the page was reloaded above
 const quiz = await page.evaluate(() => {
   const out = []; let n = 0;
   for (const p of Object.values(DPS.patterns)) (p.quiz || []).forEach((q, i) => {

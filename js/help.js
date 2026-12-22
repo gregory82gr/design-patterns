@@ -1,8 +1,6 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.26', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
-
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
 <p><b>Design Patterns School</b> teaches software design patterns in depth, with modern C# (.NET 8+) and diagrams you can watch run. It is free, works offline and keeps your progress only on this device.</p>
@@ -28,6 +26,11 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.27 (December 2026): a faster start</h3>
+<ul>
+  <li>The app opens much faster, above all the first time and on a slow connection. It used to download every page before it showed anything; now it downloads the page you open.</li>
+  <li>The rest is still saved in the background during your first visit, so everything keeps working offline.</li>
+</ul>
 <h3>Version 3.26 (December 2026): mixed tests and progress transfer</h3>
 <ul>
   <li>Every section except the Labs has a <b>Mixed test</b>: ten random questions from all its quizzes, different each time, and at the end the pages to read again. Try the one for <a href="#/gof/test">Gang of Four</a> or <a href="#/solid/test">SOLID</a>.</li>

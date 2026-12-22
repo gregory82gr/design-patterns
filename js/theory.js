@@ -393,10 +393,7 @@ DPS.solidMatrix = [
 ];
 
 /* "Spot the violation" scenarios: [text, principleId, explanation] */
-DPS.challenges = DPS.challenges || {};
-DPS.challenges.solid = {
-  title: 'Spot the violation',
-  lead: 'Each scenario describes real code. Which SOLID principle does it violate most directly?',
+Object.assign(DPS.challenges.solid, { // the title and the lead are in js/catalog.js
   options: ['srp', 'ocp', 'lsp', 'isp', 'dip'],
   items: [
     ['A ReportManager class formats PDFs, sends emails and writes to the database. Accounting and IT both request changes to it every month.', 'srp', 'Two actors (accounting, IT) and several reasons to change in one class.'],
@@ -410,7 +407,7 @@ DPS.challenges.solid = {
     ['Two teams keep getting merge conflicts in Invoice.cs: one changes tax rules, the other changes the PDF layout.', 'srp', 'Two actors change the same class for different reasons.'],
     ['Adding an export format requires edits in ReportExporter, ContentTypeResolver and FileNameBuilder.', 'ocp', 'Shotgun surgery: the set of formats is not behind an abstraction.']
   ]
-};
+});
 
 /* ---------- UML section overview ---------- */
 DPS.umlTree = function () {

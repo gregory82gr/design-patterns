@@ -1,18 +1,24 @@
 /* Class diagrams for the "Without the pattern" and "Violation vs fix" comparisons.
    For each scenario: [naive highlighted nodes, naive new nodes, pattern highlighted nodes, pattern new nodes]. */
 (function () {
-  function attach(id, naiveUml, patternUml, perScenario) {
-    const def = DPS.patterns[id] && DPS.patterns[id].without;
-    if (!def) return;
-    def.naive.uml = naiveUml;
-    def.pattern.uml = patternUml;
-    perScenario.forEach(([nn, ns, pn, ps], i) => {
-      const s = def.scenarios[i];
-      if (!s) return;
-      Object.assign(s.naive, { nodes: nn, show: ns || nn });
-      Object.assign(s.pattern, { nodes: pn, show: ps || pn });
-    });
-  }
+  const waiting = {}; // page id -> its diagrams, until the page is loaded
+  const attach = (id, ...diagrams) => { waiting[id] = diagrams; };
+  /* Called by js/loader.js each time pages have been loaded. */
+  DPS.addCompareDiagrams = function () {
+    for (const [id, [naiveUml, patternUml, perScenario]] of Object.entries(waiting)) {
+      const def = DPS.patterns[id] && DPS.patterns[id].without;
+      if (!def) continue;
+      delete waiting[id];
+      def.naive.uml = naiveUml;
+      def.pattern.uml = patternUml;
+      perScenario.forEach(([nn, ns, pn, ps], i) => {
+        const s = def.scenarios[i];
+        if (!s) return;
+        Object.assign(s.naive, { nodes: nn, show: ns || nn });
+        Object.assign(s.pattern, { nodes: pn, show: ps || pn });
+      });
+    }
+  };
   const realizeVia = (cx, y, ix) => [[cx, y], [ix, y]];
 
   /* ---------- Strategy ---------- */
