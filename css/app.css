@@ -65,24 +65,22 @@ h1, h2, h3 { line-height: 1.2; }
 [hidden] { display: none !important; }
 
 /* ---------- opening ---------- */
-/* About 1.5 s, once per visit: boxes fly in, arrows join them, the tile of the icon grows behind them.
+/* 3 s, once per visit: boxes fly in, arrows join them, the tile of the icon grows behind them.
    A refresh only fades the page in. The scripts in index.html choose which one and handle skipping. */
 .intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .intro-fade body { animation: intro-in .3s ease-out; }
-  .intro-play .intro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; position: fixed; inset: 0; z-index: 200; background: var(--bg); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; animation: intro-out .28s ease-in 1.22s forwards; }
+  .intro-play .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: var(--bg); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; animation: intro-out .35s ease-in 2.65s forwards; }
   .intro-play .intro.skipped { animation: intro-skip .15s ease-out forwards; }
-  .intro svg { width: min(44vw, 200px); overflow: visible; animation: intro-leave .16s ease-in 1.2s forwards; }
+  .intro svg { width: min(50vw, 230px); overflow: visible; animation: intro-leave .2s ease-in 2.62s forwards; }
   .intro svg * { transform-box: fill-box; transform-origin: center; }
-  .intro p { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -.01em; animation: intro-up .35s ease-out .6s backwards, intro-leave .16s ease-in 1.2s forwards; }
-  .intro p b { color: var(--accent); }
-  .intro-tile { animation: intro-tile .4s cubic-bezier(.2, .9, .3, 1.15) .68s backwards; }
-  .intro-box { fill: #fff; animation: intro-box .42s cubic-bezier(.2, .8, .3, 1.1) var(--d) backwards; }
-  .intro-box > rect { stroke-width: 10; animation: intro-edge .25s linear .7s backwards; }
+  .intro-tile { animation: intro-tile .65s cubic-bezier(.2, .9, .3, 1.15) 1.6s backwards; }
+  .intro-box { fill: #fff; animation: intro-box .7s cubic-bezier(.2, .8, .3, 1.1) var(--d) backwards; }
+  .intro-box > rect { stroke-width: 10; animation: intro-edge .4s linear 1.65s backwards; }
   .intro-lines { fill: none; stroke: #fff; stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
-  .intro-lines path { stroke-dasharray: 1 2; animation: intro-draw .3s ease-in-out .42s backwards, intro-line-ink .25s linear .7s backwards; }
-  .intro-head { fill: #fff; animation: intro-pop .2s ease-out .66s backwards, intro-ink .25s linear .7s backwards; }
-  .intro-star { fill: #fff; animation: intro-pop .28s cubic-bezier(.2, .8, .3, 1.5) calc(.92s + var(--d, 0s)) backwards; }
+  .intro-lines path { stroke-dasharray: 1 2; animation: intro-draw .6s ease-in-out 1s backwards, intro-line-ink .4s linear 1.65s backwards; }
+  .intro-head { fill: #fff; animation: intro-pop .3s ease-out 1.45s backwards, intro-ink .4s linear 1.65s backwards; }
+  .intro-star { fill: #fff; animation: intro-pop .4s cubic-bezier(.2, .8, .3, 1.5) calc(2.05s + var(--d, 0s)) backwards; }
 }
 @media print { .intro { display: none !important; } }
 @keyframes intro-in { from { opacity: 0; } }
@@ -90,7 +88,6 @@ h1, h2, h3 { line-height: 1.2; }
 /* Its own name on purpose: with intro-out again the browser would jump to the end instead of fading. */
 @keyframes intro-skip { to { opacity: 0; visibility: hidden; } }
 @keyframes intro-leave { to { opacity: 0; } }
-@keyframes intro-up { from { opacity: 0; transform: translateY(10px); } }
 @keyframes intro-pop { from { opacity: 0; transform: scale(0); } }
 @keyframes intro-tile { from { opacity: 0; transform: scale(.35); } }
 @keyframes intro-box { from { opacity: 0; transform: translate(var(--x), var(--y)) scale(.5); } }
