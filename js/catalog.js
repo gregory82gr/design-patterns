@@ -2,7 +2,7 @@
    A pattern becomes "available" when a module in js/patterns/ registers it. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.29', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.30', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.sections = [
   {
@@ -184,6 +184,7 @@ DPS.sections = [
       {
         name: 'Reliable messaging',
         patterns: [
+          ['messaging-basics', 'Messaging basics', 'Brokers, queues, topics and acknowledgements, and why a message can arrive twice.'],
           ['outbox', 'Transactional Outbox', 'Save data and outgoing messages in one transaction.'],
           ['inbox', 'Inbox / Idempotent Consumer', 'Process each incoming message exactly once.'],
           ['dead-letter', 'Dead Letter Queue', 'Park messages that keep failing for later inspection.']

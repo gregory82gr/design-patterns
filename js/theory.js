@@ -169,7 +169,7 @@ DPS.theory = {
 <li><strong>Entry point</strong>: one front door for all the services behind it.</li>
 <li><strong>Resilience</strong>: how to keep a failure in one service from spreading to the others. First stop waiting (Timeout), then try again (Retry), then stop trying (Circuit Breaker), then limit the damage (Bulkhead).</li>
 <li><strong>Data access</strong>: how to answer frequent reads from a cache without serving old data for long.</li>
-<li><strong>Reliable messaging</strong>: services now send messages instead of calling each other. How to publish a message exactly when the data changes, process it once even if it arrives twice, and set aside the ones that keep failing.</li>
+<li><strong>Reliable messaging</strong>: services now send messages instead of calling each other. A short lesson, <a href="#/microservices/messaging-basics">Messaging basics</a>, explains the few words you need. Then come the patterns: how to publish a message exactly when the data changes, process it once even if it arrives twice, and set aside the ones that keep failing.</li>
 <li><strong>Coordination</strong>: how several services complete one business process without a distributed transaction. The sagas are the hardest patterns here, and they use the messaging patterns you have just learned.</li>
 <li><strong>Deployment and migration</strong>: how to add features beside a service instead of inside it, and how to replace an old system while it is running.</li>
 </ol>

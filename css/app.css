@@ -1087,6 +1087,23 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
 .split2 pre.code { font-size: .78rem; }
 @media (max-width: 520px) { .bench-row { grid-template-columns: 1fr; } .msg { grid-template-columns: 1fr; gap: 3px; } .msg-role { justify-self: start; } }
 
+/* ---------- Messaging basics widgets ---------- */
+.mq-view { display: grid; gap: 10px; }
+.mq-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.mq-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-top: 4px solid #0284c7; border-radius: 10px; background: var(--bg); }
+.mq-card.c-violet { border-top-color: #7c3aed; } .mq-card.c-green { border-top-color: #16a34a; } .mq-card.c-rose { border-top-color: #e11d48; }
+.mq-card.off { opacity: .6; border-top-style: dashed; }
+.mq-card code { overflow-wrap: anywhere; }
+.mq-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 28px; }
+.mq-msg { padding: 2px 8px; border-radius: 6px; background: #ede9fe; color: #5b21b6; font-size: .86rem; font-weight: 700; white-space: nowrap; }
+[data-theme="dark"] .mq-msg { background: #251b45; color: #c4b5fd; }
+.mq-msg.fresh { box-shadow: 0 0 0 2px #7c3aed; }
+.mq-name { white-space: nowrap; }
+.mq-val { font-size: 1.15rem; font-weight: 700; }
+.mq-steps { display: grid; gap: 6px; padding-left: 24px; }
+.mq-steps li.ok { color: #15803d; font-weight: 600; } .mq-steps li.bad { color: #be123c; font-weight: 600; } .mq-steps li.warn { color: #b45309; font-weight: 600; }
+[data-theme="dark"] .mq-steps li.ok { color: #86efac; } [data-theme="dark"] .mq-steps li.bad { color: #fda4af; } [data-theme="dark"] .mq-steps li.warn { color: #fcd34d; }
+
 /* ---------- AI Patterns, Level 2 widgets ---------- */
 .rag-flow { display: grid; gap: 8px; }
 .rag-stage { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
