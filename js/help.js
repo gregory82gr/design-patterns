@@ -26,6 +26,11 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.33 (December 2026): practice before the Labs</h3>
+<ul>
+  <li>A new <b>Practice</b> tab on all the SOLID pages, the 23 Gang of Four patterns and eight UML diagrams: draw the arrows, fill the gaps in a small piece of C#, then write a small class yourself. Start with the <a href="#/uml/uml-class/practice">class diagram</a> or with <a href="#/gof/strategy/practice">Strategy</a>.</li>
+  <li>There is no score and mistakes are not counted. Every step can show you the way. See <a href="#/help/practice">how it works</a>.</li>
+</ul>
 <h3>Version 3.32 (December 2026): which pattern fits?</h3>
 <ul>
   <li><b>Which pattern fits?</b> now exists for <a href="#/architectural/challenge">Architectural</a> and <a href="#/microservices/challenge">Microservices</a> too. Each has three rounds of seven real situations: one clear clue, close neighbors, and weigh it up.</li>
@@ -210,7 +215,7 @@ DPS.help = [
   <li><b>Mixed test</b>: every section except the Labs has one, under its Overview in the sidebar. It draws ten random questions from all the quizzes of the section.</li>
   <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
-  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and the introductory lessons (<b>Dependency injection</b> in SOLID, <b>Aggregates</b> in Architectural, <b>Messaging basics</b> in Microservices), have Learn and Quiz.</li>
+  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and the tabs Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and the introductory lessons (<b>Dependency injection</b> in SOLID, <b>Aggregates</b> in Architectural, <b>Messaging basics</b> in Microservices), have Learn and Quiz. The SOLID pages, the 23 Gang of Four patterns and eight UML diagrams also have <a href="#/help/practice">Practice</a>, just before the quiz.</li>
   <li><b>Previous and next</b>: buttons at the bottom of every page follow the order of the menu, and the last page of a section leads to the next one.</li>
   <li><b>Home</b>: what\u2019s new, your progress per section, three learning paths (design patterns, AI and quantum) whose steps open the next page you haven\u2019t completed, and a \u201CContinue\u201D button that takes you back to the last page you opened.</li>
   <li><b>Top bar</b>: the magnifying glass opens the <a href="#/help/search">search</a>, <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>
@@ -293,12 +298,22 @@ DPS.help = [
   <li><b>Tokens</b> moving along links are <a href="#/glossary/message">messages</a>: a call goes towards the receiver, a return comes back, a create makes an object appear, and an error is red. The label says what is sent.</li>
 </ul>` },
 
+  { id: 'practice', icon: '\u270E', title: 'The Practice tab', html: `
+<p>Short exercises between reading a page and its quiz, so that you have drawn and written something yourself before you reach the Labs. Each page has one to three steps, from easy to harder.</p>
+<ul>
+  <li><b>Draw it</b>: choose an arrow, tap the box where it starts, then the box where it points. If the arrow is wrong, you read why and try again. With a keyboard, use <kbd>Tab</kbd> and <kbd>Enter</kbd>.</li>
+  <li><b>Fill the gaps</b>: type the missing words of a small C# example. <b>Check</b> gives a hint for every gap that is still open.</li>
+  <li><b>Write it yourself</b>: write one small class. <b>Check</b> marks the parts it finds and tells you the next one to work on.</li>
+</ul>
+<p>The app has no C# compiler and works offline, so the last kind of step only <b>looks for the parts</b> of the answer in your text. It can miss a correct answer that is written in another way. Open <b>Show a solution</b>, compare, and mark the step as done yourself. To compile your code, paste it into a .NET project.</p>
+<p>There is no score. The steps you finish get a \u2713, but they don\u2019t change the progress of the section. What you type is kept only until you close or reload the app.</p>` },
+
   { id: 'quiz', icon: '\u2713', title: 'Quizzes and progress', html: `
 <ul>
   <li>Every principle, pattern, diagram and lesson has a short quiz. Every answer comes with an explanation, right or wrong.</li>
   <li>Score <b>80% or more</b> to mark the page complete. Lab sprints are marked complete from their Reflect tab. Your best score is kept; you can retake a quiz at any time.</li>
   <li>The <b>mixed test</b> of a section asks ten random questions from all its quizzes. The name of the page a question comes from is shown above it, except where it would give the answer away. At the end you get a list of pages to read again. With 80% or more the test is passed and counts as one more step in the section\u2019s progress. Labs have no quizzes, so they have no mixed test.</li>
-  <li>Progress (completed pages, best scores, ticked lab boxes, last page opened) is stored only in this browser on this device. It doesn\u2019t sync by itself, but you can <a href="#/help/transfer">move it with a file</a>.</li>
+  <li>Progress (completed pages, best scores, finished practice steps, ticked lab boxes, last page opened) is stored only in this browser on this device. It doesn\u2019t sync by itself, but you can <a href="#/help/transfer">move it with a file</a>.</li>
 </ul>
 <div data-reset></div>` },
 
@@ -311,7 +326,7 @@ DPS.help = [
 </ol>
 <div data-transfer></div>
 <ul>
-  <li>Importing <b>merges</b> and never deletes: for every quiz, mixed test and challenge the better score of the two devices stays, and completed pages and ticked lab boxes are added together. Importing the same file twice does no harm.</li>
+  <li>Importing <b>merges</b> and never deletes: for every quiz, mixed test and challenge the better score of the two devices stays, and completed pages, practice steps and ticked lab boxes are added together. Importing the same file twice does no harm.</li>
   <li>To bring two devices level, export from each one and import on the other. It isn\u2019t automatic: repeat it whenever you like.</li>
   <li>An installed app on iPhone and iPad keeps its own progress, separate from Safari. Use the file to move it there too.</li>
   <li>The file is also a <b>backup</b>, for example before you clear your browser\u2019s data. It holds only your progress, not your name or settings. It all works offline.</li>
@@ -394,6 +409,7 @@ DPS.about = `
   <li><b>Check yourself.</b> A quiz on every principle, pattern, diagram and lesson plus challenges with real situations: \u201CWhich pattern fits?\u201D for three sections and \u201CSpot the violation\u201D for SOLID, and a mixed test for every section with quizzes.</li>
   <li><b>AI from zero.</b> The AI Patterns section explains every idea three times: an everyday picture, something you can see or play with, and only then the real term. Math stays in optional boxes.</li>
   <li><b>Quantum from one qubit.</b> Quantum Patterns starts from an arrow you can drag and builds, circle by circle, to circuits and interference, with Q# code that runs on Microsoft\u2019s simulator.</li>
+  <li><b>Small steps first.</b> Practice exercises in UML, SOLID and Gang of Four let you draw and write a little on every page, with no score.</li>
   <li><b>Learn by doing.</b> Five Labs give you real .NET code to fix, with failing tests that turn green when you are done.</li>
 </ul>
 <h2>Sources and further reading</h2>

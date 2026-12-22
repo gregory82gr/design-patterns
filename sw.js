@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v3.32.0';
+const VERSION = 'v3.33.0';
 const CACHE = `dps-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -261,6 +261,44 @@ const ASSETS = [
   './js/without/saga-choreography.js',
   './js/without/api-gateway.js',
   './js/without/diagrams.js',
+  './js/practice.js',
+  './js/practice/abstract-factory.js',
+  './js/practice/adapter.js',
+  './js/practice/bridge.js',
+  './js/practice/builder.js',
+  './js/practice/chain-of-responsibility.js',
+  './js/practice/command.js',
+  './js/practice/composite.js',
+  './js/practice/decorator.js',
+  './js/practice/dependency-injection.js',
+  './js/practice/dip.js',
+  './js/practice/facade.js',
+  './js/practice/factory-method.js',
+  './js/practice/flyweight.js',
+  './js/practice/interpreter.js',
+  './js/practice/isp.js',
+  './js/practice/iterator.js',
+  './js/practice/lsp.js',
+  './js/practice/mediator.js',
+  './js/practice/memento.js',
+  './js/practice/observer.js',
+  './js/practice/ocp.js',
+  './js/practice/prototype.js',
+  './js/practice/proxy.js',
+  './js/practice/singleton.js',
+  './js/practice/srp.js',
+  './js/practice/state.js',
+  './js/practice/strategy.js',
+  './js/practice/template-method.js',
+  './js/practice/uml-activity.js',
+  './js/practice/uml-class.js',
+  './js/practice/uml-communication.js',
+  './js/practice/uml-object.js',
+  './js/practice/uml-package.js',
+  './js/practice/uml-sequence.js',
+  './js/practice/uml-state.js',
+  './js/practice/uml-usecase.js',
+  './js/practice/visitor.js',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

@@ -118,6 +118,30 @@
     return hh;
   }
 
+  /* Nodes that are not class boxes, for the other UML diagrams of the Practice tab. */
+  function drawShape(g, n, b) {
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    const text = (y, cls) => { el('text', { x: cx, y, class: cls || 'title', 'text-anchor': 'middle' }, g).textContent = n.title; };
+    if (n.shape === 'start' || n.shape === 'end') {
+      el('circle', { cx, cy, r: b.w / 2, class: n.shape === 'end' ? 'box' : 'dot' }, g);
+      if (n.shape === 'end') el('circle', { cx, cy, r: b.w / 2 - 5, class: 'dot' }, g);
+    } else if (n.shape === 'diamond') {
+      el('path', { d: `M${cx},${b.y} L${b.x + b.w},${cy} L${cx},${b.y + b.h} L${b.x},${cy} z`, class: 'box' }, g);
+    } else if (n.shape === 'actor') {
+      el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill: 'transparent' }, g);
+      el('path', { d: `M${cx},${b.y + 20} v22 M${cx - 15},${b.y + 29} h30 M${cx},${b.y + 42} l-12,18 M${cx},${b.y + 42} l12,18`, class: 'box' }, g);
+      el('circle', { cx, cy: b.y + 11, r: 9, class: 'box' }, g);
+      text(b.y + b.h - 4);
+    } else if (n.shape === 'folder') {
+      el('path', { d: `M${b.x},${b.y + 16} v-16 h${b.w * 0.4} v16`, class: 'box' }, g);
+      el('rect', { x: b.x, y: b.y + 16, width: b.w, height: b.h - 16, class: 'box' }, g);
+      text(cy + 13);
+    } else {
+      el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: n.shape === 'oval' ? b.h / 2 : 14, class: 'box' }, g);
+      text(cy + 5);
+    }
+  }
+
   function renderUml(svg, uml, hl) {
     hl = hl || {};
     const hn = new Set(hl.nodes || []), he = new Set(hl.edges || []), dim = new Set(hl.dim || []);
@@ -141,6 +165,7 @@
       const b = geom[n.id];
       const kind = n.kind || 'class';
       const g = el('g', { class: `uml-node k-${kind}` + (hn.has(n.id) ? ' hl' : '') + (dim.has(n.id) ? ' dim' : '') + (n.opt ? ' is-new' : ''), 'data-id': n.id }, gn);
+      if (n.shape) { drawShape(g, n, b); continue; }
       el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 6, class: 'box' }, g);
       let y = b.y + 18;
       if (n.stereo) {
