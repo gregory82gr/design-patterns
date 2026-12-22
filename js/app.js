@@ -11,13 +11,17 @@
   const progress = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
   progress.visited = progress.visited || {};
   progress.quiz = progress.quiz || {};
+  progress.tests = progress.tests || {};
   const save = () => localStorage.setItem(KEY, JSON.stringify(progress));
   const isDone = id => (progress.quiz[id] && progress.quiz[id].best >= 0.8);
   const available = id => !!DPS.patterns[id];
+  const testPassed = secId => !!progress.tests[secId] && progress.tests[secId].best >= 0.8;
   function sectionStats(sec) {
     const ids = sec.groups.flatMap(g => g.patterns.map(p => p[0])).filter(id => !(DPS.patterns[id] && DPS.patterns[id].kind === 'labproject'));
     const av = ids.filter(available);
-    return { total: ids.length, available: av.length, done: av.filter(isDone).length };
+    // The mixed test of a section is one more step of its progress.
+    const test = hasTest(sec) ? 1 : 0, pages = av.filter(isDone).length;
+    return { total: ids.length + test, available: av.length, steps: av.length + test, pages, done: pages + (test && testPassed(sec.id) ? 1 : 0) };
   }
 
   /* ---------- toast ---------- */
@@ -60,10 +64,11 @@
       const st = sectionStats(sec);
       const d = h('details', { class: 'side-sec c-' + sec.color, open: openSecs.has(sec.id) });
       d.addEventListener('toggle', () => { if (d.open) openSecs.add(sec.id); else openSecs.delete(sec.id); });
-      d.append(h('summary', null, h('span', null, sec.title), h('span', { class: 'side-count' }, st.available ? `${st.done}/${st.available}` : 'soon')));
+      d.append(h('summary', null, h('span', null, sec.title), h('span', { class: 'side-count' }, st.available ? `${st.done}/${st.steps}` : 'soon')));
       d.append(h('a', { class: 'side-link overview' + (route.view === 'section' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}` }, 'Overview'));
       const ch = challengeFor(sec.id);
       if (ch) d.append(h('a', { class: 'side-link overview' + (route.view === 'challenge' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}/challenge` }, ch.title));
+      if (hasTest(sec)) d.append(h('a', { class: 'side-link overview' + (route.view === 'test' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}/test` }, 'Mixed test', testPassed(sec.id) ? h('span', { class: 'tick', 'aria-label': 'passed' }, '\u2713') : null));
       for (const g of sec.groups) {
         d.append(h('div', { class: 'side-group' }, g.name));
         for (const [id, name] of g.patterns) {
@@ -131,6 +136,7 @@
     const sec = DPS.sections.find(s => s.id === parts[0]);
     if (!sec) return { view: 'home' };
     if (parts[1] === 'challenge' && challengeFor(sec.id)) return { view: 'challenge', section: sec.id };
+    if (parts[1] === 'test' && hasTest(sec)) return { view: 'test', section: sec.id };
     if (!parts[1]) return { view: 'section', section: sec.id };
     if (!available(parts[1])) return { view: 'section', section: sec.id };
     const tl = tabsFor(DPS.patterns[parts[1]]);
@@ -140,7 +146,7 @@
   /* The name of the page in the browser tab, the history and bookmarks. */
   function pageTitle(r) {
     const sec = DPS.sections.find(s => s.id === r.section);
-    const name = r.view === 'pattern' ? `${DPS.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'challenge' ? challengeFor(r.section).title
+    const name = r.view === 'pattern' ? `${DPS.patterns[r.pattern].name} \u00B7 ${sec.title}` : r.view === 'section' ? sec.title : r.view === 'challenge' ? challengeFor(r.section).title : r.view === 'test' ? `${sec.title} mixed test`
       : { index: 'Index', glossary: 'Glossary', help: 'Help', about: 'About' }[r.view];
     return (name ? name + ' \u00B7 ' : '') + 'Design Patterns School';
   }
@@ -165,6 +171,7 @@
     if (r.view === 'home') viewHome();
     else if (r.view === 'section') viewSection(DPS.sections.find(s => s.id === r.section));
     else if (r.view === 'challenge') viewChallenge(r.section);
+    else if (r.view === 'test') viewTest(DPS.sections.find(s => s.id === r.section));
     else if (r.view === 'help') viewHelp();
     else if (r.view === 'about') viewAbout();
     else if (r.view === 'index') DPS.search.viewIndex(main, { isDone });
@@ -252,14 +259,14 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Three new microservices patterns: '), 'Cache-Aside, Sidecar and Strangler Fig, each with figures you can click, an interactive lab and a quiz. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Mixed tests and progress transfer: '), 'ten random questions from a whole section, and a file that carries your progress to another device. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
           h('div', { class: 'sec-card-top' }, h('h2', null, sec.title), h('span', { class: 'pill' }, st.available ? `${st.available} ${UNITS[sec.id] || 'pages'}` : 'Coming soon')),
           h('p', null, sec.subtitle),
           h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': st.total, 'aria-valuenow': st.done, 'aria-label': `${sec.title} progress` }, h('span', { style: `width:${(st.done / st.total) * 100}%` })),
-          h('small', null, `${st.done} completed`));
+          h('small', null, `${st.pages} completed` + (progress.tests[sec.id] ? ` \u00B7 mixed test ${Math.round(progress.tests[sec.id].best * 100)}%` : '')));
       })),
       learningPaths(),
       h('section', { class: 'features' },
@@ -267,7 +274,7 @@
         feature('{ }', 'Code that follows along', 'The C# line that runs is highlighted at every step, and the code updates as you change the scenario.'),
         feature('\u2726', 'AI you can play with', 'Turn a 3D space of word vectors, run a RAG pipeline or try to trick an agent. Everything is simulated: no API key needed.'),
         feature('\u2697', 'Real projects', 'Five Labs with .NET solutions and failing tests: you fix the code until the spec turns green.'),
-        feature('\u2713', 'Quizzes and progress', 'Score 80% or more on a quiz to mark a page complete. Progress is saved on this device.'),
+        feature('\u2713', 'Quizzes and progress', h('span', null, 'Score 80% or more on a quiz to mark a page complete, then take the mixed test of the section. Progress is saved on this device; you can ', h('a', { href: '#/help/transfer' }, 'move it to another one'), '.')),
         feature('\u21E9', 'Install and go offline', 'Press Install app in the top bar and study anywhere, without a connection.')));
   }
   const feature = (icon, title, text) => h('div', { class: 'feature' }, h('div', { class: 'feature-icon', 'aria-hidden': 'true' }, icon), h('h3', null, title), h('p', null, text));
@@ -300,6 +307,7 @@
     main.append(h('h2', { class: 'example-title', id: 'patterns-list' }, h('span', { class: 'eyebrow' }, sec.title), h('br'), listTitle(sec)));
     const ch = challengeFor(sec.id);
     if (ch) main.append(h('a', { class: 'card callout-card', href: `#/${sec.id}/challenge` }, h('strong', null, ch.title), h('span', null, ' ' + ch.lead + ' \u2192')));
+    if (hasTest(sec)) main.append(h('a', { class: 'card callout-card', href: `#/${sec.id}/test` }, h('strong', null, 'Mixed test'), h('span', null, ` ${TEST_SIZE} random questions from the quizzes of this section.` + (progress.tests[sec.id] ? ` Your best: ${Math.round(progress.tests[sec.id].best * 100)}%.` : '') + ' \u2192')));
     for (const g of sec.groups) {
       main.append(h('h2', { class: 'group-title' }, g.name));
       main.append(h('div', { class: 'cards grid' }, ...g.patterns.map(([id, name, intent]) => {
@@ -388,6 +396,7 @@
 
   function helpAnchorFor(r) {
     if (r.view === 'pattern' && r.section === 'uml') return 'uml';
+    if (r.view === 'test') return 'quiz';
     if (r.section === 'labs') return 'labs';
     if (r.section === 'ai') return 'ai';
     if (r.section === 'quantum') return 'quantum';
@@ -420,13 +429,50 @@
           let armed = false;
           const b = h('button', { class: 'btn', onclick: () => {
             if (!armed) { armed = true; b.textContent = 'Click again to erase all progress'; b.classList.add('btn-danger'); setTimeout(() => { armed = false; b.textContent = 'Reset my progress'; b.classList.remove('btn-danger'); }, 4000); return; }
-            progress.visited = {}; progress.quiz = {}; delete progress.last; save(); renderSidebar(lastRoute);
+            progress.visited = {}; progress.quiz = {}; progress.tests = {}; delete progress.last; delete progress.challenge; delete progress.solidChallenge;
+            save(); DPS.transfer.clearLabs(); renderSidebar(lastRoute);
             b.textContent = 'Progress erased'; b.disabled = true; DPS.toast('Your progress has been reset.');
           } }, 'Reset my progress');
           rs.replaceWith(h('div', { class: 'btn-row' }, b));
         }
+        const tr = sec.querySelector('[data-transfer]');
+        if (tr) tr.replaceWith(transferTools());
         return sec;
       }));
+  }
+
+  /* Export and Import buttons (#/help/transfer). The merge rules are in js/progress.js. */
+  function transferTools() {
+    const status = h('p', { class: 'transfer-status', role: 'status' });
+    const say = (msg, kind) => { status.textContent = msg; status.className = 'transfer-status note ' + kind; };
+    const file = () => new File([DPS.transfer.pack(progress)], `design-patterns-progress-${new Date().toLocaleDateString('sv')}.json`, { type: 'application/json' }); // sv: YYYY-MM-DD, local time
+    function download() {
+      const f = file(), url = URL.createObjectURL(f);
+      const a = h('a', { href: url, download: f.name });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      say(`Saved as ${f.name}. Send it to your other device and import it there.`, 'ok');
+    }
+    // No accept filter: phones gray out .json attachments whose type they don't recognize. The content is checked instead.
+    const input = h('input', { type: 'file', hidden: true, 'aria-label': 'Progress file', onchange: async () => {
+      const f = input.files[0];
+      input.value = ''; // so the same file can be chosen again
+      if (!f) return;
+      try {
+        const g = DPS.transfer.merge(progress, DPS.transfer.read(await f.text()));
+        save(); renderSidebar(lastRoute);
+        const n = (k, one, many) => (k ? `${k} ${k === 1 ? one : many}` : null);
+        const parts = [n(g.completed, 'more page completed', 'more pages completed'), n(g.better, 'better score', 'better scores')].filter(Boolean);
+        say(parts.length ? `Imported: ${parts.join(' and ')}.` : g.other ? 'Imported: the pages you opened and the lab boxes you ticked were added.' : 'Nothing to add: this device already has everything in the file.', 'ok');
+      } catch (e) { say(e.message, 'bad'); }
+    } });
+    const canShare = (() => { try { return !!navigator.canShare && navigator.canShare({ files: [file()] }); } catch { return false; } })();
+    return h('div', null,
+      h('div', { class: 'btn-row' },
+        h('button', { type: 'button', class: 'btn btn-primary', onclick: download }, 'Export progress'),
+        canShare ? h('button', { type: 'button', class: 'btn', onclick: () => navigator.share({ files: [file()] }).catch(() => {}) }, 'Share the file') : null,
+        h('button', { type: 'button', class: 'btn', onclick: () => input.click() }, 'Import progress'), input),
+      status);
   }
 
   function viewAbout() {
@@ -514,6 +560,7 @@
     const name = page ? DPS.patterns[page].name : sec && DPS.sections.find(x => x.id === sec).title;
     return h('span', { class: 'pager-end' },
       ch ? h('a', { class: 'btn', href: `#/${secId}/challenge` }, ch.title) : null,
+      hasTest(DPS.sections.find(x => x.id === secId)) ? h('a', { class: 'btn', href: `#/${secId}/test` }, 'Mixed test') : null,
       sec ? h('a', { class: 'btn btn-primary', href: `#/${sec}${page ? '/' + page : ''}` }, `Next: ${name} \u2192`) : h('a', { class: 'btn', href: '#/' }, 'Back to Home'));
   }
 
@@ -731,15 +778,18 @@
   /* ---------- quiz ---------- */
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+  /* `questions` is a list, or a function that draws a new list for every attempt.
+     A question can name the page it comes from (from); hideFrom keeps the name back until it is answered. */
   function quizRunner(root, questions, opts) {
     let i = 0, score = 0;
-    const qs = questions.map(q => ({ ...q, order: shuffle(q.options.map((_, k) => k)) }));
+    const qs = (typeof questions === 'function' ? questions() : questions).map(q => ({ ...q, order: shuffle(q.options.map((_, k) => k)) }));
     const answers = [];
     function show() {
       root.innerHTML = '';
       if (i >= qs.length) return finish();
       const q = qs[i];
       const fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
+      const from = q.from ? h('p', { class: 'eyebrow q-from' }, q.hideFrom ? 'Which page is this from? You\u2019ll see after you answer' : q.from) : null;
       const nextBtn = h('button', { class: 'btn btn-primary', hidden: true, onclick: () => { i++; show(); } }, i === qs.length - 1 ? 'See results' : 'Next question');
       const opts2 = h('div', { class: 'options' }, ...q.order.map(k => h('button', { class: 'option', onclick: e => pick(k, e.currentTarget) }, q.options[k])));
       function pick(k, btn) {
@@ -747,6 +797,7 @@
         answers[i] = k;
         const ok = k === q.answer;
         if (ok) score++;
+        if (from) from.textContent = q.from;
         opts2.querySelectorAll('.option').forEach((b, idx) => {
           b.disabled = true;
           if (q.order[idx] === q.answer) b.classList.add('correct');
@@ -758,7 +809,7 @@
       }
       root.append(h('div', { class: 'panel quiz' },
         h('div', { class: 'quiz-top' }, h('span', null, `Question ${i + 1} of ${qs.length}`), h('div', { class: 'meter thin' }, h('span', { style: `width:${(i / qs.length) * 100}%` }))),
-        q.pattern ? null : null,
+        from,
         h('h3', { class: 'q' }, q.q), q.code ? h('pre', { class: 'code q-code', html: q.code.split('\n').map(DPS.highlightLine).join('\n') }) : null, opts2, fb, h('div', { class: 'quiz-actions' }, nextBtn)));
     }
     function finish() {
@@ -766,11 +817,12 @@
       if (opts.onDone) opts.onDone(pct);
       root.append(h('div', { class: 'panel quiz result' },
         h('div', { class: 'score ' + (pct >= 0.8 ? 'ok' : 'bad') }, `${Math.round(pct * 100)}%`),
-        h('h3', null, pct >= 0.8 ? (opts.passText || 'Great job! Pattern completed.') : 'Keep going: 80% marks it complete.'),
+        h('h3', null, pct >= 0.8 ? (opts.passText || 'Great job! Pattern completed.') : (opts.failText || 'Keep going: 80% marks it complete.')),
         h('p', null, `${score} of ${qs.length} correct.` + (opts.best != null ? ` Best: ${Math.round(Math.max(opts.best(), pct) * 100)}%` : '')),
         h('div', { class: 'btn-row center' },
-          h('button', { class: 'btn btn-primary', onclick: () => quizRunner(root, questions, opts) }, 'Try again'),
+          h('button', { class: 'btn btn-primary', onclick: () => quizRunner(root, questions, opts) }, opts.again || 'Try again'),
           opts.extra || null)));
+      if (opts.after) root.append(opts.after(qs.filter((q, k) => answers[k] !== q.answer)));
     }
     show();
   }
@@ -793,6 +845,61 @@
       }); } }, 'Start quiz'));
     const box = h('div');
     root.append(intro, box);
+  }
+
+  /* ---------- mixed test of a section ---------- */
+  const TEST_SIZE = 10;
+  const quizPages = sec => sec.groups.flatMap(g => g.patterns.map(x => DPS.patterns[x[0]])).filter(p => p && p.quiz);
+  const hasTest = sec => quizPages(sec).reduce((n, p) => n + p.quiz.length, 0) >= TEST_SIZE; // Labs have no quizzes
+  const asked = {}; // questions of each section already drawn since the app was opened
+
+  /* Draws from as many different pages as possible, and repeats a question only when the section has run out of new ones. */
+  function drawTest(sec) {
+    const seen = asked[sec.id] || (asked[sec.id] = new Set());
+    const drawn = [];
+    const round = fresh => {
+      const piles = shuffle(quizPages(sec)).map(p => ({ p, qs: shuffle(p.quiz.filter(q => !drawn.some(d => d.src === q) && (!fresh || !seen.has(q)))) }));
+      while (drawn.length < TEST_SIZE && piles.some(x => x.qs.length)) {
+        for (const { p, qs } of piles) if (qs.length && drawn.length < TEST_SIZE) drawn.push({ src: qs.pop(), p });
+      }
+    };
+    round(true);
+    if (drawn.length < TEST_SIZE) { seen.clear(); round(false); }
+    drawn.forEach(d => seen.add(d.src));
+    // Most questions need the name of their page to make sense; for a few it would give the answer away.
+    const givesAway = (p, q) => (p.kind === 'combo' && !!q.code) || (!!p.short && q.options[q.answer].includes(p.short));
+    return shuffle(drawn).map(({ src, p }) => ({ ...src, page: p, from: p.name, hideFrom: givesAway(p, src) }));
+  }
+
+  function toReview(missed) {
+    if (!missed.length) return h('div', { class: 'panel test-review' }, h('h2', null, 'Nothing to read again'), h('p', null, 'Every answer was right. The next test draws other questions.'));
+    const pages = [...new Set(missed.map(q => q.page))];
+    return h('div', { class: 'panel test-review' }, h('h2', null, 'Read these pages again'),
+      h('ul', null, ...pages.map(p => h('li', null, h('a', { href: `#/${p.section}/${p.id}` }, p.name),
+        ...missed.filter(q => q.page === p).map(q => h('small', { class: 'muted' }, q.q))))));
+  }
+
+  function viewTest(sec) {
+    const best = () => (progress.tests[sec.id] ? progress.tests[sec.id].best : 0);
+    const total = quizPages(sec).reduce((n, p) => n + p.quiz.length, 0);
+    const box = h('div');
+    const intro = h('div', { class: 'panel quiz-intro' },
+      h('h2', null, `${TEST_SIZE} questions from the whole section`),
+      h('p', null, `Drawn at random from the ${total} questions in the quizzes of this section, so every test is different. At the end you see which pages to read again. Score 80% or more to pass; it counts as one more step in your progress.`),
+      progress.tests[sec.id] ? h('p', { class: 'muted' }, `Your best: ${Math.round(best() * 100)}%`) : null,
+      h('button', { class: 'btn btn-primary', onclick: () => { intro.remove(); quizRunner(box, () => drawTest(sec), {
+        best,
+        passText: 'Passed! You know this section.',
+        failText: 'Keep going: 80% passes the test.',
+        again: 'New test',
+        onDone: pct => { progress.tests[sec.id] = { best: Math.max(best(), pct), last: pct, at: Date.now() }; save(); renderSidebar(parse()); },
+        extra: h('a', { class: 'btn', href: `#/${sec.id}` }, 'Back to the section'),
+        after: toReview
+      }); } }, 'Start test'));
+    main.append(h('header', { class: 'page-head c-' + sec.color },
+      h('p', { class: 'eyebrow' }, sec.title),
+      h('h1', null, 'Mixed test'),
+      h('p', { class: 'lead' }, 'Check what stayed with you across the section, not just one page at a time.')), intro, box);
   }
 
   /* ---------- "Which pattern fits?" ---------- */

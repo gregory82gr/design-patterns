@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.25', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.26', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -28,6 +28,11 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.26 (December 2026): mixed tests and progress transfer</h3>
+<ul>
+  <li>Every section except the Labs has a <b>Mixed test</b>: ten random questions from all its quizzes, different each time, and at the end the pages to read again. Try the one for <a href="#/gof/test">Gang of Four</a> or <a href="#/solid/test">SOLID</a>.</li>
+  <li><b>Export and import your progress</b> to continue on another device. Importing keeps the best scores of both. See <a href="#/help/transfer">Move your progress to another device</a>.</li>
+</ul>
 <h3>Version 3.25 (December 2026): three new microservices patterns</h3>
 <ul>
   <li><a href="#/microservices/cache-aside"><b>Cache-Aside</b></a>: read from the cache first, keep prices correct after a change, and survive a cache stampede.</li>
@@ -170,9 +175,10 @@ DPS.help = [
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
   <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the seven sections or to the Labs.</li>
-  <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many of its pages you have completed. A \u2713 marks a completed page. Below the sections are the <a href="#/index">Index</a>, the Glossary, Help and About.</li>
+  <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many of its pages you have completed, plus one for the mixed test. A \u2713 marks a completed page. Below the sections are the <a href="#/index">Index</a>, the Glossary, Help and About.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and further reading. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
+  <li><b>Mixed test</b>: every section except the Labs has one, under its Overview in the sidebar. It draws ten random questions from all the quizzes of the section.</li>
   <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
   <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons have Learn and Quiz.</li>
@@ -262,9 +268,25 @@ DPS.help = [
 <ul>
   <li>Every principle, pattern, diagram and lesson has a short quiz. Every answer comes with an explanation, right or wrong.</li>
   <li>Score <b>80% or more</b> to mark the page complete. Lab sprints are marked complete from their Reflect tab. Your best score is kept; you can retake a quiz at any time.</li>
-  <li>Progress (completed patterns, best scores, last pattern opened) is stored only in this browser on this device. It doesn\u2019t sync between devices.</li>
+  <li>The <b>mixed test</b> of a section asks ten random questions from all its quizzes. The name of the page a question comes from is shown above it, except where it would give the answer away. At the end you get a list of pages to read again. With 80% or more the test is passed and counts as one more step in the section\u2019s progress. Labs have no quizzes, so they have no mixed test.</li>
+  <li>Progress (completed pages, best scores, ticked lab boxes, last page opened) is stored only in this browser on this device. It doesn\u2019t sync by itself, but you can <a href="#/help/transfer">move it with a file</a>.</li>
 </ul>
 <div data-reset></div>` },
+
+  { id: 'transfer', icon: '\u21C5', title: 'Move your progress to another device', html: `
+<p>The app has no accounts and no server, so your progress travels in a small file that you carry yourself.</p>
+<ol>
+  <li>On the device that has your progress, press <b>Export progress</b>. A file named <code>design-patterns-progress-</code> and the date is saved, usually in Downloads.</li>
+  <li>Send it to the other device, for example by email to yourself.</li>
+  <li>On the other device, open this page, press <b>Import progress</b> and choose the file.</li>
+</ol>
+<div data-transfer></div>
+<ul>
+  <li>Importing <b>merges</b> and never deletes: for every quiz, mixed test and challenge the better score of the two devices stays, and completed pages and ticked lab boxes are added together. Importing the same file twice does no harm.</li>
+  <li>To bring two devices level, export from each one and import on the other. It isn\u2019t automatic: repeat it whenever you like.</li>
+  <li>An installed app on iPhone and iPad keeps its own progress, separate from Safari. Use the file to move it there too.</li>
+  <li>The file is also a <b>backup</b>, for example before you clear your browser\u2019s data. It holds only your progress, not your name or settings. It all works offline.</li>
+</ul>` },
 
   { id: 'install', icon: '\u21E9', title: 'Install and use offline', html: `
 <p>The app is a Progressive Web App: once installed, it opens in its own window and works without a connection.</p>
@@ -295,7 +317,7 @@ DPS.help = [
   { id: 'privacy', icon: '\u{1F512}', title: 'Privacy', html: `
 <ul>
   <li>No accounts, no cookies, no analytics, no ads, no tracking.</li>
-  <li>The app stores five things in your browser\u2019s local storage, and they never leave your device: your progress (<code>dps.progress.v1</code>), your theme (<code>dps.theme</code>), the lab speed (<code>dps.speed</code>), whether diagrams fit the screen (<code>dps.fit</code>) and the view of the index (<code>dps.index</code>). Searches run in your browser and are not stored.</li>
+  <li>The app stores six things in your browser\u2019s local storage, and they leave your device only if you <a href="#/help/transfer">export your progress</a> yourself: your progress (<code>dps.progress.v1</code>), the boxes you tick in the Labs (<code>dps-lab-\u2026</code>), your theme (<code>dps.theme</code>), the lab speed (<code>dps.speed</code>), whether diagrams fit the screen (<code>dps.fit</code>) and the view of the index (<code>dps.index</code>). Searches run in your browser and are not stored.</li>
   <li>You can erase your progress with the button under <a href="#/help/quiz">Quizzes and progress</a>, or remove everything by clearing this site\u2019s data in your browser settings.</li>
   <li>The site is hosted on GitHub Pages, which, like any web server, sees the technical details of each request (such as the IP address) to deliver the pages.</li>
 </ul>` }
@@ -340,7 +362,7 @@ DPS.about = `
   <li><b>Problem before solution.</b> Each classic, architectural and microservices pattern has a \u201CWithout the pattern\u201D tab: the naive code, the change requests that break it, and an honest case where the simpler code wins.</li>
   <li><b>Many diagrams.</b> The canonical UML, a real-world UML, big-picture figures for the architectures and microservices, and an animated lab where the diagram, the objects and the C# code move together step by step.</li>
   <li><b>Modern C#.</b> Every example targets .NET 8 or later and uses the libraries you meet at work (ASP.NET Core, EF Core, Polly, MediatR, YARP).</li>
-  <li><b>Check yourself.</b> A quiz on every principle, pattern, diagram and lesson plus two challenges: \u201CWhich pattern fits?\u201D and \u201CSpot the violation\u201D.</li>
+  <li><b>Check yourself.</b> A quiz on every principle, pattern, diagram and lesson plus two challenges: \u201CWhich pattern fits?\u201D and \u201CSpot the violation\u201D, and a mixed test for every section with quizzes.</li>
   <li><b>AI from zero.</b> The AI Patterns section explains every idea three times: an everyday picture, something you can see or play with, and only then the real term. Math stays in optional boxes.</li>
   <li><b>Quantum from one qubit.</b> Quantum Patterns starts from an arrow you can drag and builds, circle by circle, to circuits and interference, with Q# code that runs on Microsoft\u2019s simulator.</li>
   <li><b>Learn by doing.</b> Five Labs give you real .NET code to fix, with failing tests that turn green when you are done.</li>

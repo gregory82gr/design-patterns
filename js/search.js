@@ -64,7 +64,8 @@ window.DPS = window.DPS || {};
     }
     add({ type: 'guide', title: 'Which pattern fits?', desc: 'Read a real-world scenario and pick the right Gang of Four pattern.', alias: 'challenge quiz exercise', where: 'Challenge', color: 'indigo', href: '#/gof/challenge' });
     if (DPS.challenges && DPS.challenges.solid) add({ type: 'guide', title: DPS.challenges.solid.title, desc: DPS.challenges.solid.lead, alias: 'challenge quiz exercise solid', where: 'Challenge', color: 'rose', href: '#/solid/challenge' });
-    for (const x of DPS.help) add({ type: 'guide', title: x.title, desc: strip(x.html).slice(0, 400), where: 'Help', href: '#/help/' + x.id });
+    for (const s of DPS.sections) if (s.id !== 'labs') add({ type: 'guide', title: s.title + ' mixed test', desc: 'Ten random questions from all the quizzes of the section.', alias: 'exam quiz exercise random questions', where: s.title, color: s.color, href: `#/${s.id}/test` });
+    for (const x of DPS.help) add({ type: 'guide', title: x.title, alias: x.id === 'transfer' ? 'export import sync backup phone' : '', desc: strip(x.html).slice(0, 400), where: 'Help', href: '#/help/' + x.id });
     add({ type: 'guide', title: 'Index', desc: 'Every page, by section or from A to Z.', where: 'Menu', alias: 'contents list all pages', href: '#/index' });
     add({ type: 'guide', title: 'About', desc: 'Who made the app, its sources and its license.', where: 'Menu', alias: 'author creator books license version', href: '#/about' });
     return index;
