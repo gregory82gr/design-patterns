@@ -15,7 +15,7 @@
     id: 'api-gateway',
     name: 'API Gateway / BFF',
     section: 'microservices',
-    category: 'Coordination',
+    category: 'Entry point',
     tagline: 'One entry point in front of many services: route, secure and shape the API for each kind of client.',
     learn: {
       intro: {

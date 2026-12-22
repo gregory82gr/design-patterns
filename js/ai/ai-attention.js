@@ -38,7 +38,7 @@
           title: 'A word\u2019s meaning depends on its neighbors',
           picture: `<p>\u201CI sat on the <b>bank</b> and watched the river.\u201D \u201CI went to the <b>bank</b> to open an account.\u201D Same word, two meanings, and you never even notice the switch: the other words tell you which one is meant.</p>`,
           see: { html: `<div class="two-col"><div class="think-col"><p>I sat on the <mark>bank</mark> and watched the <u>river</u>.</p><p class="small muted">\u201Criver\u201D pulls \u201Cbank\u201D toward <b>shore, water, grass</b>.</p></div><div class="think-col"><p>I went to the <mark>bank</mark> to open an <u>account</u>.</p><p class="small muted">\u201Caccount\u201D pulls \u201Cbank\u201D toward <b>money, loan, branch</b>.</p></div></div>` },
-          name: `<p>The embedding from the previous lesson is only a <em>starting point</em>: one vector for \u201Cbank\u201D, whatever the sentence. A Transformer turns it into a <dfn>contextual embedding</dfn>: a vector for \u201Cbank in <em>this</em> sentence\u201D, adjusted by the words around it.</p>`
+          name: `<p>The embedding you met in Circle 1 is only a <em>starting point</em>: one vector for \u201Cbank\u201D, whatever the sentence. A Transformer turns it into a <dfn>contextual embedding</dfn>: a vector for \u201Cbank in <em>this</em> sentence\u201D, adjusted by the words around it.</p>`
         },
         {
           title: 'Attention: every word looks at the others',
