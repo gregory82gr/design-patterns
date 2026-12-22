@@ -26,6 +26,12 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.29 (December 2026): from easy to hard</h3>
+<ul>
+  <li>The <a href="#/gof"><b>Gang of Four</b></a> patterns are no longer in alphabetical order. Each family starts with its easiest pattern and ends with its hardest, and patterns that build on each other follow each other.</li>
+  <li><a href="#/microservices"><b>Microservices</b></a> now starts with the API gateway and simple timeouts. The sagas come after the messaging patterns they need.</li>
+  <li>The Gang of Four quizzes no longer ask about patterns you haven\u2019t met yet, and three small mistakes in the AI lessons are fixed. Your progress stays as it was.</li>
+</ul>
 <h3>Version 3.28 (December 2026): how often each pattern is used</h3>
 <ul>
   <li>The <a href="#/gof"><b>Gang of Four overview</b></a> has a new table: the percentage of developers who have used each of the 23 patterns, from a published survey, with notes on how far to trust the numbers.</li>

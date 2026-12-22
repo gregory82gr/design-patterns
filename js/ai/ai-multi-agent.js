@@ -68,7 +68,7 @@ AgentResponse r = await team.AsAIAgent().RunAsync("I was charged twice for order
       { q: 'A manager agent calls specialists as tools and combines their answers. What shape?', options: ['Supervisor', 'Group chat', 'Handoff', 'Sequential'], answer: 0, explain: 'The supervisor keeps control and uses agents like tools.' },
       { q: 'What is the main cost of a multi-agent design?', options: ['More calls and harder debugging', 'Shorter answers to users', 'Fewer tools in the whole system', 'Shorter instructions to maintain'], answer: 0, explain: 'Each handoff adds calls, and mistakes can travel between agents.' },
       { q: 'Which SOLID idea does splitting agents by job follow?', options: ['Single responsibility', 'Liskov substitution', 'Interface segregation only', 'Dependency inversion'], answer: 0, explain: 'Each agent has one job and one reason to change.' },
-      { q: 'Which protocol lets agents share tools and data with each other?', options: ['MCP', 'RAG', 'RRF', 'LoRA'], answer: 0, explain: 'The Model Context Protocol exposes tools and data to agents; A2A lets agents call each other.' }
+      { q: 'Which protocol gives an agent access to tools and data on a server?', options: ['MCP', 'RAG', 'RRF', 'LoRA'], answer: 0, explain: 'The Model Context Protocol exposes tools and data to agents; A2A lets agents call each other.' }
     ]
   });
 })();

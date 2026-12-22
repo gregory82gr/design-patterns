@@ -47,6 +47,16 @@ DPS.theory = {
 <p><strong>Class patterns</strong> work through <em>inheritance</em>. The relationship between classes is fixed at compile time. <strong>Object patterns</strong> work through <em>composition</em>: one object holds a reference to another, and the relationship can change at runtime. Only four patterns are class-scoped; most of the catalog prefers objects, which reflects the book\u2019s second principle below.</p>`
     },
     {
+      title: 'The order to learn them in',
+      html: `<p>You don\u2019t need all 23 at once. In the menu, each family starts with its easiest pattern and ends with its hardest, and every pattern prepares you for the ones after it.</p>
+<ul>
+<li><strong>Creational.</strong> Factory Method comes first: one method that decides what to create. Abstract Factory comes last, because it groups several such methods into a family.</li>
+<li><strong>Structural.</strong> Facade, Adapter, Decorator and Proxy all put one object in front of others, so they are easier to tell apart when you read them together. Composite, Bridge and Flyweight need a little more thought.</li>
+<li><strong>Behavioral.</strong> Strategy is the simplest and appears inside many others. State has almost the same shape, so it comes later. Interpreter and Visitor are the hardest, and you will use them least.</li>
+</ul>
+<p><strong>If it feels like a lot,</strong> start with six: Factory Method, Facade, Adapter, Decorator, Strategy and Observer. They are enough to follow much of the .NET code you will read. The combinations at the end of the section are for later, when the single patterns feel familiar.</p>`
+    },
+    {
       title: 'The catalog at a glance',
       classification: true
     },
@@ -153,8 +163,17 @@ DPS.theory = {
       ]
     },
     {
-      title: 'How they are grouped here',
-      html: `<p><strong>Coordination</strong>: how several services complete one business process without a distributed transaction. <strong>Reliable messaging</strong>: how to make sure a message is published exactly when the data changes and processed once, even if it arrives twice. <strong>Resilience</strong>: how to keep a failure in one service from spreading to the others. <strong>Data access</strong>: how to answer frequent reads from a cache without serving old data for long. <strong>Deployment and migration</strong>: how to add features beside a service instead of inside it, and how to replace an old system while it is running.</p>`
+      title: 'The order to learn them in',
+      html: `<p>The section starts with one request between two services and ends with a whole business process across many. Each group uses only ideas from the groups before it.</p>
+<ol>
+<li><strong>Entry point</strong>: one front door for all the services behind it.</li>
+<li><strong>Resilience</strong>: how to keep a failure in one service from spreading to the others. First stop waiting (Timeout), then try again (Retry), then stop trying (Circuit Breaker), then limit the damage (Bulkhead).</li>
+<li><strong>Data access</strong>: how to answer frequent reads from a cache without serving old data for long.</li>
+<li><strong>Reliable messaging</strong>: services now send messages instead of calling each other. How to publish a message exactly when the data changes, process it once even if it arrives twice, and set aside the ones that keep failing.</li>
+<li><strong>Coordination</strong>: how several services complete one business process without a distributed transaction. The sagas are the hardest patterns here, and they use the messaging patterns you have just learned.</li>
+<li><strong>Deployment and migration</strong>: how to add features beside a service instead of inside it, and how to replace an old system while it is running.</li>
+</ol>
+<p>If you stop after Resilience, you can already make calls between services much safer.</p>`
     },
     {
       title: 'Further reading',

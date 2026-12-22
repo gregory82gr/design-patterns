@@ -247,7 +247,7 @@
       ['SOLID principles', 'Why patterns look the way they do', 'solid', groupIds('solid')],
       ['Gang of Four', '23 classic patterns, then patterns in combination', 'gof', groupIds('gof')],
       ['Architectural', 'MVC, Clean, Hexagonal, CQRS ...', 'architectural', groupIds('architectural')],
-      ['Microservices', 'Sagas, outbox, retries, caching, sidecars', 'microservices', groupIds('microservices')],
+      ['Microservices', 'Gateway, timeouts, retries, caching, outbox, then sagas', 'microservices', groupIds('microservices')],
       ['Labs 1 to 3', 'Caf\u00E9, Quill editor, Northwind e-shop', 'labs', groupIds('labs', lab(1, 2, 3))]];
     const ai = [
       ['Level 0 \u00B7 How an LLM works', 'No math needed: numbers, vectors, tokens, attention', 'ai', groupIds('ai', lvl(0))],
@@ -290,7 +290,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'How often is each pattern used? '), 'The Gang of Four overview now has a table with a percentage for all 23, from a survey of developers. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'From easy to hard. '), 'Gang of Four and Microservices now start with their simplest patterns, and each one prepares you for the next. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },

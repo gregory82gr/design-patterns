@@ -2,7 +2,7 @@
    A pattern becomes "available" when a module in js/patterns/ registers it. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.28', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.29', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.sections = [
   {
@@ -72,38 +72,38 @@ DPS.sections = [
       {
         name: 'Creational',
         patterns: [
-          ['abstract-factory', 'Abstract Factory', 'Create families of related objects without naming their concrete classes.'],
-          ['builder', 'Builder', 'Construct a complex object step by step and separate construction from representation.'],
           ['factory-method', 'Factory Method', 'Let subclasses decide which concrete class to instantiate.'],
+          ['singleton', 'Singleton', 'Ensure a class has exactly one instance with a global access point.'],
+          ['builder', 'Builder', 'Construct a complex object step by step and separate construction from representation.'],
           ['prototype', 'Prototype', 'Create new objects by cloning an existing instance.'],
-          ['singleton', 'Singleton', 'Ensure a class has exactly one instance with a global access point.']
+          ['abstract-factory', 'Abstract Factory', 'Create families of related objects without naming their concrete classes.']
         ]
       },
       {
         name: 'Structural',
         patterns: [
-          ['adapter', 'Adapter', 'Convert one interface into another that clients expect.'],
-          ['bridge', 'Bridge', 'Decouple an abstraction from its implementation so both can vary.'],
-          ['composite', 'Composite', 'Treat individual objects and trees of objects uniformly.'],
-          ['decorator', 'Decorator', 'Attach extra behavior to an object dynamically by wrapping it.'],
           ['facade', 'Facade', 'Offer one simple interface to a complex subsystem.'],
-          ['flyweight', 'Flyweight', 'Share fine-grained objects to support large numbers efficiently.'],
-          ['proxy', 'Proxy', 'Provide a stand-in that controls access to another object.']
+          ['adapter', 'Adapter', 'Convert one interface into another that clients expect.'],
+          ['decorator', 'Decorator', 'Attach extra behavior to an object dynamically by wrapping it.'],
+          ['proxy', 'Proxy', 'Provide a stand-in that controls access to another object.'],
+          ['composite', 'Composite', 'Treat individual objects and trees of objects uniformly.'],
+          ['bridge', 'Bridge', 'Decouple an abstraction from its implementation so both can vary.'],
+          ['flyweight', 'Flyweight', 'Share fine-grained objects to support large numbers efficiently.']
         ]
       },
       {
         name: 'Behavioral',
         patterns: [
-          ['chain-of-responsibility', 'Chain of Responsibility', 'Pass a request along a chain of handlers until one handles it.'],
-          ['command', 'Command', 'Turn a request into an object so it can be queued, logged or undone.'],
-          ['interpreter', 'Interpreter', 'Represent a grammar and interpret sentences in it.'],
-          ['iterator', 'Iterator', 'Traverse a collection without exposing its representation.'],
-          ['mediator', 'Mediator', 'Centralize complex communication between objects.'],
-          ['memento', 'Memento', 'Capture and restore an object\u2019s state without breaking encapsulation.'],
-          ['observer', 'Observer', 'Notify many dependents automatically when one object changes.'],
-          ['state', 'State', 'Let an object change its behavior when its internal state changes.'],
           ['strategy', 'Strategy', 'Define a family of interchangeable algorithms and pick one at runtime.'],
           ['template-method', 'Template Method', 'Define an algorithm skeleton and let subclasses fill in steps.'],
+          ['observer', 'Observer', 'Notify many dependents automatically when one object changes.'],
+          ['command', 'Command', 'Turn a request into an object so it can be queued, logged or undone.'],
+          ['iterator', 'Iterator', 'Traverse a collection without exposing its representation.'],
+          ['state', 'State', 'Let an object change its behavior when its internal state changes.'],
+          ['chain-of-responsibility', 'Chain of Responsibility', 'Pass a request along a chain of handlers until one handles it.'],
+          ['memento', 'Memento', 'Capture and restore an object\u2019s state without breaking encapsulation.'],
+          ['mediator', 'Mediator', 'Centralize complex communication between objects.'],
+          ['interpreter', 'Interpreter', 'Represent a grammar and interpret sentences in it.'],
           ['visitor', 'Visitor', 'Add operations to an object structure without changing its classes.']
         ]
       },
@@ -157,15 +157,28 @@ DPS.sections = [
     id: 'microservices',
     title: 'Microservices',
     subtitle: 'Patterns for distributed systems that keep working',
-    blurb: 'Coordinating services, keeping data consistent and surviving failures: sagas, outbox, retries, caching, sidecars and more.',
+    blurb: 'Coordinating services, keeping data consistent and surviving failures: gateways, timeouts, retries, caching, outbox, sagas and more.',
     color: 'amber',
     groups: [
       {
-        name: 'Coordination',
+        name: 'Entry point',
         patterns: [
-          ['saga-orchestration', 'Saga (Orchestration)', 'A central orchestrator drives each step and its compensation.'],
-          ['saga-choreography', 'Saga (Choreography)', 'Services react to each other\u2019s events with no central brain.'],
           ['api-gateway', 'API Gateway / BFF', 'One entry point that routes and aggregates requests.']
+        ]
+      },
+      {
+        name: 'Resilience',
+        patterns: [
+          ['timeout', 'Timeout & Fallback', 'Bound waiting time and degrade gracefully.'],
+          ['retry', 'Retry with Backoff', 'Retry transient failures with growing delays and jitter.'],
+          ['circuit-breaker', 'Circuit Breaker', 'Stop calling a failing dependency until it recovers.'],
+          ['bulkhead', 'Bulkhead', 'Isolate resources so one failure can\u2019t sink everything.']
+        ]
+      },
+      {
+        name: 'Data access',
+        patterns: [
+          ['cache-aside', 'Cache-Aside', 'Look in the cache first, load from the database on a miss.']
         ]
       },
       {
@@ -177,18 +190,10 @@ DPS.sections = [
         ]
       },
       {
-        name: 'Resilience',
+        name: 'Coordination',
         patterns: [
-          ['retry', 'Retry with Backoff', 'Retry transient failures with growing delays and jitter.'],
-          ['circuit-breaker', 'Circuit Breaker', 'Stop calling a failing dependency until it recovers.'],
-          ['bulkhead', 'Bulkhead', 'Isolate resources so one failure can\u2019t sink everything.'],
-          ['timeout', 'Timeout & Fallback', 'Bound waiting time and degrade gracefully.']
-        ]
-      },
-      {
-        name: 'Data access',
-        patterns: [
-          ['cache-aside', 'Cache-Aside', 'Look in the cache first, load from the database on a miss.']
+          ['saga-orchestration', 'Saga (Orchestration)', 'A central orchestrator drives each step and its compensation.'],
+          ['saga-choreography', 'Saga (Choreography)', 'Services react to each other\u2019s events with no central brain.']
         ]
       },
       {

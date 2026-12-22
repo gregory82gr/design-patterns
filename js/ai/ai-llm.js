@@ -57,7 +57,7 @@
   DPS.registerPattern({
     id: 'ai-llm', section: 'ai', kind: 'lesson', category: 'Foundations', level: 0, circle: 2, minutes: 15,
     name: 'What is a language model?',
-    tagline: 'Before tokens, vectors and agents: what this thing actually is, and the one trick it performs.',
+    tagline: 'Tokens and vectors come together: what this thing actually is, and the one trick it performs.',
     lesson: {
       why: `<p>You will soon call language models from your code the way you call a database or a web API. To do that safely you need a correct picture of what is on the other side. Not a magic brain, and not a search engine, but something stranger and simpler: <b>a program that has read a huge amount of text and is very good at guessing what text comes next</b>.</p><p>This lesson builds that picture from zero, using the tokens, vectors and probabilities from the inner circles. No new math, no code until the end.</p>`,
       before: ['ai-embeddings', 'ai-probabilities'],
@@ -87,7 +87,7 @@ return Verdict.Ok;</pre><p class="small">Works until spammers write \u201CW1N M0
           guide: { see: 'A sentence that stops halfway (“The cat sat on the …?”) and under it a list of words with bars. Each bar is how likely the toy model thinks that word comes <em>next</em>. A longer bar means “more likely”. The percentages don’t add up to 100% because thousands of other words share the rest.', play: ['Press <b>Let the model pick</b>: the most likely word (the longest bar) is added to the sentence, shown highlighted.', 'Look at the new list: the bars changed, because the sentence is now longer and the model reconsiders.', 'Press <b>Start over</b> and this time tap a less likely word yourself, such as <b>keyboard</b>. See how the next guesses change to fit your choice.', 'Try <b>moon</b>: the model still continues, even though it found that word very unlikely.'], keep: 'The model never “knows the answer”. At every step it only scores the possible next words, one word is chosen, and the whole thing repeats. Change one word and every later guess changes with it. That loop is all an LLM does.' },
           see: { widget: 'nextword', opts: { start: 'The cat sat on the', tree } },
           seeAfter: '<p class="muted small">Notice that \u201Cmoon\u201D is possible but very unlikely. The model has never been told \u201Ccats don\u2019t sit on the moon\u201D; it has just rarely seen that sentence.</p>',
-          name: `<p>This is <dfn>next-token prediction</dfn>. Given some text, the model produces a <dfn>probability</dfn> for every possible next piece. (The pieces are called <em>tokens</em>; they are often whole words, sometimes parts of words. Next lesson.) Everything an LLM does, from answering questions to writing code, is this one trick repeated.</p>`
+          name: `<p>This is <dfn>next-token prediction</dfn>. Given some text, the model produces a <dfn>probability</dfn> for every possible next piece. (The pieces are the <em>tokens</em> you met earlier: often whole words, sometimes parts of words.) Everything an LLM does, from answering questions to writing code, is this one trick repeated.</p>`
         },
         {
           title: 'A whole answer, one piece at a time',
