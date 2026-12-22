@@ -1,7 +1,7 @@
 /* Help content. Each section has an id used as #/help/<id>; the header help button opens the section for the current page. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.23', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.24', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.help = [
   { id: 'start', icon: '\u2726', title: 'Getting started', html: `
@@ -28,6 +28,10 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.24 (December 2026): the big picture for microservices</h3>
+<ul>
+  <li>All ten microservices patterns now have <b>The big picture</b> on their Learn tab: 19 new figures you can click, such as the way back through a failed <a href="#/microservices/saga-orchestration">saga</a>, the switch inside a <a href="#/microservices/circuit-breaker">circuit breaker</a> and the ship behind the <a href="#/microservices/bulkhead">bulkhead</a>.</li>
+</ul>
 <h3>Version 3.23 (December 2026): the Install button is always there</h3>
 <ul>
   <li><b>Install app</b> now shows in the top bar and on Home in every browser, not only in those that offer an install prompt. Where there is no prompt, as on iPhone and iPad, it shows the steps for your device. See <a href="#/help/install">Install and use offline</a>.</li>
@@ -327,7 +331,7 @@ DPS.about = `
 <ul>
   <li><b>Principles first.</b> The SOLID section comes before the patterns, and every pattern page shows which principles it applies.</li>
   <li><b>Problem before solution.</b> Each classic, architectural and microservices pattern has a \u201CWithout the pattern\u201D tab: the naive code, the change requests that break it, and an honest case where the simpler code wins.</li>
-  <li><b>Many diagrams.</b> The canonical UML, a real-world UML, big-picture figures for the architectures, and an animated lab where the diagram, the objects and the C# code move together step by step.</li>
+  <li><b>Many diagrams.</b> The canonical UML, a real-world UML, big-picture figures for the architectures and microservices, and an animated lab where the diagram, the objects and the C# code move together step by step.</li>
   <li><b>Modern C#.</b> Every example targets .NET 8 or later and uses the libraries you meet at work (ASP.NET Core, EF Core, Polly, MediatR, YARP).</li>
   <li><b>Check yourself.</b> A quiz on every principle, pattern, diagram and lesson plus two challenges: \u201CWhich pattern fits?\u201D and \u201CSpot the violation\u201D.</li>
   <li><b>AI from zero.</b> The AI Patterns section explains every idea three times: an everyday picture, something you can see or play with, and only then the real term. Math stays in optional boxes.</li>

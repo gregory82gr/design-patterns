@@ -67,6 +67,7 @@ js/compare.js           Side-by-side change-request component
 js/theory.js            Overview texts, timelines, SOLID matrix, SOLID challenge
 js/help.js              Help sections (#/help/<id>), About page and app version
 js/figures.js           Clickable SVG figures ("The big picture" for architecture, notation and examples for UML)
+js/figures-micro.js     The big-picture figures of the microservices patterns
 js/umlkit.js            DPS.uk: UML shape helpers (classes, lifelines, states, nodes...) used by the figures
 js/build.js             The "Step by step" diagram builder tab
 js/uml/*.js             One file per UML diagram page (kind: 'diagram')
