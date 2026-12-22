@@ -21,6 +21,7 @@ window.DPS = window.DPS || {};
       ...(section === 'microservices' ? ['figures-micro'] : []),
       ...(section === 'labs' ? ['labs'] : []),
       ...kits(section, level ? +level[1] : 0),
+      ...(section === 'microservices' && DPS.patterns[id].kind === 'lesson' ? ['ai/ai-kit'] : []), // the lesson page
       src,
       ...(without ? ['without/' + id] : []),
       ...(without || section === 'solid' ? ['without/diagrams'] : [])];

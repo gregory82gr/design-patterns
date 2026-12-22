@@ -93,7 +93,7 @@ window.DPS = window.DPS || {};
     root.append(h('div', { class: 'learn lesson' },
       h('section', { class: 'panel prose intro' },
         p.circle != null ? (DPS.ai.hereTracks[p.section] ? DPS.ai.hereTracks[p.section](p) : hereMark(p.level, p.circle)) : null,
-        h('div', { class: 'chips lesson-meta' }, h('span', { class: 'chip' }, `Level ${p.level}`), h('span', { class: 'chip' }, `About ${p.minutes} minutes`), h('span', { class: 'chip' }, `${L.concepts.length} ideas`)),
+        h('div', { class: 'chips lesson-meta' }, p.level != null ? h('span', { class: 'chip' }, `Level ${p.level}`) : null, h('span', { class: 'chip' }, `About ${p.minutes} minutes`), h('span', { class: 'chip' }, `${L.concepts.length} ideas`)),
         h('h2', null, 'Why this matters'),
         h('div', { html: L.why }),
         h('h3', null, 'In this lesson'),
