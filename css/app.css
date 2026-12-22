@@ -1087,7 +1087,7 @@ pre.raw { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family
 .split2 pre.code { font-size: .78rem; }
 @media (max-width: 520px) { .bench-row { grid-template-columns: 1fr; } .msg { grid-template-columns: 1fr; gap: 3px; } .msg-role { justify-self: start; } }
 
-/* ---------- Messaging basics widgets ---------- */
+/* ---------- Introductory lesson widgets (js/lesson-kit.js) ---------- */
 .mq-view { display: grid; gap: 10px; }
 .mq-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .mq-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-top: 4px solid #0284c7; border-radius: 10px; background: var(--bg); }

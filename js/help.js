@@ -26,6 +26,12 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.31 (December 2026): dependency injection and aggregates</h3>
+<ul>
+  <li><a href="#/solid/dependency-injection"><b>Dependency injection and lifetimes</b></a> closes the SOLID section. It shows how a class receives what it needs, and when an object should be transient, scoped or singleton. Read it before Gang of Four.</li>
+  <li><a href="#/architectural/aggregates"><b>Aggregates: who guards the rules?</b></a> comes between Layered and Clean. It explains invariants, the aggregate root and its boundary, which the patterns after it use.</li>
+  <li>Each lesson has five short ideas, small tools to try and a quiz.</li>
+</ul>
 <h3>Version 3.30 (December 2026): messaging basics</h3>
 <ul>
   <li>A new lesson in Microservices, <a href="#/microservices/messaging-basics"><b>Messaging basics</b></a>, comes just before Transactional Outbox. It explains brokers, queues, topics and acknowledgements from zero, and shows why a message can arrive twice.</li>
@@ -199,7 +205,7 @@ DPS.help = [
   <li><b>Mixed test</b>: every section except the Labs has one, under its Overview in the sidebar. It draws ten random questions from all the quizzes of the section.</li>
   <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
-  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and <b>Messaging basics</b> in Microservices, have Learn and Quiz.</li>
+  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and four tabs: Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and the introductory lessons (<b>Dependency injection</b> in SOLID, <b>Aggregates</b> in Architectural, <b>Messaging basics</b> in Microservices), have Learn and Quiz.</li>
   <li><b>Previous and next</b>: buttons at the bottom of every page follow the order of the menu, and the last page of a section leads to the next one.</li>
   <li><b>Home</b>: what\u2019s new, your progress per section, three learning paths (design patterns, AI and quantum) whose steps open the next page you haven\u2019t completed, and a \u201CContinue\u201D button that takes you back to the last page you opened.</li>
   <li><b>Top bar</b>: the magnifying glass opens the <a href="#/help/search">search</a>, <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>

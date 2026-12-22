@@ -272,7 +272,7 @@
       card('c-cyan', 'Quantum path', 'For engineers and students with no physics background. From one qubit to Grover, Shor, data encoding, hybrid algorithms and quantum software engineering.', quantum));
   }
 
-  const UNITS = { uml: 'diagrams', solid: 'principles', gof: 'pages', architectural: 'patterns', microservices: 'pages', ai: 'lessons', quantum: 'lessons', labs: 'sprints' };
+  const UNITS = { uml: 'diagrams', solid: 'pages', gof: 'pages', architectural: 'pages', microservices: 'pages', ai: 'lessons', quantum: 'lessons', labs: 'sprints' };
   function viewHome() {
     const lastId = progress.last && DPS.patterns[progress.last] ? progress.last : null;
     main.append(
@@ -290,7 +290,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Messaging basics. '), 'A gentle first lesson on queues, topics and repeated messages, before the Outbox and Saga patterns. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Two gentle lessons. '), 'Dependency injection and lifetimes after the SOLID principles, and aggregates before Clean Architecture. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
