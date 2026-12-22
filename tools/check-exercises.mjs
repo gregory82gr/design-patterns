@@ -23,7 +23,7 @@ for (const id of readdirSync('js/practice').map(n => n.replace(/\.js$/, ''))) {
     const cs = (what, src) => code.push(`// ${id}, step ${i + 1}: ${what}\nnamespace P${code.length}\n{\n${src.trim()}\n}\n`);
     if (!s.task) fail('no task');
     if (s.kind === 'draw') {
-      const uml = s.uml || (p.principle && p.principle.uml);
+      const uml = kit.diagram(s, p);
       if (!uml) return fail('no diagram');
       if (!s.missing.length) fail('nothing to draw');
       for (const m of [...s.missing, ...Object.keys(s.why || {})]) if (!uml.edges.some(e => e.id === m)) fail(`the diagram has no edge ${m}`);
@@ -58,7 +58,7 @@ if (at > 0) {
   const dir = process.argv[at + 1];
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'Practice.csproj'), '<Project Sdk="Microsoft.NET.Sdk.Web">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n    <OutputType>Library</OutputType>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n</Project>\n');
-  writeFileSync(join(dir, 'Practice.cs'), 'using System.Collections;\n\n' + code.join('\n'));
+  writeFileSync(join(dir, 'Practice.cs'), 'using System.Collections;\nusing System.ComponentModel;\nusing Microsoft.AspNetCore.Mvc;\n\n' + code.join('\n'));
 }
 console.log(`Checked ${steps} practice steps, ${code.length} pieces of C#.`);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
