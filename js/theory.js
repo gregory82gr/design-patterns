@@ -1,5 +1,6 @@
 /* Theory and history shown on each section's Overview page.
-   Block types: { title, html } | { title, timeline: [[year, html]] } | { title, classification: true } | { title, reading: [[ref, note]] } */
+   Block types: { title, html } | { title, timeline: [[year, html]] } | { title, classification: true } |
+   { title, html, usage: { of, counts: [[patternId, developers]] }, after: html } | { title, reading: [[ref, note]] } */
 window.DPS = window.DPS || {};
 
 DPS.theory = {
@@ -48,6 +49,25 @@ DPS.theory = {
     {
       title: 'The catalog at a glance',
       classification: true
+    },
+    {
+      title: 'How often each pattern is used',
+      html: `<p>Nobody can measure how often each pattern is used in all the software of the world. The table shows the best answer we found that covers all 23: a survey that asked <strong>58 working developers</strong> which GoF patterns they have applied in a system at their company. <strong>67%</strong> for Singleton means that 39 of the 58 have used it. Everyone could choose several patterns, so the percentages do not add up to 100.</p>`,
+      usage: {
+        of: 58,
+        counts: [['singleton', 39], ['factory-method', 26], ['observer', 23], ['abstract-factory', 22], ['facade', 21], ['iterator', 19], ['builder', 18], ['adapter', 17],
+          ['decorator', 16], ['chain-of-responsibility', 13], ['proxy', 13], ['template-method', 13], ['composite', 12], ['strategy', 12], ['prototype', 7], ['command', 6],
+          ['mediator', 6], ['state', 5], ['bridge', 4], ['interpreter', 3], ['memento', 3], ['visitor', 2], ['flyweight', 0]]
+      },
+      after: `<p class="muted small">Source: B. L. de Sousa, M. M. Ferreira, M. A. S. Bigonha, K. A. M. Ferreira, <a href="https://periodicos.pucminas.br/abakos/article/view/19520" target="_blank" rel="noopener">Design Patterns in Practice from the Point of View of Developers</a>, <em>Abak\u00F3s</em> 8(1), 2020, Table 3. Survey of May and June 2018, Belo Horizonte, Brazil.</p>
+<h3>How to read these numbers</h3>
+<ul>
+<li><strong>They are a rough guide.</strong> The survey is small, comes from one city and dates from 2018. A difference of a few points, such as 22% against 21%, means nothing.</li>
+<li><strong>They count people, not code.</strong> They say how many developers have used a pattern, not how often it appears in a program. A tool that looked for 12 of the patterns in 108 open-source Java projects <a href="https://sites.uom.gr/a.ampatzoglou/public_html/papers/ampatzoglou2010enase.pdf" target="_blank" rel="noopener">found Adapter most often</a>, then State and Strategy (counted together), and only then Singleton.</li>
+<li><strong>They count what people noticed.</strong> A C# <code>foreach</code> uses Iterator and a lambda is often a small Strategy, but few people would tick the box for them.</li>
+<li><strong>The two ends of the list look solid.</strong> In <a href="https://doi.org/10.2478/cait-2020-0046" target="_blank" rel="noopener">another 2018 survey</a>, of 65 developers in Bulgaria, Singleton and Factory Method were again the best known and most used, and Memento and Flyweight the least.</li>
+<li><strong>Often used does not mean better.</strong> Singleton is first here and is also one of the most criticized patterns. Flyweight is rare because the problem it solves is rare.</li>
+</ul>`
     },
     {
       title: 'Two principles behind the whole book',

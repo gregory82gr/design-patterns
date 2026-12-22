@@ -2,7 +2,7 @@
    A pattern becomes "available" when a module in js/patterns/ registers it. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.27', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.28', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.sections = [
   {
