@@ -26,6 +26,10 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.35 (December 2026): what each section covers</h3>
+<ul>
+  <li><a href="#/architectural"><b>Architectural</b></a>, <a href="#/microservices"><b>Microservices</b></a>, <a href="#/ai"><b>AI Patterns</b></a> and <a href="#/quantum"><b>Quantum Patterns</b></a> are parts of very large fields. Each overview now opens with a short box: what you will learn, what we leave out, and what to read next.</li>
+</ul>
 <h3>Version 3.34 (December 2026): practice for whole systems</h3>
 <ul>
   <li>Every page of <b>Architectural</b> and <b>Microservices</b> now has a <a href="#/help/practice">Practice</a> tab too. Start with <a href="#/architectural/mvc/practice">MVC</a> or with the <a href="#/microservices/api-gateway/practice">API Gateway</a>.</li>
@@ -215,7 +219,7 @@ DPS.help = [
 <ul>
   <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the seven sections or to the Labs.</li>
   <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many of its pages you have completed, plus one for the mixed test. A \u2713 marks a completed page. Below the sections are the <a href="#/index">Index</a>, the Glossary, Help and About.</li>
-  <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and further reading. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
+  <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and further reading. In Architectural, Microservices, AI and Quantum it opens with what the section covers and what it leaves out. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four, Architectural, Microservices) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle. In Architectural and Microservices it has three rounds, from easy to hard, with hints. All rounds are open, and they don\u2019t change the progress of the section.</li>
   <li><b>Mixed test</b>: every section except the Labs has one, under its Overview in the sidebar. It draws ten random questions from all the quizzes of the section.</li>
   <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>

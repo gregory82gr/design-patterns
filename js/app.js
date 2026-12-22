@@ -292,7 +292,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Practice: draw it and write it yourself. '), 'The short exercises now cover Architectural and Microservices too, from easy to hard, with a hint at every step. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Know what each section covers. '), 'Architectural, Microservices, AI and Quantum now open with what you will learn, what we leave out and what to read next. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -356,13 +356,27 @@
     const body = h('div');
     if (b.html) body.innerHTML = b.html;
     if (b.timeline) body.append(h('ol', { class: 'timeline' }, ...b.timeline.map(([y, t]) => h('li', null, h('span', { class: 'tl-year' }, y), h('span', { class: 'tl-text', html: t })))));
-    if (b.reading) body.append(h('ul', { class: 'reading' }, ...b.reading.map(([r, n]) => h('li', null, h('span', { html: r }), h('span', { class: 'muted' }, ' ' + n)))));
+    if (b.scope) body.append(scopeBox(b.scope));
+    if (b.reading) body.append(readingList(b.reading));
     if (b.classification) body.append(classificationTable(sec));
     if (b.matrix) body.append(solidMatrix());
     if (b.usage) body.append(usageTable(b.usage));
     if (b.after) body.append(h('div', { html: b.after }));
     if (b.figure && DPS.figureEl) body.append(DPS.figureEl(b.figure()));
     return h('section', { class: 'panel prose theory-block', id }, h('h2', null, b.title), body);
+  }
+
+  const readingList = items => h('ul', { class: 'reading' }, ...items.map(([r, n]) => h('li', null, h('span', { html: r }), h('span', { class: 'muted' }, ' ' + n))));
+
+  /* An honest frame for a section that is only a part of a large field. */
+  function scopeBox({ intro, learn, later, read }) {
+    const part = (cls, title, ...content) => h('div', { class: 'scope-part ' + cls }, h('h3', null, title), ...content);
+    const list = items => h('ul', null, ...items.map(t => h('li', null, t)));
+    return h('div', null, h('p', null, intro),
+      h('div', { class: 'scope-grid' },
+        part('scope-learn', 'What you will learn', list(learn)),
+        part('scope-later', 'What we leave out', list(later), h('p', { class: 'muted small' }, 'You don\u2019t need any of it to follow the lessons.')),
+        part('scope-read', 'What to read next', readingList(read))));
   }
 
   /* Share of the developers in a survey who have used each pattern, most used first. */
