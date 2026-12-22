@@ -7,7 +7,13 @@
                key in `pick`, and `both` when it has no direction. For the structure of the page, `picks`
                gives the keys instead: { edge id: [key, hint] }.
      sequence  send the messages in the right order: { task, lifelines: [[id, name]], messages: [[from, to, text, 'reply'?]], hint }
-     gaps      complete C#: { task, code with [[answer|other answer]], hints: [one per gap] }; notation: true when it is UML, not C#
+     sort      put every item in its group: { task, groups: [[key, label]], items: [[html, key, why]] }
+     order     tap what comes next: { task, items: [[html, hint that leads to it]] }
+     circuit   build a quantum circuit until its state is the goal: { task, qubits, start?: [gate, ...], palette: ['H', 'CNOT', ...],
+               solution: [gate, ...] }. A gate is [name, qubit] or [name, control, ..., target]; see GATE_SIZE.
+     gaps      complete C#: { task, code with [[answer|other answer]], hints: [one per gap] }; notation: true when it is
+               not code (UML, a prompt, a sum), qsharp: true when it is Q#. With bank: [wrong words] the answers are
+               tapped from a list of words instead of typed.
      write     write C#: { task, given?, start, checks: [[what, regex, hint]], solution }
    The app has no compiler, so a write step looks for the parts of the answer in the text (see clean()).
    Other correct answers exist: the learner can always open a solution, compare, and mark the step as done.
@@ -19,7 +25,7 @@ DPS.practice = DPS.practice || {};
   const h = (...a) => DPS.h(...a);
   const btn = (label, onclick, cls) => h('button', { type: 'button', class: 'btn' + (cls ? ' ' + cls : ''), onclick }, label);
 
-  const TITLES = { draw: 'Draw it', sequence: 'Draw it', gaps: 'Fill the gaps', write: 'Write it yourself' };
+  const TITLES = { draw: 'Draw it', sequence: 'Draw it', sort: 'Sort them', order: 'Put them in order', circuit: 'Build the circuit', gaps: 'Fill the gaps', write: 'Write it yourself' };
   const titleOf = s => s.title || TITLES[s.kind];
 
   /* ---------- drawing: arrows between boxes ---------- */
@@ -180,6 +186,148 @@ DPS.practice = DPS.practice || {};
     }), count));
   }
 
+  /* ---------- tapping: groups and order ---------- */
+  const feedback = () => {
+    const say = h('p', { class: 'feedback', 'aria-live': 'polite' });
+    return { say, tell: (html, cls) => { say.className = 'feedback ' + (cls || ''); say.innerHTML = html; } };
+  };
+  function sort(step, p, done) {
+    const { say, tell } = feedback(), count = h('span', { class: 'muted small' });
+    const rows = step.items.map(([text, key, why]) => {
+      const row = h('li', { class: 'pr-item' }), hint = h('p', { class: 'small pr-hint', 'aria-live': 'polite' }), name = h('div', { html: text }), plain = name.textContent;
+      const picks = step.groups.map(([k, label]) => h('button', { type: 'button', class: 'pr-arrow', 'data-k': k, 'aria-label': `${label}: ${plain}`, onclick: e => {
+        if (k !== key) { e.currentTarget.classList.add('no'); hint.innerHTML = `<b>Not this one.</b> ${why}`; return; }
+        const at = rows.findIndex(r => r.row === row);
+        rows[at].ok = true;
+        row.classList.add('ok');
+        row.replaceChildren(name, h('p', { class: 'small' }, h('b', null, `\u2713 ${label}. `), h('span', { html: why })));
+        const next = rows.find((r, i) => i > at && !r.ok) || rows.find(r => !r.ok);
+        paint();
+        if (next) { tell('<b>Yes.</b>', 'ok'); next.picks[0].focus({ preventScroll: true }); } else { tell(`<b>All in place.</b> ${step.after || ''}`, 'ok'); done(); }
+      } }, label));
+      row.append(name, h('div', { class: 'pr-groups', role: 'group', 'aria-label': plain }, ...picks), hint);
+      return { row, picks, key };
+    });
+    const paint = () => { count.textContent = `${rows.filter(r => r.ok).length} of ${rows.length} sorted`; };
+    paint();
+    return h('div', null, h('ul', { class: 'pr-items' }, ...rows.map(r => r.row)), say, h('div', { class: 'btn-row' }, btn('Show me the next one', () => {
+      const r = rows.find(x => !x.ok);
+      if (!r) return;
+      const b = r.picks.find(x => x.dataset.k === r.key);
+      b.classList.add('tip');
+      b.focus();
+      tell('The right group is marked. Tap it to read why.');
+    }), count));
+  }
+
+  function order(step, p, done) {
+    const { say, tell } = feedback(), count = h('span', { class: 'muted small' });
+    const list = h('ol', { class: 'pr-ordered' }), left = h('div', { class: 'pr-choices', role: 'group', 'aria-label': 'What comes next?' });
+    let at = 0;
+    const buttons = step.items.map(([text], i) => h('button', { type: 'button', class: 'pr-arrow', html: text, onclick: e => {
+      if (i !== at) { e.currentTarget.classList.add('no'); return tell(`<b>Not yet.</b> ${step.items[at][1]}`, 'bad'); }
+      at++;
+      list.append(h('li', { html: text }));
+      buttons[i].remove();
+      left.querySelectorAll('.no').forEach(b => b.classList.remove('no'));
+      paint();
+      if (at === step.items.length) { tell(`<b>That is the order.</b> ${step.after || 'Read it once more from top to bottom.'}`, 'ok'); done(); } else { tell('<b>Yes.</b> What comes next?', 'ok'); left.firstChild.focus({ preventScroll: true }); }
+    } }));
+    const paint = () => { count.textContent = `${at} of ${step.items.length} in place`; };
+    // alphabetical, turned around when that would give the order away
+    const mixed = buttons.map((b, i) => i).sort((a, b) => buttons[a].textContent.localeCompare(buttons[b].textContent));
+    if (mixed[0] === 0) mixed.reverse();
+    left.append(...mixed.map(i => buttons[i]));
+    paint();
+    tell('Tap what comes first.');
+    return h('div', null, list, left, say, h('div', { class: 'btn-row' }, btn('Show me the next one', () => {
+      if (at === step.items.length) return;
+      buttons[at].classList.add('tip');
+      buttons[at].focus();
+      tell(`${step.items[at][1]} The right one is marked: tap it.`);
+    }), count));
+  }
+
+  /* ---------- quantum circuits ---------- */
+  const GATE_SIZE = { CNOT: 2, CZ: 2, CCNOT: 3 }; // every other gate works on one qubit
+  const sizeOf = g => GATE_SIZE[g] || 1;
+  function applyGate(st, n, [g, ...qs]) {
+    const Q = DPS.q, turn = /^Ry\((\u2212?)(\d+)\u00B0\)$/.exec(g);
+    if (turn) {
+      const t = (turn[1] ? -1 : 1) * turn[2] * Math.PI / 360, c = Math.cos(t), s = Math.sin(t);
+      return Q.apply1(st, n, qs[0], [[[c, 0], [-s, 0]], [[s, 0], [c, 0]]]);
+    }
+    if (g === 'CZ') return Q.phaseWhere(st, i => qs.every(q => i & Q.bit(n, q)));
+    if (sizeOf(g) > 1) return Q.mcx(st, n, qs.slice(0, -1), qs[qs.length - 1]);
+    return Q.apply1(st, n, qs[0], Q.GATES[g]);
+  }
+  const stateOf = (n, gates) => gates.reduce((st, g) => applyGate(st, n, g), DPS.q.zero(n));
+  /* The same state, also when all of it is turned by one phase: no measurement can tell those apart. */
+  function sameState(a, b) {
+    let re = 0, im = 0;
+    a.forEach(([x, y], i) => { const [u, v] = b[i]; re += x * u + y * v; im += x * v - y * u; });
+    return re * re + im * im > 1 - 1e-6;
+  }
+
+  function circuit(step, p, done) {
+    const n = step.qubits, given = step.start || [], goal = stateOf(n, [...given, ...step.solution]), most = step.solution.length + 4;
+    const { say, tell } = feedback(), count = h('span', { class: 'muted small' });
+    let mine = [], gate = null, on = [], tip = false, solved = false;
+    const drawn = h('div'), now = h('div');
+    const gates = h('div', { class: 'pr-taps', role: 'group', 'aria-label': 'Gates' }), wires = h('div', { class: 'pr-taps', role: 'group', 'aria-label': 'Qubits' });
+    const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+    /* What to tap next when the learner asks for help. */
+    const wanted = () => { const g = step.solution[mine.length]; return !tip || !g ? null : gate !== g[0] ? g[0] : g[on.length + 1]; };
+    function show() {
+      const all = [...given, ...mine], col = ([g, ...qs]) => qs.length === 1 ? [{ q: qs[0], g }] : [{ c: qs.slice(0, -1), t: qs[qs.length - 1], ...(g === 'CZ' ? { g: 'Z' } : {}) }];
+      const columns = all.map(col);
+      while (columns.length < given.length + step.solution.length) columns.push([]);
+      drawn.innerHTML = DPS.q.miniCircuit(Array.from({ length: n }, (_, i) => `q${i} |0\u27E9`), columns, 'Your circuit: ' + (all.map(([g, ...qs]) => `${g} on ${qs.map(q => 'q' + q).join(', ')}`).join('; ') || 'empty'));
+      now.replaceChildren(DPS.q.ampBars(stateOf(n, all), n, { hideZero: true }));
+      const w = wanted(), b = (label, value, cls, fn) => h('button', { type: 'button', class: 'pr-arrow' + (cls ? ' on' : '') + (value === w ? ' tip' : ''), 'aria-pressed': !!cls, onclick: fn }, label);
+      gates.replaceChildren(...step.palette.map(g => b(g, g, g === gate, () => { gate = g; on = []; if (n === 1) add([g, 0]); else { show(); ask(); } })));
+      wires.hidden = n === 1 || !gate || solved;
+      wires.replaceChildren(...Array.from({ length: n }, (_, q) => b(`q${q}`, q, on.includes(q), () => tapWire(q))));
+      count.textContent = mine.length ? `${mine.length} ${mine.length === 1 ? 'gate' : 'gates'} placed` : '';
+    }
+    function ask() {
+      const k = sizeOf(gate);
+      tell(k === 1 ? `<b>${gate}</b>: tap the qubit it works on.` : on.length < k - 1 ? `<b>${gate}</b>: tap the control, the qubit that is only read.` : `<b>${gate}</b>: now tap the target, the qubit that changes.`);
+    }
+    function tapWire(q) {
+      if (on.includes(q)) return tell('Choose two different qubits.', 'bad');
+      on.push(q);
+      if (on.length < sizeOf(gate)) { show(); ask(); } else add([gate, ...on]);
+    }
+    function add(g) {
+      if (solved) return tell('This circuit is ready. Tap <b>Start again</b> to try another way.', 'ok');
+      gate = null; on = [];
+      if (mine.length >= most) { show(); return tell('That is a long circuit. Tap <b>Undo</b> a few times, or ask for the next gate.', 'bad'); }
+      mine.push(g);
+      solved = sameState(stateOf(n, [...given, ...mine]), goal);
+      tip = false;
+      show();
+      if (solved) { tell(`<b>Yes, that is the goal.</b> ${step.after || ''}`, 'ok'); done(); } else tell('Not at the goal yet. Compare the two pictures and add a gate, or undo the last one.');
+    }
+    const start = () => tell(n === 1 ? 'Tap a gate to place it.' : '<b>1.</b> Tap a gate. <b>2.</b> Tap the qubit it works on.');
+    show();
+    start();
+    return h('div', null, gates, wires, drawn,
+      h('div', { class: 'pr-states' }, h('div', null, h('h4', null, 'Your circuit gives'), now), h('div', null, h('h4', null, 'The goal'), DPS.q.ampBars(goal, n, { hideZero: true }))),
+      say, h('div', { class: 'btn-row' },
+        btn('Show me the next gate', () => {
+          if (solved) return;
+          let k = 0;
+          while (k < mine.length && k < step.solution.length && same(mine[k], step.solution[k])) k++;
+          const back = mine.length > k;
+          mine = mine.slice(0, k); gate = null; on = []; tip = true;
+          show();
+          tell(`${back ? 'I took back the gates that lead another way. ' : ''}Tap what is marked${n > 1 ? ', first the gate and then the qubit' : ''}.`);
+        }),
+        btn('Undo', () => { if (!mine.length) return; mine.pop(); gate = null; on = []; tip = solved = false; show(); start(); }),
+        btn('Start again', () => { mine = []; gate = null; on = []; tip = solved = false; show(); start(); }), count));
+  }
+
   /* ---------- code ---------- */
   const readCode = src => { const box = h('div', { class: 'code-wrap pr-given' }); DPS.renderCode(box, src); return box; };
   const GAP = /\[\[(.+?)\]\]/g;
@@ -196,11 +344,25 @@ DPS.practice = DPS.practice || {};
     box.querySelectorAll('.ln').forEach(ln => { ln.innerHTML = ln.innerHTML.replace(/(?:<span class="[\w-]+">)?GAP(\d+)_(?:<\/span>)?/g, '<span data-gap="$1"></span>'); });
     const say = h('div', { class: 'feedback', 'aria-live': 'polite' });
     const inputs = answers.map((a, i) => {
-      const inp = h('input', { type: 'text', class: 'pr-gap', 'aria-label': `Gap ${i + 1}`, placeholder: String(i + 1), size: Math.max(...a.map(x => x.length)) + 2, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
+      const inp = h('input', { type: 'text', class: 'pr-gap', 'aria-label': `Gap ${i + 1}`, placeholder: step.bank ? String.fromCharCode(0x2460 + i) : String(i + 1), // circled, so that it doesn't look like an answer
+        size: Math.max(...a.map(x => x.length)) + 2, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
         oninput: () => inp.classList.remove('good', 'bad'), onkeydown: e => { if (e.key === 'Enter') check(); } });
       box.querySelector(`[data-gap="${i}"]`).replaceWith(inp);
       return inp;
     });
+    let cur = 0;
+    const words = step.bank ? [...new Set([...answers.map(a => a[0]), ...step.bank])].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) : [];
+    const choose = i => { cur = i; inputs.forEach((inp, k) => inp.classList.toggle('cur', k === i)); };
+    const bank = step.bank ? h('div', { class: 'pr-taps', role: 'group', 'aria-label': 'Words for the gaps' }, ...words.map(w => h('button', { type: 'button', class: 'pr-arrow', onclick: () => {
+      inputs[cur].value = w;
+      inputs[cur].classList.remove('good', 'bad');
+      const open = inputs.findIndex(x => !x.value);
+      if (open >= 0) choose(open);
+    } }, h('code', null, w)))) : null;
+    if (bank) {
+      inputs.forEach((inp, i) => { inp.readOnly = true; inp.addEventListener('focus', () => choose(i)); });
+      choose(0);
+    }
     const right = i => answers[i].some(a => tight(a) === tight(inputs[i].value));
     function check() {
       const open = [];
@@ -210,7 +372,7 @@ DPS.practice = DPS.practice || {};
       say.replaceChildren(h('p', null, h('b', null, open.length === inputs.length ? 'Take it one gap at a time.' : `${inputs.length - open.length} of ${inputs.length} correct.`)),
         ...open.map(i => h('p', null, h('b', null, `Gap ${i + 1}: `), answers[i].some(a => tight(a).toLowerCase() === tight(inputs[i].value).toLowerCase()) ? 'right word, but C# distinguishes capital and small letters.' : step.hints[i])));
     }
-    return h('div', null, box, h('div', { class: 'btn-row' }, btn('Check', check, 'btn-primary'), btn('Show the answers', () => { inputs.forEach((inp, i) => { inp.value = answers[i][0]; }); check(); })), say);
+    return h('div', null, bank ? h('p', { class: 'muted small' }, 'Tap a word to put it in the marked gap. Tap a gap to change it.') : null, box, bank, h('div', { class: 'btn-row' }, btn('Check', check, 'btn-primary'), btn('Show the answers', () => { inputs.forEach((inp, i) => { inp.value = answers[i][0]; }); check(); })), say);
   }
 
   /* C# without comments and without the spaces that make no difference, so that layout never matters to a check. */
@@ -263,7 +425,7 @@ DPS.practice = DPS.practice || {};
   }
 
   /* ---------- the tab ---------- */
-  const KINDS = { draw: drawing, sequence, gaps, write };
+  const KINDS = { draw: drawing, sequence, sort, order, circuit, gaps, write };
 
   /* saved: { step number: true }; onDone(step number) stores a finished step. */
   DPS.mountPractice = function (root, p, { saved, onDone, next }) {
@@ -301,6 +463,6 @@ DPS.practice = DPS.practice || {};
   /* For the content files: "class X has B after the colon", with or without modifiers and a primary constructor. */
   DPS.practiceKit = {
     is: (name, base) => new RegExp(`\\b(?:class|record|struct|interface) ${name}\\b[^{;]*:[^{;]*\\b${base}\\b`),
-    diagram, clean, brackets, passes, filled, gapCount: step => (step.code.match(GAP) || []).length
+    diagram, clean, brackets, passes, filled, sizeOf, stateOf, sameState, gapCount: step => (step.code.match(GAP) || []).length
   };
 })();
