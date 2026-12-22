@@ -8,7 +8,7 @@ window.DPS = window.DPS || {};
   const AI_KITS = ['ai/ai-kit', 'ai/ai-space', 'ai/ai-l1kit', 'ai/ai-l2kit', 'ai/ai-l3kit', 'ai/ai-l4kit'];
   const Q_KITS = ['quantum/q-kit', 'quantum/q-l1kit', 'quantum/q-l2kit', 'quantum/q-l3kit', 'quantum/q-l4kit'];
   const PAGE = ['glossary', 'figures', 'umlkit', 'build', 'compare']; // used by every kind of page
-  const SHARED = ['theory', 'help', ...PAGE, 'figures-micro', 'labs', 'labs/overview', ...AI_KITS, 'lesson-kit', ...Q_KITS, 'without/diagrams'];
+  const SHARED = ['theory', 'challenges', 'help', ...PAGE, 'figures-micro', 'labs', 'labs/overview', ...AI_KITS, 'lesson-kit', ...Q_KITS, 'without/diagrams'];
 
   /* Kits build on the ones of the levels below: Level 2 needs kits 0, 1 and 2. */
   const kits = (section, level) => section === 'ai' ? AI_KITS.slice(0, level + 2)
@@ -34,7 +34,7 @@ window.DPS = window.DPS || {};
       case 'pattern': return pageFiles(r.pattern);
       case 'test': return pagesOf(r.section).flatMap(pageFiles);
       case 'section': return ['theory', 'figures', 'umlkit', ...kits(r.section, 0), ...(r.section === 'ai' ? ['ai/ai-llm'] : []), ...(r.section === 'labs' ? ['labs/overview'] : [])];
-      case 'challenge': return r.section === 'solid' ? ['theory'] : [];
+      case 'challenge': return { solid: ['theory'], architectural: ['challenges'], microservices: ['challenges'] }[r.section] || [];
       case 'help': return ['help'];
       case 'about': return ['help', 'glossary'];
       case 'glossary': case 'index': return ['glossary'];

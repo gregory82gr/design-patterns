@@ -26,6 +26,11 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.32 (December 2026): which pattern fits?</h3>
+<ul>
+  <li><b>Which pattern fits?</b> now exists for <a href="#/architectural/challenge">Architectural</a> and <a href="#/microservices/challenge">Microservices</a> too. Each has three rounds of seven real situations: one clear clue, close neighbors, and weigh it up.</li>
+  <li>Every situation has a hint, and a wrong answer tells you why your choice doesn\u2019t fit as well as which one does. At the end you see which pages to read again.</li>
+</ul>
 <h3>Version 3.31 (December 2026): dependency injection and aggregates</h3>
 <ul>
   <li><a href="#/solid/dependency-injection"><b>Dependency injection and lifetimes</b></a> closes the SOLID section. It shows how a class receives what it needs, and when an object should be transient, scoped or singleton. Read it before Gang of Four.</li>
@@ -201,7 +206,7 @@ DPS.help = [
   <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the seven sections or to the Labs.</li>
   <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many of its pages you have completed, plus one for the mixed test. A \u2713 marks a completed page. Below the sections are the <a href="#/index">Index</a>, the Glossary, Help and About.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and further reading. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
-  <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle.</li>
+  <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four, Architectural, Microservices) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle. In Architectural and Microservices it has three rounds, from easy to hard, with hints. All rounds are open, and they don\u2019t change the progress of the section.</li>
   <li><b>Mixed test</b>: every section except the Labs has one, under its Overview in the sidebar. It draws ten random questions from all the quizzes of the section.</li>
   <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
@@ -386,7 +391,7 @@ DPS.about = `
   <li><b>Problem before solution.</b> Each classic, architectural and microservices pattern has a \u201CWithout the pattern\u201D tab: the naive code, the change requests that break it, and an honest case where the simpler code wins.</li>
   <li><b>Many diagrams.</b> The canonical UML, a real-world UML, big-picture figures for the architectures and microservices, and an animated lab where the diagram, the objects and the C# code move together step by step.</li>
   <li><b>Modern C#.</b> Every example targets .NET 8 or later and uses the libraries you meet at work (ASP.NET Core, EF Core, Polly, MediatR, YARP).</li>
-  <li><b>Check yourself.</b> A quiz on every principle, pattern, diagram and lesson plus two challenges: \u201CWhich pattern fits?\u201D and \u201CSpot the violation\u201D, and a mixed test for every section with quizzes.</li>
+  <li><b>Check yourself.</b> A quiz on every principle, pattern, diagram and lesson plus challenges with real situations: \u201CWhich pattern fits?\u201D for three sections and \u201CSpot the violation\u201D for SOLID, and a mixed test for every section with quizzes.</li>
   <li><b>AI from zero.</b> The AI Patterns section explains every idea three times: an everyday picture, something you can see or play with, and only then the real term. Math stays in optional boxes.</li>
   <li><b>Quantum from one qubit.</b> Quantum Patterns starts from an arrow you can drag and builds, circle by circle, to circuits and interference, with Q# code that runs on Microsoft\u2019s simulator.</li>
   <li><b>Learn by doing.</b> Five Labs give you real .NET code to fix, with failing tests that turn green when you are done.</li>

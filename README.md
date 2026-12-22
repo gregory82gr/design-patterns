@@ -22,7 +22,7 @@ Each GoF, architectural and microservices pattern has four tabs:
 | **Interactive lab** | Controls that change the scenario, a step player (play / pause / step back / speed), an animated UML class diagram, a runtime object diagram, C# code whose running lines light up at each step, and a console |
 | **Quiz** | 5 to 7 questions with explanations; 80%+ marks the pattern complete |
 
-There is also a **"Which pattern fits?"** challenge with real-world scenarios for all 23 GoF patterns. AI and quantum lessons have a Learn and a Quiz tab. Every section with quizzes has a **Mixed test** (`#/<section>/test`): ten random questions from all its pages, with a list of pages to read again. Progress and theme are stored in `localStorage`; progress can be exported to a file and merged on another device (`#/help/transfer`).
+There is also a **"Which pattern fits?"** challenge with real-world scenarios for all 23 GoF patterns. Architectural and Microservices have their own, in three rounds from easy to hard, with hints and an explanation for every wrong choice. AI and quantum lessons have a Learn and a Quiz tab. Every section with quizzes has a **Mixed test** (`#/<section>/test`): ten random questions from all its pages, with a list of pages to read again. Progress and theme are stored in `localStorage`; progress can be exported to a file and merged on another device (`#/help/transfer`).
 
 ## Run locally
 
@@ -69,6 +69,7 @@ js/compare.js           Side-by-side change-request component
 js/progress.js          Export and import of progress: file format, validation and merge rules
 js/lesson-kit.js        Building blocks for the tools of the introductory lessons
 js/theory.js            Overview texts, timelines, SOLID matrix, SOLID challenge
+js/challenges.js        "Which pattern fits?" scenarios for Architectural and Microservices, in three rounds
 js/help.js              Help sections (#/help/<id>) and About page
 js/figures.js           Clickable SVG figures ("The big picture" for architecture, notation and examples for UML)
 js/figures-micro.js     The big-picture figures of the microservices patterns
