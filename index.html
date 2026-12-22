@@ -84,6 +84,18 @@
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
       skipOn.forEach(function (t) { addEventListener(t, skip, { passive: true }); });
       intro.addEventListener('animationend', done);
+      // The animation is gone before a slow finger lifts: without this the tap would open the link of the page below.
+      intro.addEventListener('pointerdown', function () {
+        function swallow(e) { e.preventDefault(); e.stopPropagation(); }
+        function lifted() {
+          removeEventListener('pointerup', lifted, true);
+          removeEventListener('pointercancel', lifted, true);
+          setTimeout(function () { removeEventListener('click', swallow, true); }, 100); // the click comes right after
+        }
+        addEventListener('click', swallow, true);
+        addEventListener('pointerup', lifted, true);
+        addEventListener('pointercancel', lifted, true);
+      });
     })();
   </script>
   <a class="skip" href="#main">Skip to content</a>
