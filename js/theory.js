@@ -130,7 +130,8 @@ DPS.theory = {
     },
     {
       title: 'How they are grouped here',
-      html: `<p><strong>Presentation patterns</strong> (MVC, MVP, MVVM) separate what the user sees from the logic and data behind it, so each can change and be tested independently. <strong>Application structure patterns</strong> (Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository) decide how the rest of the system is organized and which way dependencies point.</p>`
+      html: `<p><strong>Presentation patterns</strong> (MVC, MVP, MVVM) separate what the user sees from the logic and data behind it, so each can change and be tested independently. <strong>Application structure patterns</strong> (Layered, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository) decide how the rest of the system is organized and which way dependencies point.</p>
+<p>Between Layered and Clean there is a short lesson, <a href="#/architectural/aggregates">Aggregates</a>. It explains how a group of objects guards its own business rules, an idea that the patterns after it build on.</p>`
     },
     {
       title: 'Further reading',
@@ -237,7 +238,8 @@ DPS.theory.solid = [
 <dt><a href="#/solid/isp">I \u2013 Interface Segregation</a></dt><dd>Give each client the smallest interface it needs.</dd>
 <dt><a href="#/solid/dip">D \u2013 Dependency Inversion</a></dt><dd>Policies own the abstractions; details implement them. Dependencies point toward stability.</dd>
 </dl>
-<p>They reinforce each other. DIP needs abstractions; OCP is only safe if implementations respect LSP; ISP keeps abstractions small enough that LSP is achievable; SRP decides where the seams go in the first place.</p>`
+<p>They reinforce each other. DIP needs abstractions; OCP is only safe if implementations respect LSP; ISP keeps abstractions small enough that LSP is achievable; SRP decides where the seams go in the first place.</p>
+<p>After the five principles, a short lesson, <a href="#/solid/dependency-injection">Dependency injection and lifetimes</a>, shows how a .NET application puts such classes together. The patterns in the next sections use it.</p>`
   },
   {
     title: 'SOLID and the patterns in this school',

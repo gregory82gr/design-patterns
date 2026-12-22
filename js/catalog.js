@@ -2,7 +2,7 @@
    A pattern becomes "available" when a module in js/patterns/ registers it. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.30', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.31', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.sections = [
   {
@@ -58,6 +58,12 @@ DPS.sections = [
           ['lsp', 'Liskov Substitution (LSP)', 'Subtypes must be usable through their base type without the caller noticing.'],
           ['isp', 'Interface Segregation (ISP)', 'Clients should not be forced to depend on methods they do not use.'],
           ['dip', 'Dependency Inversion (DIP)', 'High-level policy should not depend on low-level details; both should depend on abstractions.']
+        ]
+      },
+      {
+        name: 'From principles to practice',
+        patterns: [
+          ['dependency-injection', 'Dependency injection and lifetimes', 'Constructor injection, the DI container, and when to use transient, scoped or singleton.']
         ]
       }
     ]
@@ -143,6 +149,7 @@ DPS.sections = [
         name: 'Application structure',
         patterns: [
           ['layered', 'Layered (N-tier)', 'Separate presentation, business and data access layers.'],
+          ['aggregates', 'Aggregates: who guards the rules?', 'Invariants, the aggregate root and its boundary: the domain words the next patterns use.'],
           ['clean', 'Clean / Onion Architecture', 'Point dependencies inward toward the domain.'],
           ['hexagonal', 'Hexagonal (Ports & Adapters)', 'Isolate the core from infrastructure through ports.'],
           ['vertical-slice', 'Vertical Slice', 'Organize code by feature instead of by layer.'],

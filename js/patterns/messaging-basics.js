@@ -4,14 +4,11 @@
   const { T, box, arrow } = DPS.fig;
   const h = (...a) => DPS.h(...a);
   const W = DPS.ai.widgets;
+  const { btn, card, plural, says, story } = DPS.lessonKit;
 
   /* ---------- widgets ---------- */
-  const btn = (label, onclick, cls) => h('button', { type: 'button', class: 'btn btn-sm' + (cls ? ' ' + cls : ''), onclick }, label);
   const chip = (n, fresh) => h('span', { class: 'mq-msg' + (fresh ? ' fresh' : '') }, '\u2709 ' + n);
   const line = (ids, empty, freshId) => h('div', { class: 'mq-line' }, ...(ids.length ? ids.map(n => chip(n, n === freshId)) : [h('span', { class: 'muted small' }, empty)]));
-  const card = (cls, title, sub, ...kids) => h('div', { class: 'mq-card ' + cls }, h('b', null, title), sub ? h('span', { class: 'muted small' }, sub) : null, ...kids);
-  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-  const says = () => h('p', { class: 'emb-out', 'aria-live': 'polite' });
 
   /* One queue, one to three copies of the same worker. */
   W.mqQueue = () => {
@@ -75,44 +72,33 @@
     return h('div', { class: 'ai-widget' }, view, out, h('div', { class: 'btn-row' }, publish, add, btn('Start over', reset)));
   };
 
-  /* One message, step by step, with an optional crash. Each step: [text, broker keeps a copy?, receipts sent, kind]. */
-  const RUNS = {
-    ok: ['No crash', [
-      ['The broker hands the message to the worker, and keeps a copy.', true, 0],
-      ['The worker emails the receipt.', true, 1],
-      ['The worker signs: \u201CI am done with this message.\u201D', true, 1],
-      ['The broker sees the signature and deletes its copy. One order, one receipt.', false, 1, 'ok']]],
-    before: ['Crash before the email', [
-      ['The broker hands the message to the worker, and keeps a copy.', true, 0],
-      ['The worker crashes before it sends anything.', true, 0, 'bad'],
-      ['No signature came, so the broker delivers its copy again.', true, 0],
-      ['The restarted worker emails the receipt and signs.', true, 1],
-      ['The broker deletes its copy. The crash lost nothing.', false, 1, 'ok']]],
-    after: ['Crash after the email', [
-      ['The broker hands the message to the worker, and keeps a copy.', true, 0],
-      ['The worker emails the receipt.', true, 1],
-      ['The worker crashes before it can sign.', true, 1, 'bad'],
-      ['No signature came. The broker cannot know that the email was sent, so it delivers its copy again.', true, 1],
-      ['The restarted worker emails the receipt a second time, and signs.', true, 2],
-      ['The broker deletes its copy. Nothing was lost, but the customer has two receipts.', false, 2, 'warn']]]
-  };
-  W.mqAck = () => {
-    let run = 'ok', at = 0;
-    const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'What happens' }, ...Object.entries(RUNS).map(([k, [label]]) => h('button', { type: 'button', class: 'seg-btn', 'data-k': k, onclick: () => { run = k; at = 0; show(); } }, label)));
-    const facts = h('div', { class: 'mq-cards' }), steps = h('ol', { class: 'mq-steps', 'aria-live': 'polite' });
-    const next = btn('', () => { at = at < RUNS[run][1].length ? at + 1 : 0; show(); }, 'btn-primary');
-    function show() {
-      const all = RUNS[run][1], now = all[at - 1];
-      seg.querySelectorAll('button').forEach(b => { const on = b.dataset.k === run; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-      facts.replaceChildren(
-        card('c-violet', 'Broker', !now ? 'has one message' : now[1] ? 'still keeps a copy' : 'copy deleted'),
-        card('c-blue', 'Customer', `has ${plural(now ? now[2] : 0, 'receipt')}`));
-      steps.replaceChildren(...all.slice(0, at).map(([t, , , kind]) => h('li', { class: kind || null }, t)));
-      next.textContent = at === 0 ? 'Deliver the message' : at < all.length ? 'Next step' : 'Watch again';
-    }
-    show();
-    return h('div', { class: 'ai-widget' }, seg, facts, steps, h('div', { class: 'btn-row' }, next));
-  };
+  /* One message, step by step, with an optional crash. Facts of a step: broker keeps a copy?, receipts sent. */
+  W.mqAck = () => story({
+    label: 'What happens', start: 'Deliver the message',
+    runs: {
+      ok: ['No crash', [
+        ['The broker hands the message to the worker, and keeps a copy.', null, true, 0],
+        ['The worker emails the receipt.', null, true, 1],
+        ['The worker signs: \u201CI am done with this message.\u201D', null, true, 1],
+        ['The broker sees the signature and deletes its copy. One order, one receipt.', 'ok', false, 1]]],
+      before: ['Crash before the email', [
+        ['The broker hands the message to the worker, and keeps a copy.', null, true, 0],
+        ['The worker crashes before it sends anything.', 'bad', true, 0],
+        ['No signature came, so the broker delivers its copy again.', null, true, 0],
+        ['The restarted worker emails the receipt and signs.', null, true, 1],
+        ['The broker deletes its copy. The crash lost nothing.', 'ok', false, 1]]],
+      after: ['Crash after the email', [
+        ['The broker hands the message to the worker, and keeps a copy.', null, true, 0],
+        ['The worker emails the receipt.', null, true, 1],
+        ['The worker crashes before it can sign.', 'bad', true, 1],
+        ['No signature came. The broker cannot know that the email was sent, so it delivers its copy again.', null, true, 1],
+        ['The restarted worker emails the receipt a second time, and signs.', null, true, 2],
+        ['The broker deletes its copy. Nothing was lost, but the customer has two receipts.', 'warn', false, 2]]]
+    },
+    cards: now => [
+      card('c-violet', 'Broker', !now ? 'has one message' : now[0] ? 'still keeps a copy' : 'copy deleted'),
+      card('c-blue', 'Customer', `has ${plural(now ? now[1] : 0, 'receipt')}`)]
+  });
 
   /* The same message again and again: one effect that repeats, one that doesn't. */
   W.mqTwice = () => {

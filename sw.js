@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v3.30.0';
+const VERSION = 'v3.31.0';
 const CACHE = `dps-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -88,6 +88,7 @@ const ASSETS = [
   './js/patterns/mvp.js',
   './js/patterns/mvvm.js',
   './js/patterns/layered.js',
+  './js/patterns/aggregates.js',
   './js/patterns/clean.js',
   './js/patterns/hexagonal.js',
   './js/patterns/vertical-slice.js',
@@ -109,6 +110,7 @@ const ASSETS = [
   './js/patterns/saga-choreography.js',
   './js/patterns/api-gateway.js',
   './js/compare.js',
+  './js/lesson-kit.js',
   './js/ai/ai-kit.js',
   './js/ai/ai-space.js',
   './js/ai/ai-numbers.js',
@@ -210,6 +212,7 @@ const ASSETS = [
   './js/principles/lsp.js',
   './js/principles/isp.js',
   './js/principles/dip.js',
+  './js/principles/dependency-injection.js',
   './js/without/strategy.js',
   './js/without/observer.js',
   './js/without/factory-method.js',
