@@ -1,6 +1,7 @@
 // Checks the content of the Practice tab (js/practice/*.js). Run from the repository root:
 //   node tools/check-exercises.mjs                 every step is complete and can be solved
 //   node tools/check-exercises.mjs --emit <dir>    also writes all of its C# as one project; then: dotnet build <dir>
+//                                                  (its Q# goes to <dir>/qsharp)
 import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
@@ -12,7 +13,7 @@ const run = file => vm.runInContext(readFileSync(`js/${file}.js`, 'utf8'), ctx, 
 ctx.DPS.loader.everything().filter((f, i, all) => all.indexOf(f) === i).forEach(run);
 const { DPS } = ctx, kit = DPS.practiceKit;
 
-const problems = [], code = [];
+const problems = [], code = [], qsharp = [];
 let steps = 0;
 for (const id of readdirSync('js/practice').map(n => n.replace(/\.js$/, ''))) {
   const p = DPS.patterns[id], list = DPS.practice[id];
@@ -40,7 +41,22 @@ for (const id of readdirSync('js/practice').map(n => n.replace(/\.js$/, ''))) {
       if (s.code) cs('code to read', s.code);
     } else if (s.kind === 'gaps') {
       if (kit.gapCount(s) !== s.hints.length) fail(`${kit.gapCount(s)} gaps but ${s.hints.length} hints`);
-      if (!s.notation) cs('gaps', kit.filled(s));
+      const right = [...s.code.matchAll(/\[\[(.+?)\]\]/g)].flatMap(m => m[1].split('|'));
+      for (const w of s.bank || []) if (right.includes(w)) fail(`"${w}" is in the bank as a wrong word, but it is an answer`);
+      if (s.qsharp) qsharp.push([`${id}-${i + 1}`, kit.filled(s).trim()]);
+      else if (!s.notation) cs('gaps', kit.filled(s));
+    } else if (s.kind === 'sort') {
+      for (const x of s.items) if (x.length !== 3 || !s.groups.some(g => g[0] === x[1])) fail(`"${x[0]}" needs a group that exists and a reason`);
+      for (const [k] of s.groups) if (!s.items.some(x => x[1] === k)) fail(`the group ${k} stays empty`);
+    } else if (s.kind === 'order') {
+      if (s.items.length < 3 || s.items.some(x => x.length !== 2)) fail('needs three items or more, each with a hint');
+      if (new Set(s.items.map(x => x[0])).size !== s.items.length) fail('two items have the same text');
+    } else if (s.kind === 'circuit') {
+      const start = s.start || [], n = s.qubits;
+      for (const [g, ...qs] of [...start, ...s.solution]) if (qs.length !== kit.sizeOf(g) || new Set(qs).size !== qs.length || qs.some(q => !(q >= 0 && q < n))) fail(`${g} is on the wrong qubits`);
+      for (const [g] of s.solution) if (!s.palette.includes(g)) fail(`${g} is not in the palette`);
+      const goal = kit.stateOf(n, [...start, ...s.solution]);
+      for (let k = 0; k < s.solution.length; k++) if (kit.sameState(kit.stateOf(n, [...start, ...s.solution.slice(0, k)]), goal)) fail(`the goal is already reached after ${k} gates`);
     } else if (s.kind === 'write') {
       if (s.checks.some(c => c.length !== 3 || !(c[1] && c[1].test))) fail('a check needs a text, a regular expression and a hint');
       const ok = kit.passes(s, s.solution);
@@ -58,7 +74,9 @@ if (at > 0) {
   const dir = process.argv[at + 1];
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'Practice.csproj'), '<Project Sdk="Microsoft.NET.Sdk.Web">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n    <OutputType>Library</OutputType>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n</Project>\n');
+  mkdirSync(join(dir, 'qsharp'), { recursive: true }); // not part of the build: run them with the QDK, e.g. qsharp.eval(...)
+  for (const [name, src] of qsharp) writeFileSync(join(dir, 'qsharp', `${name}.qs`), src + '\n');
   writeFileSync(join(dir, 'Practice.cs'), 'using System.Collections;\nusing System.ComponentModel;\nusing Microsoft.AspNetCore.Mvc;\n\n' + code.join('\n'));
 }
-console.log(`Checked ${steps} practice steps, ${code.length} pieces of C#.`);
+console.log(`Checked ${steps} practice steps, ${code.length} pieces of C#, ${qsharp.length} of Q#.`);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }

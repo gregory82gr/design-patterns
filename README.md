@@ -23,9 +23,9 @@ Each GoF, architectural and microservices pattern has four tabs:
 | **Interactive lab** | Controls that change the scenario, a step player (play / pause / step back / speed), an animated UML class diagram, a runtime object diagram, C# code whose running lines light up at each step, and a console |
 | **Quiz** | 5 to 7 questions with explanations; 80%+ marks the pattern complete |
 
-All the SOLID, architectural and microservices pages, the 23 GoF patterns and eight UML diagrams also have a **Practice** tab, just before the quiz: draw the arrows of a diagram, fill the gaps in a small piece of C#, then write a small class. There is no score. The app has no compiler, so it looks for the parts of the answer in the text and can always show a solution.
+All the SOLID, architectural and microservices pages, the 23 GoF patterns and eight UML diagrams also have a **Practice** tab, just before the quiz: draw the arrows of a diagram, fill the gaps in a small piece of C#, then write a small class. The AI and quantum lessons, except the checkpoints, have an easier one that is solved almost only with taps: sort things in groups, put steps in order, choose words for the gaps and build small quantum circuits. There is no score. The app has no compiler, so it looks for the parts of the answer in the text and can always show a solution.
 
-There is also a **"Which pattern fits?"** challenge with real-world scenarios for all 23 GoF patterns. Architectural and Microservices have their own, in three rounds from easy to hard, with hints and an explanation for every wrong choice. AI and quantum lessons have a Learn and a Quiz tab. Every section with quizzes has a **Mixed test** (`#/<section>/test`): ten random questions from all its pages, with a list of pages to read again. Progress and theme are stored in `localStorage`; progress can be exported to a file and merged on another device (`#/help/transfer`).
+There is also a **"Which pattern fits?"** challenge with real-world scenarios for all 23 GoF patterns. Architectural and Microservices have their own, in three rounds from easy to hard, with hints and an explanation for every wrong choice. AI and quantum lessons have a Learn, a Practice and a Quiz tab. Every section with quizzes has a **Mixed test** (`#/<section>/test`): ten random questions from all its pages, with a list of pages to read again. Progress and theme are stored in `localStorage`; progress can be exported to a file and merged on another device (`#/help/transfer`).
 
 ## Run locally
 
@@ -69,7 +69,7 @@ js/app.js               Routing, views, quizzes, mixed tests, progress, theme, i
 js/patterns/*.js        One file per pattern
 js/principles/*.js      One file per SOLID principle
 js/without/*.js         "Without the pattern" comparisons (+ diagrams.js for their class diagrams)
-js/practice.js          The Practice tab: drawing, gaps and writing exercises (format at the top of the file)
+js/practice.js          The Practice tab: drawing, sorting, circuit, gaps and writing exercises (format at the top of the file)
 js/practice/*.js        Practice steps, one file per page
 js/compare.js           Side-by-side change-request component
 js/progress.js          Export and import of progress: file format, validation and merge rules

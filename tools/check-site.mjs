@@ -169,7 +169,7 @@ for (const sec of ['architectural', 'microservices']) {
   for (const id of ids) {
     await page.evaluate(i => { location.hash = `#/${DPS.pageFiles[i].section}/${i}/practice`; }, id);
     await page.waitForSelector(`.tab.active[href$="/${id}/practice"]`);
-    const steps = await page.evaluate(i => DPS.practice[i].map(s => ({ kind: s.kind, n: (s.missing || s.messages || []).length, solution: s.solution })), id);
+    const steps = await page.evaluate(i => DPS.practice[i].map(s => ({ kind: s.kind, n: (s.missing || s.messages || s.items || s.solution || []).length, solution: s.solution })), id);
     for (const [i, s] of steps.entries()) {
       const box = page.locator('.tab-panel:not([hidden]) .pr-step').nth(i);
       if (!await box.evaluate(d => d.open)) await box.locator('summary').click();
@@ -180,6 +180,11 @@ for (const sec of ['architectural', 'microservices']) {
           const names = (await box.locator('.feedback b').allTextContents()).slice(-2);
           for (const name of names) await target(name).dispatchEvent('click');
           if (!await box.locator('.feedback.ok').count()) { problems.push(`${id}, step ${i + 1}: arrow ${k + 1} is not accepted (${names.join(' to ')})`); break; }
+        }
+      } else if (['sort', 'order', 'circuit'].includes(s.kind)) {
+        for (let k = 0; k < s.n; k++) {
+          await box.locator('button', { hasText: 'Show me the next' }).click();
+          for (let taps = 0; taps < 4 && await box.locator('.tip').count(); taps++) await box.locator('.tip').first().click();
         }
       } else if (s.kind === 'gaps') await box.locator('button', { hasText: 'Show the answers' }).click();
       else { await box.locator('textarea').fill(s.solution); await box.locator('button', { hasText: 'Check' }).click(); }
