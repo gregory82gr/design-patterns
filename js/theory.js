@@ -1,6 +1,7 @@
 /* Theory and history shown on each section's Overview page.
    Block types: { title, html } | { title, timeline: [[year, html]] } | { title, classification: true } |
-   { title, html, usage: { of, counts: [[patternId, developers]] }, after: html } | { title, reading: [[ref, note]] } */
+   { title, html, usage: { of, counts: [[patternId, developers]] }, after: html } | { title, reading: [[ref, note]] } |
+   { title, scope: { intro, learn: [], later: [], read: [[ref, note]] } }, the box that opens the sections that are whole fields. */
 window.DPS = window.DPS || {};
 
 DPS.theory = {
@@ -110,6 +111,26 @@ DPS.theory = {
 
   architectural: [
     {
+      title: 'What this section covers',
+      scope: {
+        intro: 'Software architecture is a whole profession. This section is a solid introduction to one part of it: the patterns that shape the code of a single application.',
+        learn: [
+          'Three ways to keep the screen apart from the logic: MVC, MVP and MVVM.',
+          'How to organize an application so that its business rules don\u2019t depend on the database or the framework.',
+          'When separate read and write models, or a history of events, are worth their cost.'
+        ],
+        later: [
+          'Domain-driven design as a whole. You meet aggregates, but not how to divide a large business into bounded contexts.',
+          'Architecture styles such as event-driven, microkernel and the modular monolith.',
+          'The daily work of an architect: weighing performance, security and cost, and recording decisions.'
+        ],
+        read: [
+          ['M. Richards, N. Ford. <a href="https://www.oreilly.com/library/view/fundamentals-of-software/9781098175504/" target="_blank" rel="noopener"><em>Fundamentals of Software Architecture</em></a>, 2nd ed. O\u2019Reilly, 2025.', 'The best next step: styles, trade-offs and the architect\u2019s role.'],
+          ['V. Khononov. <a href="https://www.oreilly.com/library/view/learning-domain-driven-design/9781098100124/" target="_blank" rel="noopener"><em>Learning Domain-Driven Design</em></a>. O\u2019Reilly, 2021.', 'Bounded contexts and the domain model, explained step by step.']
+        ]
+      }
+    },
+    {
       title: 'From object design to application design',
       html: `<p>GoF patterns organize a handful of classes. <strong>Architectural patterns</strong> work at a larger scale: they decide how a whole application is split into parts, which part may depend on which, and how data and control flow between them. Frank Buschmann and colleagues described them as patterns that express a fundamental structural organization for software systems, providing a set of predefined subsystems and rules for their relationships.</p>
 <p>The central question in almost all of them is <strong>dependency direction</strong>: business rules are the most valuable and most stable part of a system, so they should not depend on details that change often, such as the UI, the database or a web framework.</p>`
@@ -146,6 +167,28 @@ DPS.theory = {
   ],
 
   microservices: [
+    {
+      title: 'What this section covers',
+      scope: {
+        intro: 'Microservices are a whole field, and teams spend years learning to run them well. This section is a solid introduction to one part of it: the patterns that keep services working together when something fails.',
+        learn: [
+          'What can go wrong between two services, and how timeouts, retries, circuit breakers and bulkheads limit the damage.',
+          'How to send messages without losing them, or acting on them twice.',
+          'How several services finish one business process without a shared transaction.',
+          'How to replace an old system piece by piece.'
+        ],
+        later: [
+          'Where to draw the line between services, and whether you need microservices at all.',
+          'Running them: containers, Kubernetes, delivery pipelines and monitoring in depth.',
+          'Security between services, and testing across them.',
+          'The theory of distributed data: replication, partitioning and consensus.'
+        ],
+        read: [
+          ['S. Newman. <a href="https://www.oreilly.com/library/view/building-microservices-2nd/9781492034018/" target="_blank" rel="noopener"><em>Building Microservices</em></a>, 2nd ed. O\u2019Reilly, 2021.', 'The best next step: boundaries, deployment, testing, security and teams.'],
+          ['M. Kleppmann, C. Riccomini. <a href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/" target="_blank" rel="noopener"><em>Designing Data-Intensive Applications</em></a>, 2nd ed. O\u2019Reilly, 2026.', 'How distributed data really works. Deeper, so read it second.']
+        ]
+      }
+    },
     {
       title: 'Why distributed systems need their own patterns',
       html: `<p>Inside one process a method call either returns or throws, and a database transaction is all-or-nothing. Once a system is split into services that talk over a network, both guarantees disappear. Messages can be lost, duplicated or delayed; a service can be slow rather than down; and there is no single transaction across several databases. L. Peter Deutsch\u2019s <em>Fallacies of Distributed Computing</em> (1994) list the assumptions that fail: the network is reliable, latency is zero, bandwidth is infinite, and so on.</p>
@@ -561,6 +604,28 @@ DPS.theory.uml = [
 /* ---------- AI Patterns ---------- */
 DPS.theory.ai = [
   {
+    title: 'What this section covers',
+    scope: {
+      intro: 'Artificial intelligence is a very large field. This section is a solid introduction to one part of it: how language models work, and the patterns for building software on top of them.',
+      learn: [
+        'What happens inside a language model, from your question to the last word of the answer.',
+        'How to call a model from C#, give it your own documents (RAG) and let it use tools (agents).',
+        'How to measure, trace, pay for and protect such a system in production.'
+      ],
+      later: [
+        'Training or fine-tuning a model yourself. You learn what it means and when to choose it, not how to do it.',
+        'Classic machine learning, such as predicting a price from a table of data.',
+        'Images, speech and video beyond a short overview.',
+        'The mathematics of deep learning, and the laws about AI.'
+      ],
+      read: [
+        ['C. Huyen. <a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" target="_blank" rel="noopener"><em>AI Engineering</em></a>. O\u2019Reilly, 2025.', 'The best next step: the same subjects as Levels 1 to 4, in more depth.'],
+        ['S. Raschka. <a href="https://www.manning.com/books/build-a-large-language-model-from-scratch" target="_blank" rel="noopener"><em>Build a Large Language Model (From Scratch)</em></a>. Manning, 2024.', 'Build and train a small model yourself, in Python.'],
+        ['S. J. D. Prince. <a href="https://udlbook.github.io/udlbook/" target="_blank" rel="noopener"><em>Understanding Deep Learning</em></a>. MIT Press, 2023.', 'The mathematics, with many pictures. Free to download from the author\u2019s site.']
+      ]
+    }
+  },
+  {
     title: 'Start here',
     html: `<p>Artificial intelligence has its own architectures and patterns, just like object-oriented code and distributed systems. They fall into three families, and this section teaches all three, in order:</p>
 <ol class="elements">
@@ -640,6 +705,27 @@ DPS.theory.ai = [
 ];
 
 DPS.theory.quantum = [
+  {
+    title: 'What this section covers',
+    scope: {
+      intro: 'Quantum computing is a science of its own, between physics, mathematics and computer science. This section is a solid introduction to one part of it: the ideas a software engineer needs, and the patterns that quantum programs are built from.',
+      learn: [
+        'What qubits, gates, entanglement and interference are, with pictures you can turn.',
+        'How the known patterns fit together into algorithms such as Grover and Shor.',
+        'How quantum and classical computers share the work, and what noise and hardware allow today.'
+      ],
+      later: [
+        'The physics, and how the machines are built.',
+        'The full mathematics: linear algebra with complex numbers, and the proofs behind the algorithms.',
+        'Error-correcting codes in depth. You meet the idea and its cost.',
+        'Quantum annealing, quantum communication and quantum cryptography.'
+      ],
+      read: [
+        ['J. Watrous. <a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information" target="_blank" rel="noopener"><em>Basics of Quantum Information</em></a>. IBM Quantum Learning.', 'The best next step: a free course with videos. It uses vectors and matrices from the start.'],
+        ['M. Nielsen, I. Chuang. <a href="https://www.cambridge.org/9781107002173" target="_blank" rel="noopener"><em>Quantum Computation and Quantum Information</em></a>, 10th anniversary ed. Cambridge, 2010.', 'The standard textbook, for when you want the whole theory.']
+      ]
+    }
+  },
   {
     title: 'Start here',
     html: `<p>Quantum computers are a new kind of machine, and quantum software has its own patterns, just like object-oriented code and distributed systems. This section is for engineers and students who have <strong>never studied quantum physics</strong>. If you can write a C# method and remember what a percentage is, you can follow it.</p>

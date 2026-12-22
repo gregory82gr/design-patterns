@@ -67,7 +67,7 @@ window.DPS = window.DPS || {};
     for (const g of DPS.glossary || []) add({ type: 'term', title: g.term, alias: g.id.replace(/-/g, ' '), desc: glossPlain(g.def), where: 'Glossary \u00B7 ' + cats[g.cat], href: '#/glossary/' + g.id });
     for (const s of DPS.sections) {
       add({ type: 'guide', title: s.title + ' overview', desc: s.subtitle, where: 'Section', color: s.color, href: '#/' + s.id });
-      for (const b of (DPS.theory && DPS.theory[s.id]) || []) add({ type: 'guide', title: b.title, desc: b.html ? strip(b.html).slice(0, 400) : '', where: s.title + ' overview', color: s.color, href: '#/' + s.id, anchor: slug(b.title) });
+      for (const b of (DPS.theory && DPS.theory[s.id]) || []) add({ type: 'guide', title: b.title, desc: b.html ? strip(b.html).slice(0, 400) : b.scope ? strip([b.scope.intro, ...b.scope.learn, ...b.scope.later].join(' ')) : '', where: s.title + ' overview', color: s.color, href: '#/' + s.id, anchor: slug(b.title) });
     }
     for (const s of DPS.sections) if (DPS.challenges[s.id]) add({ type: 'guide', title: DPS.challenges[s.id].title, desc: DPS.challenges[s.id].lead, alias: `challenge quiz exercise scenarios ${s.title}`, where: s.title + ' challenge', color: s.color, href: `#/${s.id}/challenge` });
     for (const s of DPS.sections) if (s.id !== 'labs') add({ type: 'guide', title: s.title + ' mixed test', desc: 'Ten random questions from all the quizzes of the section.', alias: 'exam quiz exercise random questions', where: s.title, color: s.color, href: `#/${s.id}/test` });
