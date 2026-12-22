@@ -147,7 +147,7 @@ public sealed class TextBox(string background, string foreground, int border) : 
     ],
     learn: {
       intro: {
-        text: `<p>The GoF catalogue presents the creational patterns one by one, but their own "Implementation" sections keep pointing at each other. <strong>Abstract Factory</strong> says what a family of products is (a button and a text box that look alike). It doesn\u2019t say how a factory actually makes them. The book gives two answers: with <strong>Factory Methods</strong> (one subclass per family) or with <strong>Prototypes</strong> (clone configured examples). And because a factory holds no per-request state, each concrete factory is often a <strong>Singleton</strong>.</p>
+        text: `<p>The GoF catalog presents the creational patterns one by one, but their own "Implementation" sections keep pointing at each other. <strong>Abstract Factory</strong> says what a family of products is (a button and a text box that look alike). It doesn\u2019t say how a factory actually makes them. The book gives two answers: with <strong>Factory Methods</strong> (one subclass per family) or with <strong>Prototypes</strong> (clone configured examples). And because a factory holds no per-request state, each concrete factory is often a <strong>Singleton</strong>.</p>
 <p>The scenario: a UI toolkit with light and dark themes, plus a high-contrast theme assembled at runtime from accessibility settings.</p>`,
         idea: 'Abstract Factory is the interface; Factory Method and Prototype are two ways to implement it; Singleton is how many of each you keep.',
         why: [

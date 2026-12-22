@@ -20,7 +20,7 @@ Each GoF, architectural and microservices pattern has four tabs:
 | **Learn** | Problem, solution, analogy, participants, when to use / when *not* to use, real .NET examples, pros & cons |
 | **Without the pattern** | The naive code next to the pattern: pick a change request and see which classes and lines must be edited (red) versus what is simply added (green), with diagrams, code smells and a SOLID check |
 | **Interactive lab** | Controls that change the scenario, a step player (play / pause / step back / speed), an animated UML class diagram, a runtime object diagram, C# code whose running lines light up at each step, and a console |
-| **Quiz** | 3 to 8 questions with explanations; 80%+ marks the pattern complete |
+| **Quiz** | 5 to 7 questions with explanations; 80%+ marks the pattern complete |
 
 There is also a **"Which pattern fits?"** challenge with real-world scenarios for all 23 GoF patterns. AI and quantum lessons have a Learn and a Quiz tab. Progress and theme are stored in `localStorage`.
 

@@ -31,6 +31,7 @@ DPS.help = [
 <h3>Version 3.23 (December 2026): the Install button is always there</h3>
 <ul>
   <li><b>Install app</b> now shows in the top bar and on Home in every browser, not only in those that offer an install prompt. Where there is no prompt, as on iPhone and iPad, it shows the steps for your device. See <a href="#/help/install">Install and use offline</a>.</li>
+  <li>The <a href="#/ai/ai-evaluation">Evaluation</a> lesson now explains how to score the search step of a RAG system: precision, recall and MRR.</li>
 </ul>
 <h3>Version 3.22 (December 2026): search and index</h3>
 <ul>

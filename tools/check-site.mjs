@@ -50,6 +50,16 @@ problems.push(...await page.evaluate(() => {
   for (const p of Object.values(DPS.patterns)) if (!DPS.search.query(DPS.findCatalogEntry(p.id).name).list.some(r => r.e.href === `#/${p.section}/${p.id}`)) out.push(`search does not find ${p.id} by its name`);
   return out;
 }));
+// Glossary: ids are unique (links open the first match) and every reference leads somewhere.
+problems.push(...await page.evaluate(() => {
+  const out = [], ids = new Set();
+  for (const t of DPS.glossary) { if (ids.has(t.id)) out.push(`two glossary terms share the id "${t.id}"`); ids.add(t.id); }
+  for (const t of DPS.glossary) {
+    for (const id of [...t.see, ...[...t.def.matchAll(/\[\[([^\]|]+)/g)].map(m => m[1])]) if (!ids.has(id)) out.push(`glossary term ${t.id} links to the missing term ${id}`);
+    for (const id of [...t.patterns, ...[...t.def.matchAll(/\{\{([^}|]+)/g)].map(m => m[1])]) if (!DPS.patterns[id]) out.push(`glossary term ${t.id} links to the missing page ${id}`);
+  }
+  return out;
+}));
 await page.evaluate(() => { location.hash = '#/index'; });
 await page.waitForTimeout(150);
 const missing = await page.evaluate(() => Object.values(DPS.patterns).filter(p => !document.querySelector(`.index-list a[href="#/${p.section}/${p.id}"]`)).map(p => p.id));

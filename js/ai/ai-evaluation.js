@@ -33,6 +33,21 @@
           name: `<p><dfn>LLM-as-a-judge</dfn> uses a (usually strong) model to score answers. Known biases: <b>length</b> and <b>confidence</b> bias, preference for its own style, and position bias when comparing two answers. Calibrate it against human labels; use a different model from the one being tested when you can.</p>`
         }
       ],
+      hood: [
+        {
+          title: 'Scoring the search on its own: precision, recall and MRR',
+          html: `<p>In a RAG system a wrong answer has two possible causes: the search didn\u2019t find the right text, or the model misused it. So the search gets its own test set: questions, each with the chunks that <em>should</em> be found. Three small formulas score it. Call a relevant result among the first k a <em>hit</em>.</p>
+<p class="formula">precision@k = hits \u00F7 k</p>
+<p class="formula">recall@k = hits \u00F7 all relevant</p>
+<p class="formula">MRR = average of 1 \u00F7 first hit</p>
+<p>\u201CAll relevant\u201D counts every chunk in the collection that answers the question. \u201CFirst hit\u201D is the position of the first relevant result, and the average is over all test questions.</p>
+<p>Example: 3 chunks in the collection answer \u201CCan I return a used lamp?\u201D. The search returns 5 results, and those at positions 2 and 5 are relevant.</p>
+<ul><li>precision@5 = 2 \u00F7 5 = <b>0.40</b>: more than half of what the model reads is noise.</li>
+<li>recall@5 = 2 \u00F7 3 \u2248 <b>0.67</b>: one useful chunk never reached the model.</li>
+<li>The first relevant result is at position 2, so this question scores 1 \u00F7 2 = <b>0.5</b>. If two other questions score 1 (position 1) and 0.25 (position 4), MRR = (0.5 + 1 + 0.25) \u00F7 3 \u2248 <b>0.58</b>. A question with no relevant result scores 0.</li></ul>
+<p>Returning more results usually raises recall and lowers precision. That is why <a href="#/ai/ai-hybrid-search">two-stage retrieval</a> searches wide for recall, then reranks and keeps a few for precision.</p>`
+        }
+      ],
       dev: [
         'Start small: 30 to 50 real questions from logs or support tickets, including edge cases and attacks. Grow the set every time a bug is found.',
         'Check with code everything code can check; use a judge only for the rest.',
