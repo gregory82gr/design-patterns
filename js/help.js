@@ -22,6 +22,7 @@ DPS.help = [
   <li>Read the <b>Learn</b> tab: the general introduction first, then the principle diagram, then the real-world example.</li>
   <li>Open <b>Without the pattern</b> and go through the change requests. Seeing the problem hurt is what makes the solution stick.</li>
   <li>Run the <b>Interactive lab</b>. Change the scenario and run it again until you can predict each step.</li>
+  <li>Do the short exercises in <b>Practice</b>. There is no score, so try things.</li>
   <li>Take the <b>Quiz</b>. With 80% or more the pattern is marked complete with a \u2713.</li>
 </ol>` },
 
@@ -32,6 +33,7 @@ DPS.help = [
   <li>One example runs through all of them, the arrow at 30\u00B0 from the first lesson. The lessons link to the ideas that continue them.</li>
   <li>The pages say what is settled in quantum physics and what is still discussed. The security page shows the state of the standards in December 2026.</li>
   <li>As in AI, they are optional: they don\u2019t count in your progress and the mixed test doesn\u2019t ask about them.</li>
+  <li>The menu is shorter: the groups inside each section now open and close too, and everything starts closed. Press a name to open it.</li>
 </ul>
 <h3>Version 3.39 (December 2026): under the hood of AI</h3>
 <ul>
@@ -191,10 +193,11 @@ DPS.help = [
 
   { id: 'uml', icon: '\u25AD', title: 'The UML diagrams section', html: `
 <p>The first section teaches the language the rest of the app is drawn in. Its <a href="#/uml">overview</a> covers the history of UML (Booch, Rumbaugh, Jacobson, the OMG, UML 2.x), the family tree of the 14 diagrams and a table of which diagram answers which question.</p>
-<p>Each diagram page has three tabs:</p>
+<p>Each diagram page has four tabs:</p>
 <ul>
   <li><b>Learn</b>: an introduction, the notation piece by piece (click any element of the figure to see what it means), a notation table, a real-world example drawn as a clickable figure, the mapping from UML to modern C#, common mistakes, when to use it and where it appears in the rest of the app.</li>
   <li><b>Step by step</b>: the example diagram is built one element at a time. Use <b>Next</b>, <b>Back</b>, <b>Play all</b> or the \u2190 \u2192 keys; each step explains the new element and highlights the C# lines it corresponds to.</li>
+  <li><b>Practice</b>: short exercises where you draw or complete a diagram yourself. See <a href="#/help/practice">The Practice tab</a>.</li>
   <li><b>Quiz</b>: as for the patterns, 80% or more marks the diagram complete.</li>
 </ul>
 <p>Start with the <b>class</b> and <b>sequence</b> diagrams: they are the two you will meet most in the pattern pages.</p>` },
@@ -213,7 +216,7 @@ DPS.help = [
 </table></div>
 <p>A small \u201Cyou are here\u201D figure at the top of each lesson shows its level and its circle, step or ring. The last page of every level is a <b>checkpoint</b> that ties the level together. After Level 4, put it all into practice in <a href="#/labs/lab-assistant">Lab 4, Lumen</a>.</p>
 <h3>A lesson</h3>
-<p>Each lesson has two tabs, <b>Learn</b> and <b>Quiz</b>. The Learn tab is a short list of ideas, and every idea has the same three steps:</p>
+<p>Each lesson has three tabs, <b>Learn</b>, <a href="#/help/practice"><b>Practice</b></a> and <b>Quiz</b>; the checkpoints have no Practice. The Learn tab is a short list of ideas, and every idea has the same three steps:</p>
 <ul>
   <li><b>Picture it</b>: an everyday comparison.</li>
   <li><b>See it</b>: a figure you can tap, or a small simulation with buttons and sliders. Play with it: nothing can break. Each one has a short guide above it: what you see, how to play, what to understand. 3D spaces turn when you drag their empty part; Front, Side and Top give fixed views.</li>
@@ -254,7 +257,7 @@ DPS.help = [
   <li><b>Mixed test</b>: every section except the Labs has one, under its Overview in the sidebar. It draws ten random questions from all the quizzes of the section.</li>
   <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
-  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and the tabs Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and the introductory lessons (<b>Dependency injection</b> in SOLID, <b>Aggregates</b> in Architectural, <b>Messaging basics</b> in Microservices), have Learn and Quiz. All the pages of SOLID, Architectural and Microservices, the 23 Gang of Four patterns, the UML diagrams and all the AI and quantum lessons except the checkpoints and the optional <b>Under the hood</b> pages also have <a href="#/help/practice">Practice</a>, just before the quiz.</li>
+  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and the tabs Learn, Without the pattern, Interactive lab and Quiz. In Microservices the Learn tab also has <b>In a monolith</b>. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and the introductory lessons (<b>Dependency injection</b> in SOLID, <b>Aggregates</b> in Architectural, <b>From monolith to services</b> and <b>Messaging basics</b> in Microservices), have Learn and Quiz. All the pages of SOLID, Architectural and Microservices, the 23 Gang of Four patterns, the UML diagrams and all the AI and quantum lessons except the checkpoints and the optional <b>Under the hood</b> pages also have <a href="#/help/practice">Practice</a>, just before the quiz.</li>
   <li><b>Previous and next</b>: buttons at the bottom of every page follow the order of the menu, and the last page of a section leads to the next one.</li>
   <li><b>Home</b>: what\u2019s new, your progress per section, three learning paths (design patterns, AI and quantum) whose steps open the next page you haven\u2019t completed, and a \u201CContinue\u201D button that takes you back to the last page you opened.</li>
   <li><b>Top bar</b>: the magnifying glass opens the <a href="#/help/search">search</a>, <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>
@@ -293,6 +296,7 @@ DPS.help = [
 <p>The Learn tab goes from general to concrete:</p>
 <ol>
   <li><b>Introduction</b>: the problem the pattern solves in general, its history and how it works, with the key idea in one sentence and the principles it builds on. No specific example yet.</li>
+  <li><b>In a monolith</b> (Microservices only): whether a single program needs the pattern too, and why, with a few lines of C#. The first lesson, <a href="#/microservices/monolith-to-services">From monolith to services</a>, explains the idea.</li>
   <li><b>The pattern in principle</b>: the canonical UML class diagram (the generic roles, as in the original catalog) and a table that maps each role to the class that plays it in the example.</li>
   <li><b>Real-world example</b>: a concrete problem, the solution, an everyday analogy and the participants.</li>
   <li><b>Use it when / Don\u2019t use it when</b>, <b>In .NET and C#</b> (where the framework already uses or provides the pattern), <b>Pros and cons</b>, how it relates to SOLID, <b>Key terms</b> from the glossary and <b>Related patterns</b>.</li>
@@ -445,11 +449,13 @@ DPS.about = `
 <ul>
   <li><b>Principles first.</b> The SOLID section comes before the patterns, and every pattern page shows which principles it applies.</li>
   <li><b>Problem before solution.</b> Each classic, architectural and microservices pattern has a \u201CWithout the pattern\u201D tab: the naive code, the change requests that break it, and an honest case where the simpler code wins.</li>
+  <li><b>Why before how.</b> Microservices starts with <a href="#/microservices/monolith-to-services">From monolith to services</a>, and every pattern there says whether a single program needs it too.</li>
   <li><b>Many diagrams.</b> The canonical UML, a real-world UML, big-picture figures for the architectures and microservices, and an animated lab where the diagram, the objects and the C# code move together step by step.</li>
   <li><b>Modern C#.</b> Every example targets .NET 8 or later and uses the libraries you meet at work (ASP.NET Core, EF Core, Polly, MediatR, YARP).</li>
   <li><b>Check yourself.</b> A quiz on every principle, pattern, diagram and lesson plus challenges with real situations: \u201CWhich pattern fits?\u201D for three sections and \u201CSpot the violation\u201D for SOLID, and a mixed test for every section with quizzes.</li>
-  <li><b>AI from zero.</b> The AI Patterns section explains every idea three times: an everyday picture, something you can see or play with, and only then the real term. Math stays in optional boxes.</li>
+  <li><b>AI from zero.</b> The AI Patterns section explains every idea three times: an everyday picture, something you can see or play with, and only then the real term. The lessons keep the math in optional boxes.</li>
   <li><b>Quantum from one qubit.</b> Quantum Patterns starts from an arrow you can drag and builds, circle by circle, to circuits and interference, with Q# code that runs on Microsoft\u2019s simulator.</li>
+  <li><b>The math, if you want it.</b> AI and Quantum end with an optional part, <a href="#/help/ai">Under the hood</a>: the math behind the lessons, with pictures and small numbers. Nothing else depends on it.</li>
   <li><b>Small steps first.</b> Practice exercises, from UML to Quantum, let you try each idea yourself, a little on almost every page, with no score.</li>
   <li><b>Learn by doing.</b> Five Labs give you real .NET code to fix, with failing tests that turn green when you are done.</li>
 </ul>

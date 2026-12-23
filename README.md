@@ -101,7 +101,7 @@ icons/                  App icons
 1. Create `js/patterns/<id>.js` and call `DPS.registerPattern({...})` (copy an existing one). The `id` must match the entry in `js/catalog.js`.
 2. Provide `learn`, `uml` (nodes and edges), `code(state)`, `runtime(state)`, `controls(api)`, `actions` (each returns a list of steps) and `quiz`.
 3. In `code`, end a line with `// @tag` to let steps highlight it via `lines: ['tag']`.
-4. Add the script to `index.html` and to `ASSETS` in `sw.js`, then bump `VERSION`.
+4. Add the file to `ASSETS` in `sw.js` and bump `VERSION`, then run `node tools/build-pages.mjs`. Don't add it to `index.html`: pages load when they are opened.
 
 A step looks like:
 
