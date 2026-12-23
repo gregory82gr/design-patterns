@@ -6,13 +6,15 @@ An installable, offline-ready web app that teaches design patterns with **intera
 - **SOLID Principles** (foundations, before GoF): SRP, OCP, LSP, ISP, DIP, each with an in-depth Learn tab, a "Violation vs fix" comparison and a quiz, plus a lesson on dependency injection and lifetimes, a "Spot the violation" challenge and a SOLID × patterns matrix.
 - **Gang of Four**: all 23 classic patterns, plus an advanced "Patterns in combination" group: ten pages (MVC, undo, factories, pipelines, interpreters, event bus and more) where several patterns cooperate, with role-colored diagrams and compiled C#.
 - **Architectural**: MVC, MVP, MVVM, Layered, an Aggregates lesson, Clean, Hexagonal, Vertical Slice, CQRS, Event Sourcing, Repository.
-- **Microservices**: API Gateway / BFF, Timeout & Fallback, Retry, Circuit Breaker, Bulkhead, Cache-Aside, a Messaging basics lesson, Transactional Outbox, Inbox, Dead Letter Queue, Saga (orchestration and choreography), Sidecar, Strangler Fig.
+- **Microservices**: a first lesson on why systems are split (From monolith to services), API Gateway / BFF, Timeout & Fallback, Retry, Circuit Breaker, Bulkhead, Cache-Aside, a Messaging basics lesson, Transactional Outbox, Inbox, Dead Letter Queue, Saga (orchestration and choreography), Sidecar, Strangler Fig.
 - **AI Patterns**: large language models, RAG and agents taught from zero in five levels (How an LLM works, The LLM as a component, Knowledge and context with RAG, Agents, In production), 43 lessons with interactive 3D spaces and simulations that need no API key, C# with Microsoft.Extensions.AI and the Microsoft Agent Framework.
 - **Quantum Patterns**: quantum computing for engineers and students with no physics background, then the recognized patterns of quantum software (Leymann's pattern language and the Quantum Computing Patterns Atlas). Level 0, *How a qubit thinks*: 11 lessons in four concentric circles (one qubit; many qubits; circuits and interference; limits and reality) with a draggable qubit, a 3D Bloch sphere, a circuit builder and an interferometer. Level 1, *Algorithm patterns*: 11 lessons in four rings (preparing states; asking the question; steering amplitudes; reading the answer) that teach ten patterns with pattern cards and circuit diagrams, and assemble Deutsch–Jozsa, Grover and Shor from them. Level 2, *Data encoding*: 6 lessons on basis, QuAM, angle, amplitude and QRAM encoding and the data-loading problem. Q# code is checked on the Microsoft QDK simulator; C# snippets compile and run. Level 3, *Hybrid patterns*: 7 lessons on the quantum-classic split, variational algorithms, VQE (hydrogen), QAOA (MaxCut), warm start and quantum kernels. Level 4, *Engineering and operations*: 7 lessons on resource estimation (checked with the Microsoft resource estimator), error mitigation, hardware selection, circuit cutting, execution patterns and orchestration, and quantum and hybrid modules. Lab 5, *Qubit lab*, builds the simulator in C#.
 - **Labs**: five projects in sprints (junior to advanced) with real .NET solutions and failing tests under [`labs/`](labs). Brew & Byte café (junior), Quill editor (intermediate), Northwind e-shop to microservices (advanced), Lumen, a support assistant with AI (advanced), and Qubit lab, a quantum state-vector simulator built test-first (advanced).
 - **What this section covers**: the overviews of Architectural, Microservices, AI and Quantum, which are parts of very large fields, open with what you will learn, what is left out and what to read next.
 - **Search** (🔍 in the top bar, Ctrl+K or `/`) over every page, lesson idea, glossary term and help topic, fully offline, and an **Index** (`#/index`) of every page by section or A to Z.
 - **Help** (`#/help`, with a context-sensitive **?** button in the top bar), a separate **About** page with the creator (`#/about`), and a cross-linked **Glossary** of more than 330 terms (`#/glossary`). Content lives in `js/help.js` and `js/glossary.js`.
+
+Every microservices pattern also says whether a monolith needs it (**In a monolith**, `js/in-monolith.js`).
 
 Each GoF, architectural and microservices pattern has four tabs:
 
@@ -79,6 +81,7 @@ js/challenges.js        "Which pattern fits?" scenarios for Architectural and Mi
 js/help.js              Help sections (#/help/<id>) and About page
 js/figures.js           Clickable SVG figures ("The big picture" for architecture, notation and examples for UML)
 js/figures-micro.js     The big-picture figures of the microservices patterns
+js/in-monolith.js       "In a monolith": why one program does not need each microservices pattern, or when it does
 js/umlkit.js            DPS.uk: UML shape helpers (classes, lifelines, states, nodes...) used by the figures
 js/build.js             The "Step by step" diagram builder tab
 js/uml/*.js             One file per UML diagram page (kind: 'diagram')

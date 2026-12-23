@@ -172,13 +172,14 @@ DPS.theory = {
       scope: {
         intro: 'Microservices are a whole field, and teams spend years learning to run them well. This section is a solid introduction to one part of it: the patterns that keep services working together when something fails.',
         learn: [
+          'Why a growing system is split into services, what the split costs, and when it is better not to.',
           'What can go wrong between two services, and how timeouts, retries, circuit breakers and bulkheads limit the damage.',
           'How to send messages without losing them, or acting on them twice.',
           'How several services finish one business process without a shared transaction.',
           'How to replace an old system piece by piece.'
         ],
         later: [
-          'Where to draw the line between services, and whether you need microservices at all.',
+          'How to find the right borders between services in a real business.',
           'Running them: containers, Kubernetes, delivery pipelines and monitoring in depth.',
           'Security between services, and testing across them.',
           'The theory of distributed data: replication, partitioning and consensus.'
@@ -190,6 +191,13 @@ DPS.theory = {
       }
     },
     {
+      title: 'From one program to many',
+      html: `<p>Most systems start as a <strong>monolith</strong>: one program, one database, one release. That is a good start. Calls between its parts don\u2019t get lost, and one transaction covers every change.</p>
+<p>Then the system grows. Every small change releases everything, one busy part needs copies of the whole, one bug can stop it all, and teams wait for each other. When more copies and clearer modules are no longer enough, the program is split into <strong>services</strong> that are released on their own and own their data.</p>
+<p>The split solves those problems and creates new ones, because the parts now talk over a network. <strong>The patterns of this section are the answers to these new problems.</strong> The first lesson, <a href="#/microservices/monolith-to-services">From monolith to services</a>, tells the whole story with a small shop. Start there.</p>`,
+      figure: () => DPS.figures['monolith-to-services'][1]
+    },
+    {
       title: 'Why distributed systems need their own patterns',
       html: `<p>Inside one process a method call either returns or throws, and a database transaction is all-or-nothing. Once a system is split into services that talk over a network, both guarantees disappear. Messages can be lost, duplicated or delayed; a service can be slow rather than down; and there is no single transaction across several databases. L. Peter Deutsch\u2019s <em>Fallacies of Distributed Computing</em> (1994) list the assumptions that fail: the network is reliable, latency is zero, bandwidth is infinite, and so on.</p>
 <p>The patterns in this section are the accumulated answers: how to <strong>coordinate</strong> a business process across services, how to <strong>deliver messages reliably</strong> despite crashes, how to <strong>stay resilient</strong> when a dependency misbehaves, how to <strong>read data fast</strong> without wearing out the database, and how to <strong>deploy and migrate</strong> systems that must not stop.</p>`
@@ -198,18 +206,21 @@ DPS.theory = {
       title: 'A short history',
       timeline: [
         ['1987', 'Hector Garcia-Molina and Kenneth Salem publish <em>Sagas</em>: a long transaction split into steps, each with a compensating action.'],
+        ['1998', 'Engineers at Amazon write the internal <em>Distributed Computing Manifesto</em>: services should stand between the applications and their shared databases.'],
         ['2003', 'Gregor Hohpe and Bobby Woolf, <em>Enterprise Integration Patterns</em>: Idempotent Receiver, Dead Letter Channel, Message Router and 60+ messaging patterns.'],
         ['2004', 'Martin Fowler describes the <em>Strangler Application</em>, later renamed <strong>Strangler Fig</strong>: replacing a legacy system gradually.'],
         ['2007', 'Michael Nygard\u2019s <em>Release It!</em> introduces Circuit Breaker and Bulkhead to software stability.'],
         ['2014', 'James Lewis and Martin Fowler\u2019s article <em>Microservices</em> defines the architectural style.'],
+        ['2015', 'Martin Fowler\u2019s <em>Monolith First</em>: start with one program, and split it when it has grown too big.'],
         ['2018', 'Chris Richardson\u2019s <em>Microservices Patterns</em> documents Saga orchestration and choreography, Transactional Outbox and more.'],
         ['Today', 'In .NET: MassTransit and NServiceBus (sagas, outbox, inbox), Polly and Microsoft.Extensions.Http.Resilience (retry, circuit breaker, timeout).']
       ]
     },
     {
       title: 'The order to learn them in',
-      html: `<p>The section starts with one request between two services and ends with a whole business process across many. Each group uses only ideas from the groups before it.</p>
+      html: `<p>The section starts with the reason for all of it, continues with one request between two services, and ends with a whole business process across many. Each group uses only ideas from the groups before it.</p>
 <ol>
+<li><strong>Foundations</strong>: a first lesson, <a href="#/microservices/monolith-to-services">From monolith to services</a>, shows why systems are split and which question each pattern answers.</li>
 <li><strong>Entry point</strong>: one front door for all the services behind it.</li>
 <li><strong>Resilience</strong>: how to keep a failure in one service from spreading to the others. First stop waiting (Timeout), then try again (Retry), then stop trying (Circuit Breaker), then limit the damage (Bulkhead).</li>
 <li><strong>Data access</strong>: how to answer frequent reads from a cache without serving old data for long.</li>

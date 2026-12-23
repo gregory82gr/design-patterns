@@ -3,7 +3,7 @@
    visit always gets the latest deploy; the cache is the offline fallback. The scripts with the content
    of the pages open at once from the cache and are refreshed in the background. Icons are cache-first.
    Bump VERSION whenever you change any file so the precache is refreshed too. */
-const VERSION = 'v3.37.0';
+const VERSION = 'v3.38.0';
 const CACHE = `dps-${VERSION}`;
 const SHELL = ['catalog', 'pages', 'loader', 'engine', 'search', 'progress', 'app'].map(n => new URL(`js/${n}.js`, self.location).pathname);
 const ASSETS = [
@@ -20,6 +20,7 @@ const ASSETS = [
   './js/help.js',
   './js/figures.js',
   './js/figures-micro.js',
+  './js/in-monolith.js',
   './js/umlkit.js',
   './js/build.js',
   './js/uml/uml-class.js',
@@ -109,6 +110,7 @@ const ASSETS = [
   './js/patterns/dead-letter.js',
   './js/patterns/saga-orchestration.js',
   './js/patterns/saga-choreography.js',
+  './js/patterns/monolith-to-services.js',
   './js/patterns/api-gateway.js',
   './js/compare.js',
   './js/lesson-kit.js',
@@ -265,6 +267,7 @@ const ASSETS = [
   './js/practice/abstract-factory.js',
   './js/practice/adapter.js',
   './js/practice/aggregates.js',
+  './js/practice/monolith-to-services.js',
   './js/practice/api-gateway.js',
   './js/practice/bridge.js',
   './js/practice/builder.js',

@@ -1,5 +1,5 @@
 /* Small building blocks for the interactive tools of the introductory lessons outside the AI and quantum
-   sections (Dependency injection, Aggregates, Messaging basics). Styles: .mq-* in css/app.css. */
+   sections (Dependency injection, Aggregates, From monolith to services, Messaging basics). Styles: .mq-* in css/app.css. */
 window.DPS = window.DPS || {};
 (function () {
   const h = (...a) => DPS.h(...a);

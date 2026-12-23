@@ -249,7 +249,7 @@
       ['SOLID principles', 'Why patterns look the way they do', 'solid', groupIds('solid')],
       ['Gang of Four', '23 classic patterns, then patterns in combination', 'gof', groupIds('gof')],
       ['Architectural', 'MVC, Clean, Hexagonal, CQRS ...', 'architectural', groupIds('architectural')],
-      ['Microservices', 'Gateway, timeouts, retries, caching, messaging, then sagas', 'microservices', groupIds('microservices')],
+      ['Microservices', 'Why systems are split, then gateway, timeouts, messaging and sagas', 'microservices', groupIds('microservices')],
       ['Labs 1 to 3', 'Caf\u00E9, Quill editor, Northwind e-shop', 'labs', groupIds('labs', lab(1, 2, 3))]];
     const ai = [
       ['Level 0 \u00B7 How an LLM works', 'No math needed: numbers, vectors, tokens, attention', 'ai', groupIds('ai', lvl(0))],
@@ -292,7 +292,7 @@
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
       h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Practice for every UML diagram. '), 'Plug components together, put files on machines and draw the line of a timing diagram, with taps only. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'From monolith to services. '), 'A new first lesson for Microservices: why a growing shop is split, what it costs, and which question each pattern answers. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -700,6 +700,7 @@
           h('h3', null, p.kind === 'principle' ? 'How to apply it' : 'How it works'),
           h('ol', { class: 'how' }, ...I.how.map(x => h('li', null, x))),
           h('div', { class: 'chips principles' }, h('span', { class: 'muted small-label' }, 'Builds on:'), ...I.principles.map(x => h('span', { class: 'chip' }, x)))) : null,
+        p.section === 'microservices' ? monolithPanel(p.id) : null,
         DPS.renderFigures ? DPS.renderFigures(p.id) : null,
         p.principle ? principlePanel(p) : null,
         p.kind === 'principle' ? principleLearn(p) : null,
@@ -724,6 +725,17 @@
           h('dl', { class: 'smells' }, ...L.relatedPatterns.flatMap(([id, t]) => { const c = DPS.findCatalogEntry(id); return [h('dt', null, available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : h('span', null, c.name, h('span', { class: 'muted' }, ' (coming soon)'))), h('dd', { html: t })]; }))) : null,
         keyTermsPanel(p.id),
         relatedLinks.length ? h('section', { class: 'panel' }, h('h2', null, 'Related patterns'), h('div', { class: 'chips' }, ...relatedLinks)) : null));
+  }
+
+  /* Why one program does not need this pattern, or when it does (js/in-monolith.js). */
+  function monolithPanel(id) {
+    const m = DPS.inMonolith[id];
+    return h('section', { class: 'panel prose in-mono' },
+      h('div', { class: 'in-mono-head' }, h('h2', null, 'In a monolith'), h('span', { class: 'need need-' + m.need }, DPS.monolithLabels[m.need])),
+      h('div', { html: m.why }),
+      h('pre', { class: 'code', html: m.code.split('\n').map(DPS.highlightLine).join('\n') }),
+      h('p', null, h('b', null, (m.butTitle || 'When a monolith needs it too') + '. '), h('span', { html: m.but })),
+      h('p', { class: 'muted small' }, 'The shop is the one from ', h('a', { href: '#/microservices/monolith-to-services' }, 'From monolith to services'), '. To see what goes wrong between services when this is missing, open ', h('a', { href: `#/microservices/${id}/without` }, 'Without the pattern'), '.'));
   }
 
   /* Learn tab for a UML diagram page. */
