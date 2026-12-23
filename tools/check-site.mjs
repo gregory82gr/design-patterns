@@ -48,6 +48,26 @@ async function crawl(page) {
  }
 }
 
+// The sidebar starts closed, sections and groups open one by one, and what is open survives navigation.
+{
+  const p = await open();
+  await p.click('#menuBtn');
+  if (await p.$('.sidebar details[open]')) problems.push('The sidebar does not start collapsed');
+  const group = '.side-sec.c-violet .side-group';
+  await p.click('.side-sec.c-violet > summary');
+  if (await p.$(group + '[open]')) problems.push('Opening a section also opens its groups');
+  if (await p.locator(group + ' .side-link').first().isVisible()) problems.push('A closed group shows its pages');
+  await p.locator(group + ' > summary').first().click();
+  await p.locator(group + ' .side-link').first().click();
+  await p.waitForSelector(group + ' .side-link.active', { state: 'attached' });
+  const opened = await p.$$eval('.sidebar details[open]', xs => xs.length);
+  if (opened !== 2) problems.push(`After opening a page ${opened} sidebar parts are open, expected its section and group`);
+  await p.click('#menuBtn');
+  await p.locator(group + ' > summary').first().click();
+  if (await p.locator(group + ' .side-link').first().isVisible()) problems.push('A sidebar group does not close');
+  await p.close();
+}
+
 // The checks below look at the content of all pages at once.
 const loadAll = () => page.evaluate(() => DPS.loader.load(DPS.loader.everything()));
 await loadAll();

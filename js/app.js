@@ -57,26 +57,31 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
 
   /* ---------- sidebar ---------- */
-  // Every section starts collapsed on load; sections the reader opens stay open while they navigate.
-  const openSecs = new Set();
+  // Every section and every group in it starts collapsed on load; what the reader opens stays open while they navigate.
+  const openSecs = new Set(), openGroups = new Set();
+  const keepOpen = (details, set, key) => details.addEventListener('toggle', () => { if (details.open) set.add(key); else set.delete(key); });
   function renderSidebar(route) {
     sidebar.innerHTML = '';
     sidebar.append(h('a', { class: 'side-link home' + (route.view === 'home' ? ' active' : ''), href: '#/' }, 'Home'));
     for (const sec of DPS.sections) {
       const st = sectionStats(sec);
       const d = h('details', { class: 'side-sec c-' + sec.color, open: openSecs.has(sec.id) });
-      d.addEventListener('toggle', () => { if (d.open) openSecs.add(sec.id); else openSecs.delete(sec.id); });
+      keepOpen(d, openSecs, sec.id);
       d.append(h('summary', null, h('span', null, sec.title), h('span', { class: 'side-count' }, st.available ? `${st.done}/${st.steps}` : 'soon')));
       d.append(h('a', { class: 'side-link overview' + (route.view === 'section' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}` }, 'Overview'));
       const ch = challengeFor(sec.id);
       if (ch) d.append(h('a', { class: 'side-link overview' + (route.view === 'challenge' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}/challenge` }, ch.title, allRoundsPassed(sec.id) ? h('span', { class: 'tick', 'aria-label': 'passed' }, '\u2713') : null));
       if (hasTest(sec)) d.append(h('a', { class: 'side-link overview' + (route.view === 'test' && route.section === sec.id ? ' active' : ''), href: `#/${sec.id}/test` }, 'Mixed test', testPassed(sec.id) ? h('span', { class: 'tick', 'aria-label': 'passed' }, '\u2713') : null));
       for (const g of sec.groups) {
-        d.append(h('div', { class: 'side-group' }, g.name));
+        const key = sec.id + '/' + g.name;
+        const box = h('details', { class: 'side-group', open: openGroups.has(key) });
+        keepOpen(box, openGroups, key);
+        box.append(h('summary', { class: g.patterns.some(([id]) => id === route.pattern) ? 'current' : '' }, h('span', null, g.name)));
         for (const [id, name] of g.patterns) {
-          if (available(id)) d.append(h('a', { class: 'side-link' + (route.pattern === id ? ' active' : ''), href: `#/${sec.id}/${id}` }, name, isDone(id) ? h('span', { class: 'tick', 'aria-label': 'completed' }, '\u2713') : null));
-          else d.append(h('span', { class: 'side-link soon', title: 'Coming soon' }, name));
+          if (available(id)) box.append(h('a', { class: 'side-link' + (route.pattern === id ? ' active' : ''), href: `#/${sec.id}/${id}` }, name, isDone(id) ? h('span', { class: 'tick', 'aria-label': 'completed' }, '\u2713') : null));
+          else box.append(h('span', { class: 'side-link soon', title: 'Coming soon' }, name));
         }
+        d.append(box);
       }
       sidebar.append(d);
     }
