@@ -123,6 +123,12 @@ DPS.pageFiles = {
   "ai-cost": {"section":"ai","src":"ai/ai-cost","practice":true},
   "ai-security": {"section":"ai","src":"ai/ai-security","practice":true},
   "ai-l4-checkpoint": {"section":"ai","src":"ai/ai-l4-checkpoint"},
+  "ai-math-vectors": {"section":"ai","src":"ai/ai-math-vectors"},
+  "ai-math-probability": {"section":"ai","src":"ai/ai-math-probability"},
+  "ai-math-attention": {"section":"ai","src":"ai/ai-math-attention"},
+  "ai-math-learning": {"section":"ai","src":"ai/ai-math-learning"},
+  "ai-math-backprop": {"section":"ai","src":"ai/ai-math-backprop"},
+  "ai-math-search": {"section":"ai","src":"ai/ai-math-search"},
   "q-bits": {"section":"quantum","src":"quantum/q-bits","practice":true},
   "q-measurement": {"section":"quantum","src":"quantum/q-measurement","practice":true},
   "q-gates": {"section":"quantum","src":"quantum/q-gates","practice":true},
@@ -196,6 +202,24 @@ DPS.pageFiles = {
   "qsim-3": {"section":"labs","src":"labs/qubit"},
   "qsim-4": {"section":"labs","src":"labs/qubit"},
   "qsim-5": {"section":"labs","src":"labs/qubit"}
+};
+/* page id -> the ideas of the optional "Under the hood" pages that grow out of it: [page, idea, title] */
+DPS.depthLinks = {
+  "ai-similarity": [["ai-math-vectors",1,"Why the cosine measures an angle"]],
+  "ai-training": [["ai-math-vectors",2,"A matrix moves every arrow at once"],["ai-math-vectors",4,"Why a network needs a bend"],["ai-math-learning",1,"Surprise as a number"],["ai-math-learning",2,"Feeling the slope"],["ai-math-learning",3,"All knobs at once"],["ai-math-backprop",1,"The error at the last step"],["ai-math-backprop",2,"Slopes multiply along a path"],["ai-math-backprop",3,"One walk back, all slopes"]],
+  "ai-embeddings": [["ai-math-vectors",3,"How a word becomes a vector"]],
+  "ai-probabilities": [["ai-math-probability",1,"Only the gap between scores counts"]],
+  "ai-sampling": [["ai-math-probability",2,"Temperature shrinks or stretches the gap"]],
+  "ai-llm": [["ai-math-probability",3,"Many choices in a row multiply"]],
+  "ai-tool-use": [["ai-math-probability",3,"Many choices in a row multiply"]],
+  "ai-planning": [["ai-math-probability",3,"Many choices in a row multiply"]],
+  "ai-attention": [["ai-math-attention",1,"Where Q, K and V come from"],["ai-math-attention",2,"Why divide by √d"],["ai-math-attention",3,"How the future is hidden"],["ai-math-backprop",4,"How the signal survives many layers"]],
+  "ai-context": [["ai-math-attention",4,"Why long prompts are hard work"]],
+  "ai-cost": [["ai-math-attention",4,"Why long prompts are hard work"]],
+  "ai-hallucination": [["ai-math-learning",1,"Surprise as a number"]],
+  "ai-hybrid-search": [["ai-math-search",1,"Rare words say more"]],
+  "ai-vector-search": [["ai-math-search",2,"Why searching millions is fast"]],
+  "ai-evaluation": [["ai-math-search",3,"How sure is a test score?"],["ai-math-search",4,"Agreement that isn’t luck"]]
 };
 [
   {"id":"uml-class","section":"uml","kind":"diagram","name":"Class Diagram","category":"Structure","tagline":"The types in a system, their members and how they are related.","quizCount":8,"stub":true},
@@ -320,6 +344,12 @@ DPS.pageFiles = {
   {"id":"ai-cost","section":"ai","kind":"lesson","name":"Cost and latency","category":"LLMOps","tagline":"Where the money and the waiting time go, and the levers that bring both down without losing quality.","quizCount":6,"stub":true},
   {"id":"ai-security","section":"ai","kind":"lesson","name":"Security and prompt injection","category":"LLMOps","tagline":"When a document tells your agent what to do: the attacks on AI features, and the layers that stop them.","quizCount":7,"stub":true},
   {"id":"ai-l4-checkpoint","section":"ai","kind":"lesson","name":"Level 4 checkpoint","category":"LLMOps","tagline":"The production loop that keeps an AI feature good, affordable and safe, the whole journey from Level 0, and a final test.","quizCount":7,"stub":true},
+  {"id":"ai-math-vectors","section":"ai","kind":"lesson","name":"Vectors and matrices","category":"Under the hood","tagline":"The two kinds of number lists a language model is made of: arrows that hold meaning, and tables that move them.","quizCount":4,"stub":true},
+  {"id":"ai-math-probability","section":"ai","kind":"lesson","name":"Probability and softmax","category":"Under the hood","tagline":"What softmax and temperature really do to the scores, and what happens when a model makes many choices in a row.","quizCount":4,"stub":true},
+  {"id":"ai-math-attention","section":"ai","kind":"lesson","name":"The math of attention","category":"Under the hood","tagline":"Dot products, matrices and softmax, the tools of the last two pages, put together in the one formula at the heart of the Transformer.","quizCount":4,"stub":true},
+  {"id":"ai-math-learning","section":"ai","kind":"lesson","name":"Loss and gradient descent","category":"Under the hood","tagline":"One number for “how wrong”, and one small direction for every knob: the math behind walking downhill in the fog.","quizCount":4,"stub":true},
+  {"id":"ai-math-backprop","section":"ai","kind":"lesson","name":"Backpropagation","category":"Under the hood","tagline":"The error is seen at the end, but the weights are inside. Working backward tells each weight its part in the mistake.","quizCount":4,"stub":true},
+  {"id":"ai-math-search","section":"ai","kind":"lesson","name":"Search and statistics","category":"Under the hood","tagline":"The math around the model: why rare words matter, why search is fast, and when a test result is more than luck.","quizCount":4,"stub":true},
   {"id":"q-bits","section":"quantum","kind":"lesson","name":"Bits and qubits","category":"Foundations","tagline":"A bit is 0 or 1. A qubit is an arrow whose two shadows give the chances of reading 0 or 1.","quizCount":5,"stub":true},
   {"id":"q-measurement","section":"quantum","kind":"lesson","name":"Measurement: looking changes it","category":"Foundations","tagline":"Reading a qubit gives one answer, 0 or 1, and destroys the arrow. To learn the chances, you repeat the whole experiment many times.","quizCount":5,"stub":true},
   {"id":"q-gates","section":"quantum","kind":"lesson","name":"Gates: turning the arrow","category":"Foundations","tagline":"Quantum gates move the arrow without looking at it. X, Z and H are three mirrors, and every gate can be undone.","quizCount":6,"stub":true},

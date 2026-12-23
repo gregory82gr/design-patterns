@@ -627,7 +627,8 @@ DPS.theory.ai = [
         'Training or fine-tuning a model yourself. You learn what it means and when to choose it, not how to do it.',
         'Classic machine learning, such as predicting a price from a table of data.',
         'Images, speech and video beyond a short overview.',
-        'The mathematics of deep learning, and the laws about AI.'
+        'The full mathematics of deep learning. An optional last part explains the main ideas with small numbers, without proofs.',
+        'The laws about AI.'
       ],
       read: [
         ['C. Huyen. <a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" target="_blank" rel="noopener"><em>AI Engineering</em></a>. O\u2019Reilly, 2025.', 'The best next step: the same subjects as Levels 1 to 4, in more depth.'],
@@ -678,8 +679,22 @@ DPS.theory.ai = [
 <li><strong>See it.</strong> A figure you can tap or a small simulation you can play with. Change something and watch what happens.</li>
 <li><strong>Name it.</strong> Only now the real term, in one or two sentences. Every new term is also in the <a href="#/glossary">glossary</a>.</li>
 </ol>
-<p>Math appears only in boxes called <strong>Under the hood</strong>, closed by default. Open them if you are curious; skip them if not. Nothing later depends on them.</p>
+<p>Math appears only in boxes called <strong>Under the hood</strong>, closed by default, and in the optional part of the same name at the end of the section. Open them if you are curious; skip them if not. No level depends on them.</p>
 <p>Each lesson ends with <strong>What to keep</strong>, a few sentences to remember, and a short quiz. Score 80% or more before you move on.</p>`
+  },
+  {
+    title: 'Under the hood: the math, if you want it',
+    html: `<p>Some readers finish a lesson and want to know <em>why</em> it works. For them, six optional pages at the end of the section continue where the lessons stop. You don\u2019t need them for the levels, the Lab or the mixed test, and they don\u2019t count in your progress.</p>
+<p>They follow the order of the section. Each idea starts from a question that one lesson left open, and that lesson links to it.</p>
+<ol class="elements">
+<li><strong><a href="#/ai/ai-math-vectors">Vectors and matrices</a></strong>, from Similarity, Embeddings, Training. What are the \u201Cknobs\u201D, and what do they do to a word?</li>
+<li><strong><a href="#/ai/ai-math-probability">Probability and softmax</a></strong>, from Probabilities, Sampling, What is a language model. What do temperature and long answers do to the chances?</li>
+<li><strong><a href="#/ai/ai-math-attention">The math of attention</a></strong>, from Attention, Context window. Where does each part of the formula come from?</li>
+<li><strong><a href="#/ai/ai-math-learning">Loss and gradient descent</a></strong>, from Training. How does a model know which way is better?</li>
+<li><strong><a href="#/ai/ai-math-backprop">Backpropagation</a></strong>, from Training, Attention. How does one error reach every weight?</li>
+<li><strong><a href="#/ai/ai-math-search">Search and statistics</a></strong>, from Hybrid search, Vector search, Evaluation. Why is search fast, and when is a test score more than luck?</li>
+</ol>
+<p>Read them after Level 0, after the whole section, or never. School math is enough: every formula comes with a picture and an example you can check by hand.</p>`
   },
   {
     title: 'A short history',

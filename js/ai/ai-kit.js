@@ -88,6 +88,7 @@ window.DPS = window.DPS || {};
   };
   DPS.ai.renderLesson = function (root, p, ctx) {
     const L = p.lesson;
+    const depthLinks = DPS.depth ? DPS.depth.linksPanel(p.id) : null; // null: nothing under the hood grows out of this page
     const jump = id => e => { e.preventDefault(); const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     const link = id => { const c = DPS.findCatalogEntry(id); return c ? (ctx.available(id) ? h('a', { href: `#/${c.section.id}/${id}` }, c.name) : h('span', null, c.name)) : null; };
     root.append(h('div', { class: 'learn lesson' },
@@ -109,7 +110,8 @@ window.DPS = window.DPS || {};
         h('h2', null, 'Under the hood (optional)'),
         h('p', { class: 'muted small' }, 'A little math for the curious. You can skip these boxes: nothing later in the course needs them.'),
         ...L.hood.map(x => h('details', { class: 'hood' }, h('summary', null, x.title),
-          h('div', { class: 'prose', html: x.html }), x.widget ? W[x.widget](x.opts || {}) : null, x.after ? h('div', { class: 'prose', html: x.after }) : null))) : null,
+          h('div', { class: 'prose', html: x.html }), x.widget ? W[x.widget](x.opts || {}) : null, x.after ? h('div', { class: 'prose', html: x.after }) : null)),
+        depthLinks) : depthLinks ? h('section', { class: 'panel hood-panel' }, h('h2', null, 'Under the hood (optional)'), depthLinks) : null,
       (L.dev && L.dev.length) || L.codes ? h('section', { class: 'panel prose' }, h('h2', null, 'What it means for your code'),
         h('ul', null, ...L.dev.map(x => h('li', { html: x }))),
         L.code ? h('pre', { class: 'code', html: L.code.split('\n').map(DPS.highlightLine).join('\n') }) : null,
@@ -149,6 +151,7 @@ window.DPS = window.DPS || {};
         h('p', { html: '<b>What to understand.</b> ' + g.keep })));
   }
   DPS.ai.guideEl = guideEl;
+  DPS.ai.visual = visual;
 
   function visual(s) {
     if (!s) return null;

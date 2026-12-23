@@ -17,6 +17,7 @@ window.DPS = window.DPS || {};
     'saga-orchestration': 'distributed transaction compensation', 'saga-choreography': 'distributed transaction events', 'monolith-to-services': 'monolith monolithic distributed system modular monolith distributed monolith split why microservices scaling deployment load balancer partial failure', 'api-gateway': 'bff backend for frontend yarp reverse proxy', 'messaging-basics': 'queue topic broker message bus rabbitmq kafka service bus sqs pub/sub publish subscribe ack acknowledgement redelivery asynchronous async duplicate', outbox: 'dual write lost messages', inbox: 'idempotency idempotent duplicate deduplicate', 'dead-letter': 'dlq poison message', retry: 'backoff jitter polly transient', 'circuit-breaker': 'polly fail fast', bulkhead: 'isolation thread pool', timeout: 'deadline fallback degrade',
     'cache-aside': 'caching lazy loading redis hybridcache memory ttl invalidation stampede', sidecar: 'service mesh envoy istio linkerd dapr kubernetes pod helper container ambassador', 'strangler-fig': 'legacy migration modernization rewrite monolith to microservices incremental replace',
     'ai-rag': 'rag', 'ai-llm': 'llm gpt chatgpt claude', 'ai-calling': 'chat api streaming ichatclient', 'ai-structured': 'json schema', 'ai-function-calling': 'tools tool calling', 'ai-vector-search': 'cosine nearest neighbor hnsw vector database', 'ai-hybrid-search': 'bm25 rerank', 'ai-tool-use': 'agent mcp', 'ai-hitl': 'approval hitl', 'ai-security': 'prompt injection jailbreak', 'ai-evaluation': 'evals judge tests', 'ai-tracing': 'opentelemetry logging', 'ai-cost': 'price tokens latency', 'ai-hallucination': 'hallucination wrong answers', 'ai-context': 'memory window',
+    'ai-math-vectors': 'math mathematics linear algebra matrix embedding table relu activation', 'ai-math-probability': 'math mathematics exponential odds chain rule of probability', 'ai-math-attention': 'math mathematics query key value qkv mask kv cache transformer', 'ai-math-learning': 'math mathematics derivative gradient cross-entropy perplexity learning rate', 'ai-math-backprop': 'math mathematics chain rule derivative residual connection vanishing gradient', 'ai-math-search': 'math mathematics idf bm25 hnsw confidence interval margin of error kappa statistics',
     'q-bits': 'qubit superposition', 'q-entanglement': 'bell pair', 'q-amplification': 'grover search', 'q-qft': 'shor period fourier', 'q-verify': 'shor factoring rsa', 'q-vqe': 'chemistry hydrogen molecule', 'q-qaoa': 'maxcut optimization', 'q-noise': 'decoherence error correction', 'q-kernel': 'machine learning svm', 'q-loading': 'qram',
     'lab-cafe': 'project exercise', 'lab-quill': 'project exercise', 'lab-shop': 'project exercise', 'lab-assistant': 'project exercise', 'lab-qsim': 'project exercise'
   };
@@ -33,7 +34,7 @@ window.DPS = window.DPS || {};
   }));
 
   /* Every readable string of a page's content, without code and drawings. */
-  const SKIP = new Set(['code', 'codes', 'uml', 'fig', 'figure', 'svg', 'see', 'id', 'href', 'related', 'relatedPatterns', 'seenIn', 'before', 'next', 'widget', 'files', 'practices']);
+  const SKIP = new Set(['code', 'codes', 'uml', 'fig', 'figure', 'svg', 'see', 'id', 'href', 'related', 'relatedPatterns', 'also', 'seenIn', 'before', 'next', 'widget', 'files', 'practices']);
   function prose(x, out) {
     if (typeof x === 'string') out.push(x);
     else if (Array.isArray(x)) x.forEach(v => prose(v, out));
@@ -261,7 +262,7 @@ window.DPS = window.DPS || {};
   function viewIndex(main, { isDone }) {
     let view = 'section', terms = false;
     try { view = localStorage.getItem(VIEW_KEY) === 'az' ? 'az' : 'section'; } catch { /* private mode */ }
-    const items = pages().map(({ id, p, c }) => ({ name: indexName(p, c), href: `#/${p.section}/${id}`, sec: c.section, group: c.group, done: isDone(id), note: p.kind === 'sprint' ? `${c.group.name.split(' \u00B7 ')[0]}, ${c.name.split(':')[0].toLowerCase()}` : /^Level \d/.test(c.group.name) ? c.group.name.split(' \u00B7 ')[0] : '' }));
+    const items = pages().map(({ id, p, c }) => ({ name: indexName(p, c), href: `#/${p.section}/${id}`, sec: c.section, group: c.group, done: isDone(id), note: p.kind === 'sprint' ? `${c.group.name.split(' \u00B7 ')[0]}, ${c.name.split(':')[0].toLowerCase()}` : /^Level \d/.test(c.group.name) ? c.group.name.split(' \u00B7 ')[0] : c.group.optional ? 'Optional' : '' }));
     const glossary = DPS.glossary.map(g => ({ name: g.term, href: '#/glossary/' + g.id, term: true }));
     const body = h('div');
     const row = (x, withSec) => h('li', null, h('a', { href: x.href }, x.name), x.done ? h('span', { class: 'tick', 'aria-label': 'completed' }, '\u2713') : null,
