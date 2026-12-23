@@ -19,7 +19,7 @@
   const available = id => !!DPS.patterns[id];
   const testPassed = secId => !!progress.tests[secId] && progress.tests[secId].best >= 0.8;
   function sectionStats(sec) {
-    const ids = sec.groups.flatMap(g => g.patterns.map(p => p[0])).filter(id => !(DPS.patterns[id] && DPS.patterns[id].kind === 'labproject'));
+    const ids = sec.groups.filter(g => !g.optional).flatMap(g => g.patterns.map(p => p[0])).filter(id => !(DPS.patterns[id] && DPS.patterns[id].kind === 'labproject'));
     const av = ids.filter(available);
     // The mixed test of a section is one more step of its progress.
     const test = hasTest(sec) ? 1 : 0, pages = av.filter(isDone).length;
@@ -290,9 +290,9 @@
           h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?'),
           h('button', { type: 'button', class: 'btn btn-lg', 'data-install': '', 'aria-haspopup': 'dialog' }, '\u21E9 Install for offline use')),
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
-      h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
+      h('a', { class: 'card news-card c-violet', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'From monolith to services. '), 'A new first lesson for Microservices: why a growing shop is split, what it costs, and which question each pattern answers. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Under the hood of AI. '), 'Six optional pages at the end of AI Patterns explain the math behind the lessons, step by step and with small numbers. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },
@@ -616,10 +616,12 @@
 
   /* After the last page of a section: its challenge, and the next step of the learning path. */
   const NEXT_STEP = { uml: ['solid'], solid: ['gof'], gof: ['architectural'], architectural: ['microservices'], microservices: ['labs', 'lab-cafe'], ai: ['labs', 'lab-assistant'], quantum: ['labs', 'lab-qsim'] };
-  function sectionEnd(secId) {
+  function sectionEnd(secId, optional) {
+    const more = !optional && DPS.sections.find(x => x.id === secId).groups.find(g => g.optional);
     const ch = challengeFor(secId), [sec, page] = NEXT_STEP[secId] || [];
     const name = page ? DPS.patterns[page].name : sec && DPS.sections.find(x => x.id === sec).title;
     return h('span', { class: 'pager-end' },
+      more ? h('a', { class: 'btn', href: `#/${secId}/${more.patterns[0][0]}` }, 'Optional: under the hood') : null,
       ch ? h('a', { class: 'btn', href: `#/${secId}/challenge` }, ch.title) : null,
       hasTest(DPS.sections.find(x => x.id === secId)) ? h('a', { class: 'btn', href: `#/${secId}/test` }, 'Mixed test') : null,
       sec ? h('a', { class: 'btn btn-primary', href: `#/${sec}${page ? '/' + page : ''}` }, `Next: ${name} \u2192`) : h('a', { class: 'btn', href: '#/' }, 'Back to Home'));
@@ -628,7 +630,7 @@
   function viewPattern(p, tab) {
     progress.visited[p.id] = true; progress.last = p.id; save();
     const cat = DPS.findCatalogEntry(p.id);
-    const list = cat.section.groups.flatMap(g => g.patterns).map(x => DPS.patterns[x[0]]).filter(Boolean); // the order of the menu
+    const list = cat.section.groups.filter(g => !g.optional === !cat.group.optional).flatMap(g => g.patterns).map(x => DPS.patterns[x[0]]).filter(Boolean); // the order of the menu
     const i = list.indexOf(p);
     const tabList = tabsFor(p);
     const tabs = h('div', { class: 'tabs', role: 'tablist' },
@@ -645,7 +647,7 @@
       ...tabList.map(([id]) => h('div', { class: 'tab-panel', 'data-panel': id })),
       h('nav', { class: 'pager' },
         i > 0 ? h('a', { class: 'btn', href: `#/${p.section}/${list[i - 1].id}` }, '\u2190 ' + list[i - 1].name) : h('span'),
-        i < list.length - 1 ? h('a', { class: 'btn', href: `#/${p.section}/${list[i + 1].id}` }, list[i + 1].name + ' \u2192') : sectionEnd(p.section)));
+        i < list.length - 1 ? h('a', { class: 'btn', href: `#/${p.section}/${list[i + 1].id}` }, list[i + 1].name + ' \u2192') : sectionEnd(p.section, cat.group.optional)));
     main._pattern = p;
     showTab(tab);
   }
@@ -681,7 +683,7 @@
 
   function renderLearn(root, p) {
     if (p.kind === 'labproject') return DPS.labs.renderProject(root, p, labCtx);
-    if (p.kind === 'lesson') return DPS.ai.renderLesson(root, p, { keyTermsPanel, available });
+    if (p.kind === 'lesson') return (p.depth ? DPS.depth.render : DPS.ai.renderLesson)(root, p, { keyTermsPanel, available });
     const L = p.learn;
     const relatedLinks = (L.related || []).map(id => {
       const c = DPS.findCatalogEntry(id);
@@ -913,7 +915,7 @@
     const prev = progress.quiz[p.id];
     const intro = h('div', { class: 'panel quiz-intro' },
       h('h2', null, `${p.name} quiz`),
-      h('p', null, `${p.quiz.length} questions. Score 80% or more to mark ${p.name} as complete.`),
+      h('p', null, `${p.quiz.length} questions. Score 80% or more to mark ${p.name} as complete.` + (p.depth ? ' This page is optional, so it doesn\u2019t change the progress of the section.' : '')),
       prev ? h('p', { class: 'muted' }, `Your best: ${Math.round(prev.best * 100)}%`) : null,
       h('button', { class: 'btn btn-primary', onclick: () => { intro.remove(); quizRunner(box, p.quiz, {
         best: () => (progress.quiz[p.id] ? progress.quiz[p.id].best : 0),
@@ -931,7 +933,7 @@
 
   /* ---------- mixed test of a section ---------- */
   const TEST_SIZE = 10;
-  const quizPages = sec => sec.groups.flatMap(g => g.patterns.map(x => DPS.patterns[x[0]])).filter(p => p && (p.quiz || p.quizCount));
+  const quizPages = sec => sec.groups.filter(g => !g.optional).flatMap(g => g.patterns.map(x => DPS.patterns[x[0]])).filter(p => p && (p.quiz || p.quizCount));
   const quizSize = sec => quizPages(sec).reduce((n, p) => n + (p.quiz ? p.quiz.length : p.quizCount), 0);
   const hasTest = sec => quizSize(sec) >= TEST_SIZE; // Labs have no quizzes
   const asked = {}; // questions of each section already drawn since the app was opened

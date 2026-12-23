@@ -26,6 +26,13 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.39 (December 2026): under the hood of AI</h3>
+<ul>
+  <li><a href="#/ai"><b>AI Patterns</b></a> has an optional last part, <b>Under the hood</b>, with the math behind its lessons: <a href="#/ai/ai-math-vectors">vectors and matrices</a>, <a href="#/ai/ai-math-probability">probability</a>, <a href="#/ai/ai-math-attention">attention</a>, <a href="#/ai/ai-math-learning">loss and gradient descent</a>, <a href="#/ai/ai-math-backprop">backpropagation</a>, and <a href="#/ai/ai-math-search">search and statistics</a>.</li>
+  <li>Every idea starts from a question that a lesson left open, then gives a picture, the formula and an example with small numbers. The lessons link to the ideas that continue them.</li>
+  <li>Nothing else needs the optional pages. They don\u2019t count in your progress, and the mixed test doesn\u2019t ask about them.</li>
+  <li>Fixed: since version 3.34.1 the <b>Introduction</b> at the top of the pages was hidden by the opening animation. It is back on every page.</li>
+</ul>
 <h3>Version 3.38 (December 2026): from monolith to services</h3>
 <ul>
   <li><a href="#/microservices"><b>Microservices</b></a> has a new first lesson, <a href="#/microservices/monolith-to-services"><b>From monolith to services</b></a>. A shop starts as one program, grows and is split. You see what gets better, what gets worse, and when it is wiser not to split.</li>
@@ -206,7 +213,7 @@ DPS.help = [
   <li><b>Name it</b>: the real term, which is also in the <a href="#/glossary">glossary</a>.</li>
 </ul>
 <p>From Level 1 on, lessons also show the <b>C#</b> that does the same thing with current .NET libraries (Microsoft.Extensions.AI, the Microsoft Agent Framework, OpenTelemetry). The simulations never call a real model: everything runs in your browser, offline, with no API key.</p>
-<p>Boxes called <b>Under the hood</b> hold the little math there is (cosine similarity, the attention formula, softmax, gradient descent). They are closed by default and optional. Every lesson ends with <b>What to keep</b>; the quiz marks the lesson complete at 80%.</p>` },
+<p>Boxes called <b>Under the hood</b> hold the little math there is (cosine similarity, the attention formula, softmax, gradient descent). They are closed by default and optional. Where a box is not enough, it links to the optional last part of the section, also called <b>Under the hood</b>: six pages with the math behind the lessons, each idea with a picture, a formula and small numbers. They have a short quiz, but they don\u2019t count in your progress. Every lesson ends with <b>What to keep</b>; the quiz marks the lesson complete at 80%.</p>` },
 
   { id: 'quantum', icon: '\u269B', title: 'The Quantum Patterns section', html: `
 <p>The <a href="#/quantum">Quantum Patterns</a> section teaches quantum computing to software engineers and students, starting from zero, and then the recognized patterns of quantum software. It has five levels; the order matters.</p>
@@ -234,13 +241,13 @@ DPS.help = [
   { id: 'organize', icon: '\u2630', title: 'How the app is organized', html: `
 <ul>
   <li><b>Bottom bar</b> (phones and small tablets): one tap to Home, to any of the seven sections or to the Labs.</li>
-  <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many of its pages you have completed, plus one for the mixed test. A \u2713 marks a completed page. Below the sections are the <a href="#/index">Index</a>, the Glossary, Help and About.</li>
+  <li><b>Sidebar</b> (the \u2630 button on phones): the seven sections (UML Diagrams, SOLID, Gang of Four, Architectural, Microservices, AI Patterns, Quantum Patterns), each with its <em>Overview</em>, its groups and its patterns. The counter next to a section shows how many of its pages you have completed, plus one for the mixed test; optional pages are not counted. A \u2713 marks a completed page. Below the sections are the <a href="#/index">Index</a>, the Glossary, Help and About.</li>
   <li><b>Section overview</b>: theory and history for the whole section (where the ideas came from, how they relate) and further reading. In Architectural, Microservices, AI and Quantum it opens with what the section covers and what it leaves out. The SOLID overview also has a matrix of which GoF patterns apply which principle.</li>
   <li><b>Challenges</b>: \u201CWhich pattern fits?\u201D (Gang of Four, Architectural, Microservices) and the SOLID challenge give you real-world scenarios and ask you to pick the right pattern or spot the violated principle. In Architectural and Microservices it has three rounds, from easy to hard, with hints. All rounds are open, and they don\u2019t change the progress of the section.</li>
   <li><b>Mixed test</b>: every section except the Labs has one, under its Overview in the sidebar. It draws ten random questions from all the quizzes of the section.</li>
   <li><b>Labs</b>: five projects in sprints (junior, intermediate, advanced, Lumen, an AI support assistant, and Qubit lab, a quantum simulator) with real .NET solutions and tests in the repository.</li>
   <li><b>Patterns in combination</b> (Gang of Four, advanced): ten pages where several patterns work together. Classes are colored by pattern and tagged with every role they play, and a role map shows where the patterns meet. Read them after the individual patterns.</li>
-  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and the tabs Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and the introductory lessons (<b>Dependency injection</b> in SOLID, <b>Aggregates</b> in Architectural, <b>Messaging basics</b> in Microservices), have Learn and Quiz. All the pages of SOLID, Architectural and Microservices, the 23 Gang of Four patterns, the UML diagrams and all the AI and quantum lessons except the checkpoints also have <a href="#/help/practice">Practice</a>, just before the quiz.</li>
+  <li><b>Pattern pages</b> (Gang of Four, Architectural, Microservices): a header with the category, the intent and the tabs Learn, Without the pattern, Interactive lab and Quiz. <b>SOLID</b> pages have Learn, Violation vs fix and Quiz; <b>UML</b> diagrams and <b>Patterns in combination</b> have Learn, Step by step and Quiz; <b>AI and quantum</b> lessons, and the introductory lessons (<b>Dependency injection</b> in SOLID, <b>Aggregates</b> in Architectural, <b>Messaging basics</b> in Microservices), have Learn and Quiz. All the pages of SOLID, Architectural and Microservices, the 23 Gang of Four patterns, the UML diagrams and all the AI and quantum lessons except the checkpoints and the optional <b>Under the hood</b> pages also have <a href="#/help/practice">Practice</a>, just before the quiz.</li>
   <li><b>Previous and next</b>: buttons at the bottom of every page follow the order of the menu, and the last page of a section leads to the next one.</li>
   <li><b>Home</b>: what\u2019s new, your progress per section, three learning paths (design patterns, AI and quantum) whose steps open the next page you haven\u2019t completed, and a \u201CContinue\u201D button that takes you back to the last page you opened.</li>
   <li><b>Top bar</b>: the magnifying glass opens the <a href="#/help/search">search</a>, <b>?</b> opens the help for the page you are on, the book opens the <a href="#/glossary">glossary</a>, and the moon/sun switches dark mode.</li>
@@ -339,7 +346,7 @@ DPS.help = [
 <ul>
   <li>Every principle, pattern, diagram and lesson has a short quiz. Every answer comes with an explanation, right or wrong.</li>
   <li>Score <b>80% or more</b> to mark the page complete. Lab sprints are marked complete from their Reflect tab. Your best score is kept; you can retake a quiz at any time.</li>
-  <li>The <b>mixed test</b> of a section asks ten random questions from all its quizzes. The name of the page a question comes from is shown above it, except where it would give the answer away. At the end you get a list of pages to read again. With 80% or more the test is passed and counts as one more step in the section\u2019s progress. Labs have no quizzes, so they have no mixed test.</li>
+  <li>The <b>mixed test</b> of a section asks ten random questions from all its quizzes, except those of optional pages. The name of the page a question comes from is shown above it, except where it would give the answer away. At the end you get a list of pages to read again. With 80% or more the test is passed and counts as one more step in the section\u2019s progress. Labs have no quizzes, so they have no mixed test.</li>
   <li>Progress (completed pages, best scores, finished practice steps, ticked lab boxes, last page opened) is stored only in this browser on this device. It doesn\u2019t sync by itself, but you can <a href="#/help/transfer">move it with a file</a>.</li>
 </ul>
 <div data-reset></div>` },

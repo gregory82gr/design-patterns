@@ -42,6 +42,8 @@ async function crawl(page) {
     tabs++;
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (over > 1) problems.push(`${t} overflows the 390px screen by ${over}px`);
+    const hidden = await page.$$eval('.tab-panel:not([hidden]) .learn > *', xs => xs.filter(x => !x.getClientRects().length || getComputedStyle(x).position === 'fixed').map(x => x.className));
+    if (hidden.length) problems.push(`${t} hides a part of the page: ${hidden.join(', ')}`);
   }
  }
 }
@@ -123,6 +125,32 @@ for (const sec of ['solid', 'gof']) {
   await page.click('text=New test');
   const second = await takeTest(sec);
   if (new Set([...first, ...second]).size !== 20) problems.push(`two ${sec} mixed tests in a row repeat a question`);
+}
+
+// Optional pages: a lesson links to the idea that continues it, and neither the progress counter nor the mixed test includes them.
+{
+  const count = () => page.$eval('.side-sec.c-violet .side-count', x => x.textContent);
+  await page.evaluate(() => { location.hash = '#/ai/ai-similarity'; });
+  await page.waitForSelector('.depth-links a');
+  const before = await count();
+  await page.click('.depth-links a');
+  await page.waitForSelector('.lesson.depth');
+  await page.waitForTimeout(250);
+  const top = await page.$eval('#ai-math-vectors-c1', x => x.getBoundingClientRect().top);
+  if (top < 0 || top > 200) problems.push(`the link to an idea under the hood stops ${Math.round(top)}px from it`);
+  await page.evaluate(() => { location.hash = '#/ai/ai-math-vectors/quiz'; });
+  await page.click('text=Start quiz');
+  const n = await page.evaluate(() => DPS.patterns['ai-math-vectors'].quiz.length);
+  for (let i = 0; i < n; i++) {
+    const q = await page.textContent('.quiz .q');
+    const right = await page.evaluate(t => { const x = DPS.patterns['ai-math-vectors'].quiz.find(y => t.includes(y.q)); return x.options[x.answer]; }, q);
+    await page.locator('.quiz .option', { hasText: right }).first().click();
+    await page.click('.quiz-actions .btn');
+  }
+  if (!await page.evaluate(() => JSON.parse(localStorage.getItem('dps.progress.v1')).quiz['ai-math-vectors'].best >= 0.8)) problems.push('the quiz of an optional page is not saved');
+  if (await count() !== before) problems.push(`an optional page changed the progress from ${before} to ${await count()}`);
+  const asked = await page.evaluate(() => DPS.sections.flatMap(s => s.groups.filter(g => g.optional).flatMap(g => g.patterns.map(p => p[0]))).filter(id => DPS.loader.filesFor({ view: 'test', section: 'ai' }).includes(DPS.pageFiles[id].src)));
+  if (asked.length) problems.push(`the mixed test loads the optional ${asked.join(', ')}`);
 }
 
 // "Which pattern fits?" in rounds: every pattern is an answer, every wrong choice is explained, and a round can be played to the end.

@@ -2,7 +2,7 @@
    A pattern becomes "available" when a module in js/patterns/ registers it. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.38', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.39', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.sections = [
   {
@@ -223,7 +223,7 @@ DPS.sections = [
     id: 'ai',
     title: 'AI Patterns',
     subtitle: 'From how a language model works to agents in production',
-    blurb: 'Large language models, retrieval (RAG) and agents, taught from zero in five levels. Every idea starts with an everyday picture, then something you can see or play with, and only then the real term. Math stays in optional boxes.',
+    blurb: 'Large language models, retrieval (RAG) and agents, taught from zero in five levels. Every idea starts with an everyday picture, then something you can see or play with, and only then the real term. Math stays in optional boxes, and in an optional last part for those who want to know why it works.',
     color: 'violet',
     groups: [
       {
@@ -307,6 +307,18 @@ DPS.sections = [
           ['ai-cost', 'Cost and latency', 'Budgets, caching and smaller models where they are enough.'],
           ['ai-security', 'Security and prompt injection', 'When a document tells your agent what to do.'],
           ['ai-l4-checkpoint', 'Level 4 checkpoint', 'The production loop, the whole journey from Level 0, and a final test.']
+        ]
+      },
+      {
+        name: 'Under the hood \u00B7 The math, for the curious (optional)',
+        optional: true, // not counted in progress or in the mixed test
+        patterns: [
+          ['ai-math-vectors', 'Vectors and matrices', 'Why the cosine measures an angle, and how tables of numbers turn a word into a vector and move it.'],
+          ['ai-math-probability', 'Probability and softmax', 'Why softmax uses e, what temperature really divides, and why long chains of guesses are fragile.'],
+          ['ai-math-attention', 'The math of attention', 'Where queries, keys and values come from, why the scores are scaled, and what a long prompt costs.'],
+          ['ai-math-learning', 'Loss and gradient descent', 'How surprise becomes one number, and how slopes say which way to turn every knob.'],
+          ['ai-math-backprop', 'Backpropagation', 'How one error at the end is shared out fairly among all the weights.'],
+          ['ai-math-search', 'Search and statistics', 'Rare words, fast search, and how far you can trust a score from a small test set.']
         ]
       }
     ]
@@ -540,6 +552,9 @@ DPS.challenges = {
 /* Registry: js/pages.js fills it with a stub for every page; the page's own file replaces the stub. */
 DPS.patterns = {};
 DPS.registerPattern = function (def) { DPS.patterns[def.id] = def; };
+
+/* Pages that are not counted in progress or asked about in the mixed test. */
+DPS.isOptional = id => !!DPS.findCatalogEntry(id).group.optional;
 
 DPS.findCatalogEntry = function (id) {
   for (const s of DPS.sections)
