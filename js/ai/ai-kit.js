@@ -152,6 +152,7 @@ window.DPS = window.DPS || {};
 
   function visual(s) {
     if (!s) return null;
+    if (s.widget && s.figure) return h('div', null, DPS.figureEl(s.figure), W[s.widget](s.opts || {}));
     if (s.widget && s.html) return h('div', null, h('div', { class: 'ai-html', html: s.html }), W[s.widget](s.opts || {}));
     if (s.widget) return W[s.widget](s.opts || {});
     if (s.figure) return DPS.figureEl(s.figure);

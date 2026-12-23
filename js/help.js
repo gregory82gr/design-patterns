@@ -26,6 +26,12 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.38 (December 2026): from monolith to services</h3>
+<ul>
+  <li><a href="#/microservices"><b>Microservices</b></a> has a new first lesson, <a href="#/microservices/monolith-to-services"><b>From monolith to services</b></a>. A shop starts as one program, grows and is split. You see what gets better, what gets worse, and when it is wiser not to split.</li>
+  <li>It ends with a map from each new problem to the pattern that solves it, so you know why every page of the section is there. It has a <a href="#/microservices/monolith-to-services/practice">Practice</a> tab and a quiz, and the section overview has a short summary.</li>
+  <li>Every microservices pattern now has a part called <b>In a monolith</b>. It says why one program doesn\u2019t need the pattern, or when it does, with a few lines of C#. See <a href="#/microservices/saga-orchestration">Saga</a>, which one database makes unnecessary, and <a href="#/microservices/cache-aside">Cache-Aside</a>, which is useful everywhere.</li>
+</ul>
 <h3>Version 3.37 (December 2026): practice for every UML diagram</h3>
 <ul>
   <li>The last six UML diagrams now have a <a href="#/help/practice">Practice</a> tab: <a href="#/uml/uml-composite/practice">composite structure</a>, <a href="#/uml/uml-component/practice">component</a>, <a href="#/uml/uml-deployment/practice">deployment</a>, <a href="#/uml/uml-profile/practice">profile</a>, <a href="#/uml/uml-timing/practice">timing</a> and <a href="#/uml/uml-interaction-overview/practice">interaction overview</a>.</li>

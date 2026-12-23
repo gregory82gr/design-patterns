@@ -628,4 +628,31 @@
         } }
     ]
   });
+
+  /* ---------- From monolith to services (a lesson: it places its figures itself; the overview shows the second) ---------- */
+  const SHOP = ['Catalog', 'Orders', 'Stock', 'Reports'];
+  const oneShop = y => G('prog', lane(16, y, 448, 104) + bold(240, y + 24, 'One program')) +
+    SHOP.map((n, i) => box('part', 29 + i * 108, y + 40, 98, 46, 'c-blue', n, null)).join('') +
+    arrow(240, y + 104, 240, y + 136, { both: true }) + box('db', 160, y + 138, 160, 42, 'c-amber', 'One database', null, { rx: 20 });
+  const manyShops = y => SHOP.map((n, i) => {
+    const x = 18 + i * 120;
+    return box('svc', x, y, 84, 50, 'c-blue', n) + arrow(x + 42, y + 50, x + 42, y + 80, { both: true }) + box('own', x, y + 82, 84, 40, 'c-amber', 'own data', null, { rx: 19 });
+  }).join('') + G('net', arrow(222, y + 25, 256, y + 25) + arrow(378, y + 25, 344, y + 25) + sm(300, y - 12, 'calls over the network', { cls: 'flab' }));
+  DPS.figures['monolith-to-services'] = [
+    { title: 'The shop as one program', w: 480, h: 254, svg: box('user', 165, 8, 150, 34, 'c-neutral', 'Customers') + arrow(240, 42, 240, 68) + oneShop(70),
+      caption: 'Everything the shop does is inside one program with one database.',
+      parts: {
+        user: 'They visit one address and get everything from it.', prog: ['One program', 'It is started, stopped and released as a whole.'],
+        part: ['The parts', 'Catalog shows the products, Orders takes the orders, Stock counts the items, and Reports adds up the month. They call each other with ordinary method calls.'],
+        db: 'All the parts keep their data here, so one transaction can cover all of them.'
+      } },
+    { title: 'The same shop in two shapes', w: 480, h: 442, svg: bold(16, 20, 'Monolith', { a: 'start' }) + oneShop(32) + bold(16, 262, 'Services', { a: 'start' }) + manyShops(296),
+      caption: 'The work is the same. What has changed is the borders: who is released together, and who shares data.',
+      parts: {
+        prog: ['Monolith: one program', 'One release, one process. The parts call each other directly.'], part: ['Monolith: the parts', 'They live and stop together.'],
+        db: ['Monolith: one database', 'One transaction covers every change.'],
+        svc: ['Services: many programs', 'Each one is released, copied and restarted on its own.'], own: ['Services: own data', 'Only its own service reads and writes it. The others have to ask.'],
+        net: ['Services: the network', 'A method call has become a message to another machine. It can be slow, fail or get lost. Most patterns of this section are about this arrow.']
+      } }
+  ];
 })();
