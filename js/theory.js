@@ -742,9 +742,9 @@ DPS.theory.quantum = [
       ],
       later: [
         'The physics, and how the machines are built.',
-        'The full mathematics: linear algebra with complex numbers, and the proofs behind the algorithms.',
+        'The full mathematics, with proofs. An optional last part explains the main ideas (complex numbers, matrices, collapse, Bell\u2019s test, Grover, Shor) with small numbers.',
         'Error-correcting codes in depth. You meet the idea and its cost.',
-        'Quantum annealing, quantum communication and quantum cryptography.'
+        'Quantum annealing, quantum networks and cryptography as fields of their own. The optional part shows teleportation, one protocol for quantum keys, and what quantum computers mean for today\u2019s encryption.'
       ],
       read: [
         ['J. Watrous. <a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information" target="_blank" rel="noopener"><em>Basics of Quantum Information</em></a>. IBM Quantum Learning.', 'The best next step: a free course with videos. It uses vectors and matrices from the start.'],
@@ -794,7 +794,24 @@ DPS.theory.quantum = [
 <li><strong>See it.</strong> Something you can drag, tap or step through: a qubit circle, a 3D Bloch sphere, a circuit builder, a two-path interferometer. Each one has a short guide: what you see, how to play, what to understand.</li>
 <li><strong>Name it.</strong> Only now the real term. Every new term is also in the <a href="#/glossary">glossary</a>.</li>
 </ol>
-<p>Formulas appear only in the optional <strong>Under the hood</strong> boxes. Each lesson ends with <strong>What to keep</strong> and a quiz; 80% marks it complete.</p>`
+<p>Formulas appear only in the optional <strong>Under the hood</strong> boxes, and in the optional part of the same name at the end of the section. Each lesson ends with <strong>What to keep</strong> and a quiz; 80% marks it complete.</p>`
+  },
+  {
+    title: 'Under the hood: the math, if you want it',
+    html: `<p>The lessons use pictures, and pictures leave questions open. What is an amplitude of 0.71i? What happens when a qubit collapses? Why does a rhythm give away the factors of a number? For readers who want to know, nine optional pages continue where the lessons stop. You don\u2019t need them for the levels, the Lab or the mixed test, and they don\u2019t count in your progress.</p>
+<p>They follow the order of the section, and one example runs through them: the arrow at 30\u00B0 of the very first lesson. Each idea starts from a question that one lesson left open, and that lesson links to it.</p>
+<ol class="elements">
+<li><strong><a href="#/quantum/q-math-space">The space a qubit lives in</a></strong>, from Bits and qubits, The Bloch sphere, Many qubits. What exactly is the arrow?</li>
+<li><strong><a href="#/quantum/q-math-measure">Measurement and collapse</a></strong>, from Measurement, VQE. What does a look do, and what do physicists still discuss?</li>
+<li><strong><a href="#/quantum/q-math-gates">Gates as matrices</a></strong>, from Gates, The Bloch sphere. How do four numbers describe every turn?</li>
+<li><strong><a href="#/quantum/q-math-bell">Entanglement and Bell\u2019s test</a></strong>, from Many qubits, Entanglement. How do we know that nothing was decided in advance?</li>
+<li><strong><a href="#/quantum/q-math-teleport">Teleportation</a></strong>, from Creating entanglement, Measurement. What can a link that carries no message be good for?</li>
+<li><strong><a href="#/quantum/q-math-grover">The geometry of Grover</a></strong>, from Amplitude amplification. Why a square root, and why stop in time?</li>
+<li><strong><a href="#/quantum/q-math-shor">Fourier, periods and Shor</a></strong>, from Quantum Fourier transform, Speedup via verifying. How does a rhythm find factors?</li>
+<li><strong><a href="#/quantum/q-math-security">Security, today and tomorrow</a></strong>, from Speedup via verifying, Amplitude amplification, Measurement. Which locks break, and what replaces them?</li>
+<li><strong><a href="#/quantum/q-math-noise">Noise and energy</a></strong>, from Interference, Circuit cutting, VQE, Error mitigation. What does noise do to a state and to a result?</li>
+</ol>
+<p>Read them after Level 1, after the whole section, or never. The first five build on each other; the others need only those. School math is enough: every formula comes with a picture or an example you can check by hand.</p>`
   },
   {
     title: 'A short history',

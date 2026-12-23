@@ -2,7 +2,7 @@
    A pattern becomes "available" when a module in js/patterns/ registers it. */
 window.DPS = window.DPS || {};
 
-DPS.appInfo = { version: '3.39', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
+DPS.appInfo = { version: '3.40', author: 'Agathangelidis Grigorios', authorPage: 'https://leanpub.com/u/grigorios-kyriakos-agathangelidis', updated: 'December 2026', repo: 'https://github.com/gregory82gr/design-patterns' };
 
 DPS.sections = [
   {
@@ -327,7 +327,7 @@ DPS.sections = [
     id: 'quantum',
     title: 'Quantum Patterns',
     subtitle: 'From one qubit to the patterns of quantum algorithms',
-    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Level 2 teaches the data encoding patterns (basis, QuAM, angle, amplitude and QRAM encoding) and the data-loading problem. Level 3 teaches the hybrid quantum-classical patterns (quantum-classic split, VQA, VQE, QAOA, warm start, quantum kernels) with real examples: the energy of hydrogen and MaxCut. Level 4 teaches the engineering and operations patterns that turn them into software: resource estimation, error mitigation, hardware selection, circuit cutting, execution and orchestration, quantum and hybrid modules. Lab 5 builds a small simulator in C# with tests. Every idea starts with an everyday picture; math stays in optional boxes. Code in Q# and C#.',
+    blurb: 'Quantum computing for software engineers and students, taught from zero in five levels. Level 0 builds the intuition in four circles: qubits as arrows you can turn, measurement, gates, entanglement, circuits and interference, then noise and real-world limits. Level 1 teaches ten algorithm patterns (nine from Leymann’s pattern language, plus the quantum Fourier transform) in four rings, from preparing states to reading the answer, and assembles Deutsch–Jozsa, Grover and Shor from them. Level 2 teaches the data encoding patterns (basis, QuAM, angle, amplitude and QRAM encoding) and the data-loading problem. Level 3 teaches the hybrid quantum-classical patterns (quantum-classic split, VQA, VQE, QAOA, warm start, quantum kernels) with real examples: the energy of hydrogen and MaxCut. Level 4 teaches the engineering and operations patterns that turn them into software: resource estimation, error mitigation, hardware selection, circuit cutting, execution and orchestration, quantum and hybrid modules. Lab 5 builds a small simulator in C# with tests. Every idea starts with an everyday picture; math stays in optional boxes, and in an optional last part for those who want to know why it works. Code in Q# and C#.',
     color: 'cyan',
     groups: [
       {
@@ -470,6 +470,21 @@ DPS.sections = [
           ['q-orchestration', 'Orchestrated execution', 'Five execution patterns, from one circuit to a whole workflow.'],
           ['q-module', 'Quantum module and hybrid module', 'Package quantum code behind a clean classical interface.'],
           ['q-l4-checkpoint', 'Level 4 checkpoint', 'From a pattern to a running quantum service.']
+        ]
+      },
+      {
+        name: 'Under the hood \u00B7 The math, for the curious (optional)',
+        optional: true, // not counted in progress or in the mixed test
+        patterns: [
+          ['q-math-space', 'The space a qubit lives in', 'Complex numbers, kets and Hilbert space: what the arrow of a qubit really is.'],
+          ['q-math-measure', 'Measurement and collapse', 'The two rules of measurement, why the order of questions matters, and what is still debated.'],
+          ['q-math-gates', 'Gates as matrices', 'How to read the table of a gate, why it can be undone, and why a circuit is one table.'],
+          ['q-math-bell', 'Entanglement and Bell\u2019s test', 'How two qubits share one list, and the game that rules out hidden answers.'],
+          ['q-math-teleport', 'Teleportation', 'Moving a state with a Bell pair and two ordinary bits, and why it is not faster than light.'],
+          ['q-math-grover', 'The geometry of Grover', 'A search among a million items as one arrow turned by two mirrors.'],
+          ['q-math-shor', 'Fourier, periods and Shor', 'How a rhythm becomes a peak, a peak a period, and a period the factors of a number.'],
+          ['q-math-security', 'Security, today and tomorrow', 'What Shor breaks, what stays safe, post-quantum cryptography and quantum key distribution.'],
+          ['q-math-noise', 'Noise and energy', 'Density matrices, why energy is an average with a floor, and why noise lifts it.']
         ]
       }
     ]

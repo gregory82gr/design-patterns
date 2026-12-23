@@ -26,6 +26,13 @@ DPS.help = [
 </ol>` },
 
   { id: 'new', icon: '\u2605', title: 'What\u2019s new', html: `
+<h3>Version 3.40 (December 2026): under the hood of Quantum</h3>
+<ul>
+  <li><a href="#/quantum"><b>Quantum Patterns</b></a> now has the same optional last part as AI, <b>Under the hood</b>, in nine pages: <a href="#/quantum/q-math-space">the space a qubit lives in</a>, <a href="#/quantum/q-math-measure">measurement and collapse</a>, <a href="#/quantum/q-math-gates">gates as matrices</a>, <a href="#/quantum/q-math-bell">Bell\u2019s test</a>, <a href="#/quantum/q-math-teleport">teleportation</a>, <a href="#/quantum/q-math-grover">the geometry of Grover</a>, <a href="#/quantum/q-math-shor">Shor</a>, <a href="#/quantum/q-math-security">security today and tomorrow</a>, and <a href="#/quantum/q-math-noise">noise and energy</a>.</li>
+  <li>One example runs through all of them, the arrow at 30\u00B0 from the first lesson. The lessons link to the ideas that continue them.</li>
+  <li>The pages say what is settled in quantum physics and what is still discussed. The security page shows the state of the standards in December 2026.</li>
+  <li>As in AI, they are optional: they don\u2019t count in your progress and the mixed test doesn\u2019t ask about them.</li>
+</ul>
 <h3>Version 3.39 (December 2026): under the hood of AI</h3>
 <ul>
   <li><a href="#/ai"><b>AI Patterns</b></a> has an optional last part, <b>Under the hood</b>, with the math behind its lessons: <a href="#/ai/ai-math-vectors">vectors and matrices</a>, <a href="#/ai/ai-math-probability">probability</a>, <a href="#/ai/ai-math-attention">attention</a>, <a href="#/ai/ai-math-learning">loss and gradient descent</a>, <a href="#/ai/ai-math-backprop">backpropagation</a>, and <a href="#/ai/ai-math-search">search and statistics</a>.</li>
@@ -227,7 +234,7 @@ DPS.help = [
     <tr><td><b>4</b> Engineering</td><td>Resource estimation, readout and gate error mitigation, hardware selection, circuit cutting, execution patterns and orchestration, quantum and hybrid modules.</td><td>Four <b>rings</b>: counting the cost, living with noise, fitting the machine, shipping it.</td></tr>
   </tbody>
 </table></div>
-<p>Lessons work exactly like those of AI Patterns: <b>Picture it</b>, <b>See it</b>, <b>Name it</b>, optional <b>Under the hood</b> boxes, <b>What to keep</b> and a quiz. The “you are here” figure shows the level and its circle or ring, and the last page of every level is a <b>checkpoint</b>. From Level 1 on, lessons open with a <b>pattern card</b>. After Level 4, build the simulator yourself in <a href="#/labs/lab-qsim">Lab 5, Qubit lab</a>.</p>
+<p>Lessons work exactly like those of AI Patterns: <b>Picture it</b>, <b>See it</b>, <b>Name it</b>, optional <b>Under the hood</b> boxes, <b>What to keep</b> and a quiz. After Level 4 comes an optional last part, also called <b>Under the hood</b>: nine pages with the math behind the lessons, which don’t count in your progress. The “you are here” figure shows the level and its circle or ring, and the last page of every level is a <b>checkpoint</b>. From Level 1 on, lessons open with a <b>pattern card</b>. After Level 4, build the simulator yourself in <a href="#/labs/lab-qsim">Lab 5, Qubit lab</a>.</p>
 <h3>The interactive tools</h3>
 <ul>
   <li><b>Qubit circle</b>: drag the arrow; its two shadows, squared, are the chances of 0 and 1.</li>
@@ -389,7 +396,7 @@ DPS.help = [
 </ul>` },
 
   { id: 'glossary', icon: '\u{1F4D5}', title: 'The glossary', html: `
-<p>The <a href="#/glossary">glossary</a> explains more than 330 terms used across the app, from <a href="#/glossary/polymorphism">polymorphism</a> and <a href="#/glossary/idempotency">idempotency</a> to tokens and agents (the AI category) and qubits and interference (the quantum category). Each entry links to related terms and to the patterns where the term matters. You can search it or filter by topic.</p>
+<p>The <a href="#/glossary">glossary</a> explains more than 370 terms used across the app, from <a href="#/glossary/polymorphism">polymorphism</a> and <a href="#/glossary/idempotency">idempotency</a> to tokens and agents (the AI category) and qubits and interference (the quantum category). Each entry links to related terms and to the patterns where the term matters. You can search it or filter by topic.</p>
 <p>Every Learn tab lists its <b>Key terms</b>, which open the glossary at the right entry.</p>` },
 
   { id: 'privacy', icon: '\u{1F512}', title: 'Privacy', html: `
