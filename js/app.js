@@ -290,9 +290,9 @@
           h('a', { class: 'btn btn-lg', href: '#/gof/challenge' }, 'Which pattern fits?'),
           h('button', { type: 'button', class: 'btn btn-lg', 'data-install': '', 'aria-haspopup': 'dialog' }, '\u21E9 Install for offline use')),
         h('p', { class: 'muted small hero-help' }, 'New here? Read ', h('a', { href: '#/help' }, 'how to use the app'), ', find a topic in the ', h('a', { href: '#/index' }, 'index'), ', browse the ', h('a', { href: '#/glossary' }, 'glossary'), ' or see ', h('a', { href: '#/about' }, 'who made it'), '.')),
-      h('a', { class: 'card news-card c-violet', href: '#/help/new' },
+      h('a', { class: 'card news-card c-cyan', href: '#/help/new' },
         h('span', { class: 'pill news-pill' }, 'New in ' + DPS.appInfo.version),
-        h('span', null, h('b', null, 'Under the hood of AI. '), 'Six optional pages at the end of AI Patterns explain the math behind the lessons, step by step and with small numbers. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
+        h('span', null, h('b', null, 'Under the hood of Quantum. '), 'Nine optional pages explain what lies behind the lessons: collapse, Bell\u2019s test, teleportation, Shor and tomorrow\u2019s security, with small numbers. ', h('span', { class: 'news-more' }, 'What\u2019s new \u2192'))),
       h('section', { class: 'cards sections' }, ...DPS.sections.map(sec => {
         const st = sectionStats(sec);
         return h('a', { class: 'card sec-card c-' + sec.color, href: `#/${sec.id}` },

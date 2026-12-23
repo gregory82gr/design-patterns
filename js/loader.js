@@ -7,7 +7,7 @@ window.DPS = window.DPS || {};
   /* Shared files, in the order they must run (names are paths under js/, without .js). */
   const AI_KITS = ['ai/ai-kit', 'ai/ai-space', 'ai/ai-l1kit', 'ai/ai-l2kit', 'ai/ai-l3kit', 'ai/ai-l4kit'];
   const Q_KITS = ['quantum/q-kit', 'quantum/q-l1kit', 'quantum/q-l2kit', 'quantum/q-l3kit', 'quantum/q-l4kit'];
-  const DEPTH = { ai: 'ai/ai-mathkit' }; // widgets of the optional "Under the hood" pages
+  const DEPTH = { ai: 'ai/ai-mathkit', quantum: 'quantum/q-mathkit' }; // widgets of the optional "Under the hood" pages
   const PAGE = ['glossary', 'figures', 'umlkit', 'build', 'compare']; // used by every kind of page
   const SHARED = ['theory', 'challenges', 'help', ...PAGE, 'figures-micro', 'in-monolith', 'labs', 'labs/overview', ...AI_KITS, 'lesson-kit', ...Q_KITS, 'depth-kit', ...Object.values(DEPTH), 'without/diagrams', 'practice'];
 
@@ -22,7 +22,7 @@ window.DPS = window.DPS || {};
     return [...PAGE,
       ...(section === 'microservices' ? ['figures-micro', 'in-monolith'] : []),
       ...(section === 'labs' ? ['labs'] : []),
-      ...(group.optional ? ['ai/ai-kit', 'depth-kit', DEPTH[section]] : kits(section, level ? +level[1] : 0)),
+      ...(group.optional ? [...(section === 'quantum' ? kits(section, 0) : ['ai/ai-kit']), 'depth-kit', DEPTH[section]] : kits(section, level ? +level[1] : 0)),
       ...(DPS.depthLinks[id] ? ['depth-kit'] : []),
       ...(!['ai', 'quantum'].includes(section) && DPS.patterns[id].kind === 'lesson' ? ['ai/ai-kit', 'lesson-kit'] : []), // the lesson page and its tools
       src,
