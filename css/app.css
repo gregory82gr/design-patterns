@@ -139,10 +139,13 @@ h1, h2, h3 { line-height: 1.2; }
 .side-sec summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: .95rem; }
 .side-sec summary::-webkit-details-marker { display: none; }
 .side-sec summary::before { content: "\25B8"; margin-right: 8px; transition: transform .15s; color: var(--muted); }
-.side-sec[open] summary::before { transform: rotate(90deg); }
+.side-sec[open] > summary::before, .side-group[open] > summary::before { transform: rotate(90deg); }
 .side-sec summary > span:first-child { flex: 1; }
 .side-count { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--bg-soft); color: var(--muted); }
-.side-group { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 10px 10px 4px; font-weight: 700; }
+.side-sec .side-group > summary { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 9px 10px; }
+.side-sec .side-group > summary:hover { background: var(--bg-soft); }
+.side-sec .side-group > summary.current { color: var(--accent); }
+.side-group > .side-link { margin-left: 14px; }
 .tick { color: var(--ok); font-weight: 800; }
 .scrim { display: none; }
 
